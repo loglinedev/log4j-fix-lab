@@ -1,0 +1,1 @@
+classes log4j-api-2.26.1.jar log4j-core-2.26.1.jar jackson-dataformat-yaml-2.9.0.jar snakeyaml-1.17.jar jackson-core-2.9.0.jar jackson-databind-2.9.0.jar jackson-annotations-2.9.0.jar 

@@ -1,0 +1,11 @@
+== 2-async-only.properties on 2.x-4a6005db8f ==
+log4j jar            : log4j-1.2-api-2.27.0-SNAPSHOT.jar
+configuration        : 2-async-only.properties
+file on disk         : via-async.log (44 bytes)
+loopback connections : 0
+CountingAppender     : 0 instance(s)
+root logger appenders: []
+Log4j 2 Configuration: PropertiesConfiguration ["ASYNC", "FILE_VIA_ASYNC"]
+exit: 0
+content of via-async.log: INFO repro.App - hello from the application|
+

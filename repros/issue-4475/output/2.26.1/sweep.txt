@@ -1,0 +1,133 @@
+runtime: log4j-core 2.26.1, plugin classes in Log4j2Plugins.dat: 221
+schema published: 287 complexTypes
+schema head-4a6005db8f-docgen-0.9.0: 225 complexTypes
+schema logging-site-pr23-2.26.0: 259 complexTypes
+
+HIT  org.apache.logging.log4j.core.appender.FailoverAppender [core:appender] via factory, runtime attributes [ignoreExceptions, name, primary, retryIntervalSeconds], runtime elements [Failovers, Filter]
+    published: elements missing from schema [Failovers:java.lang.String]
+    head-4a6005db8f-docgen-0.9.0: elements missing from schema [Failovers:java.lang.String]
+    logging-site-pr23-2.26.0: elements missing from schema [Failovers:java.lang.String]
+HIT  org.apache.logging.log4j.core.appender.HttpAppender [core:appender] via builder, runtime attributes [connectTimeoutMillis, ignoreExceptions, method, name, readTimeoutMillis, url, verifyHostname], runtime elements [Filter, Headers, Layout, Properties, SslConfiguration]
+    published: attributes missing from schema [url:java.net.URL]
+    head-4a6005db8f-docgen-0.9.0: attributes missing from schema [url:java.net.URL]
+    logging-site-pr23-2.26.0: same
+HIT  org.apache.logging.log4j.core.appender.MemoryMappedFileAppender [core:appender] via builder, runtime attributes [advertise, advertiseURI, append, bufferSize, bufferedIo, fileName, ignoreExceptions, immediateFlush, name, regionLength], runtime elements [Filter, Layout, Properties]
+    published: same
+    head-4a6005db8f-docgen-0.9.0: attributes only in schema [createOnDemand]
+    logging-site-pr23-2.26.0: same
+HIT  org.apache.logging.log4j.core.appender.RandomAccessFileAppender [core:appender] via builder, runtime attributes [advertise, advertiseURI, append, bufferSize, bufferedIo, fileName, ignoreExceptions, immediateFlush, name], runtime elements [Filter, Layout, Properties]
+    published: same
+    head-4a6005db8f-docgen-0.9.0: attributes only in schema [createOnDemand]
+    logging-site-pr23-2.26.0: same
+HIT  org.apache.logging.log4j.core.appender.RollingFileAppender [core:appender] via builder, runtime attributes [advertise, advertiseUri, append, bufferSize, bufferedIo, createOnDemand, fileGroup, fileName, fileOwner, filePattern, filePermissions, ignoreExceptions, immediateFlush, locking, name], runtime elements [Filter, Layout, Policy, Properties, Strategy]
+    published: same
+    head-4a6005db8f-docgen-0.9.0: attributes only in schema [maxRandomDelay]
+    logging-site-pr23-2.26.0: same
+HIT  org.apache.logging.log4j.core.appender.RollingRandomAccessFileAppender [core:appender] via builder, runtime attributes [advertise, advertiseURI, append, bufferSize, bufferedIo, fileGroup, fileName, fileOwner, filePattern, filePermissions, ignoreExceptions, immediateFlush, name], runtime elements [Filter, Layout, Policy, Properties, Strategy]
+    published: same
+    head-4a6005db8f-docgen-0.9.0: attributes only in schema [createOnDemand, maxRandomDelay]
+    logging-site-pr23-2.26.0: same
+HIT  org.apache.logging.log4j.core.appender.SyslogAppender [core:appender] via builder, runtime attributes [advertise, appName, bufferSize, bufferedIo, charset, connectTimeoutMillis, enterpriseNumber, eventPrefix, exceptionPattern, facility, format, host, id, ignoreExceptions, immediateFail, immediateFlush, includeMdc, mdcExcludes, mdcId, mdcIncludes, mdcPrefix, mdcRequired, messageId, name, newLine, newLineEscape, port, protocol, reconnectDelayMillis], runtime elements [Filter, Layout, LoggerFields, Properties, SocketOptions, SslConfiguration]
+    published: attributes missing from schema [charset:java.nio.charset.Charset]
+    head-4a6005db8f-docgen-0.9.0: attributes missing from schema [charset:java.nio.charset.Charset]
+    logging-site-pr23-2.26.0: attributes missing from schema [charset:java.nio.charset.Charset]
+HIT  org.apache.logging.log4j.core.appender.db.ColumnMapping [core:ColumnMapping] via builder, runtime attributes [columnType, literal, name, parameter, pattern, source, type], runtime elements [Layout]
+    published: attributes missing from schema [columnType:java.lang.Class, type:java.lang.Class]
+    head-4a6005db8f-docgen-0.9.0: attributes missing from schema [columnType:java.lang.Class, type:java.lang.Class]
+    logging-site-pr23-2.26.0: attributes missing from schema [columnType:java.lang.Class, type:java.lang.Class]
+HIT  org.apache.logging.log4j.core.appender.nosql.NoSqlAppender [core:appender] via builder, runtime attributes [bufferSize, ignoreExceptions, name], runtime elements [AdditionalField, Filter, Layout, NoSqlProvider, Properties]
+    published: same
+    head-4a6005db8f-docgen-0.9.0: elements missing from schema [NoSqlProvider:org.apache.logging.log4j.core.appender.nosql.NoSqlProvider]
+    logging-site-pr23-2.26.0: same
+HIT  org.apache.logging.log4j.core.async.AsyncLoggerConfig [core:AsyncLogger] via builder, runtime attributes [additivity, includeLocation, level, levelAndRefs, name], runtime elements [AppenderRef, Filter, Properties]
+    published: attributes missing from schema [additivity:java.lang.Boolean]
+    head-4a6005db8f-docgen-0.9.0: attributes missing from schema [additivity:java.lang.Boolean]
+    logging-site-pr23-2.26.0: same
+SAME org.apache.logging.log4j.core.async.AsyncLoggerConfig.RootLogger [core:AsyncRoot] via builder, runtime attributes [additivity, includeLocation, level, levelAndRefs], runtime elements [AppenderRef, Filter, Properties]
+    published: same
+    head-4a6005db8f-docgen-0.9.0: same
+    logging-site-pr23-2.26.0: same
+HIT  org.apache.logging.log4j.core.config.LoggerConfig [core:Logger] via builder, runtime attributes [additivity, includeLocation, level, levelAndRefs, name], runtime elements [AppenderRef, Filter, Properties]
+    published: attributes missing from schema [additivity:java.lang.Boolean]
+    head-4a6005db8f-docgen-0.9.0: attributes missing from schema [additivity:java.lang.Boolean]
+    logging-site-pr23-2.26.0: same
+SAME org.apache.logging.log4j.core.config.LoggerConfig.RootLogger [core:Root] via builder, runtime attributes [additivity, includeLocation, level, levelAndRefs], runtime elements [AppenderRef, Filter, Properties]
+    published: same
+    head-4a6005db8f-docgen-0.9.0: same
+    logging-site-pr23-2.26.0: same
+HIT  org.apache.logging.log4j.core.config.MonitorResource [core:MonitorResource] via builder, runtime attributes [uri], runtime elements []
+    published: type not in schema
+    head-4a6005db8f-docgen-0.9.0: attributes missing from schema [uri:java.net.URI]
+    logging-site-pr23-2.26.0: same
+HIT  org.apache.logging.log4j.core.filter.RegexFilter [core:filter] via factory, runtime attributes [onMatch, onMismatch, regex, useRawMsg], runtime elements [PatternFlags]
+    published: attributes missing from schema [useRawMsg:java.lang.Boolean] elements missing from schema [PatternFlags:java.lang.String]
+    head-4a6005db8f-docgen-0.9.0: attributes missing from schema [useRawMsg:java.lang.Boolean] elements missing from schema [PatternFlags:java.lang.String]
+    logging-site-pr23-2.26.0: elements missing from schema [PatternFlags:java.lang.String]
+HIT  org.apache.logging.log4j.core.layout.CsvLogEventLayout [core:layout] via factory, runtime attributes [charset, delimiter, escape, footer, format, header, nullString, quote, quoteMode, recordSeparator], runtime elements []
+    published: attributes missing from schema [charset:java.nio.charset.Charset, delimiter:java.lang.Character, escape:java.lang.Character, quote:java.lang.Character]
+    head-4a6005db8f-docgen-0.9.0: attributes missing from schema [charset:java.nio.charset.Charset, delimiter:java.lang.Character, escape:java.lang.Character, quote:java.lang.Character]
+    logging-site-pr23-2.26.0: attributes missing from schema [charset:java.nio.charset.Charset, delimiter:java.lang.Character, escape:java.lang.Character, quote:java.lang.Character]
+HIT  org.apache.logging.log4j.core.layout.CsvParameterLayout [core:layout] via factory, runtime attributes [charset, delimiter, escape, footer, format, header, nullString, quote, quoteMode, recordSeparator], runtime elements []
+    published: attributes missing from schema [charset:java.nio.charset.Charset, delimiter:java.lang.Character, escape:java.lang.Character, quote:java.lang.Character]
+    head-4a6005db8f-docgen-0.9.0: attributes missing from schema [charset:java.nio.charset.Charset, delimiter:java.lang.Character, escape:java.lang.Character, quote:java.lang.Character]
+    logging-site-pr23-2.26.0: attributes missing from schema [charset:java.nio.charset.Charset, delimiter:java.lang.Character, escape:java.lang.Character, quote:java.lang.Character]
+HIT  org.apache.logging.log4j.core.layout.GelfLayout [core:layout] via builder, runtime attributes [charset, compressionThreshold, compressionType, footer, header, host, includeMapMessage, includeNewLineDelimiter, includeNullDelimiter, includeStacktrace, includeThreadContext, mapMessageExcludes, mapMessageIncludes, mapPrefix, messagePattern, omitEmptyFields, threadContextExcludes, threadContextIncludes, threadContextPrefix], runtime elements [AdditionalField, PatternSelector, footerSerializer, headerSerializer]
+    published: attributes missing from schema [charset:java.nio.charset.Charset] elements missing from schema [footerSerializer:org.apache.logging.log4j.core.layout.AbstractStringLayout.Serializer, headerSerializer:org.apache.logging.log4j.core.layout.AbstractStringLayout.Serializer]
+    head-4a6005db8f-docgen-0.9.0: attributes missing from schema [charset:java.nio.charset.Charset] elements missing from schema [footerSerializer:org.apache.logging.log4j.core.layout.AbstractStringLayout.Serializer, headerSerializer:org.apache.logging.log4j.core.layout.AbstractStringLayout.Serializer]
+    logging-site-pr23-2.26.0: attributes missing from schema [charset:java.nio.charset.Charset] elements missing from schema [footerSerializer:org.apache.logging.log4j.core.layout.AbstractStringLayout.Serializer, headerSerializer:org.apache.logging.log4j.core.layout.AbstractStringLayout.Serializer]
+HIT  org.apache.logging.log4j.core.layout.HtmlLayout [core:layout] via builder, runtime attributes [charset, contentType, datePattern, fontName, fontSize, locationInfo, timezone, title], runtime elements []
+    published: attributes missing from schema [charset:java.nio.charset.Charset]
+    head-4a6005db8f-docgen-0.9.0: attributes missing from schema [charset:java.nio.charset.Charset]
+    logging-site-pr23-2.26.0: attributes missing from schema [charset:java.nio.charset.Charset]
+HIT  org.apache.logging.log4j.core.layout.JsonLayout [core:layout] via builder, runtime attributes [charset, compact, complete, endOfLine, eventEol, footer, header, includeNullDelimiter, includeStacktrace, includeTimeMillis, locationInfo, objectMessageAsJsonObject, properties, propertiesAsList, stacktraceAsString], runtime elements [AdditionalField, footerSerializer, headerSerializer]
+    published: attributes missing from schema [charset:java.nio.charset.Charset] elements missing from schema [footerSerializer:org.apache.logging.log4j.core.layout.AbstractStringLayout.Serializer, headerSerializer:org.apache.logging.log4j.core.layout.AbstractStringLayout.Serializer]
+    head-4a6005db8f-docgen-0.9.0: attributes missing from schema [charset:java.nio.charset.Charset] elements missing from schema [footerSerializer:org.apache.logging.log4j.core.layout.AbstractStringLayout.Serializer, headerSerializer:org.apache.logging.log4j.core.layout.AbstractStringLayout.Serializer]
+    logging-site-pr23-2.26.0: attributes missing from schema [charset:java.nio.charset.Charset] elements missing from schema [footerSerializer:org.apache.logging.log4j.core.layout.AbstractStringLayout.Serializer, headerSerializer:org.apache.logging.log4j.core.layout.AbstractStringLayout.Serializer]
+HIT  org.apache.logging.log4j.core.layout.PatternLayout [core:layout] via builder, runtime attributes [alwaysWriteExceptions, charset, disableAnsi, footer, header, noConsoleNoAnsi, pattern], runtime elements [PatternSelector, Replace]
+    published: attributes missing from schema [charset:java.nio.charset.Charset]
+    head-4a6005db8f-docgen-0.9.0: attributes missing from schema [charset:java.nio.charset.Charset]
+    logging-site-pr23-2.26.0: attributes missing from schema [charset:java.nio.charset.Charset]
+HIT  org.apache.logging.log4j.core.layout.Rfc5424Layout [core:layout] via builder, runtime attributes [appName, charset, ein, enterpriseNumber, escapeNL, eventPrefix, exceptionPattern, excludes, facility, footer, header, id, includeMDC, includeNL, includes, mdcExcludes, mdcId, mdcIncludes, mdcPrefix, mdcRequired, messageId, newLine, newLineEscape, required, useTLSMessageFormat, useTlsMessageFormat], runtime elements [footerSerializer, headerSerializer, loggerFields]
+    published: attributes missing from schema [charset:java.nio.charset.Charset, ein:java.lang.String, escapeNL:java.lang.String, excludes:java.lang.String, footer:byte[], header:byte[], includeNL:boolean, includes:java.lang.String, required:java.lang.String] elements missing from schema [footerSerializer:org.apache.logging.log4j.core.layout.AbstractStringLayout.Serializer, headerSerializer:org.apache.logging.log4j.core.layout.AbstractStringLayout.Serializer]
+    head-4a6005db8f-docgen-0.9.0: attributes missing from schema [charset:java.nio.charset.Charset, enterpriseNumber:java.lang.Integer] elements missing from schema [footerSerializer:org.apache.logging.log4j.core.layout.AbstractStringLayout.Serializer, headerSerializer:org.apache.logging.log4j.core.layout.AbstractStringLayout.Serializer]
+    logging-site-pr23-2.26.0: attributes missing from schema [charset:java.nio.charset.Charset] elements missing from schema [footerSerializer:org.apache.logging.log4j.core.layout.AbstractStringLayout.Serializer, headerSerializer:org.apache.logging.log4j.core.layout.AbstractStringLayout.Serializer]
+HIT  org.apache.logging.log4j.core.layout.SyslogLayout [core:layout] via builder, runtime attributes [charset, facility, footer, header, newLine, newLineEscape], runtime elements [footerSerializer, headerSerializer]
+    published: attributes missing from schema [charset:java.nio.charset.Charset] elements missing from schema [footerSerializer:org.apache.logging.log4j.core.layout.AbstractStringLayout.Serializer, headerSerializer:org.apache.logging.log4j.core.layout.AbstractStringLayout.Serializer]
+    head-4a6005db8f-docgen-0.9.0: attributes missing from schema [charset:java.nio.charset.Charset] elements missing from schema [footerSerializer:org.apache.logging.log4j.core.layout.AbstractStringLayout.Serializer, headerSerializer:org.apache.logging.log4j.core.layout.AbstractStringLayout.Serializer]
+    logging-site-pr23-2.26.0: attributes missing from schema [charset:java.nio.charset.Charset] elements missing from schema [footerSerializer:org.apache.logging.log4j.core.layout.AbstractStringLayout.Serializer, headerSerializer:org.apache.logging.log4j.core.layout.AbstractStringLayout.Serializer]
+HIT  org.apache.logging.log4j.core.layout.XmlLayout [core:layout] via builder, runtime attributes [charset, compact, complete, endOfLine, eventEol, footer, header, includeNullDelimiter, includeStacktrace, includeTimeMillis, locationInfo, properties, stacktraceAsString], runtime elements [AdditionalField, footerSerializer, headerSerializer]
+    published: attributes missing from schema [charset:java.nio.charset.Charset] elements missing from schema [footerSerializer:org.apache.logging.log4j.core.layout.AbstractStringLayout.Serializer, headerSerializer:org.apache.logging.log4j.core.layout.AbstractStringLayout.Serializer]
+    head-4a6005db8f-docgen-0.9.0: attributes missing from schema [charset:java.nio.charset.Charset] elements missing from schema [footerSerializer:org.apache.logging.log4j.core.layout.AbstractStringLayout.Serializer, headerSerializer:org.apache.logging.log4j.core.layout.AbstractStringLayout.Serializer]
+    logging-site-pr23-2.26.0: attributes missing from schema [charset:java.nio.charset.Charset] elements missing from schema [footerSerializer:org.apache.logging.log4j.core.layout.AbstractStringLayout.Serializer, headerSerializer:org.apache.logging.log4j.core.layout.AbstractStringLayout.Serializer]
+HIT  org.apache.logging.log4j.core.layout.YamlLayout [core:layout] via builder, runtime attributes [charset, compact, complete, endOfLine, eventEol, footer, header, includeNullDelimiter, includeStacktrace, includeTimeMillis, locationInfo, properties, stacktraceAsString], runtime elements [AdditionalField, footerSerializer, headerSerializer]
+    published: attributes missing from schema [charset:java.nio.charset.Charset] elements missing from schema [footerSerializer:org.apache.logging.log4j.core.layout.AbstractStringLayout.Serializer, headerSerializer:org.apache.logging.log4j.core.layout.AbstractStringLayout.Serializer]
+    head-4a6005db8f-docgen-0.9.0: attributes missing from schema [charset:java.nio.charset.Charset] elements missing from schema [footerSerializer:org.apache.logging.log4j.core.layout.AbstractStringLayout.Serializer, headerSerializer:org.apache.logging.log4j.core.layout.AbstractStringLayout.Serializer]
+    logging-site-pr23-2.26.0: attributes missing from schema [charset:java.nio.charset.Charset] elements missing from schema [footerSerializer:org.apache.logging.log4j.core.layout.AbstractStringLayout.Serializer, headerSerializer:org.apache.logging.log4j.core.layout.AbstractStringLayout.Serializer]
+HIT  org.apache.logging.log4j.core.net.SocketAddress [core:SocketAddress] via builder, runtime attributes [host, port], runtime elements []
+    published: attributes missing from schema [host:java.net.InetAddress]
+    head-4a6005db8f-docgen-0.9.0: attributes missing from schema [host:java.net.InetAddress]
+    logging-site-pr23-2.26.0: attributes missing from schema [host:java.net.InetAddress]
+HIT  org.apache.logging.log4j.core.net.SocketOptions [core:SocketOptions] via builder, runtime attributes [keepAlive, oobInline, receiveBufferSize, reuseAddress, rfc1349TrafficClass, sendBufferSize, soLinger, soTimeout, tcpNoDelay, trafficClass], runtime elements [PerformancePreferences]
+    published: attributes missing from schema [keepAlive:java.lang.Boolean, oobInline:java.lang.Boolean, receiveBufferSize:java.lang.Integer, reuseAddress:java.lang.Boolean, sendBufferSize:java.lang.Integer, soLinger:java.lang.Integer, soTimeout:java.lang.Integer, tcpNoDelay:java.lang.Boolean, trafficClass:java.lang.Integer]
+    head-4a6005db8f-docgen-0.9.0: attributes missing from schema [keepAlive:java.lang.Boolean, oobInline:java.lang.Boolean, receiveBufferSize:java.lang.Integer, reuseAddress:java.lang.Boolean, sendBufferSize:java.lang.Integer, soLinger:java.lang.Integer, soTimeout:java.lang.Integer, tcpNoDelay:java.lang.Boolean, trafficClass:java.lang.Integer]
+    logging-site-pr23-2.26.0: same
+HIT  org.apache.logging.log4j.core.net.ssl.SslConfiguration [core:Ssl] via factory, runtime attributes [protocol, verifyHostName], runtime elements [KeyStore, TrustStore]
+    published: attributes missing from schema [verifyHostName:boolean]
+    head-4a6005db8f-docgen-0.9.0: same
+    logging-site-pr23-2.26.0: same
+HIT  org.apache.logging.log4j.core.pattern.RegexReplacement [core:Replace] via factory, runtime attributes [regex, replacement], runtime elements []
+    published: attributes missing from schema [regex:java.util.regex.Pattern]
+    head-4a6005db8f-docgen-0.9.0: attributes missing from schema [regex:java.util.regex.Pattern]
+    logging-site-pr23-2.26.0: attributes missing from schema [regex:java.util.regex.Pattern]
+HIT  org.apache.logging.log4j.core.script.ScriptFile [core:ScriptFile] via factory, runtime attributes [charset, isWatched, language, name, path], runtime elements []
+    published: attributes missing from schema [charset:java.nio.charset.Charset, isWatched:java.lang.Boolean]
+    head-4a6005db8f-docgen-0.9.0: attributes missing from schema [charset:java.nio.charset.Charset, isWatched:java.lang.Boolean]
+    logging-site-pr23-2.26.0: attributes missing from schema [charset:java.nio.charset.Charset]
+
+221 of 221 plugin classes checked; 0 not loaded; 63 configured through a builder, 63 through a factory method, 95 through neither; 117 declare at least one attribute or element
+schema published: 115 of 117 types present, 2 absent; classes that differ 22; attributes missing from schema 45, attributes only in schema 0, elements missing from schema 14
+    missing attributes by Java type: {boolean=2, byte[]=2, java.lang.Boolean=8, java.lang.Character=6, java.lang.Class=2, java.lang.Integer=5, java.lang.String=5, java.net.InetAddress=1, java.net.URL=1, java.nio.charset.Charset=12, java.util.regex.Pattern=1}
+schema head-4a6005db8f-docgen-0.9.0: 117 of 117 types present, 0 absent; classes that differ 27; attributes missing from schema 38, attributes only in schema 5, elements missing from schema 15
+    missing attributes by Java type: {java.lang.Boolean=8, java.lang.Character=6, java.lang.Class=2, java.lang.Integer=6, java.net.InetAddress=1, java.net.URI=1, java.net.URL=1, java.nio.charset.Charset=12, java.util.regex.Pattern=1}
+schema logging-site-pr23-2.26.0: 117 of 117 types present, 0 absent; classes that differ 17; attributes missing from schema 22, attributes only in schema 0, elements missing from schema 14
+    missing attributes by Java type: {java.lang.Character=6, java.lang.Class=2, java.net.InetAddress=1, java.nio.charset.Charset=12, java.util.regex.Pattern=1}

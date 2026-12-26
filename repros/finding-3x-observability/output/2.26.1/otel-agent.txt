@@ -1,0 +1,10 @@
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[otel.javaagent 2026-12-02 11:37:21:856 +0000] [main] INFO io.opentelemetry.javaagent.tooling.VersionLogger - opentelemetry-javaagent - version: 2.34.0
+CORE=2.26.1
+SPAN trace=8ee73552aad2bdd4efb932a99f367532
+2026-12-02T11:37:23.201Z ERROR 'boom' : 8ee73552aad2bdd4efb932a99f367532 0de51e03ef584c35 [scopeInfo: probe.OtelAgentMain:] {exception.message="x", exception.stacktrace="java.lang.IllegalStateException: x
+	at probe.OtelAgentMain.main(OtelAgentMain.java:18)
+", exception.type="java.lang.IllegalStateException"}
+APP ERROR probe.OtelAgentMain mdc={span_id=0de51e03ef584c35, trace_flags=03, trace_id=8ee73552aad2bdd4efb932a99f367532, user=alice} - boom
+java.lang.IllegalStateException: x
+	at probe.OtelAgentMain.main(OtelAgentMain.java:18)

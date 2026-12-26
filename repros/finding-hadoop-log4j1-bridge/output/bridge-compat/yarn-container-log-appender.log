@@ -1,0 +1,1 @@
+RESULT yarn-container-log-appender PASS syslog=54 chars files=[log4j.properties(452b), syslog(54b)]

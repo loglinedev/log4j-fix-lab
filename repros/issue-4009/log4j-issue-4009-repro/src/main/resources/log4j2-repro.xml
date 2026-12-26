@@ -1,0 +1,4 @@
+<Configuration status="WARN">
+  <Appenders><File name="F" fileName="/dev/null"><PatternLayout pattern="%d %t %m%n"/></File></Appenders>
+  <Loggers><Root level="INFO"><AppenderRef ref="F"/></Root></Loggers>
+</Configuration>

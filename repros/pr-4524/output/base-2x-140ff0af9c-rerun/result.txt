@@ -1,0 +1,33 @@
+log4j-api: $HOME/apache/log4j-fix-lab/repros/pr-4524/log4j-pr-4524-repro/target/base-jars-2x-140ff0af9c/log4j-api-2.27.0-SNAPSHOT.jar
+log4j-core: $HOME/apache/log4j-fix-lab/repros/pr-4524/log4j-pr-4524-repro/target/base-jars-2x-140ff0af9c/log4j-core-2.27.0-SNAPSHOT.jar
+java: openjdk version "17.0.14" 2025-01-21
+== alloc (7 JVMs per mode, ThreadMXBean.getThreadAllocatedBytes on the calling thread)
+alloc put2-log-removeAll: 430.7 B/request over 100000 requests, 584 ns/request
+alloc put2-log-removeAll: 425.6 B/request over 100000 requests, 670 ns/request
+alloc put2-log-removeAll: 448.0 B/request over 100000 requests, 669 ns/request
+alloc put2-log-removeAll: 431.6 B/request over 100000 requests, 550 ns/request
+alloc put2-log-removeAll: 448.0 B/request over 100000 requests, 662 ns/request
+alloc put2-log-removeAll: 448.0 B/request over 100000 requests, 614 ns/request
+alloc put2-log-removeAll: 448.0 B/request over 100000 requests, 633 ns/request
+alloc put-log-remove: 142.2 B/request over 100000 requests, 517 ns/request
+alloc put-log-remove: 126.6 B/request over 100000 requests, 585 ns/request
+alloc put-log-remove: 172.2 B/request over 100000 requests, 572 ns/request
+alloc put-log-remove: 141.2 B/request over 100000 requests, 461 ns/request
+alloc put-log-remove: 135.6 B/request over 100000 requests, 479 ns/request
+alloc put-log-remove: 144.0 B/request over 100000 requests, 596 ns/request
+alloc put-log-remove: 176.0 B/request over 100000 requests, 563 ns/request
+== alloc, InheritableThreadLocal
+alloc put-remove: 83.3 B/request over 100000 requests, 98 ns/request
+alloc put-remove: 96.0 B/request over 100000 requests, 104 ns/request
+alloc put-remove: 96.0 B/request over 100000 requests, 105 ns/request
+alloc put-remove: 85.5 B/request over 100000 requests, 94 ns/request
+alloc put-remove: 89.7 B/request over 100000 requests, 109 ns/request
+alloc put-remove: 96.0 B/request over 100000 requests, 96 ns/request
+alloc put-remove: 90.4 B/request over 100000 requests, 116 ns/request
+alloc put-log-remove: 170.5 B/request over 100000 requests, 660 ns/request
+alloc put-log-remove: 152.0 B/request over 100000 requests, 701 ns/request
+alloc put-log-remove: 175.3 B/request over 100000 requests, 644 ns/request
+alloc put-log-remove: 161.2 B/request over 100000 requests, 746 ns/request
+alloc put-log-remove: 176.0 B/request over 100000 requests, 668 ns/request
+alloc put-log-remove: 161.5 B/request over 100000 requests, 650 ns/request
+alloc put-log-remove: 174.2 B/request over 100000 requests, 671 ns/request

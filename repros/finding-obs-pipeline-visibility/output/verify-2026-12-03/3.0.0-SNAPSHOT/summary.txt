@@ -1,0 +1,45 @@
+log4j-core 3.0.0-SNAPSHOT, log4j-api 2.26.1, openjdk version "17.0.14" 2025-01-21, events=50000, 2026-12-03T09:03Z
+== queue-full-discard
+STDERR_STDOUT_LINES_NOT_FROM_PROBE 1
+SENT 50000
+JMX_MBEANS 0
+MICROMETER bound log4j2.events{level=info}=50000 meters=[log4j2.events]
+REFLECTION discardCount=unreachable (NoSuchMethodException: org.apache.logging.log4j.core.config.xml.XmlConfiguration.getAsyncLoggerConfigDelegate())
+DELIVERED 10277
+LOST 39723
+STATUS_LINES_TOTAL 715 STATUS_ERROR_OR_DISCARD 7
+STATUS TRACE Configured node File Key[type: java.lang.String; name: fileName; qualifierType: PluginBuilderAttribute]=target/discard.log
+STATUS WARN Async queue is full, discarding event with level INFO. This message will only appear once; future events from INFO are silently discarded until queue capacity becomes available.
+STATUS TRACE AsyncLoggerConfigDisruptor: org.apache.logging.log4j.core.async.DiscardingAsyncQueueFullPolicy@4c5ae43b discarded 39723 events.
+== queue-full-discard-default-status
+STDERR_STDOUT_LINES_NOT_FROM_PROBE 0
+SENT 50000
+JMX_MBEANS 0
+MICROMETER bound log4j2.events{level=info}=50000 meters=[log4j2.events]
+REFLECTION discardCount=unreachable (NoSuchMethodException: org.apache.logging.log4j.core.config.xml.XmlConfiguration.getAsyncLoggerConfigDelegate())
+DELIVERED 16958
+LOST 33042
+STATUS_LINES_TOTAL 715 STATUS_ERROR_OR_DISCARD 7
+STATUS TRACE Configured node File Key[type: java.lang.String; name: fileName; qualifierType: PluginBuilderAttribute]=target/discard-ds.log
+STATUS WARN Async queue is full, discarding event with level INFO. This message will only appear once; future events from INFO are silently discarded until queue capacity becomes available.
+STATUS TRACE AsyncLoggerConfigDisruptor: org.apache.logging.log4j.core.async.DiscardingAsyncQueueFullPolicy@4c5ae43b discarded 33042 events.
+== queue-full-default
+STDERR_STDOUT_LINES_NOT_FROM_PROBE 0
+SENT 50000
+JMX_MBEANS 0
+MICROMETER bound log4j2.events{level=info}=50000 meters=[log4j2.events]
+REFLECTION discardCount=unreachable (NoSuchMethodException: org.apache.logging.log4j.core.config.xml.XmlConfiguration.getAsyncLoggerConfigDelegate())
+DELIVERED 50000
+LOST 0
+STATUS_LINES_TOTAL 712 STATUS_ERROR_OR_DISCARD 0
+== failing-appender
+STDERR_STDOUT_LINES_NOT_FROM_PROBE 148
+SENT 1000
+JMX_MBEANS 0
+MICROMETER bound log4j2.events{level=info}=1000 meters=[log4j2.events]
+REFLECTION discardCount=unreachable (NoSuchMethodException: org.apache.logging.log4j.core.config.xml.XmlConfiguration.getAsyncLoggerConfigDelegate())
+STATUS_LINES_TOTAL 688 STATUS_ERROR_OR_DISCARD 4
+STATUS ERROR Unable to send HTTP in appender [H]
+STATUS ERROR Unable to send HTTP in appender [H]
+STATUS ERROR Unable to send HTTP in appender [H]
+STATUS ERROR Unable to send HTTP in appender [H]

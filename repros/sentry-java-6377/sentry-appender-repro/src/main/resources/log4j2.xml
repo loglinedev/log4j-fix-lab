@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+  <Appenders>
+    <Sentry name="Sentry" minimumEventLevel="INFO" minimumLevel="INFO" minimumBreadcrumbLevel="OFF"/>
+  </Appenders>
+  <Loggers>
+    <Root level="INFO">
+      <AppenderRef ref="Sentry"/>
+    </Root>
+  </Loggers>
+</Configuration>

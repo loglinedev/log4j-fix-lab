@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+  <Appenders>
+    <RollingFile name="R1" fileName="${sys:logdir}/app1.log" filePattern="${sys:logdir}/app1-%i.log.gz">
+      <PatternLayout pattern="%m%n"/>
+      <SizeBasedTriggeringPolicy size="1 KB"/>
+      <DefaultRolloverStrategy max="3"/>
+    </RollingFile>
+    <RollingFile name="R2" fileName="${sys:logdir}/app2.log" filePattern="${sys:logdir}/app2-%i.log.gz">
+      <PatternLayout pattern="%m%n"/>
+      <SizeBasedTriggeringPolicy size="1 KB"/>
+      <DefaultRolloverStrategy max="3"/>
+    </RollingFile>
+    <RollingFile name="R3" fileName="${sys:logdir}/app3.log" filePattern="${sys:logdir}/app3-%i.log.gz">
+      <PatternLayout pattern="%m%n"/>
+      <SizeBasedTriggeringPolicy size="1 KB"/>
+      <DefaultRolloverStrategy max="3"/>
+    </RollingFile>
+    <RollingFile name="R4" fileName="${sys:logdir}/app4.log" filePattern="${sys:logdir}/app4-%i.log.gz">
+      <PatternLayout pattern="%m%n"/>
+      <SizeBasedTriggeringPolicy size="1 KB"/>
+      <DefaultRolloverStrategy max="3"/>
+    </RollingFile>
+    <RollingFile name="R5" fileName="${sys:logdir}/app5.log" filePattern="${sys:logdir}/app5-%i.log.gz">
+      <PatternLayout pattern="%m%n"/>
+      <SizeBasedTriggeringPolicy size="1 KB"/>
+      <DefaultRolloverStrategy max="3"/>
+    </RollingFile>
+    <RollingFile name="R6" fileName="${sys:logdir}/app6.log" filePattern="${sys:logdir}/app6-%i.log.gz">
+      <PatternLayout pattern="%m%n"/>
+      <SizeBasedTriggeringPolicy size="1 KB"/>
+      <DefaultRolloverStrategy max="3"/>
+    </RollingFile>
+    <RollingFile name="R7" fileName="${sys:logdir}/app7.log" filePattern="${sys:logdir}/app7-%i.log.gz">
+      <PatternLayout pattern="%m%n"/>
+      <SizeBasedTriggeringPolicy size="1 KB"/>
+      <DefaultRolloverStrategy max="3"/>
+    </RollingFile>
+    <RollingFile name="R8" fileName="${sys:logdir}/app8.log" filePattern="${sys:logdir}/app8-%i.log.gz">
+      <PatternLayout pattern="%m%n"/>
+      <SizeBasedTriggeringPolicy size="1 KB"/>
+      <DefaultRolloverStrategy max="3"/>
+    </RollingFile>
+    <RollingFile name="R9" fileName="${sys:logdir}/app9.log" filePattern="${sys:logdir}/app9-%i.log.gz">
+      <PatternLayout pattern="%m%n"/>
+      <SizeBasedTriggeringPolicy size="1 KB"/>
+      <DefaultRolloverStrategy max="3"/>
+    </RollingFile>
+    <RollingFile name="R10" fileName="${sys:logdir}/app10.log" filePattern="${sys:logdir}/app10-%i.log.gz">
+      <PatternLayout pattern="%m%n"/>
+      <SizeBasedTriggeringPolicy size="1 KB"/>
+      <DefaultRolloverStrategy max="3"/>
+    </RollingFile>
+    <RollingFile name="R11" fileName="${sys:logdir}/app11.log" filePattern="${sys:logdir}/app11-%i.log.gz">
+      <PatternLayout pattern="%m%n"/>
+      <SizeBasedTriggeringPolicy size="1 KB"/>
+      <DefaultRolloverStrategy max="3"/>
+    </RollingFile>
+    <RollingFile name="R12" fileName="${sys:logdir}/app12.log" filePattern="${sys:logdir}/app12-%i.log.gz">
+      <PatternLayout pattern="%m%n"/>
+      <SizeBasedTriggeringPolicy size="1 KB"/>
+      <DefaultRolloverStrategy max="3"/>
+    </RollingFile>
+    <RollingFile name="R13" fileName="${sys:logdir}/app13.log" filePattern="${sys:logdir}/app13-%i.log.gz">
+      <PatternLayout pattern="%m%n"/>
+      <SizeBasedTriggeringPolicy size="1 KB"/>
+      <DefaultRolloverStrategy max="3"/>
+    </RollingFile>
+    <RollingFile name="R14" fileName="${sys:logdir}/app14.log" filePattern="${sys:logdir}/app14-%i.log.gz">
+      <PatternLayout pattern="%m%n"/>
+      <SizeBasedTriggeringPolicy size="1 KB"/>
+      <DefaultRolloverStrategy max="3"/>
+    </RollingFile>
+    <RollingFile name="R15" fileName="${sys:logdir}/app15.log" filePattern="${sys:logdir}/app15-%i.log.gz">
+      <PatternLayout pattern="%m%n"/>
+      <SizeBasedTriggeringPolicy size="1 KB"/>
+      <DefaultRolloverStrategy max="3"/>
+    </RollingFile>
+    <RollingFile name="R16" fileName="${sys:logdir}/app16.log" filePattern="${sys:logdir}/app16-%i.log.gz">
+      <PatternLayout pattern="%m%n"/>
+      <SizeBasedTriggeringPolicy size="1 KB"/>
+      <DefaultRolloverStrategy max="3"/>
+    </RollingFile>
+    <RollingFile name="R17" fileName="${sys:logdir}/app17.log" filePattern="${sys:logdir}/app17-%i.log.gz">
+      <PatternLayout pattern="%m%n"/>
+      <SizeBasedTriggeringPolicy size="1 KB"/>
+      <DefaultRolloverStrategy max="3"/>
+    </RollingFile>
+    <RollingFile name="R18" fileName="${sys:logdir}/app18.log" filePattern="${sys:logdir}/app18-%i.log.gz">
+      <PatternLayout pattern="%m%n"/>
+      <SizeBasedTriggeringPolicy size="1 KB"/>
+      <DefaultRolloverStrategy max="3"/>
+    </RollingFile>
+    <RollingFile name="R19" fileName="${sys:logdir}/app19.log" filePattern="${sys:logdir}/app19-%i.log.gz">
+      <PatternLayout pattern="%m%n"/>
+      <SizeBasedTriggeringPolicy size="1 KB"/>
+      <DefaultRolloverStrategy max="3"/>
+    </RollingFile>
+    <RollingFile name="R20" fileName="${sys:logdir}/app20.log" filePattern="${sys:logdir}/app20-%i.log.gz">
+      <PatternLayout pattern="%m%n"/>
+      <SizeBasedTriggeringPolicy size="1 KB"/>
+      <DefaultRolloverStrategy max="3"/>
+    </RollingFile>
+    <RollingFile name="R21" fileName="${sys:logdir}/app21.log" filePattern="${sys:logdir}/app21-%i.log.gz">
+      <PatternLayout pattern="%m%n"/>
+      <SizeBasedTriggeringPolicy size="1 KB"/>
+      <DefaultRolloverStrategy max="3"/>
+    </RollingFile>
+    <RollingFile name="R22" fileName="${sys:logdir}/app22.log" filePattern="${sys:logdir}/app22-%i.log.gz">
+      <PatternLayout pattern="%m%n"/>
+      <SizeBasedTriggeringPolicy size="1 KB"/>
+      <DefaultRolloverStrategy max="3"/>
+    </RollingFile>
+    <RollingFile name="R23" fileName="${sys:logdir}/app23.log" filePattern="${sys:logdir}/app23-%i.log.gz">
+      <PatternLayout pattern="%m%n"/>
+      <SizeBasedTriggeringPolicy size="1 KB"/>
+      <DefaultRolloverStrategy max="3"/>
+    </RollingFile>
+    <RollingFile name="R24" fileName="${sys:logdir}/app24.log" filePattern="${sys:logdir}/app24-%i.log.gz">
+      <PatternLayout pattern="%m%n"/>
+      <SizeBasedTriggeringPolicy size="1 KB"/>
+      <DefaultRolloverStrategy max="3"/>
+    </RollingFile>
+    <RollingFile name="R25" fileName="${sys:logdir}/app25.log" filePattern="${sys:logdir}/app25-%i.log.gz">
+      <PatternLayout pattern="%m%n"/>
+      <SizeBasedTriggeringPolicy size="1 KB"/>
+      <DefaultRolloverStrategy max="3"/>
+    </RollingFile>
+    <RollingFile name="R26" fileName="${sys:logdir}/app26.log" filePattern="${sys:logdir}/app26-%i.log.gz">
+      <PatternLayout pattern="%m%n"/>
+      <SizeBasedTriggeringPolicy size="1 KB"/>
+      <DefaultRolloverStrategy max="3"/>
+    </RollingFile>
+    <RollingFile name="R27" fileName="${sys:logdir}/app27.log" filePattern="${sys:logdir}/app27-%i.log.gz">
+      <PatternLayout pattern="%m%n"/>
+      <SizeBasedTriggeringPolicy size="1 KB"/>
+      <DefaultRolloverStrategy max="3"/>
+    </RollingFile>
+    <RollingFile name="R28" fileName="${sys:logdir}/app28.log" filePattern="${sys:logdir}/app28-%i.log.gz">
+      <PatternLayout pattern="%m%n"/>
+      <SizeBasedTriggeringPolicy size="1 KB"/>
+      <DefaultRolloverStrategy max="3"/>
+    </RollingFile>
+    <RollingFile name="R29" fileName="${sys:logdir}/app29.log" filePattern="${sys:logdir}/app29-%i.log.gz">
+      <PatternLayout pattern="%m%n"/>
+      <SizeBasedTriggeringPolicy size="1 KB"/>
+      <DefaultRolloverStrategy max="3"/>
+    </RollingFile>
+    <RollingFile name="R30" fileName="${sys:logdir}/app30.log" filePattern="${sys:logdir}/app30-%i.log.gz">
+      <PatternLayout pattern="%m%n"/>
+      <SizeBasedTriggeringPolicy size="1 KB"/>
+      <DefaultRolloverStrategy max="3"/>
+    </RollingFile>
+  </Appenders>
+  <Loggers>
+    <Root level="info">
+      <AppenderRef ref="R1"/>
+      <AppenderRef ref="R2"/>
+      <AppenderRef ref="R3"/>
+      <AppenderRef ref="R4"/>
+      <AppenderRef ref="R5"/>
+      <AppenderRef ref="R6"/>
+      <AppenderRef ref="R7"/>
+      <AppenderRef ref="R8"/>
+      <AppenderRef ref="R9"/>
+      <AppenderRef ref="R10"/>
+      <AppenderRef ref="R11"/>
+      <AppenderRef ref="R12"/>
+      <AppenderRef ref="R13"/>
+      <AppenderRef ref="R14"/>
+      <AppenderRef ref="R15"/>
+      <AppenderRef ref="R16"/>
+      <AppenderRef ref="R17"/>
+      <AppenderRef ref="R18"/>
+      <AppenderRef ref="R19"/>
+      <AppenderRef ref="R20"/>
+      <AppenderRef ref="R21"/>
+      <AppenderRef ref="R22"/>
+      <AppenderRef ref="R23"/>
+      <AppenderRef ref="R24"/>
+      <AppenderRef ref="R25"/>
+      <AppenderRef ref="R26"/>
+      <AppenderRef ref="R27"/>
+      <AppenderRef ref="R28"/>
+      <AppenderRef ref="R29"/>
+      <AppenderRef ref="R30"/>
+    </Root>
+  </Loggers>
+</Configuration>

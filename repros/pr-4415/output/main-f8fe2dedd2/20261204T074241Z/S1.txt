@@ -1,0 +1,16 @@
+CHECK core jar=log4j-core-3.0.0-SNAPSHOT.jar
+CHECK configuration at start=XmlConfiguration[workout-A]
+CHECK Log4j2Metrics.bindTo=ok
+CHECK addPropertyChangeListener=ok
+A|INFO|workout|a1
+A|WARN|workout|a2
+A|ERROR|workout|a3
+A|DEBUG|workout.child|a4
+CHECK counters before reconfiguration=debug=1 info=1 warn=1 error=1
+CHECK configuration after reconfiguration=XmlConfiguration[workout-B]
+B|INFO|workout|b1
+B|INFO|workout|b2
+B|WARN|workout|b3
+B|DEBUG|workout.child|b4
+CHECK counters after reconfiguration=debug=2 info=3 warn=2 error=1
+CHECK events=[config:XmlConfiguration[workout-B]->XmlConfiguration[workout-B], config:XmlConfiguration[workout-B]->XmlConfiguration[workout-B], config:XmlConfiguration[workout-A]->XmlConfiguration[workout-B]]

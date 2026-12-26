@@ -1,0 +1,6 @@
+label=origin-2.x-4a6005db8f
+log4j jars: log4j-api-2.27.0-SNAPSHOT.jar log4j-core-2.27.0-SNAPSHOT.jar 
+== main class Repro
+FAIL point 1: the appender attached to the logger is the one the configuration holds under that name observed=an instance the configuration does not hold
+PASS side note 1: addLoggerFilter(null, filter) returns observed=returned
+PASS side note 1: setLoggerAdditive(null, false) returns observed=returned

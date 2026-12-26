@@ -1,0 +1,14 @@
+log4j-core 3.0.0-SNAPSHOT, openjdk version "17.0.14" 2025-01-21
+OtlpStock: RESULT 0 of 5 lines are complete, valid OTLP log records
+OtlpSyslogSeverity: RESULT 0 of 5 lines are complete, valid OTLP log records
+bytes allocated per event, 200000 events after 100000 warm-up, File appender on /dev/null, no OpenTelemetry provider on the class path:
+ALLOC MessageOnly bytes/event=88 ns/event=597
+ALLOC OneLookup bytes/event=5672 ns/event=3634
+ALLOC EcsLayout bytes/event=215 ns/event=1970
+ALLOC GelfLayout bytes/event=808 ns/event=1823
+ALLOC LogstashJsonEventLayoutV1 bytes/event=808 ns/event=2096
+ALLOC GcpLayout bytes/event=4592 ns/event=13638
+ALLOC OtlpStock bytes/event=5792 ns/event=8487
+same, with opentelemetry-log4j-context-data-2.17-autoconfigure on the class path and no span active:
+ALLOC MessageOnly bytes/event=320 ns/event=1371
+ALLOC EcsLayout bytes/event=379 ns/event=2664

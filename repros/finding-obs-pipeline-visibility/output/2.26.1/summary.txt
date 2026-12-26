@@ -1,0 +1,53 @@
+log4j-core 2.26.1, openjdk version "17.0.14" 2025-01-21
+== queue-full-default
+SENT 200000
+JMX_MBEANS 0
+MICROMETER bound log4j2.events{level=info}=200000 meters=[log4j2.events]
+REFLECTION discardCount=DefaultAsyncQueueFullPolicy 0
+DELIVERED 200000
+LOST 0
+STATUS_LINES_TOTAL 90 STATUS_ERROR_OR_DISCARD 0
+== queue-full-discard
+SENT 200000
+JMX_MBEANS 0
+MICROMETER bound log4j2.events{level=info}=200000 meters=[log4j2.events]
+REFLECTION discardCount=DiscardingAsyncQueueFullPolicy 162973
+DELIVERED 37027
+LOST 162973
+STATUS_LINES_TOTAL 93 STATUS_ERROR_OR_DISCARD 7
+STATUS DEBUG FileAppender$Builder(fileName="target/discard.log", append="false", locking="null", advertise="null", advertiseUri="null", createOnDemand="null", filePermissions="null", fileOwner="null", fileGr
+STATUS DEBUG Starting FileManager target/discard.log
+STATUS DEBUG Creating custom DiscardingAsyncQueueFullPolicy(discardThreshold:INFO)
+STATUS WARN Async queue is full, discarding event with level INFO. This message will only appear once; future events from INFO are silently discarded until queue capacity becomes available.
+STATUS TRACE AsyncLoggerConfigDisruptor: org.apache.logging.log4j.core.async.DiscardingAsyncQueueFullPolicy@434a63ab discarded 162973 events.
+STATUS DEBUG Shutting down FileManager target/discard.log
+== queue-full-discard-jmx-on
+SENT 200000
+JMX_MBEANS 6
+JMX 67424e82/Appenders attributes: Layout IgnoreExceptions ErrorHandler Name Filter
+JMX 67424e82/Loggers attributes: RemainingCapacity BufferSize
+JMX 67424e82/null attributes: ObjectName ConfigName ConfigText ConfigLocationUri ConfigClassName ConfigFilter ConfigProperties Status Name
+JMX 67424e82/StatusLogger attributes: ObjectName StatusDataHistory ContextName StatusData Level
+JMX 67424e82/Loggers attributes: AppenderRefs Additive IncludeLocation Name Filter Level
+JMX 67424e82/ContextSelector attributes: ImplementationClassName
+MICROMETER bound log4j2.events{level=info}=200000 meters=[log4j2.events]
+REFLECTION discardCount=DiscardingAsyncQueueFullPolicy 159256
+DELIVERED 40744
+LOST 159256
+STATUS_LINES_TOTAL 117 STATUS_ERROR_OR_DISCARD 7
+STATUS DEBUG FileAppender$Builder(fileName="target/discard-jmx.log", append="false", locking="null", advertise="null", advertiseUri="null", createOnDemand="null", filePermissions="null", fileOwner="null", fi
+STATUS DEBUG Starting FileManager target/discard-jmx.log
+STATUS DEBUG Creating custom DiscardingAsyncQueueFullPolicy(discardThreshold:INFO)
+STATUS WARN Async queue is full, discarding event with level INFO. This message will only appear once; future events from INFO are silently discarded until queue capacity becomes available.
+STATUS TRACE AsyncLoggerConfigDisruptor: org.apache.logging.log4j.core.async.DiscardingAsyncQueueFullPolicy@2e3967ea discarded 159256 events.
+STATUS DEBUG Shutting down FileManager target/discard-jmx.log
+== failing-appender
+SENT 1000
+JMX_MBEANS 0
+MICROMETER bound log4j2.events{level=info}=1000 meters=[log4j2.events]
+REFLECTION discardCount=unreachable (NullPointerException: Cannot invoke "Object.getClass()" because "policy" is null)
+STATUS_LINES_TOTAL 81 STATUS_ERROR_OR_DISCARD 4
+STATUS ERROR Unable to send HTTP in appender [H]
+STATUS ERROR Unable to send HTTP in appender [H]
+STATUS ERROR Unable to send HTTP in appender [H]
+STATUS ERROR Unable to send HTTP in appender [H]

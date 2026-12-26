@@ -1,0 +1,74 @@
+2026-12-04T01:07:40.315249Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:40.316746Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+WZ start=06:37:40.329 size=700B max=40 periods=5 shape=one line every 25 ms
+2026-12-04T01:07:40.332928Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:40.333223Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:40.605672Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:40.612172Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:40.612989Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:40.875545Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:40.876531Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:40.877032Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:41.014011Z Log4j2-TF-2-Scheduled-1 WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:41.016322Z Log4j2-TF-2-Scheduled-1 WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:41.017089Z Log4j2-TF-2-Scheduled-1 WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:41.280602Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:41.282854Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:41.283669Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:41.536115Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:41.539023Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:41.539873Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:41.799803Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:41.802070Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:41.802779Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:42.008105Z Log4j2-TF-2-Scheduled-5 WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:42.010574Z Log4j2-TF-2-Scheduled-5 WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:42.011280Z Log4j2-TF-2-Scheduled-5 WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:42.294590Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:42.297445Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:42.298641Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:42.554512Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:42.557390Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:42.558144Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:42.819316Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:42.822314Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:42.823104Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:43.012100Z Log4j2-TF-2-Scheduled-1 WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:43.014717Z Log4j2-TF-2-Scheduled-1 WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:43.015562Z Log4j2-TF-2-Scheduled-1 WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:43.277262Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:43.279833Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:43.280703Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:43.523707Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:43.526943Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:43.527700Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:43.787941Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:43.790121Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:43.790946Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:44.012300Z Log4j2-TF-2-Scheduled-1 WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:44.015121Z Log4j2-TF-2-Scheduled-1 WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:44.015976Z Log4j2-TF-2-Scheduled-1 WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:44.300549Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:44.303286Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:44.304357Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:44.546523Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:44.549610Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:44.550403Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:44.801346Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:44.803783Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:44.804520Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:45.007598Z Log4j2-TF-2-Scheduled-5 WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:45.010091Z Log4j2-TF-2-Scheduled-5 WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:45.010882Z Log4j2-TF-2-Scheduled-5 WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:45.282344Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:45.284252Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:07:45.284932Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+  | # | made by | lines | bytes | first line | last line | expected name (period of the content) | actual name | actual - expected |
+  |---|---|---|---|---|---|---|---|---|
+  | 1 | cron or stop | 4 | 400 | 06:37:40.875 | 06:37:40.983 | app-20261204-063740-<i>.log.gz | app-20261204-063740-1.log.gz | 0 s |
+  | 2 | size | 8 | 800 | 06:37:41.535 | 06:37:41.764 | app-20261204-063741-<i>.log.gz | app-20261204-063741-2.log.gz | 0 s |
+  | 3 | size | 8 | 800 | 06:37:42.553 | 06:37:42.783 | app-20261204-063742-<i>.log.gz | app-20261204-063742-3.log.gz | 0 s |
+  | 4 | size | 8 | 800 | 06:37:43.523 | 06:37:43.753 | app-20261204-063743-<i>.log.gz | app-20261204-063743-4.log.gz | 0 s |
+  | 5 | size | 8 | 800 | 06:37:44.545 | 06:37:44.770 | app-20261204-063744-<i>.log.gz | app-20261204-063744-5.log.gz | 0 s |
+  | 6 | size | 8 | 800 | 06:37:45.008 | 06:37:45.248 | app-20261204-063745-<i>.log.gz | app-20261204-063745-6.log.gz | 0 s |
+SIG WZ nameMinusContentPeriod=[0] wrongNames=0/6 lost=115 maxFileBytes=800 limit=700 | written=159 found=44

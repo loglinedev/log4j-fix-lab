@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+  <Appenders>
+    <MemoryMappedFile name="MMF" fileName="${sys:outdir}/bench.log" append="false" immediateFlush="${sys:flush}">
+      <PatternLayout pattern="%m%n"/>
+    </MemoryMappedFile>
+  </Appenders>
+  <Loggers>
+    <Root level="info"><AppenderRef ref="MMF"/></Root>
+  </Loggers>
+</Configuration>

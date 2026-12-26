@@ -1,0 +1,21 @@
+== pr-4503-head
+jar:     log4j-core-2.27.0-SNAPSHOT.jar
+sources: sources
+jar has CronExpression.class                               present
+jar has ResolverUtil.class                                 present
+jar has META-INF/LICENSE                                   present
+jar has META-INF/DEPENDENCIES                              present
+jar has META-INF/NOTICE                                    present
+jar NOTICE names Tim Fennell                               present
+jar NOTICE names Terracotta                                absent
+jar NOTICE names CronExpression                            absent
+jar NOTICE first copyright line: Copyright 1999-2026 The Apache Software Foundation
+ResolverUtil.java has a Tim Fennell copyright line         present
+ResolverUtil.java names Stripes as its origin              present
+ResolverUtil.java says it originated from Log4j 1.x        present
+ResolverUtil.java opens with the ASF header                present
+CronExpression.java has a Terracotta copyright line        present
+CronExpression.java has the original Quartz header line    absent
+CronExpression.java opens with the ASF header              present
+picocli CommandLine.java has the sample footer copyright   present
+

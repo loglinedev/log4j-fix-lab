@@ -1,0 +1,11 @@
+-------------------------------------------------------------------------------
+Test set: org.apache.logging.log4j.core.appender.rolling.DirectWriteDeleteNextFileTest
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.403 s <<< FAILURE! -- in org.apache.logging.log4j.core.appender.rolling.DirectWriteDeleteNextFileTest
+org.apache.logging.log4j.core.appender.rolling.DirectWriteDeleteNextFileTest.deleteActionKeepsTheFileBeingWritten -- Time elapsed: 0.358 s <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "org.apache.logging.log4j.core.appender.rolling.action.Action.execute()" because the return value of "org.apache.logging.log4j.core.appender.rolling.RolloverDescription.getAsynchronous()" is null
+	at org.apache.logging.log4j.core.appender.rolling.DirectWriteDeleteNextFileTest.deleteActionKeepsTheFileBeingWritten(DirectWriteDeleteNextFileTest.java:87)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+

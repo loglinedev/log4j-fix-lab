@@ -1,0 +1,8 @@
+version=pr-head-c6c6210e6a run=20261203T195311Z api=log4j-api-2.27.0-SNAPSHOT.jar core=log4j-core-2.27.0-SNAPSHOT.jar sha1=53723feb929e
+1 bytecode of the jar: declared=0 putfield=0 getfield=0
+FIELD ABSENT on pr-head-c6c6210e6a: the class has no lastRollDate, the report no longer applies
+4 behaviour, stock jar:
+SIG S1 deltas=[0] oldFileArchive=none lost=0 | archives=3 written=70 found=70
+SIG S2 deltas=[0] oldFileArchive=none lost=3 | archives=4 written=73 found=70
+SIG S3 deltas=[-2, 0] oldFileArchive=none lost=0 | archives=11 written=70 found=70
+SIG S4 deltas=[-2, 0] oldFileArchive=10s lost=0 | archives=12 written=73 found=73

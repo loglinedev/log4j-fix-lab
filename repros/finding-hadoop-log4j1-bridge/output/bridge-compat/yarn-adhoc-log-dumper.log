@@ -1,0 +1,3 @@
+INFO org.apache.hadoop.yarn.util.AdHocLogDumper: Dumping adhoc logs for repro.adhoc to <work>/adhoc.log for 60000 milliseconds
+DEBUG repro.adhoc: adhoc-debug-line
+RESULT yarn-adhoc-log-dumper PASS debug before=false during=true adhoc.log=60 chars

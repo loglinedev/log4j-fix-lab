@@ -1,0 +1,5 @@
+log4j-core 2.27.0-SNAPSHOT · java 17.0.14 · Mac OS X aarch64 · directEncoders=true
+child logged 1000 events with immediateFlush=false, getImmediateFlush()=false, now Runtime.halt(137): no stop, no close
+child exit status: 137
+lines in bench.log read by this shell after the child died: 1000
+file length: 33554432 bytes (the region was never cut back: nothing closed it)

@@ -1,0 +1,1 @@
+Note: GraalVmProcessor: writing GraalVM metadata for 1 Java classes to `META-INF/native-image/log4j-generated/repro/tiny/reflect-config.json`.

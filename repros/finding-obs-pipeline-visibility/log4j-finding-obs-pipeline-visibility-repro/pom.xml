@@ -1,0 +1,24 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>probe</groupId><artifactId>log4j-finding-obs-pipeline-visibility-repro</artifactId><version>1</version>
+  <properties>
+    <maven.compiler.release>17</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <core.version>2.26.1</core.version>
+    <api.version>2.26.1</api.version>
+  </properties>
+  <dependencies>
+    <dependency><groupId>org.apache.logging.log4j</groupId><artifactId>log4j-api</artifactId><version>${api.version}</version></dependency>
+    <dependency><groupId>org.apache.logging.log4j</groupId><artifactId>log4j-core</artifactId><version>${core.version}</version></dependency>
+    <dependency><groupId>com.lmax</groupId><artifactId>disruptor</artifactId><version>4.0.0</version></dependency>
+    <dependency><groupId>io.micrometer</groupId><artifactId>micrometer-core</artifactId><version>1.18.0</version></dependency>
+  </dependencies>
+  <profiles>
+    <profile>
+      <id>line3x</id>
+      <dependencies>
+        <dependency><groupId>org.apache.logging.log4j</groupId><artifactId>log4j-async-logger</artifactId><version>${core.version}</version></dependency>
+      </dependencies>
+    </profile>
+  </profiles>
+</project>

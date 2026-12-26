@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="ERROR">
+  <Appenders>
+    <JDBC name="DB" tableName="logs" ignoreExceptions="false">
+      <DriverManager connectionString="${sys:repro.url}" userName="sa" password=""/>
+      <ColumnMapping name="id"/>
+      <ColumnMapping name="msg" source="text"/>
+      <MessageLayout/>
+    </JDBC>
+  </Appenders>
+  <Loggers>
+    <Root level="INFO">
+      <AppenderRef ref="DB"/>
+    </Root>
+  </Loggers>
+</Configuration>

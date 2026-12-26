@@ -1,0 +1,10 @@
+WZ start=06:38:40.241 size=700B max=40 periods=5 shape=one line every 25 ms
+  | # | made by | lines | bytes | first line | last line | expected name (period of the content) | actual name | actual - expected |
+  |---|---|---|---|---|---|---|---|---|
+  | 1 | cron or stop | 7 | 700 | 06:38:40.787 | 06:38:40.990 | app-20261204-063840-<i>.log.gz | app-20261204-063840-1.log.gz | 0 s |
+  | 2 | size | 8 | 800 | 06:38:41.553 | 06:38:41.766 | app-20261204-063841-<i>.log.gz | app-20261204-063841-2.log.gz | 0 s |
+  | 3 | cron or stop | 5 | 500 | 06:38:42.858 | 06:38:43.000 | app-20261204-063842-<i>.log.gz | app-20261204-063842-3.log.gz | 0 s |
+  | 4 | cron or stop | 7 | 700 | 06:38:43.803 | 06:38:44.008 | app-20261204-063843-<i>.log.gz | app-20261204-063843-4.log.gz | 0 s |
+  | 5 | cron or stop | 5 | 500 | 06:38:44.848 | 06:38:44.985 | app-20261204-063844-<i>.log.gz | app-20261204-063844-5.log.gz | 0 s |
+  | 6 | size | 8 | 800 | 06:38:45.017 | 06:38:45.247 | app-20261204-063845-<i>.log.gz | app-20261204-063845-6.log.gz | 0 s |
+SIG WZ nameMinusContentPeriod=[0] wrongNames=0/6 lost=118 maxFileBytes=800 limit=700 | written=158 found=40

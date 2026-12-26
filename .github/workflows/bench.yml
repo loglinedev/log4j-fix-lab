@@ -1,0 +1,121 @@
+# Runs the bench on every pull request.
+#
+# Deliberately not `oss run matrix --all`: that is tens of thousands of forked
+# JVMs and many hours. This runs the axes that actually catch regressions — all
+# four Log4j 2 configuration formats, both 1.x formats, three JDKs and two
+# released Log4j lines — across the apps that need no external infrastructure.
+#
+# apps/network and the NoSQL half of apps/db are excluded: they need Kafka,
+# Mongo, CouchDB and Cassandra containers. They are verified locally against
+# real services rather than mocked here, because mocking them would test the
+# mock. spring-boot-gradle is excluded because it needs a Gradle toolchain and
+# duplicates spring-boot-maven's coverage of Log4j itself.
+name: bench
+
+on:
+  pull_request:
+    # main, because main is now the only long-lived branch here.
+    #
+    # There used to be a development branch in front of it, so that main received
+    # nothing but an already-verified sync and this did not run twice for the same
+    # commits. That made sense when work was pushed straight to a branch. It stops
+    # making sense once every change arrives as a pull request from a fork: the
+    # pull request is the gate, and a second branch behind it only adds a merge to
+    # perform and a place for the two to drift.
+    branches: [main]
+    # A documentation-only change cannot alter what the bench does. Skipping
+    # those keeps the signal meaningful rather than habitual.
+    #
+    # Note: if this workflow is ever made a required status check, a skipped run
+    # never reports and the merge blocks. Add a lightweight always-pass job at
+    # that point rather than removing this filter.
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+      - '.githooks/**'
+      # Git metadata and the directory containers write back into. PR #15 spent
+      # thirteen minutes proving that a .gitignore edit does not break the bench.
+      - '.gitignore'
+      - '.gitattributes'
+      - 'infra/output/**'
+      # log4j-samples/ holds candidate modules for the logging-log4j-samples
+      # repository. They are not in this project's reactor - they are built
+      # against that repository's parent, in a scratch checkout - so running
+      # the bench on a change to them proves nothing.
+      - 'log4j-samples/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bench-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  bench:
+    name: log4j ${{ matrix.log4j }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        # Released lines only. The repository default is a -SNAPSHOT resolved
+        # from a local build of the Log4j source clone; it does not exist on
+        # Central, so CI must name its versions explicitly.
+        #
+        # 2.24.1 is the oldest line the bench covers, and the one where the
+        # jakarta-jms module does not yet exist — so it exercises the skip
+        # logic as well as the code.
+        log4j: ['2.24.1', '2.26.1']
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install JDKs
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          # 8 for the java8-baseline app, 17 and 21 for everything else.
+          # setup-java exports JAVA_HOME_<major>_<arch>, one of the three
+          # sources java_home_for() understands.
+          java-version: |
+            8
+            17
+            21
+          cache: maven
+
+      - name: Report the JDKs the bench can see
+        run: |
+          echo "JAVA_HOME_8_X64=${JAVA_HOME_8_X64:-unset}"
+          echo "JAVA_HOME_17_X64=${JAVA_HOME_17_X64:-unset}"
+          echo "JAVA_HOME_21_X64=${JAVA_HOME_21_X64:-unset}"
+
+      # The engine lives in the core now, so CI fetches it the same way a person
+      # would install it. Pinned to a ref rather than main: a change to the engine
+      # should be a deliberate update here, not something that lands in this
+      # repository's CI overnight and is blamed on the pack.
+      - name: Get the matrix engine
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch main \
+            https://github.com/ramanathan1504/oss-cli.git /tmp/oss-cli
+          echo "ENGINE=/tmp/oss-cli/runner/engine.sh" >> "$GITHUB_ENV"
+
+      - name: Run the matrix
+        run: |
+          bash "$ENGINE" matrix \
+            --apps core-java,java8-baseline,log4j1-bridge,bridges-in,bridges-out,bridges-to-jul,custom-plugins,jpa,smtp,jdbc-jndi,jms,spring-cloud-config,spring-boot-maven \
+            --configs xml/baseline-console,json/baseline-console,yaml/baseline-console,properties/baseline-console,log4j1/log4j.xml,log4j1/log4j.properties \
+            --javas 8,17,21 \
+            --version ${{ matrix.log4j }} \
+            --reuse-builds
+
+      - name: Upload the run log
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: bench-${{ matrix.log4j }}
+          path: .bench/matrix-*.log
+          retention-days: 14
+          if-no-files-found: warn

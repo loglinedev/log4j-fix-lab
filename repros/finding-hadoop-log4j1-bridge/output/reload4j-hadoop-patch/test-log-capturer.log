@@ -1,0 +1,3 @@
+INFO repro.capture: captured-line-1
+WARN repro.capture: captured-line-2
+RESULT test-log-capturer PASS LogCapturer output length=72

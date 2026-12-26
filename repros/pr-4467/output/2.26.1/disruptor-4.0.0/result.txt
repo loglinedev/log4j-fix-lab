@@ -1,0 +1,14 @@
+version=2.26.1 disruptor=4.0.0
+jars=log4j-api-2.26.1.jar log4j-core-2.26.1.jar disruptor-4.0.0.jar 
+javac -Xlint:deprecation warnings=1
+  src/main/java/Repro.java:13: warning: [deprecation] updateThreadValues() in RingBufferLogEventTranslator has been deprecated
+          new RingBufferLogEventTranslator().updateThreadValues();
+                                            ^
+  1 warning
+javac -Werror exit=1
+run:
+  deprecated-annotation=true
+  direct-call=ok
+  logger-class=AsyncLogger
+  thread=task-A priority=5 msg=from task-A at priority 5
+  thread=task-A priority=5 msg=from task-B at priority 10

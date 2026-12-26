@@ -1,0 +1,5 @@
+	at org.apache.logging.log4j.spi.LoggerAdapterTest.closeWithContextWithoutShutdownListeners(LoggerAdapterTest.java:188)
+[ERROR]   LoggerAdapterTest.closeWithContextWithoutShutdownListeners:188 » ClassCast class org.apache.logging.log4j.test.TestLoggerContext cannot be cast to class org.apache.logging.log4j.spi.LoggerContextShutdownEnabled (org.apache.logging.log4j.tes
+[ERROR] Tests run: 5, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.072 s <<< FAILURE! -- in org.apache.logging.log4j.spi.LoggerAdapterTest
+[INFO] BUILD SUCCESS
+java.lang.ClassCastException: class org.apache.logging.log4j.test.TestLoggerContext cannot be cast to class org.apache.logging.log4j.spi.LoggerContextShutdownEnabled (org.apache.logging.log4j.test.TestLoggerContext and org.apache.logging.log4j.spi.Lo

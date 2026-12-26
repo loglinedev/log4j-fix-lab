@@ -1,0 +1,11 @@
+Configuration:
+  name: CompositeProbe
+  Loggers:
+    Logger:
+      - name: comp.yes
+        level: info
+        additivity: yes
+        includeLocation: yes
+      - name: comp.true
+        level: info
+        additivity: true

@@ -1,0 +1,134 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "org.apache.logging.log4j",
+    "module": "log4j-core",
+    "version": "3.0.0-SNAPSHOT",
+    "attributes": {
+      "org.gradle.status": "integration"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.apache.logging.log4j",
+          "module": "log4j-api",
+          "version": {
+            "requires": "2.26.1"
+          }
+        },
+        {
+          "group": "org.apache.logging.log4j",
+          "module": "log4j-kit",
+          "version": {
+            "requires": "3.0.0-SNAPSHOT"
+          }
+        },
+        {
+          "group": "org.apache.logging.log4j",
+          "module": "log4j-plugins",
+          "version": {
+            "requires": "3.0.0-SNAPSHOT"
+          }
+        },
+        {
+          "group": "org.jspecify",
+          "module": "jspecify",
+          "version": {
+            "requires": "1.0.1"
+          }
+        },
+        {
+          "group": "biz.aQute.bnd",
+          "module": "biz.aQute.bnd.annotation",
+          "version": {
+            "requires": "7.4.0"
+          }
+        },
+        {
+          "group": "com.google.errorprone",
+          "module": "error_prone_annotations",
+          "version": {
+            "requires": "2.38.0"
+          }
+        },
+        {
+          "group": "org.osgi",
+          "module": "org.osgi.annotation.bundle",
+          "version": {
+            "requires": "2.0.0"
+          }
+        },
+        {
+          "group": "org.osgi",
+          "module": "org.osgi.annotation.versioning",
+          "version": {
+            "requires": "1.1.2"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "log4j-core-3.0.0-SNAPSHOT.jar",
+          "url": "log4j-core-3.0.0-SNAPSHOT.jar",
+          "size": 1334664,
+          "sha512": "200d937cb2f9c926513f626296cba207759bb919e3c29b21803805ccc535356e301ac0d2bb705d2197fc6479c539b4d9f254ebd977a161c39aa7093ceacbe617",
+          "sha256": "b8801d31a6d85e0af6cd1fffe8065741d157a210ebdfe3d8ba197dddba09e989",
+          "sha1": "7571ca2fd973c41de45b2c853b6a1cb73e741fc8",
+          "md5": "6bc6ab1e26d06b5542a6d28776d917b3"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.apache.logging.log4j",
+          "module": "log4j-api",
+          "version": {
+            "requires": "2.26.1"
+          }
+        },
+        {
+          "group": "org.apache.logging.log4j",
+          "module": "log4j-kit",
+          "version": {
+            "requires": "3.0.0-SNAPSHOT"
+          }
+        },
+        {
+          "group": "org.apache.logging.log4j",
+          "module": "log4j-plugins",
+          "version": {
+            "requires": "3.0.0-SNAPSHOT"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "log4j-core-3.0.0-SNAPSHOT.jar",
+          "url": "log4j-core-3.0.0-SNAPSHOT.jar",
+          "size": 1334664,
+          "sha512": "200d937cb2f9c926513f626296cba207759bb919e3c29b21803805ccc535356e301ac0d2bb705d2197fc6479c539b4d9f254ebd977a161c39aa7093ceacbe617",
+          "sha256": "b8801d31a6d85e0af6cd1fffe8065741d157a210ebdfe3d8ba197dddba09e989",
+          "sha1": "7571ca2fd973c41de45b2c853b6a1cb73e741fc8",
+          "md5": "6bc6ab1e26d06b5542a6d28776d917b3"
+        }
+      ]
+    }
+  ]
+}

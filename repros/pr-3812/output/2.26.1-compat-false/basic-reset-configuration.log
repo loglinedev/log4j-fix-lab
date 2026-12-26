@@ -1,0 +1,1 @@
+RESULT basic-reset-configuration | Configurator DEBUG on repro.a, then v1 BasicConfigurator.resetConfiguration(): debug enabled=false context started=false

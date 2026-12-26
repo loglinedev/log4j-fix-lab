@@ -1,0 +1,133 @@
+== %d legacy n patterns on 2.26.1 -Dlog4j2.instantFormatter=legacy ==
+log4j-core jar            : log4j-core-2.26.1.jar
+log4j2.instantFormatter   : legacy
+LEGACY_FORMATTERS_ENABLED : true
+instant                   : epoch second 1700000000 (2023-11-14T22:13:20Z) plus the nanoseconds shown
+
+pattern n
+   formatter / precision : builder threw java.lang.IllegalArgumentException: Illegal pattern component: n
+   nanos         0       : [2023-11-14 22:13:20,000]
+   nanos         1       : [2023-11-14 22:13:20,000]
+   nanos 123456789       : [2023-11-14 22:13:20,123]
+   nanos 999999999       : [2023-11-14 22:13:20,999]
+   one layout, 5 instants: [2023-11-14 22:13:20,123] | [2023-11-14 22:13:20,123] | [2023-11-14 22:13:20,123] | [2023-11-14 22:13:20,123] | [2023-11-14 22:13:20,124]
+pattern nnn
+   formatter / precision : builder threw java.lang.IllegalArgumentException: Illegal pattern component: nnn
+   nanos         0       : [2023-11-14 22:13:20,000]
+   nanos         1       : [2023-11-14 22:13:20,000]
+   nanos 123456789       : [2023-11-14 22:13:20,123]
+   nanos 999999999       : [2023-11-14 22:13:20,999]
+   one layout, 5 instants: [2023-11-14 22:13:20,123] | [2023-11-14 22:13:20,123] | [2023-11-14 22:13:20,123] | [2023-11-14 22:13:20,123] | [2023-11-14 22:13:20,124]
+pattern nnnnnn
+   formatter / precision : builder threw java.lang.IllegalArgumentException: Illegal pattern component: nnnnnn
+   nanos         0       : [2023-11-14 22:13:20,000]
+   nanos         1       : [2023-11-14 22:13:20,000]
+   nanos 123456789       : [2023-11-14 22:13:20,123]
+   nanos 999999999       : [2023-11-14 22:13:20,999]
+   one layout, 5 instants: [2023-11-14 22:13:20,123] | [2023-11-14 22:13:20,123] | [2023-11-14 22:13:20,123] | [2023-11-14 22:13:20,123] | [2023-11-14 22:13:20,124]
+pattern nnnnnnnnn
+   formatter / precision : builder threw java.lang.IllegalArgumentException: Illegal pattern component: nnnnnnnnn
+   nanos         0       : [2023-11-14 22:13:20,000]
+   nanos         1       : [2023-11-14 22:13:20,000]
+   nanos 123456789       : [2023-11-14 22:13:20,123]
+   nanos 999999999       : [2023-11-14 22:13:20,999]
+   one layout, 5 instants: [2023-11-14 22:13:20,123] | [2023-11-14 22:13:20,123] | [2023-11-14 22:13:20,123] | [2023-11-14 22:13:20,123] | [2023-11-14 22:13:20,124]
+pattern HH:mm:ss,nnn
+   formatter / precision : InstantPatternLegacyFormatter / Nanos
+   nanos         0       : [22:13:20,000]
+   nanos         1       : [22:13:20,000]
+   nanos 123456789       : [22:13:20,123]
+   nanos 999999999       : [22:13:20,999]
+   one layout, 5 instants: [22:13:20,123] | [22:13:20,123] | [22:13:20,123] | [22:13:20,123] | [22:13:20,124]
+pattern HH:mm:ss,nnnnnn
+   formatter / precision : InstantPatternLegacyFormatter / Nanos
+   nanos         0       : [22:13:20,000000]
+   nanos         1       : [22:13:20,000000]
+   nanos 123456789       : [22:13:20,123456]
+   nanos 999999999       : [22:13:20,999999]
+   one layout, 5 instants: [22:13:20,123456] | [22:13:20,123456] | [22:13:20,123457] | [22:13:20,123999] | [22:13:20,124000]
+pattern HH:mm:ss,nnnnnnnnn
+   formatter / precision : InstantPatternLegacyFormatter / Nanos
+   nanos         0       : [22:13:20,000000000]
+   nanos         1       : [22:13:20,000000001]
+   nanos 123456789       : [22:13:20,123456789]
+   nanos 999999999       : [22:13:20,999999999]
+   one layout, 5 instants: [22:13:20,123456789] | [22:13:20,123456999] | [22:13:20,123457000] | [22:13:20,123999999] | [22:13:20,124000000]
+pattern yyyy-MM-dd HH:mm:ss,nnnnnn
+   formatter / precision : InstantPatternLegacyFormatter / Nanos
+   nanos         0       : [2023-11-14 22:13:20,000000]
+   nanos         1       : [2023-11-14 22:13:20,000000]
+   nanos 123456789       : [2023-11-14 22:13:20,123456]
+   nanos 999999999       : [2023-11-14 22:13:20,999999]
+   one layout, 5 instants: [2023-11-14 22:13:20,123456] | [2023-11-14 22:13:20,123456] | [2023-11-14 22:13:20,123457] | [2023-11-14 22:13:20,123999] | [2023-11-14 22:13:20,124000]
+pattern yyyy-MM-dd HH:mm:ss,nnnnnnnnn
+   formatter / precision : InstantPatternLegacyFormatter / Nanos
+   nanos         0       : [2023-11-14 22:13:20,000000000]
+   nanos         1       : [2023-11-14 22:13:20,000000001]
+   nanos 123456789       : [2023-11-14 22:13:20,123456789]
+   nanos 999999999       : [2023-11-14 22:13:20,999999999]
+   one layout, 5 instants: [2023-11-14 22:13:20,123456789] | [2023-11-14 22:13:20,123456999] | [2023-11-14 22:13:20,123457000] | [2023-11-14 22:13:20,123999999] | [2023-11-14 22:13:20,124000000]
+pattern yyyy-MM-dd'T'HH:mm:ss.nnnnnn
+   formatter / precision : InstantPatternLegacyFormatter / Nanos
+   nanos         0       : [2023-11-14T22:13:20.000000]
+   nanos         1       : [2023-11-14T22:13:20.000000]
+   nanos 123456789       : [2023-11-14T22:13:20.123456]
+   nanos 999999999       : [2023-11-14T22:13:20.999999]
+   one layout, 5 instants: [2023-11-14T22:13:20.123456] | [2023-11-14T22:13:20.123456] | [2023-11-14T22:13:20.123457] | [2023-11-14T22:13:20.123999] | [2023-11-14T22:13:20.124000]
+pattern HH:mm:ss,SSSnnnnnn
+   formatter / precision : builder threw java.lang.IllegalArgumentException: Illegal pattern component: nnnnnn
+   nanos         0       : [2023-11-14 22:13:20,000]
+   nanos         1       : [2023-11-14 22:13:20,000]
+   nanos 123456789       : [2023-11-14 22:13:20,123]
+   nanos 999999999       : [2023-11-14 22:13:20,999]
+   one layout, 5 instants: [2023-11-14 22:13:20,123] | [2023-11-14 22:13:20,123] | [2023-11-14 22:13:20,123] | [2023-11-14 22:13:20,123] | [2023-11-14 22:13:20,124]
+pattern HH:mm:ss 'min'
+   formatter / precision : InstantPatternLegacyFormatter / Seconds
+   nanos         0       : [22:13:20 min]
+   nanos         1       : [22:13:20 min]
+   nanos 123456789       : [22:13:20 min]
+   nanos 999999999       : [22:13:20 min]
+   one layout, 5 instants: [22:13:20 min] | [22:13:20 min] | [22:13:20 min] | [22:13:20 min] | [22:13:20 min]
+pattern S
+   formatter / precision : InstantPatternLegacyFormatter / Millis
+   nanos         0       : [0]
+   nanos         1       : [0]
+   nanos 123456789       : [123]
+   nanos 999999999       : [999]
+   one layout, 5 instants: [123] | [123] | [123] | [123] | [124]
+pattern SSS
+   formatter / precision : InstantPatternLegacyFormatter / Millis
+   nanos         0       : [000]
+   nanos         1       : [000]
+   nanos 123456789       : [123]
+   nanos 999999999       : [999]
+   one layout, 5 instants: [123] | [123] | [123] | [123] | [124]
+pattern HH:mm:ss,SSS
+   formatter / precision : InstantPatternLegacyFormatter / Millis
+   nanos         0       : [22:13:20,000]
+   nanos         1       : [22:13:20,000]
+   nanos 123456789       : [22:13:20,123]
+   nanos 999999999       : [22:13:20,999]
+   one layout, 5 instants: [22:13:20,123] | [22:13:20,123] | [22:13:20,123] | [22:13:20,123] | [22:13:20,124]
+pattern HH:mm:ss.SSSSSS
+   formatter / precision : InstantPatternLegacyFormatter / Micros
+   nanos         0       : [22:13:20.000000]
+   nanos         1       : [22:13:20.000000]
+   nanos 123456789       : [22:13:20.000123]
+   nanos 999999999       : [22:13:20.000999]
+   one layout, 5 instants: [22:13:20.000123] | [22:13:20.000123] | [22:13:20.000123] | [22:13:20.000123] | [22:13:20.000124]
+pattern HH:mm:ss.SSSSSSSSS
+   formatter / precision : InstantPatternLegacyFormatter / Nanos
+   nanos         0       : [22:13:20.000000000]
+   nanos         1       : [22:13:20.000000000]
+   nanos 123456789       : [22:13:20.000000123]
+   nanos 999999999       : [22:13:20.000000999]
+   one layout, 5 instants: [22:13:20.000000123] | [22:13:20.000000123] | [22:13:20.000000123] | [22:13:20.000000123] | [22:13:20.000000124]
+pattern HH:mm:ss
+   formatter / precision : InstantPatternLegacyFormatter / Seconds
+   nanos         0       : [22:13:20]
+   nanos         1       : [22:13:20]
+   nanos 123456789       : [22:13:20]
+   nanos 999999999       : [22:13:20]
+   one layout, 5 instants: [22:13:20] | [22:13:20] | [22:13:20] | [22:13:20] | [22:13:20]
+exit: 0

@@ -1,0 +1,30 @@
+Configuration:
+  status: warn
+  Appenders:
+    File:
+      - name: FILE
+        fileName: app.log
+        append: false
+        PatternLayout:
+          pattern: "%c %m%n"
+      - name: SEED
+        fileName: seed.log
+        append: yes
+        PatternLayout:
+          pattern: "%m%n"
+  Loggers:
+    Logger:
+      - name: org.example
+        level: debug
+        additivity: yes
+        AppenderRef:
+          ref: FILE
+      - name: app
+        level: info
+        additivity: false
+        AppenderRef:
+          ref: SEED
+    Root:
+      level: error
+      AppenderRef:
+        ref: FILE

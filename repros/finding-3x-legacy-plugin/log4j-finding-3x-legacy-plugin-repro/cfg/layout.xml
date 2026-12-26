@@ -1,0 +1,6 @@
+<Configuration status="WARN">
+  <Appenders>
+    <Console name="A"><TagLayout tag="T1"/></Console>
+  </Appenders>
+  <Loggers><Root level="info"><AppenderRef ref="A"/></Root></Loggers>
+</Configuration>

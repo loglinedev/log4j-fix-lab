@@ -1,0 +1,25 @@
+plugins {
+    id 'java'
+}
+
+repositories {
+    maven { url = uri(providers.gradleProperty('repoDir').get()) }
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.apache.logging.log4j:log4j-core:3.0.0-SNAPSHOT'
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.compilerArgs.addAll(['-Xlint:all', '-Werror'])
+}
+
+tasks.register('printClasspaths') {
+    def compile = configurations.compileClasspath
+    def runtime = configurations.runtimeClasspath
+    doLast {
+        println 'compileClasspath: ' + compile.files.collect { it.name }.sort().join(' ')
+        println 'runtimeClasspath: ' + runtime.files.collect { it.name }.sort().join(' ')
+    }
+}

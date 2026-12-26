@@ -1,0 +1,23 @@
+== driver on 2.26.1, java 17 ==
+java 17.0.14 · resolver path: -Djdk.net.hosts.file rewritten by the test
+lookup late.cassandra.test before: UnknownHostException
+lookup never.cassandra.invalid: UnknownHostException
+--- DataStax driver alone, InetSocketAddress.createUnresolved(late.cassandra.test) ---
+the port is a loopback listener that counts TCP connections and closes them at once
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+Cluster.build(): ok, nothing resolved or connected yet
+connect() while the name does not exist: NoHostAvailableException: All host(s) tried for query failed (tried: late.cassandra.test/<unresolved>:<port> (com.datastax.driver.core.exceptions.TransportException: [late.cassandra.test/<unresolved>:<port>] Cannot connect)) (214 ms)
+  TCP connections that reached the loopback listener so far: 0
+=== name table changed: late.cassandra.test -> 127.0.0.1 ===
+lookup late.cassandra.test after: 127.0.0.1
+connect() on the same Cluster after the name exists: IllegalStateException: Can't use this cluster instance because it encountered an error in its initialization <- NoHostAvailableException: All host(s) tried for query failed (tried: late.cassandra.test/<unresolved>:<port> (com.datastax.driver.core.exceptions.TransportException: [late.cassandra.test/<unresolved>:<port>] Cannot conne… (0 ms)
+  TCP connections that reached the loopback listener so far: 0
+connect() on a new Cluster after the name exists: NoHostAvailableException: All host(s) tried for query failed (tried: late.cassandra.test/<unresolved>:<port> (com.datastax.driver.core.exceptions.TransportException: [late.cassandra.test/<unresolved>:<port>] Connection has been closed)) (37 ms)
+  TCP connections that reached the loopback listener so far: 1
+--- DataStax driver alone, Cluster.Builder.addContactPoint(String) ---
+addContactPoint(never.cassandra.invalid): IllegalArgumentException: Failed to add contact point: never.cassandra.invalid <- UnknownHostException: Unable to resolve host never.cassandra.invalid in hosts file <repro>/target/hosts-2.26.1
+main finished
+exit: 0
+

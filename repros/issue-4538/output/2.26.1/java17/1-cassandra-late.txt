@@ -1,0 +1,79 @@
+== 1-cassandra-late.xml on 2.26.1, java 17 ==
+java 17.0.14 · resolver path: -Djdk.net.hosts.file rewritten by the test
+lookup late.cassandra.test before: UnknownHostException
+lookup never.cassandra.invalid: UnknownHostException
+--- status logger output of the first configuration ---
+main WARN Error while converting string [late.cassandra.test] to type [class java.net.InetAddress]. Using default value [null].
+java.net.UnknownHostException: Unable to resolve host late.cassandra.test in hosts file <repro>/target/hosts-2.26.1
+
+main ERROR The hostname is invalid
+main ERROR Could not create plugin of type class org.apache.logging.log4j.core.net.SocketAddress for element SocketAddress
+org.apache.logging.log4j.core.config.ConfigurationException: Arguments given for element SocketAddress are invalid: field 'host' has invalid value 'null'
+
+main ERROR Null object returned for SocketAddress in Cassandra.
+main ERROR No Cassandra servers provided
+main ERROR Could not create plugin of type class org.apache.logging.log4j.cassandra.CassandraAppender for element Cassandra
+org.apache.logging.log4j.core.config.ConfigurationException: Arguments given for element Cassandra are invalid: field 'contactPoints' has invalid value '[Lorg.apache.logging.log4j.core.net.SocketAddress;@55b699ef'
+
+main ERROR Null object returned for Cassandra in Appenders.
+main ERROR Unable to locate appender "CASSANDRA" for logger config "root"
+--- end ---
+=== after the first configuration (XmlConfiguration) ===
+  appender FILE: present started=true attachedToRoot=true
+  appender CASSANDRA: MISSING
+  appender SOCKET: MISSING
+  5 events logged before the name exists: FILE lines total=5 · TCP lines received total=0
+=== name table changed: late.cassandra.test and late.collector.test -> 127.0.0.1 ===
+lookup late.cassandra.test after: 127.0.0.1
+=== 3 s after the name exists, no reconfigure (XmlConfiguration) ===
+  appender FILE: present started=true attachedToRoot=true
+  appender CASSANDRA: MISSING
+  appender SOCKET: MISSING
+  20 more events logged after the name exists: FILE lines total=25 · TCP lines received total=0
+--- status logger output of reconfigure() ---
+SLF4J: Failed to load class "org.slf4j.impl.StaticLoggerBinder".
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See http://www.slf4j.org/codes.html#StaticLoggerBinder for further details.
+main ERROR CassandraManager CASSANDRA Could not perform database startup operations: com.datastax.driver.core.exceptions.NoHostAvailableException: All host(s) tried for query failed (tried: late.cassandra.test/127.0.0.1:<port> (com.datastax.driver.core.exceptions.TransportException: [late.cassandra.test/127.0.0.1:<port>] Cannot connect))
+com.datastax.driver.core.exceptions.NoHostAvailableException: All host(s) tried for query failed (tried: late.cassandra.test/127.0.0.1:<port> (com.datastax.driver.core.exceptions.TransportException: [late.cassandra.test/127.0.0.1:<port>] Cannot connect))
+
+--- end ---
+=== after reconfigure() (XmlConfiguration) ===
+  appender FILE: present started=true attachedToRoot=true
+  appender CASSANDRA: present started=true attachedToRoot=true manager.isRunning=false
+  appender SOCKET: MISSING
+main ERROR Unable to write to database [CASSANDRA] for appender [CASSANDRA].
+java.lang.NullPointerException: Cannot invoke "com.datastax.driver.core.PreparedStatement.bind(Object[])" because "this.preparedStatement" is null
+
+main ERROR An exception occurred processing Appender CASSANDRA
+org.apache.logging.log4j.core.appender.AppenderLoggingException: Unable to write to database in appender: Cannot invoke "com.datastax.driver.core.PreparedStatement.bind(Object[])" because "this.preparedStatement" is null
+Caused by: java.lang.NullPointerException: Cannot invoke "com.datastax.driver.core.PreparedStatement.bind(Object[])" because "this.preparedStatement" is null
+
+main ERROR Unable to write to database [CASSANDRA] for appender [CASSANDRA].
+java.lang.NullPointerException: Cannot invoke "com.datastax.driver.core.PreparedStatement.bind(Object[])" because "this.preparedStatement" is null
+
+main ERROR An exception occurred processing Appender CASSANDRA
+org.apache.logging.log4j.core.appender.AppenderLoggingException: Unable to write to database in appender: Cannot invoke "com.datastax.driver.core.PreparedStatement.bind(Object[])" because "this.preparedStatement" is null
+Caused by: java.lang.NullPointerException: Cannot invoke "com.datastax.driver.core.PreparedStatement.bind(Object[])" because "this.preparedStatement" is null
+
+main ERROR Unable to write to database [CASSANDRA] for appender [CASSANDRA].
+java.lang.NullPointerException: Cannot invoke "com.datastax.driver.core.PreparedStatement.bind(Object[])" because "this.preparedStatement" is null
+
+main ERROR An exception occurred processing Appender CASSANDRA
+org.apache.logging.log4j.core.appender.AppenderLoggingException: Unable to write to database in appender: Cannot invoke "com.datastax.driver.core.PreparedStatement.bind(Object[])" because "this.preparedStatement" is null
+Caused by: java.lang.NullPointerException: Cannot invoke "com.datastax.driver.core.PreparedStatement.bind(Object[])" because "this.preparedStatement" is null
+
+main ERROR Unable to write to database [CASSANDRA] for appender [CASSANDRA].
+java.lang.NullPointerException: Cannot invoke "com.datastax.driver.core.PreparedStatement.bind(Object[])" because "this.preparedStatement" is null
+
+main ERROR An exception occurred processing Appender CASSANDRA
+org.apache.logging.log4j.core.appender.AppenderLoggingException: Unable to write to database in appender: Cannot invoke "com.datastax.driver.core.PreparedStatement.bind(Object[])" because "this.preparedStatement" is null
+Caused by: java.lang.NullPointerException: Cannot invoke "com.datastax.driver.core.PreparedStatement.bind(Object[])" because "this.preparedStatement" is null
+
+main ERROR Unable to write to database [CASSANDRA] for appender [CASSANDRA].
+java.lang.NullPointerException: Cannot invoke "com.datastax.driver.core.PreparedStatement.bind(Object[])" because "this.preparedStatement" is null
+
+  5 more events logged after reconfigure(): FILE lines total=30 · TCP lines received total=0
+main finished
+exit: 0
+

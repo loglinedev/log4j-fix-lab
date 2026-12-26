@@ -1,0 +1,14 @@
+2026-12-02T17:21:47.300150Z main WARN Async queue is full, discarding event with level INFO. This message will only appear once; future events from INFO are silently discarded until queue capacity becomes available.
+SENT 200000
+JMX_MBEANS 0
+MICROMETER bound log4j2.events{level=info}=200000 meters=[log4j2.events]
+REFLECTION discardCount=unreachable (NoSuchMethodException: org.apache.logging.log4j.core.config.xml.XmlConfiguration.getAsyncLoggerConfigDelegate())
+DELIVERED 27082
+LOST 172918
+STATUS_LINES_TOTAL 715 STATUS_ERROR_OR_DISCARD 7
+STATUS TRACE Configured node File Key[type: java.lang.String; name: fileName; qualifierType: PluginBuilderAttribute]=target/discard-jmx.log
+STATUS DEBUG Starting FileManager target/discard-jmx.log
+STATUS DEBUG Creating custom DiscardingAsyncQueueFullPolicy(discardThreshold:INFO)
+STATUS WARN Async queue is full, discarding event with level INFO. This message will only appear once; future events from INFO are silently discarded until queue capacity becomes available.
+STATUS TRACE AsyncLoggerConfigDisruptor: org.apache.logging.log4j.core.async.DiscardingAsyncQueueFullPolicy@4c5ae43b discarded 172918 events.
+STATUS DEBUG Shutting down FileManager target/discard-jmx.log

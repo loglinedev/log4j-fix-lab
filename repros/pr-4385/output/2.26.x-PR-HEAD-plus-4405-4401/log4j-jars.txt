@@ -1,0 +1,3 @@
+/tmp/work/jars-fixed/log4j-api-2.26.2-SNAPSHOT.jar
+/tmp/work/jars-fixed/log4j-core-2.26.2-SNAPSHOT.jar
+/tmp/work/jars-fixed/log4j-jpa-2.26.2-SNAPSHOT.jar

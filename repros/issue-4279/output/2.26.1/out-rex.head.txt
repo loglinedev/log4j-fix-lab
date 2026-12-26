@@ -1,0 +1,7 @@
+Error
+java.lang.Throwable: Throwable
+	... 2 more
+Wrapped by: java.lang.Exception: Exception
+Error
+java.lang.Throwable: Throwable
+Wrapped by: org.apache.logging.repro.Main$3: Exception

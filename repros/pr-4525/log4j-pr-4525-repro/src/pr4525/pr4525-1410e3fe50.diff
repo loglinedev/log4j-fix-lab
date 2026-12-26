@@ -1,0 +1,262 @@
+diff --git a/log4j-1.2-api/src/main/java/org/apache/log4j/Category.java b/log4j-1.2-api/src/main/java/org/apache/log4j/Category.java
+index a81409c0246..220b05954bf 100644
+--- a/log4j-1.2-api/src/main/java/org/apache/log4j/Category.java
++++ b/log4j-1.2-api/src/main/java/org/apache/log4j/Category.java
+@@ -363,7 +363,9 @@ public Enumeration getAllAppenders() {
+                     .map(AppenderWrapper::adapt)
+                     .collect(Collectors.toSet()));
+         }
+-        return aai == null ? NullEnumeration.getInstance() : aai.getAllAppenders();
++        synchronized (this) {
++            return aai == null ? NullEnumeration.getInstance() : aai.getAllAppenders();
++        }
+     }
+ 
+     /**
+@@ -377,7 +379,9 @@ public Appender getAppender(final String name) {
+         if (LogManager.isLog4jCorePresent()) {
+             return AppenderWrapper.adapt(CategoryUtil.getAppenders(logger).get(name));
+         }
+-        return aai != null ? aai.getAppender(name) : null;
++        synchronized (this) {
++            return aai != null ? aai.getAppender(name) : null;
++        }
+     }
+ 
+     public Priority getChainedPriority() {
+@@ -486,7 +490,9 @@ public void info(final Object message, final Throwable t) {
+      */
+     @Override
+     public boolean isAttached(final Appender appender) {
+-        return aai == null ? false : aai.isAttached(appender);
++        synchronized (this) {
++            return aai != null && aai.isAttached(appender);
++        }
+     }
+ 
+     public boolean isDebugEnabled() {
+@@ -572,17 +578,21 @@ void maybeLog(
+      */
+     @Override
+     public void removeAllAppenders() {
+-        if (aai != null) {
+-            final Vector appenders = new Vector();
+-            for (final Enumeration iter = aai.getAllAppenders(); iter != null && iter.hasMoreElements(); ) {
+-                appenders.add(iter.nextElement());
++        final Vector<Appender> appenders;
++        synchronized (this) {
++            if (aai == null) {
++                return;
+             }
+-            aai.removeAllAppenders();
+-            for (final Object appender : appenders) {
+-                fireRemoveAppenderEvent((Appender) appender);
++            appenders = new Vector<>();
++            for (final Enumeration<?> iter = aai.getAllAppenders(); iter != null && iter.hasMoreElements(); ) {
++                appenders.add((Appender) iter.nextElement());
+             }
++            aai.removeAllAppenders();
+             aai = null;
+         }
++        for (final Appender appender : appenders) {
++            fireRemoveAppenderEvent(appender);
++        }
+     }
+ 
+     /**
+@@ -593,11 +603,17 @@ public void removeAllAppenders() {
+      */
+     @Override
+     public void removeAppender(final Appender appender) {
+-        if (appender == null || aai == null) {
++        if (appender == null) {
+             return;
+         }
+-        final boolean wasAttached = aai.isAttached(appender);
+-        aai.removeAppender(appender);
++        final boolean wasAttached;
++        synchronized (this) {
++            if (aai == null) {
++                return;
++            }
++            wasAttached = aai.isAttached(appender);
++            aai.removeAppender(appender);
++        }
+         if (wasAttached) {
+             fireRemoveAppenderEvent(appender);
+         }
+@@ -611,11 +627,17 @@ public void removeAppender(final Appender appender) {
+      */
+     @Override
+     public void removeAppender(final String name) {
+-        if (name == null || aai == null) {
++        if (name == null) {
+             return;
+         }
+-        final Appender appender = aai.getAppender(name);
+-        aai.removeAppender(name);
++        final Appender appender;
++        synchronized (this) {
++            if (aai == null) {
++                return;
++            }
++            appender = aai.getAppender(name);
++            aai.removeAppender(name);
++        }
+         if (appender != null) {
+             fireRemoveAppenderEvent(appender);
+         }
+diff --git a/log4j-1.2-api/src/test/java/org/apache/log4j/CategoryConcurrencyTest.java b/log4j-1.2-api/src/test/java/org/apache/log4j/CategoryConcurrencyTest.java
+new file mode 100644
+index 00000000000..4667bd62609
+--- /dev/null
++++ b/log4j-1.2-api/src/test/java/org/apache/log4j/CategoryConcurrencyTest.java
+@@ -0,0 +1,130 @@
++/*
++ * Licensed to the Apache Software Foundation (ASF) under one or more
++ * contributor license agreements.  See the NOTICE file distributed with
++ * this work for additional information regarding copyright ownership.
++ * The ASF licenses this file to you under the Apache License, Version 2.0
++ * (the "License"); you may not use this file except in compliance with
++ * the License.  You may obtain a copy of the License at
++ *
++ *      http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++package org.apache.log4j;
++
++import static org.junit.jupiter.api.Assertions.assertFalse;
++import static org.junit.jupiter.api.Assertions.assertNull;
++import static org.junit.jupiter.api.Assertions.assertTrue;
++
++import java.util.concurrent.CountDownLatch;
++import java.util.concurrent.TimeUnit;
++import java.util.concurrent.atomic.AtomicBoolean;
++import java.util.concurrent.atomic.AtomicReference;
++import org.apache.log4j.helpers.AppenderAttachableImpl;
++import org.junit.jupiter.api.Test;
++
++class CategoryConcurrencyTest {
++
++    @Test
++    void removeAllAppendersSynchronizesOnCategory() throws Exception {
++        final Category category = new TestCategory("org.example.concurrent.lock");
++        final ListAppender appender = new ListAppender();
++        appender.setName("lockAppender");
++        final AppenderAttachableImpl aai = new AppenderAttachableImpl();
++        aai.addAppender(appender);
++        category.aai = aai;
++
++        final CountDownLatch enteredMonitor = new CountDownLatch(1);
++        final CountDownLatch removerFinished = new CountDownLatch(1);
++        final AtomicReference<Throwable> failure = new AtomicReference<>();
++
++        final Thread remover = new Thread(() -> {
++            try {
++                assertTrue(enteredMonitor.await(5, TimeUnit.SECONDS));
++                category.removeAllAppenders();
++            } catch (final Throwable t) {
++                failure.set(t);
++            } finally {
++                removerFinished.countDown();
++            }
++        });
++        remover.start();
++
++        final boolean aaiNulledWhileLocked;
++        synchronized (category) {
++            enteredMonitor.countDown();
++            assertFalse(removerFinished.await(100, TimeUnit.MILLISECONDS));
++            aaiNulledWhileLocked = category.aai == null;
++        }
++
++        assertTrue(removerFinished.await(5, TimeUnit.SECONDS));
++        remover.join(5000);
++        assertNull(failure.get(), () -> "Unexpected failure: " + failure.get());
++        assertFalse(aaiNulledWhileLocked, "aai was nulled while holding Category monitor");
++        assertNull(category.aai);
++    }
++
++    @Test
++    void concurrentRemoveAllAppendersDoesNotThrowNpe() throws Exception {
++        final Category category = new TestCategory("org.example.concurrent.stress");
++        final ListAppender appender = new ListAppender();
++        appender.setName("stressAppender");
++
++        final AtomicBoolean running = new AtomicBoolean(true);
++        final AtomicReference<Throwable> failure = new AtomicReference<>();
++        final int iterations = 20_000;
++
++        final Thread writer = new Thread(() -> {
++            try {
++                for (int i = 0; i < iterations && failure.get() == null; i++) {
++                    synchronized (category) {
++                        if (category.aai == null) {
++                            category.aai = new AppenderAttachableImpl();
++                        }
++                        category.aai.addAppender(appender);
++                    }
++                    category.removeAllAppenders();
++                }
++            } catch (final Throwable t) {
++                failure.compareAndSet(null, t);
++            } finally {
++                running.set(false);
++            }
++        });
++
++        final Thread reader = new Thread(() -> {
++            try {
++                while (running.get() && failure.get() == null) {
++                    category.isAttached(appender);
++                    category.removeAppender(appender);
++                    category.removeAppender("stressAppender");
++                    synchronized (category) {
++                        if (category.aai != null) {
++                            category.aai.getAllAppenders();
++                        }
++                    }
++                }
++            } catch (final Throwable t) {
++                failure.compareAndSet(null, t);
++            }
++        });
++
++        writer.start();
++        reader.start();
++        writer.join(10_000);
++        running.set(false);
++        reader.join(10_000);
++
++        assertNull(failure.get(), () -> "Concurrent appender access threw: " + failure.get());
++    }
++
++    private static final class TestCategory extends Logger {
++        TestCategory(final String name) {
++            super(name);
++        }
++    }
++}
+diff --git a/src/changelog/.2.x.x/4512_fix_Category_aai_synchronization.xml b/src/changelog/.2.x.x/4512_fix_Category_aai_synchronization.xml
+new file mode 100644
+index 00000000000..26fb5ea0aa1
+--- /dev/null
++++ b/src/changelog/.2.x.x/4512_fix_Category_aai_synchronization.xml
+@@ -0,0 +1,12 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<entry xmlns="https://logging.apache.org/xml/ns"
++       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
++       xsi:schemaLocation="
++           https://logging.apache.org/xml/ns
++           https://logging.apache.org/xml/ns/log4j-changelog-0.xsd"
++       type="fixed">
++    <issue id="4512" link="https://github.com/apache/logging-log4j2/issues/4512"/>
++    <description format="asciidoc">
++        Synchronize access to `Category.aai` in `log4j-1.2-api` to prevent `NullPointerException` when removing appenders concurrently.
++    </description>
++</entry>

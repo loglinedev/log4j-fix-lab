@@ -1,0 +1,20 @@
+ref=origin/2.x sha=ea152e344e mode=removed run=20261225T065848Z clone=$HOME/apache/logging-log4j2
+ea152e344e:log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/CronTriggeringPolicy.java:47:    private volatile Date lastRollDate;
+ea152e344e:log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/CronTriggeringPolicy.java:78:            lastRollDate = lastRollForFile;
+ea152e344e:log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/CronTriggeringPolicy.java:90:        lastRollDate = lastRegularRoll;
+ea152e344e:log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/CronTriggeringPolicy.java:156:            lastRollDate = future.getFireTime();
+grep: lines=4 reads=0
+declaration removed: 1, mode all-writes, uses left: 0
+removed: 6 lines; lastRollDate left in source: 0
+mvn exit=0
+worktree removed: /tmp/work/wt-4483-ea152e344e-removed
+Tests run: 13, Failures: 0, Errors: 0, Skipped: 0 -- in org.apache.logging.log4j.core.appender.rolling.CronTriggeringPolicyTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0 -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderCronAndSizeLookupTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0 -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderCronAndSizeTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0 -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderCronEvery2DirectTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0 -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderCronEvery2Test
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0 -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderCronOnceADayTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0 -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderCronOnStartupTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0 -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderCronTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0 -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDirectCronTest
+TOTAL tests=21 failures=0 errors=0 skipped=0

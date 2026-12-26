@@ -1,0 +1,10 @@
+<Configuration>
+  <Appenders>
+    <Console name="OUT">
+      <PatternLayout pattern="LOGGED %-5p loginId=%X{loginId}%n"/>
+      <ThreadContextMapFilter onMatch="DENY" onMismatch="NEUTRAL">
+        <KeyValuePair key="loginId" value="bob"/>
+      </ThreadContextMapFilter>
+    </Console>
+  </Appenders>
+</Configuration>

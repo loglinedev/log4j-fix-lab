@@ -1,0 +1,29 @@
+classpath: target/classes:$HOME/.m2/repository/org/apache/logging/log4j/log4j-api/2.26.1/log4j-api-2.26.1.jar:$HOME/.m2/repository/org/apache/logging/log4j/log4j-core/2.26.1/log4j-core-2.26.1.jar
+== S8
+configuration class : CompositeConfiguration
+configuration filter: none
+logger 'app' filter : DynamicThresholdFilter(key=loginId, default=ERROR{bob=INFOalice=DEBUG})
+LOGGED DEBUG loginId=alice
+LOGGED INFO  loginId=bob
+LOGGED ERROR loginId=unknown
+== S9
+configuration class : CompositeConfiguration
+configuration filter: none
+logger 'app' filter : DynamicThresholdFilter(key=loginId, default=ERROR{bob=INFOalice=DEBUG})
+LOGGED DEBUG loginId=alice
+LOGGED INFO  loginId=bob
+LOGGED ERROR loginId=unknown
+== S10
+configuration class : CompositeConfiguration
+configuration filter: none
+logger 'app' filter : none
+LOGGED DEBUG loginId=alice
+LOGGED INFO  loginId=unknown
+LOGGED ERROR loginId=unknown
+== S11
+configuration class : CompositeConfiguration
+configuration filter: none
+logger 'app' filter : none
+LOGGED DEBUG loginId=alice
+LOGGED INFO  loginId=bob
+LOGGED ERROR loginId=unknown

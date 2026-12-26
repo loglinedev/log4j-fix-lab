@@ -1,0 +1,16 @@
+target/work/origin-2.x-4a6005db8f/src-a/CronTriggeringPolicy.java:77: error: cannot find symbol
+            lastRollDate = lastRollForFile;
+            ^
+  symbol:   variable lastRollDate
+  location: class CronTriggeringPolicy
+target/work/origin-2.x-4a6005db8f/src-a/CronTriggeringPolicy.java:89: error: cannot find symbol
+        lastRollDate = lastRegularRoll;
+        ^
+  symbol:   variable lastRollDate
+  location: class CronTriggeringPolicy
+target/work/origin-2.x-4a6005db8f/src-a/CronTriggeringPolicy.java:155: error: cannot find symbol
+            lastRollDate = future.getFireTime();
+            ^
+  symbol:   variable lastRollDate
+  location: class CronTriggeringPolicy
+3 errors

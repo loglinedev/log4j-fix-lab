@@ -1,0 +1,8 @@
+log4j-core 3.0.0-SNAPSHOT, openjdk version "21.0.12.1" 2026-08-18 LTS, 200000 requests on 8 threads, 2 INFO + 8 DEBUG lines each, 1 in 100 ends with an ERROR, 7 forks
+mode | runs | failed requests | with full trail | lines written | MB written | elapsed ms | B/request
+all-debug | 7 | 2000 | 2000 | 2000000 | 137.5 | 745-1025 | 1328-1358
+info-only | 7 | 2000 | 0 | 400000 | 22.8 | 235-299 | 365-647
+buffered | 7 | 2000 | 2000 | 20000 | 1.4 | 386-555 | 1741-2253
+all-debug (virtual thread per request) | 7 | 2000 | 2000 | 2000000 | 137.5 | 1135-1308 | 18250-18749
+info-only (virtual thread per request) | 7 | 2000 | 0 | 400000 | 22.8 | 745-861 | 16980-17199
+buffered (virtual thread per request) | 7 | 2000 | 2000 | 20000 | 1.4 | 759-1012 | 8912-9215

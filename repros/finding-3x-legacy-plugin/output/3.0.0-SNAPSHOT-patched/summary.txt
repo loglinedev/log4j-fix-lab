@@ -1,0 +1,7 @@
+log4j-core 3.0.0-SNAPSHOT, plugins compiled against log4j-core 2.26.1, openjdk version "17.0.14" 2025-01-21
+plugin jar holds: META-INF/ META-INF/MANIFEST.MF META-INF/native-image/ META-INF/native-image/log4j-generated/ META-INF/native-image/log4j-generated/d3c38d98/ META-INF/org/ META-INF/org/apache/ META-INF/org/apache/logging/ META-INF/org/apache/logging/log4j/ META-INF/org/apache/logging/log4j/core/ META-INF/org/apache/logging/log4j/core/config/ META-INF/org/apache/logging/log4j/core/config/plugins/ META-INF/maven/ META-INF/maven/probe/ META-INF/maven/probe/legacy-2x-plugins/ META-INF/native-image/log4j-generated/d3c38d98/reflect-config.json META-INF/org/apache/logging/log4j/core/config/plugins/Log4j2Plugins.dat META-INF/maven/probe/legacy-2x-plugins/pom.xml META-INF/maven/probe/legacy-2x-plugins/pom.properties 
+PASS  baseline, no legacy plugin
+PASS  pattern converter (%upmsg)
+PASS  lookup (${fixed:key})
+PASS  layout extending AbstractStringLayout, @PluginFactory
+PASS  filter with a @PluginBuilderFactory builder

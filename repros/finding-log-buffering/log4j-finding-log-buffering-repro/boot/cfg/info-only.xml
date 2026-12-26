@@ -1,0 +1,11 @@
+<Configuration status="WARN">
+  <Appenders>
+    <File name="F" fileName="${sys:bench.out}/boot.log" immediateFlush="false" append="false">
+      <PatternLayout pattern="%d %p %X{requestId} %c %m%n"/>
+    </File>
+  </Appenders>
+  <Loggers>
+    <Logger name="orders" level="info" additivity="false" includeLocation="false"><AppenderRef ref="F"/></Logger>
+    <Root level="warn"><AppenderRef ref="F"/></Root>
+  </Loggers>
+</Configuration>

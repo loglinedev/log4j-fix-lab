@@ -1,0 +1,4 @@
+default zone GMT-18:00, started 2026-12-03T17:06:14Z
+FAIL MIN_DATE is the epoch: 147974701 ms (1970-01-02T17:06:14Z)
+FAIL previous fire time before 1970-01-02T06:00:00Z: null
+FAIL previous fire time at the epoch returns promptly: null in 2848 ms

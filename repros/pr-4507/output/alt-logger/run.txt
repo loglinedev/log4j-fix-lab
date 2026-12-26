@@ -1,0 +1,160 @@
+#### alt-logger · api log4j-api-2.27.0-SNAPSHOT.jar · core log4j-core-2.27.0-SNAPSHOT.jar · patched classes first: $HOME/apache/log4j-fix-lab/repros/pr-4507/log4j-pr-4507-repro/target/alt-logger:
+=== A IssueRepro on Java 17: the two statements of issue #4502, no configuration
+== 1. issue, first paragraph: EventLookup.lookup on a Log4jLogEvent built without a message
+event.getMessage() = null
+no message   | ${event:Message} -> THROWS java.lang.NullPointerException at org.apache.logging.log4j.core.lookup.EventLookup.lookup(EventLookup.java:68)
+no message   | ${event:Marker} -> null
+no message   | ${event:ThreadName} -> "main"
+no message   | ${event:Level} -> "INFO"
+no message   | ${event:ThreadId} -> "1"
+no message   | ${event:Timestamp} -> "1796335267921"
+no message   | ${event:Exception} -> null
+no message   | ${event:Logger} -> "repro.Issue4502"
+no message   | ${event:NoSuchKey} -> null
+== 1b. the same keys on an event that has a message, a marker and an exception
+with message | ${event:Message} -> "Hello, world!"
+with message | ${event:Marker} -> "M"
+with message | ${event:ThreadName} -> "main"
+with message | ${event:Level} -> "INFO"
+with message | ${event:ThreadId} -> "1"
+with message | ${event:Timestamp} -> "1796335267921"
+with message | ${event:Exception} -> "IllegalStateException"
+with message | ${event:Logger} -> "repro.Issue4502"
+with message | ${event:NoSuchKey} -> null
+== 1c. a custom LogEvent that keeps the defaults of AbstractLogEvent (every getter null or 0)
+custom event | ${event:Message} -> THROWS java.lang.NullPointerException at org.apache.logging.log4j.core.lookup.EventLookup.lookup(EventLookup.java:68)
+custom event | ${event:Marker} -> null
+custom event | ${event:ThreadName} -> null
+custom event | ${event:Level} -> THROWS java.lang.NullPointerException at org.apache.logging.log4j.core.lookup.EventLookup.lookup(EventLookup.java:47)
+custom event | ${event:ThreadId} -> "0"
+custom event | ${event:Timestamp} -> "0"
+custom event | ${event:Exception} -> null
+custom event | ${event:Logger} -> null
+custom event | ${event:NoSuchKey} -> null
+== 2. issue, second paragraph: through StrSubstitutor, three evaluations
+replace #1 -> msg=[${event:Message}] logger=[repro.Issue4502] level=[INFO]
+replace #2 -> msg=[${event:Message}] logger=[repro.Issue4502] level=[INFO]
+replace #3 -> msg=[${event:Message}] logger=[repro.Issue4502] level=[INFO]
+'Resolver failed to lookup event:Message' logged 3 time(s) for 3 evaluations
+status after 3 evaluations: 3 StatusLogger line(s) at WARN or above
+  status> ERROR Resolver failed to lookup event:Message <- java.lang.NullPointerException: Cannot invoke "org.apache.logging.log4j.message.Message.getFormattedMessage()" because the return value of "org.apache.logging.log4j.core.LogEvent.getMessage()" is null
+  status> ERROR Resolver failed to lookup event:Message <- java.lang.NullPointerException: Cannot invoke "org.apache.logging.log4j.message.Message.getFormattedMessage()" because the return value of "org.apache.logging.log4j.core.LogEvent.getMessage()" is null
+  status> ERROR Resolver failed to lookup event:Message <- java.lang.NullPointerException: Cannot invoke "org.apache.logging.log4j.message.Message.getFormattedMessage()" because the return value of "org.apache.logging.log4j.core.LogEvent.getMessage()" is null
+replace, event with a message -> msg=[Hello, world!] logger=[repro.Issue4502] level=[INFO]
+status after the event with a message: 0 StatusLogger line(s) at WARN or above
+=== C ConfigRepro, event-message.xml, default event factory
+enableThreadlocals=(default) logEventFactory=ReusableLogEventFactory
+1 info("hello") | event:Message=[hello] event:Logger=[repro.Config] event:Level=[INFO] %m=[hello]
+2 info((String) null) | event:Message=[null] event:Logger=[repro.Config] event:Level=[INFO] %m=[null]
+3 info((Message) null) | event:Message=[] event:Logger=[repro.Config] event:Level=[INFO] %m=[]
+4 info(Supplier returning null) | event:Message=[null] event:Logger=[repro.Config] event:Level=[INFO] %m=[null]
+5 atInfo().log((Message) null) | event:Message=[] event:Logger=[repro.Config] event:Level=[INFO] %m=[]
+6 atInfo().withLocation().log((Message) null) | event:Message=[] event:Logger=[repro.Config] event:Level=[INFO] %m=[]
+7 LoggerConfig.log(event built without a message) | event:Message=[${event:Message}] event:Logger=[repro.Config] event:Level=[INFO] %m=[]
+8 info("previous-message-text") | event:Message=[previous-message-text] event:Logger=[repro.Config] event:Level=[INFO] %m=[previous-message-text]
+9 info((Message) null) right after step 8 | event:Message=[] event:Logger=[repro.Config] event:Level=[INFO] %m=[]
+10 info(text that looks like lookups) | event:Message=[${java:version} ${event:Logger} ${Message}] event:Logger=[repro.Config] event:Level=[INFO] %m=[${java:version} ${event:Logger} ${Message}]
+'Resolver failed to lookup event:Message' logged 1 time(s)
+status: 1 StatusLogger line(s) at WARN or above
+  status> ERROR Resolver failed to lookup event:Message <- java.lang.NullPointerException: Cannot invoke "org.apache.logging.log4j.message.Message.getFormattedMessage()" because the return value of "org.apache.logging.log4j.core.LogEvent.getMessage()" is null
+=== D ConfigRepro, event-message.xml, -Dlog4j2.enableThreadlocals=false
+enableThreadlocals=false logEventFactory=DefaultLogEventFactory
+1 info("hello") | event:Message=[hello] event:Logger=[repro.Config] event:Level=[INFO] %m=[hello]
+2 info((String) null) | event:Message=[null] event:Logger=[repro.Config] event:Level=[INFO] %m=[null]
+3 info((Message) null) | event:Message=[] event:Logger=[repro.Config] event:Level=[INFO] %m=[]
+4 info(Supplier returning null) | event:Message=[null] event:Logger=[repro.Config] event:Level=[INFO] %m=[null]
+5 atInfo().log((Message) null) | event:Message=[] event:Logger=[repro.Config] event:Level=[INFO] %m=[]
+6 atInfo().withLocation().log((Message) null) | event:Message=[] event:Logger=[repro.Config] event:Level=[INFO] %m=[]
+7 LoggerConfig.log(event built without a message) | event:Message=[${event:Message}] event:Logger=[repro.Config] event:Level=[INFO] %m=[]
+8 info("previous-message-text") | event:Message=[previous-message-text] event:Logger=[repro.Config] event:Level=[INFO] %m=[previous-message-text]
+9 info((Message) null) right after step 8 | event:Message=[] event:Logger=[repro.Config] event:Level=[INFO] %m=[]
+10 info(text that looks like lookups) | event:Message=[${java:version} ${event:Logger} ${Message}] event:Logger=[repro.Config] event:Level=[INFO] %m=[${java:version} ${event:Logger} ${Message}]
+'Resolver failed to lookup event:Message' logged 1 time(s)
+status: 1 StatusLogger line(s) at WARN or above
+  status> ERROR Resolver failed to lookup event:Message <- java.lang.NullPointerException: Cannot invoke "org.apache.logging.log4j.message.Message.getFormattedMessage()" because the return value of "org.apache.logging.log4j.core.LogEvent.getMessage()" is null
+=== E ConfigRepro, event-message-property.xml (a property named Message), -Dlog4j2.enableThreadlocals=false
+enableThreadlocals=false logEventFactory=DefaultLogEventFactory
+1 info("hello") | event:Message=[hello] event:Logger=[repro.Config] event:Level=[INFO] %m=[hello]
+2 info((String) null) | event:Message=[null] event:Logger=[repro.Config] event:Level=[INFO] %m=[null]
+3 info((Message) null) | event:Message=[] event:Logger=[repro.Config] event:Level=[INFO] %m=[]
+4 info(Supplier returning null) | event:Message=[null] event:Logger=[repro.Config] event:Level=[INFO] %m=[null]
+5 atInfo().log((Message) null) | event:Message=[] event:Logger=[repro.Config] event:Level=[INFO] %m=[]
+6 atInfo().withLocation().log((Message) null) | event:Message=[] event:Logger=[repro.Config] event:Level=[INFO] %m=[]
+7 LoggerConfig.log(event built without a message) | event:Message=[${event:Message}] event:Logger=[repro.Config] event:Level=[INFO] %m=[]
+8 info("previous-message-text") | event:Message=[previous-message-text] event:Logger=[repro.Config] event:Level=[INFO] %m=[previous-message-text]
+9 info((Message) null) right after step 8 | event:Message=[] event:Logger=[repro.Config] event:Level=[INFO] %m=[]
+10 info(text that looks like lookups) | event:Message=[${java:version} ${event:Logger} ${Message}] event:Logger=[repro.Config] event:Level=[INFO] %m=[${java:version} ${event:Logger} ${Message}]
+'Resolver failed to lookup event:Message' logged 1 time(s)
+status: 1 StatusLogger line(s) at WARN or above
+  status> ERROR Resolver failed to lookup event:Message <- java.lang.NullPointerException: Cannot invoke "org.apache.logging.log4j.message.Message.getFormattedMessage()" because the return value of "org.apache.logging.log4j.core.LogEvent.getMessage()" is null
+=== F ConfigRepro, routing.xml (Routes pattern $${event:Message}), -Dlog4j2.enableThreadlocals=false
+enableThreadlocals=false logEventFactory=DefaultLogEventFactory
+1 info("hello") | route=hello %m=[hello]
+2 info((String) null) | route=default %m=[null]
+3 info((Message) null) | route=default %m=[]
+4 info(Supplier returning null) | route=default %m=[null]
+5 atInfo().log((Message) null) | route=default %m=[]
+6 atInfo().withLocation().log((Message) null) | route=default %m=[]
+7 LoggerConfig.log(event built without a message) | route=default %m=[]
+8 info("previous-message-text") | route=default %m=[previous-message-text]
+9 info((Message) null) right after step 8 | route=default %m=[]
+10 info(text that looks like lookups) | route=default %m=[${java:version} ${event:Logger} ${Message}]
+'Resolver failed to lookup event:Message' logged 1 time(s)
+status: 1 StatusLogger line(s) at WARN or above
+  status> ERROR Resolver failed to lookup event:Message <- java.lang.NullPointerException: Cannot invoke "org.apache.logging.log4j.message.Message.getFormattedMessage()" because the return value of "org.apache.logging.log4j.core.LogEvent.getMessage()" is null
+=== G Sweep, sweep.xml: every reader of LogEvent.getMessage() fed a Log4jLogEvent without a message
+status after configuration start: 0 StatusLogger line(s) at WARN or above
+event class Log4jLogEvent, getMessage() = null
+AsyncAppender.append(LogEvent)                                 ok     -> appended
+sink []
+CsvLogEventLayout.toByteArray(LogEvent)                        THROWS -> NullPointerException at CsvLogEventLayout.toSerializable:94
+CsvParameterLayout.toByteArray(LogEvent)                       THROWS -> NullPointerException at CsvParameterLayout.toSerializable:96
+GelfLayout.toByteArray(LogEvent)                               THROWS -> NullPointerException at GelfLayout.toText:742
+HtmlLayout.toByteArray(LogEvent)                               THROWS -> NullPointerException at HtmlLayout.toSerializable:218
+JsonTemplateLayout (EcsLayout.json).toByteArray(LogEvent)      THROWS -> NullPointerException at MessageResolver.resolveString:129
+JsonTemplateLayout (map).toByteArray(LogEvent)                 ok     -> {}
+JsonTemplateLayout (messageParameter).toByteArray(LogEvent)    THROWS -> NullPointerException at MessageParameterResolver.resolve:108
+Log4j1SyslogLayout (log4j-1.2-api).toByteArray(LogEvent)       THROWS -> NullPointerException at Log4j1SyslogLayout.toSerializable:178
+Log4j1XmlLayout (log4j-1.2-api).toByteArray(LogEvent)          THROWS -> NullPointerException at Log4j1XmlLayout.formatTo:106
+MapFilter.filter(LogEvent)                                     ok     -> NEUTRAL
+MessageLayout.toByteArray(LogEvent)                            ok     -> null
+PatternLayout ${event:Message}.toByteArray(LogEvent)           ok     -> [${event:Message}]
+PatternLayout ${map:key} (MapLookup).toByteArray(LogEvent)     ok     -> [${map:key}]
+PatternLayout ${sd:id} (StructuredDataLookup).toByteArray(LogEvent) ok     -> [${sd:id}]
+PatternLayout %K (MapPatternConverter).toByteArray(LogEvent)   ok     -> []
+PatternLayout %enc{%m}.toByteArray(LogEvent)                   ok     -> []
+PatternLayout %m.toByteArray(LogEvent)                         ok     -> []
+PatternLayout %m{ansi}.toByteArray(LogEvent)                   ok     -> []
+PatternLayout %m{nolookups}.toByteArray(LogEvent)              ok     -> []
+RegexFilter.filter(LogEvent)                                   THROWS -> NullPointerException at RegexFilter.getMessageTextByType:241
+sink []
+RewriteAppender + MapRewritePolicy.append(LogEvent)            ok     -> appended
+Rfc5424Layout.toByteArray(LogEvent)                            THROWS -> NullPointerException at Rfc5424Layout.appendMessage:362
+StringMatchFilter.filter(LogEvent)                             THROWS -> NullPointerException at StringMatchFilter.filter:69
+StructuredDataFilter.filter(LogEvent)                          ok     -> NEUTRAL
+SyslogLayout.toByteArray(LogEvent)                             THROWS -> NullPointerException at SyslogLayout.toSerializable:155
+org.apache.log4j.bridge.LogEventAdapter.getRenderedMessage()   THROWS -> NullPointerException at LogEventAdapter.getRenderedMessage:166
+org.apache.log4j.bridge.LogEventAdapter.getMessage()           ok     -> null
+Log4jLogEvent.toString()                                       ok     -> Logger=repro.Sweep Level=INFO Message=null
+Log4jLogEvent.serialize + deserialize, getMessage()            ok     -> null
+Log4jLogEvent.createMemento, getMessage()                      ok     -> null
+MutableLogEvent.initFrom(event), getMessage()                  ok     -> SimpleMessage("")
+new MutableLogEvent(), nothing set, getMessage()               ok     -> SimpleMessage("")
+total: 33 consumers, 20 handle a null message, 13 throw
+status during the sweep: 1 StatusLogger line(s) at WARN or above
+  status> ERROR Resolver failed to lookup event:Message <- java.lang.NullPointerException: Cannot invoke "org.apache.logging.log4j.message.Message.getFormattedMessage()" because the return value of "org.apache.logging.log4j.core.LogEvent.getMessage()" is null
+=== H ConfigRepro, event-message.xml, all loggers asynchronous (AsyncLoggerContextSelector, disruptor 3.4.4)
+enableThreadlocals=(default) logEventFactory=ReusableLogEventFactory
+1 info("hello") | event:Message=[hello] event:Logger=[repro.Config] event:Level=[INFO] %m=[hello]
+2 info((String) null) | event:Message=[null] event:Logger=[repro.Config] event:Level=[INFO] %m=[null]
+3 info((Message) null) | event:Message=[] event:Logger=[repro.Config] event:Level=[INFO] %m=[]
+4 info(Supplier returning null) | event:Message=[null] event:Logger=[repro.Config] event:Level=[INFO] %m=[null]
+5 atInfo().log((Message) null) | event:Message=[] event:Logger=[repro.Config] event:Level=[INFO] %m=[]
+6 atInfo().withLocation().log((Message) null) | event:Message=[] event:Logger=[repro.Config] event:Level=[INFO] %m=[]
+7 LoggerConfig.log(event built without a message) | event:Message=[${event:Message}] event:Logger=[repro.Config] event:Level=[INFO] %m=[]
+8 info("previous-message-text") | event:Message=[previous-message-text] event:Logger=[repro.Config] event:Level=[INFO] %m=[previous-message-text]
+9 info((Message) null) right after step 8 | event:Message=[] event:Logger=[repro.Config] event:Level=[INFO] %m=[]
+10 info(text that looks like lookups) | event:Message=[${java:version} ${event:Logger} ${Message}] event:Logger=[repro.Config] event:Level=[INFO] %m=[${java:version} ${event:Logger} ${Message}]
+'Resolver failed to lookup event:Message' logged 1 time(s)
+status: 1 StatusLogger line(s) at WARN or above
+  status> ERROR Resolver failed to lookup event:Message <- java.lang.NullPointerException: Cannot invoke "org.apache.logging.log4j.message.Message.getFormattedMessage()" because the return value of "org.apache.logging.log4j.core.LogEvent.getMessage()" is null

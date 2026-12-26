@@ -1,0 +1,6 @@
+jar: log4j-api-2.26.1.jar  bytes: 351428  entries: 253
+-- META-INF/versions entries (size name)
+1005 META-INF/versions/9/org/apache/logging/log4j/util/Base64Util.class
+2690 META-INF/versions/9/org/apache/logging/log4j/util/internal/DefaultObjectInputFilter.class
+778 META-INF/versions/9/org/apache/logging/log4j/util/ProcessIdUtil.class
+9188 META-INF/versions/9/org/apache/logging/log4j/util/StackLocator.class

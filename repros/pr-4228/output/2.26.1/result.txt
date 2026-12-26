@@ -1,0 +1,53 @@
+label=2.26.1
+log4j-api: $HOME/.m2/repository/org/apache/logging/log4j/log4j-api/2.26.1/log4j-api-2.26.1.jar
+log4j-core: $HOME/.m2/repository/org/apache/logging/log4j/log4j-core/2.26.1/log4j-core-2.26.1.jar
+javac: javac 17.0.14
+== A-no-options: javac 
+  | warning: The `GraalVmProcessor` annotation processor is missing the recommended `log4j.graalvm.groupId` and `log4j.graalvm.artifactId` options.
+  |   To follow the GraalVM recommendations, please add the following options to your build tool:
+  |     -Alog4j.graalvm.groupId=<groupId>
+  |     -Alog4j.graalvm.artifactId=<artifactId>
+  | Note: GraalVmProcessor: writing GraalVM metadata for 1 Java classes to `META-INF/native-image/log4j-generated/d240fd40/reflect-config.json`.
+  | Note: PluginProcessor: writing plugin descriptor for 1 Log4j Plugins to `META-INF/org/apache/logging/log4j/core/config/plugins/Log4j2Plugins.dat`.
+  | 1 warning
+  compiler lines: 7  with [Log4j]: 0  exit: 0
+  Log4j2Plugins.dat: 1  reflect-config.json: META-INF/native-image/log4j-generated/d240fd40/reflect-config.json 
+== B-graalvm-ids: javac -Alog4j.graalvm.groupId=repro -Alog4j.graalvm.artifactId=tiny
+  | Note: GraalVmProcessor: writing GraalVM metadata for 1 Java classes to `META-INF/native-image/log4j-generated/repro/tiny/reflect-config.json`.
+  | Note: PluginProcessor: writing plugin descriptor for 1 Log4j Plugins to `META-INF/org/apache/logging/log4j/core/config/plugins/Log4j2Plugins.dat`.
+  compiler lines: 2  with [Log4j]: 0  exit: 0
+  Log4j2Plugins.dat: 1  reflect-config.json: META-INF/native-image/log4j-generated/repro/tiny/reflect-config.json 
+== C-ids-kind-NOTE: javac -Alog4j.graalvm.groupId=repro -Alog4j.graalvm.artifactId=tiny -Alog4j.plugin.processor.minAllowedMessageKind=NOTE
+  | Note: GraalVmProcessor: writing GraalVM metadata for 1 Java classes to `META-INF/native-image/log4j-generated/repro/tiny/reflect-config.json`.
+  | Note: PluginProcessor: writing plugin descriptor for 1 Log4j Plugins to `META-INF/org/apache/logging/log4j/core/config/plugins/Log4j2Plugins.dat`.
+  compiler lines: 2  with [Log4j]: 0  exit: 0
+  Log4j2Plugins.dat: 1  reflect-config.json: META-INF/native-image/log4j-generated/repro/tiny/reflect-config.json 
+== D-ids-kind-WARNING: javac -Alog4j.graalvm.groupId=repro -Alog4j.graalvm.artifactId=tiny -Alog4j.plugin.processor.minAllowedMessageKind=WARNING
+  | Note: GraalVmProcessor: writing GraalVM metadata for 1 Java classes to `META-INF/native-image/log4j-generated/repro/tiny/reflect-config.json`.
+  compiler lines: 1  with [Log4j]: 0  exit: 0
+  Log4j2Plugins.dat: 1  reflect-config.json: META-INF/native-image/log4j-generated/repro/tiny/reflect-config.json 
+== E-no-ids-kind-WARNING: javac -Alog4j.plugin.processor.minAllowedMessageKind=WARNING
+  | warning: The `GraalVmProcessor` annotation processor is missing the recommended `log4j.graalvm.groupId` and `log4j.graalvm.artifactId` options.
+  |   To follow the GraalVM recommendations, please add the following options to your build tool:
+  |     -Alog4j.graalvm.groupId=<groupId>
+  |     -Alog4j.graalvm.artifactId=<artifactId>
+  | Note: GraalVmProcessor: writing GraalVM metadata for 1 Java classes to `META-INF/native-image/log4j-generated/d240fd40/reflect-config.json`.
+  | 1 warning
+  compiler lines: 6  with [Log4j]: 0  exit: 0
+  Log4j2Plugins.dat: 1  reflect-config.json: META-INF/native-image/log4j-generated/d240fd40/reflect-config.json 
+== F-no-ids-kind-ERROR: javac -Alog4j.plugin.processor.minAllowedMessageKind=ERROR
+  | warning: The `GraalVmProcessor` annotation processor is missing the recommended `log4j.graalvm.groupId` and `log4j.graalvm.artifactId` options.
+  |   To follow the GraalVM recommendations, please add the following options to your build tool:
+  |     -Alog4j.graalvm.groupId=<groupId>
+  |     -Alog4j.graalvm.artifactId=<artifactId>
+  | Note: GraalVmProcessor: writing GraalVM metadata for 1 Java classes to `META-INF/native-image/log4j-generated/d240fd40/reflect-config.json`.
+  | 1 warning
+  compiler lines: 6  with [Log4j]: 0  exit: 0
+  Log4j2Plugins.dat: 1  reflect-config.json: META-INF/native-image/log4j-generated/d240fd40/reflect-config.json 
+== G-ids-kind-bogus: javac -Alog4j.graalvm.groupId=repro -Alog4j.graalvm.artifactId=tiny -Alog4j.plugin.processor.minAllowedMessageKind=bogus
+  | warning: org.apache.logging.log4j.core.config.plugins.processor.PluginProcessor: unrecognized value `bogus` for option `log4j.plugin.processor.minAllowedMessageKind`, using default `NOTE`. Valid values: [ERROR, WARNING, MANDATORY_WARNING, NOTE, OTHER]
+  | Note: GraalVmProcessor: writing GraalVM metadata for 1 Java classes to `META-INF/native-image/log4j-generated/repro/tiny/reflect-config.json`.
+  | Note: PluginProcessor: writing plugin descriptor for 1 Log4j Plugins to `META-INF/org/apache/logging/log4j/core/config/plugins/Log4j2Plugins.dat`.
+  | 1 warning
+  compiler lines: 4  with [Log4j]: 0  exit: 0
+  Log4j2Plugins.dat: 1  reflect-config.json: META-INF/native-image/log4j-generated/repro/tiny/reflect-config.json 

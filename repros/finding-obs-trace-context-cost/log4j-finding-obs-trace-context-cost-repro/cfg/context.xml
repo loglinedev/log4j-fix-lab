@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+  <Appenders>
+    <File name="F" fileName="${sys:probe.file:-/dev/null}" append="true" immediateFlush="false">
+      <PatternLayout pattern="%X{trace_id} %X{span_id} %m%n"/>
+    </File>
+  </Appenders>
+  <Loggers><Root level="INFO"><AppenderRef ref="F"/></Root></Loggers>
+</Configuration>

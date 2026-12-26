@@ -1,0 +1,12 @@
+== 6-logger-before-appender.xml on 1.2.17 ==
+log4j:WARN Continuable parsing error 9 and column 23
+log4j:WARN The content of element type "log4j:configuration" must match "(renderer*,throwableRenderer?,appender*,plugin*,(category|logger)*,root?,(categoryFactory|loggerFactory)?)".
+log4j jar            : log4j-1.2.17.jar
+configuration        : 6-logger-before-appender.xml
+loopback connections : 0
+CountingAppender     : 1 instance(s)
+  instance           : name=CUSTOM_USED events=1
+root logger appenders: [CUSTOM_USED]
+Log4j 2 Configuration: n/a (no Log4j 2 on the classpath)
+exit: 0
+

@@ -1,0 +1,1 @@
+RESULT hdfs-async-rfa-appender PASS audit.log=62 chars files=[audit.log(62b), log4j.properties(665b)]

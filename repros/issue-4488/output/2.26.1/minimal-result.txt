@@ -1,0 +1,10 @@
+mode: minimal
+status-lines: 3
+status: ERROR The parameter is null: fileName
+status: ERROR Could not create plugin of type class org.apache.logging.log4j.core.appender.FileAppender for element File
+status: ERROR Null object returned for File in Appenders.
+reported-as-invalid: []
+PASS config-loaded: 'MIN4488 hello' in minimal-app.log
+PASS validation-error-reported: a status line names 'fileName'
+PASS no-valid-attribute-or-element-reported: falsely reported []
+RESULT minimal PASS

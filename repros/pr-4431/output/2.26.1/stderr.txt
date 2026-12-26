@@ -1,0 +1,13 @@
+2026-12-04T06:51:46.894358Z main ERROR Log4j API could not find a logging provider.
+2026-12-04T06:51:46.904478Z main INFO Using provider:
+Provider 'org.apache.logging.log4j.simple.internal.SimpleProvider'
+WARNING: A terminally deprecated method in java.lang.System has been called
+WARNING: System::setSecurityManager has been called by Repro (file:$HOME/apache/log4j-fix-lab/repros/pr-4431/log4j-pr-4431-repro/target/classes/)
+WARNING: Please consider reporting this to the maintainers of Repro
+WARNING: System::setSecurityManager will be removed in a future release
+WARNING: A terminally deprecated method in java.lang.System has been called
+WARNING: System::setSecurityManager has been called by Repro (file:$HOME/apache/log4j-fix-lab/repros/pr-4431/log4j-pr-4431-repro/target/classes/)
+WARNING: Please consider reporting this to the maintainers of Repro
+WARNING: System::setSecurityManager will be removed in a future release
+WARNING: A command line option has enabled the Security Manager
+WARNING: The Security Manager is deprecated and will be removed in a future release

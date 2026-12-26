@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: org.apache.log4j.Issue4512RaceTest
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.137 s -- in org.apache.log4j.Issue4512RaceTest

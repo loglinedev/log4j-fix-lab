@@ -1,0 +1,11 @@
+== 1-unreferenced.properties on pr4537-52b3824d11 ==
+log4j jar            : log4j-1.2-api-2.27.0-SNAPSHOT.jar
+configuration        : 1-unreferenced.properties
+file on disk         : used-file.log (44 bytes)
+loopback connections : 0
+CountingAppender     : 0 instance(s)
+root logger appenders: []
+Log4j 2 Configuration: PropertiesConfiguration ["FILE_USED"]
+exit: 0
+content of used-file.log: INFO repro.App - hello from the application|
+

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+  <Appenders>
+    <File name="FILE" fileName="${sys:workDir}/app.log" append="false">
+      <PatternLayout pattern="%m%n"/>
+    </File>
+    <Socket name="SOCKET" host="late.collector.test" port="${sys:tcpPort}" protocol="TCP" reconnectionDelayMillis="500">
+      <PatternLayout pattern="%m%n"/>
+    </Socket>
+  </Appenders>
+  <Loggers>
+    <Root level="INFO">
+      <AppenderRef ref="FILE"/>
+      <AppenderRef ref="SOCKET"/>
+    </Root>
+  </Loggers>
+</Configuration>

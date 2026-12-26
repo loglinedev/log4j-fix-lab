@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+  <Appenders>
+    <File name="FILE" fileName="${sys:workDir}/app.log" append="false">
+      <PatternLayout pattern="%m%n"/>
+    </File>
+    <Cassandra name="CASSANDRA" clusterName="repro" keyspace="repro" table="logs">
+      <SocketAddress host="127.0.0.1" port="${sys:closedPort}"/>
+      <SocketAddress host="late.cassandra.test" port="${sys:closedPort}"/>
+      <ColumnMapping name="message" pattern="%m"/>
+    </Cassandra>
+  </Appenders>
+  <Loggers>
+    <Root level="INFO">
+      <AppenderRef ref="FILE"/>
+      <AppenderRef ref="CASSANDRA"/>
+    </Root>
+  </Loggers>
+</Configuration>

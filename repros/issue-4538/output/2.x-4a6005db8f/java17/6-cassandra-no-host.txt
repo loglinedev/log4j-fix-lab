@@ -1,0 +1,50 @@
+== 6-cassandra-no-host.xml on 2.x-4a6005db8f, java 17 ==
+java 17.0.14 · resolver path: -Djdk.net.hosts.file rewritten by the test
+lookup late.cassandra.test before: UnknownHostException
+lookup never.cassandra.invalid: UnknownHostException
+--- status logger output of the first configuration ---
+main ERROR The hostname is invalid
+main ERROR Could not create plugin of type class org.apache.logging.log4j.core.net.SocketAddress for element SocketAddress
+org.apache.logging.log4j.core.config.ConfigurationException: Arguments given for element SocketAddress are invalid: field 'host' has invalid value 'null'
+
+main ERROR Null object returned for SocketAddress in Cassandra.
+main ERROR No Cassandra servers provided
+main ERROR Could not create plugin of type class org.apache.logging.log4j.cassandra.CassandraAppender for element Cassandra
+org.apache.logging.log4j.core.config.ConfigurationException: Arguments given for element Cassandra are invalid: field 'contactPoints' has invalid value '[Lorg.apache.logging.log4j.core.net.SocketAddress;@57c758ac'
+
+main ERROR Null object returned for Cassandra in Appenders.
+main ERROR Unable to locate appender "CASSANDRA" for logger config "root"
+--- end ---
+=== after the first configuration (XmlConfiguration) ===
+  appender FILE: present started=true attachedToRoot=true
+  appender CASSANDRA: MISSING
+  appender SOCKET: MISSING
+  5 events logged before the name exists: FILE lines total=5 · TCP lines received total=0
+=== name table changed: late.cassandra.test and late.collector.test -> 127.0.0.1 ===
+lookup late.cassandra.test after: 127.0.0.1
+=== 3 s after the name exists, no reconfigure (XmlConfiguration) ===
+  appender FILE: present started=true attachedToRoot=true
+  appender CASSANDRA: MISSING
+  appender SOCKET: MISSING
+  20 more events logged after the name exists: FILE lines total=25 · TCP lines received total=0
+--- status logger output of reconfigure() ---
+main ERROR The hostname is invalid
+main ERROR Could not create plugin of type class org.apache.logging.log4j.core.net.SocketAddress for element SocketAddress
+org.apache.logging.log4j.core.config.ConfigurationException: Arguments given for element SocketAddress are invalid: field 'host' has invalid value 'null'
+
+main ERROR Null object returned for SocketAddress in Cassandra.
+main ERROR No Cassandra servers provided
+main ERROR Could not create plugin of type class org.apache.logging.log4j.cassandra.CassandraAppender for element Cassandra
+org.apache.logging.log4j.core.config.ConfigurationException: Arguments given for element Cassandra are invalid: field 'contactPoints' has invalid value '[Lorg.apache.logging.log4j.core.net.SocketAddress;@4fb61f4a'
+
+main ERROR Null object returned for Cassandra in Appenders.
+main ERROR Unable to locate appender "CASSANDRA" for logger config "root"
+--- end ---
+=== after reconfigure() (XmlConfiguration) ===
+  appender FILE: present started=true attachedToRoot=true
+  appender CASSANDRA: MISSING
+  appender SOCKET: MISSING
+  5 more events logged after reconfigure(): FILE lines total=30 · TCP lines received total=0
+main finished
+exit: 0
+

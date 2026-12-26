@@ -1,0 +1,78 @@
+log4j-api: $HOME/.m2/repository/org/apache/logging/log4j/log4j-api/2.26.1/log4j-api-2.26.1.jar
+log4j-core: $HOME/.m2/repository/org/apache/logging/log4j/log4j-core/2.26.1/log4j-core-2.26.1.jar
+log4j-layout-template-json: $HOME/.m2/repository/org/apache/logging/log4j/log4j-layout-template-json/2.26.1/log4j-layout-template-json-2.26.1.jar
+java: openjdk version "17.0.14" 2025-01-21
+os: Darwin 27.0.0, net.inet.udp.maxdgram=9216, net.inet.udp.recvspace=786896
+case syslog-mid: receiver 127.0.0.1:51445 rcvbuf=1048576, JDK default sndbuf=65527
+  datagram 0: 20085 bytes | utf-8 valid | last bytes 49442d454e44 | RFC 5424: SD '-', MSG 20018 chars
+  datagram 1: 78 bytes | utf-8 valid | last bytes 2d6166746572 | RFC 5424: SD '-', MSG 11 chars
+  status logger (WARN and above): nothing
+case syslog-ascii: receiver 127.0.0.1:65451 rcvbuf=1048576, JDK default sndbuf=65527
+  datagram 0: 78 bytes | utf-8 valid | last bytes 2d6166746572 | RFC 5424: SD '-', MSG 11 chars
+  datagram 1: none received
+  status: ERROR Unable to write to stream UDP:127.0.0.1:65451 for appender UDP
+  status: ERROR An exception occurred processing Appender UDP
+case syslog-utf8: receiver 127.0.0.1:56923 rcvbuf=1048576, JDK default sndbuf=65527
+  datagram 0: 78 bytes | utf-8 valid | last bytes 2d6166746572 | RFC 5424: SD '-', MSG 11 chars
+  datagram 1: none received
+  datagram 2: none received
+  datagram 3: none received
+  status: ERROR Unable to write to stream UDP:127.0.0.1:56923 for appender UDP
+  status: ERROR An exception occurred processing Appender UDP
+  status: ERROR Unable to write to stream UDP:127.0.0.1:56923 for appender UDP
+  status: ERROR An exception occurred processing Appender UDP
+case syslog-sd: receiver 127.0.0.1:52666 rcvbuf=1048576, JDK default sndbuf=65527
+  datagram 0: 78 bytes | utf-8 valid | last bytes 2d6166746572 | RFC 5424: SD '-', MSG 11 chars
+  datagram 1: none received
+  status: ERROR Unable to write to stream UDP:127.0.0.1:52666 for appender UDP
+  status: ERROR An exception occurred processing Appender UDP
+case syslog-sd-escape: receiver 127.0.0.1:56170 rcvbuf=1048576, JDK default sndbuf=65527
+  datagram 0: 78 bytes | utf-8 valid | last bytes 2d6166746572 | RFC 5424: SD '-', MSG 11 chars
+  datagram 1: none received
+  status: ERROR Unable to write to stream UDP:127.0.0.1:56170 for appender UDP
+  status: ERROR An exception occurred processing Appender UDP
+case gelf-off: receiver 127.0.0.1:57959 rcvbuf=1048576, JDK default sndbuf=65527
+  datagram 0: 152 bytes | utf-8 valid | last bytes 66746572227d | JSON: parses, keys [version, host, timestamp, level, _thread, _logger, _env, short_message]
+  datagram 1: none received
+  status: ERROR Unable to write to stream UDP:127.0.0.1:57959 for appender UDP
+  status: ERROR An exception occurred processing Appender UDP
+case gelf-gzip: receiver 127.0.0.1:62175 rcvbuf=1048576, JDK default sndbuf=65527
+  datagram 0: 152 bytes | utf-8 valid | last bytes 66746572227d | not GZIP: JSON: parses, keys [version, host, timestamp, level, _thread, _logger, _env, short_message]
+  datagram 1: none received
+  status: ERROR Unable to write to stream UDP:127.0.0.1:62175 for appender UDP
+  status: ERROR An exception occurred processing Appender UDP
+case gelf-gzip-compressible: receiver 127.0.0.1:63982 rcvbuf=1048576, JDK default sndbuf=65527
+  datagram 0: 256 bytes | utf-8 INVALID (Input length = 1) | last bytes 2a721f390100 | GZIP: ok, 80159 bytes inflated, JSON: parses, keys [version, host, timestamp, level, _thread, _logger, _env, short_message]
+  datagram 1: 152 bytes | utf-8 valid | last bytes 66746572227d | not GZIP: JSON: parses, keys [version, host, timestamp, level, _thread, _logger, _env, short_message]
+  status logger (WARN and above): nothing
+case jtl-ecs: receiver 127.0.0.1:49452 rcvbuf=1048576, JDK default sndbuf=65527
+  datagram 0: 16554 bytes | utf-8 valid | last bytes 696365227d0a | JSON: parses, keys [@timestamp, ecs.version, log.level, message, process.thread.name, log.logger, user]
+  datagram 1: 161 bytes | utf-8 valid | last bytes 556470227d0a | JSON: parses, keys [@timestamp, ecs.version, log.level, message, process.thread.name, log.logger]
+  status logger (WARN and above): nothing
+case jtl-ecs-maxlen: receiver 127.0.0.1:64919 rcvbuf=1048576, JDK default sndbuf=65527
+  datagram 0: 1153 bytes | utf-8 valid | last bytes 556470227d0a | JSON: parses, keys [@timestamp, ecs.version, log.level, message, process.thread.name, log.logger]
+  datagram 1: 161 bytes | utf-8 valid | last bytes 556470227d0a | JSON: parses, keys [@timestamp, ecs.version, log.level, message, process.thread.name, log.logger]
+  status logger (WARN and above): nothing
+case jtl-ecs-unbounded: receiver 127.0.0.1:59968 rcvbuf=1048576, JDK default sndbuf=65527
+  datagram 0: 161 bytes | utf-8 valid | last bytes 556470227d0a | JSON: parses, keys [@timestamp, ecs.version, log.level, message, process.thread.name, log.logger]
+  datagram 1: none received
+  status: ERROR Unable to write to stream UDP:127.0.0.1:59968 for appender UDP
+  status: ERROR An exception occurred processing Appender UDP
+case failover: receiver 127.0.0.1:56535 rcvbuf=1048576, JDK default sndbuf=65527
+  datagram 0: none received
+  datagram 1: none received
+  failover file: 2 event(s), lengths 80018 11
+  status: ERROR Unable to write to stream UDP:127.0.0.1:56535 for appender UDPRAW
+  status: ERROR An exception occurred processing Appender UDPRAW
+case status-default: receiver 127.0.0.1:56607 rcvbuf=1048576, JDK default sndbuf=65527
+2026-12-03T22:36:33.269582Z main ERROR Unable to write to stream UDP:127.0.0.1:56607 for appender UDP
+org.apache.logging.log4j.core.appender.AppenderLoggingException: Error flushing stream UDP:127.0.0.1:56607
+	... 24 more
+
+2026-12-03T22:36:33.271417Z main ERROR An exception occurred processing Appender UDP
+org.apache.logging.log4j.core.appender.AppenderLoggingException: Error flushing stream UDP:127.0.0.1:56607
+	... 24 more
+
+  datagram 0: 78 bytes | utf-8 valid | last bytes 2d6166746572 | RFC 5424: SD '-', MSG 11 chars
+  datagram 1: none received
+  no listener registered, no status attribute: any line above from the default status console is all the user sees

@@ -1,0 +1,6 @@
+<Configuration status="WARN">
+  <Appenders>
+    <File name="A" fileName="/dev/null" immediateFlush="false"><PatternLayout pattern="%m%n"/></File>
+  </Appenders>
+  <Loggers><Root level="info"><AppenderRef ref="A"/></Root></Loggers>
+</Configuration>

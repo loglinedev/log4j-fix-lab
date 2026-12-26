@@ -1,0 +1,2 @@
+$HOME/.m2/repository/org/apache/logging/log4j/log4j-api/2.7/log4j-api-2.7.jar
+$HOME/.m2/repository/org/apache/logging/log4j/log4j-core/2.7/log4j-core-2.7.jar

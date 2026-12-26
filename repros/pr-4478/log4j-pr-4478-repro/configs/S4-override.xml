@@ -1,0 +1,5 @@
+<Configuration>
+  <ThreadContextMapFilter onMatch="DENY" onMismatch="NEUTRAL">
+    <KeyValuePair key="loginId" value="bob"/>
+  </ThreadContextMapFilter>
+</Configuration>

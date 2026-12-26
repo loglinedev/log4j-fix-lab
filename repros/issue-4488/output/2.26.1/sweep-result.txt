@@ -1,0 +1,17 @@
+mode: sweep
+status-lines: 8
+status: ERROR The port number is invalid
+status: ERROR Could not create plugin of type class org.apache.logging.log4j.core.appender.SocketAppender for element Socket
+status: ERROR The hostname is invalid
+status: ERROR Could not create plugin of type class org.apache.logging.log4j.core.appender.SocketAppender for element Socket
+status: ERROR At least one failover Appender must be specified
+status: ERROR Null object returned for Socket in Appenders.
+status: ERROR Null object returned for Socket in Appenders.
+status: ERROR Null object returned for Failover in Appenders.
+reported-as-invalid: []
+PASS config-loaded: 'SWP4488 hello' in sweep-app.log
+PASS validation-error-reported: a status line names 'port'
+PASS validation-error-reported: a status line names 'host'
+PASS validation-error-reported: a status line names 'failover'
+PASS no-valid-attribute-or-element-reported: falsely reported []
+RESULT sweep PASS

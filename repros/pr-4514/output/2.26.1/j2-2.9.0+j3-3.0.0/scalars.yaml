@@ -1,0 +1,201 @@
+Configuration:
+  name: ScalarProbe
+  status: warn
+  monitorInterval: 30
+  Properties:
+    Property:
+      - name: country
+        value: NO
+      - name: answer
+        value: no
+      - name: switch
+        value: on
+      - name: flag
+        value: yes
+      - name: letter
+        value: y
+      - name: quoted
+        value: "yes"
+  Appenders:
+    "Null":
+      - name: yes
+      - name: N2
+    Failover:
+      name: FO
+      primary: N2
+      ignoreExceptions: no
+      Failovers:
+        AppenderRef:
+          ref: N2
+    Rewrite:
+      name: RW
+      ignoreExceptions: no
+      AppenderRef:
+        ref: N2
+    File:
+      name: F1
+      fileName: '$HOME/apache/log4j-fix-lab/repros/pr-4514/output/2.26.1/j2-2.9.0+j3-3.0.0/f1.log'
+      append: yes
+      immediateFlush: off
+      createOnDemand: Yes
+      ignoreExceptions: No
+      PatternLayout:
+        pattern: "%m%n"
+        header: yes
+        alwaysWriteExceptions: off
+  Loggers:
+    Logger:
+      - name: p.plain.0
+        additivity: y
+      - name: p.dq.0
+        additivity: "y"
+      - name: p.sq.0
+        additivity: 'y'
+      - name: p.plain.1
+        additivity: Y
+      - name: p.dq.1
+        additivity: "Y"
+      - name: p.sq.1
+        additivity: 'Y'
+      - name: p.plain.2
+        additivity: yes
+      - name: p.dq.2
+        additivity: "yes"
+      - name: p.sq.2
+        additivity: 'yes'
+      - name: p.plain.3
+        additivity: Yes
+      - name: p.dq.3
+        additivity: "Yes"
+      - name: p.sq.3
+        additivity: 'Yes'
+      - name: p.plain.4
+        additivity: YES
+      - name: p.dq.4
+        additivity: "YES"
+      - name: p.sq.4
+        additivity: 'YES'
+      - name: p.plain.5
+        additivity: n
+      - name: p.dq.5
+        additivity: "n"
+      - name: p.sq.5
+        additivity: 'n'
+      - name: p.plain.6
+        additivity: N
+      - name: p.dq.6
+        additivity: "N"
+      - name: p.sq.6
+        additivity: 'N'
+      - name: p.plain.7
+        additivity: no
+      - name: p.dq.7
+        additivity: "no"
+      - name: p.sq.7
+        additivity: 'no'
+      - name: p.plain.8
+        additivity: No
+      - name: p.dq.8
+        additivity: "No"
+      - name: p.sq.8
+        additivity: 'No'
+      - name: p.plain.9
+        additivity: NO
+      - name: p.dq.9
+        additivity: "NO"
+      - name: p.sq.9
+        additivity: 'NO'
+      - name: p.plain.10
+        additivity: true
+      - name: p.dq.10
+        additivity: "true"
+      - name: p.sq.10
+        additivity: 'true'
+      - name: p.plain.11
+        additivity: True
+      - name: p.dq.11
+        additivity: "True"
+      - name: p.sq.11
+        additivity: 'True'
+      - name: p.plain.12
+        additivity: TRUE
+      - name: p.dq.12
+        additivity: "TRUE"
+      - name: p.sq.12
+        additivity: 'TRUE'
+      - name: p.plain.13
+        additivity: false
+      - name: p.dq.13
+        additivity: "false"
+      - name: p.sq.13
+        additivity: 'false'
+      - name: p.plain.14
+        additivity: False
+      - name: p.dq.14
+        additivity: "False"
+      - name: p.sq.14
+        additivity: 'False'
+      - name: p.plain.15
+        additivity: FALSE
+      - name: p.dq.15
+        additivity: "FALSE"
+      - name: p.sq.15
+        additivity: 'FALSE'
+      - name: p.plain.16
+        additivity: on
+      - name: p.dq.16
+        additivity: "on"
+      - name: p.sq.16
+        additivity: 'on'
+      - name: p.plain.17
+        additivity: On
+      - name: p.dq.17
+        additivity: "On"
+      - name: p.sq.17
+        additivity: 'On'
+      - name: p.plain.18
+        additivity: ON
+      - name: p.dq.18
+        additivity: "ON"
+      - name: p.sq.18
+        additivity: 'ON'
+      - name: p.plain.19
+        additivity: off
+      - name: p.dq.19
+        additivity: "off"
+      - name: p.sq.19
+        additivity: 'off'
+      - name: p.plain.20
+        additivity: Off
+      - name: p.dq.20
+        additivity: "Off"
+      - name: p.sq.20
+        additivity: 'Off'
+      - name: p.plain.21
+        additivity: OFF
+      - name: p.dq.21
+        additivity: "OFF"
+      - name: p.sq.21
+        additivity: 'OFF'
+      - name: p.sysprop
+        additivity: ${sys:probe.yes}
+      - name: p.mixed
+        additivity: yEs
+      - name: p.padded
+        additivity: " yes "
+      - name: on
+        level: info
+      - name: loc.yes
+        includeLocation: yes
+      - name: loc.no
+        includeLocation: no
+      - name: lvl.off
+        level: off
+      - name: filtered
+        RegexFilter:
+          regex: ".*"
+          useRawMsg: yes
+    Root:
+      level: error
+      AppenderRef:
+        ref: yes

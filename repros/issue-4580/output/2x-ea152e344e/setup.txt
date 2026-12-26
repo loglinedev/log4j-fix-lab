@@ -1,0 +1,16 @@
+date: 2026-12-25 13:48:04 IST
+worktree: $HOME/apache/log4j-wt/pr4581 (0971674975 fix: keep Delete actions away from the file a direct write rollover opens next)
+main code set to origin/2.x ea152e344e: log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/DirectWriteRolloverStrategy.java
+log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/action/DeleteAction.java
+log4j-core/src/main/java/org/apache/logging/log4j/core/async/RingBufferLogEventTranslator.java
+log4j-core/src/main/java/org/apache/logging/log4j/core/config/composite/CompositeConfiguration.java
+log4j-core/src/main/java/org/apache/logging/log4j/core/filter/ScriptFilter.java
+log4j-core/src/main/java/org/apache/logging/log4j/core/layout/Rfc5424Layout.java
+java: openjdk version "17.0.14" 2025-01-21
+ .../rolling/DirectWriteRolloverStrategy.java       | 21 +-------
+ .../core/appender/rolling/action/DeleteAction.java | 61 +---------------------
+ .../core/async/RingBufferLogEventTranslator.java   | 10 ++--
+ .../config/composite/CompositeConfiguration.java   | 34 ++++++++----
+ .../logging/log4j/core/filter/ScriptFilter.java    | 36 +++++++------
+ .../logging/log4j/core/layout/Rfc5424Layout.java   |  2 +-
+ 6 files changed, 52 insertions(+), 112 deletions(-)

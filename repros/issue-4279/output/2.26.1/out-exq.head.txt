@@ -1,0 +1,7 @@
+Error
+java.lang.Exception: Exception
+Caused by: java.lang.Throwable: Throwable
+	... 2 more
+Error
+org.apache.logging.repro.Main$3: Exception
+Caused by: java.lang.Throwable: Throwable

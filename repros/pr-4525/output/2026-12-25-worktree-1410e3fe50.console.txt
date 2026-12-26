@@ -1,0 +1,113 @@
+#### head · 1410e3fe50 · 2026-12-25 12:56:36 IST
+?? log4j-1.2-api/src/test/java/org/apache/log4j/Issue4512RaceTest.java
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.269 s -- in org.apache.log4j.CategoryConcurrencyTest
+issue4512: 0 NPE in 933419 removeAppender calls
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.137 s -- in org.apache.log4j.Issue4512RaceTest
+[INFO] BUILD SUCCESS
+total 5416
+drwxr-xr-x@ 5 user  staff      160 25 Dec 12:59 .
+drwxr-xr-x@ 3 user  staff       96 25 Dec 12:59 ..
+-rw-r--r--@ 1 user  staff   361213 25 Dec 12:59 log4j-1.2-api-2.27.0-SNAPSHOT.jar
+-rw-r--r--@ 1 user  staff   351300 25 Dec 12:59 log4j-api-2.27.0-SNAPSHOT.jar
+-rw-r--r--@ 1 user  staff  2054198 25 Dec 12:59 log4j-core-2.27.0-SNAPSHOT.jar
+#### revert · 1410e3fe50 · 2026-12-25 12:59:46 IST
+ M log4j-1.2-api/src/main/java/org/apache/log4j/Category.java
+?? log4j-1.2-api/src/test/java/org/apache/log4j/Issue4512RaceTest.java
+ .../src/main/java/org/apache/log4j/Category.java   | 54 +++++++---------------
+ 1 file changed, 16 insertions(+), 38 deletions(-)
+[ERROR] Tests run: 2, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.170 s <<< FAILURE! -- in org.apache.log4j.CategoryConcurrencyTest
+issue4512: 1625988 NPE in 53620144 removeAppender calls
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 5.189 s <<< FAILURE! -- in org.apache.log4j.Issue4512RaceTest
+[ERROR] Failures: 
+[ERROR]   CategoryConcurrencyTest.concurrentRemoveAllAppendersDoesNotThrowNpe:122 Concurrent appender access threw: java.lang.NullPointerException: Cannot invoke "org.apache.log4j.helpers.AppenderAttachableImpl.removeAppender(org.apache.log4j.Appender)" because "this.aai" is null ==> expected: <null
+[ERROR]   CategoryConcurrencyTest.removeAllAppendersSynchronizesOnCategory:60 expected: <false> but was: <true>
+[ERROR]   Issue4512RaceTest.removeAppenderRacesRemoveAllAppenders:73 NullPointerException from Category.removeAppender racing removeAllAppenders ==> expected: <0> but was: <1625988>
+[ERROR] Tests run: 3, Failures: 3, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+    <failure message="expected: &lt;false&gt; but was: &lt;true&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: expected: <false> but was: <true>
+    <failure message="Concurrent appender access threw: java.lang.NullPointerException: Cannot invoke &quot;org.apache.log4j.helpers.AppenderAttachableImpl.removeAppender(org.apache.log4j.Appender)&quot; because &quot;this.aai&quot; is null ==&gt; expected: &lt;null&gt; but was: &lt;java.lang.NullPo
+    <failure message="NullPointerException from Category.removeAppender racing removeAllAppenders ==&gt; expected: &lt;0&gt; but was: &lt;1625988&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: NullPointerException from Category.removeAppender racing rem
+total 5416
+drwxr-xr-x@ 5 user  staff      160 25 Dec 13:02 .
+drwxr-xr-x@ 4 user  staff      128 25 Dec 13:02 ..
+-rw-r--r--@ 1 user  staff   360929 25 Dec 13:02 log4j-1.2-api-2.27.0-SNAPSHOT.jar
+-rw-r--r--@ 1 user  staff   351300 25 Dec 13:02 log4j-api-2.27.0-SNAPSHOT.jar
+-rw-r--r--@ 1 user  staff  2054198 25 Dec 13:02 log4j-core-2.27.0-SNAPSHOT.jar
+unwrap block 1: lines 366-368 of 6 new blocks
+#### d1 · 1410e3fe50 · 2026-12-25 13:02:48 IST
+ M log4j-1.2-api/src/main/java/org/apache/log4j/Category.java
+?? log4j-1.2-api/src/test/java/org/apache/log4j/Issue4512RaceTest.java
+ log4j-1.2-api/src/main/java/org/apache/log4j/Category.java | 2 --
+ 1 file changed, 2 deletions(-)
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.299 s -- in org.apache.log4j.CategoryConcurrencyTest
+issue4512: 0 NPE in 2036198 removeAppender calls
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.173 s -- in org.apache.log4j.Issue4512RaceTest
+[INFO] BUILD SUCCESS
+unwrap block 2: lines 382-384 of 6 new blocks
+#### d2 · 1410e3fe50 · 2026-12-25 13:06:14 IST
+ M log4j-1.2-api/src/main/java/org/apache/log4j/Category.java
+?? log4j-1.2-api/src/test/java/org/apache/log4j/Issue4512RaceTest.java
+ log4j-1.2-api/src/main/java/org/apache/log4j/Category.java | 2 --
+ 1 file changed, 2 deletions(-)
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.280 s -- in org.apache.log4j.CategoryConcurrencyTest
+issue4512: 0 NPE in 1267624 removeAppender calls
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.144 s -- in org.apache.log4j.Issue4512RaceTest
+[INFO] BUILD SUCCESS
+unwrap block 3: lines 493-495 of 6 new blocks
+#### d3 · 1410e3fe50 · 2026-12-25 13:11:43 IST
+ M log4j-1.2-api/src/main/java/org/apache/log4j/Category.java
+?? log4j-1.2-api/src/test/java/org/apache/log4j/Issue4512RaceTest.java
+ log4j-1.2-api/src/main/java/org/apache/log4j/Category.java | 2 --
+ 1 file changed, 2 deletions(-)
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.285 s -- in org.apache.log4j.CategoryConcurrencyTest
+issue4512: 0 NPE in 3692292 removeAppender calls
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.144 s -- in org.apache.log4j.Issue4512RaceTest
+[INFO] BUILD SUCCESS
+unwrap block 4: lines 582-592 of 6 new blocks
+#### d4 · 1410e3fe50 · 2026-12-25 13:19:19 IST
+ M log4j-1.2-api/src/main/java/org/apache/log4j/Category.java
+?? log4j-1.2-api/src/test/java/org/apache/log4j/Issue4512RaceTest.java
+ log4j-1.2-api/src/main/java/org/apache/log4j/Category.java | 2 --
+ 1 file changed, 2 deletions(-)
+[ERROR] Tests run: 2, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.140 s <<< FAILURE! -- in org.apache.log4j.CategoryConcurrencyTest
+issue4512: 3288040 NPE in 56516577 removeAppender calls
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 5.159 s <<< FAILURE! -- in org.apache.log4j.Issue4512RaceTest
+[ERROR] Failures: 
+[ERROR]   CategoryConcurrencyTest.concurrentRemoveAllAppendersDoesNotThrowNpe:122 Concurrent appender access threw: java.lang.NullPointerException: Cannot invoke "org.apache.log4j.helpers.AppenderAttachableImpl.removeAppender(String)" because "this.aai" is null ==> expected: <null> but was: <java.la
+[ERROR]   CategoryConcurrencyTest.removeAllAppendersSynchronizesOnCategory:60 expected: <false> but was: <true>
+[ERROR]   Issue4512RaceTest.removeAppenderRacesRemoveAllAppenders:73 NullPointerException from Category.removeAppender racing removeAllAppenders ==> expected: <0> but was: <3288040>
+[ERROR] Tests run: 3, Failures: 3, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+    <failure message="expected: &lt;false&gt; but was: &lt;true&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: expected: <false> but was: <true>
+    <failure message="Concurrent appender access threw: java.lang.NullPointerException: Cannot invoke &quot;org.apache.log4j.helpers.AppenderAttachableImpl.removeAppender(String)&quot; because &quot;this.aai&quot; is null ==&gt; expected: &lt;null&gt; but was: &lt;java.lang.NullPointerException: Can
+    <failure message="NullPointerException from Category.removeAppender racing removeAllAppenders ==&gt; expected: &lt;0&gt; but was: &lt;3288040&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: NullPointerException from Category.removeAppender racing rem
+unwrap block 5: lines 610-616 of 6 new blocks
+#### d5 · 1410e3fe50 · 2026-12-25 13:24:30 IST
+ M log4j-1.2-api/src/main/java/org/apache/log4j/Category.java
+?? log4j-1.2-api/src/test/java/org/apache/log4j/Issue4512RaceTest.java
+ log4j-1.2-api/src/main/java/org/apache/log4j/Category.java | 2 --
+ 1 file changed, 2 deletions(-)
+[ERROR] Tests run: 2, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.246 s <<< FAILURE! -- in org.apache.log4j.CategoryConcurrencyTest
+issue4512: 2655509 NPE in 108464916 removeAppender calls
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 5.158 s <<< FAILURE! -- in org.apache.log4j.Issue4512RaceTest
+[ERROR] Failures: 
+[ERROR]   CategoryConcurrencyTest.concurrentRemoveAllAppendersDoesNotThrowNpe:122 Concurrent appender access threw: java.lang.NullPointerException: Cannot invoke "org.apache.log4j.helpers.AppenderAttachableImpl.removeAppender(org.apache.log4j.Appender)" because "this.aai" is null ==> expected: <null
+[ERROR]   Issue4512RaceTest.removeAppenderRacesRemoveAllAppenders:73 NullPointerException from Category.removeAppender racing removeAllAppenders ==> expected: <0> but was: <2655509>
+[ERROR] Tests run: 3, Failures: 2, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+    <failure message="Concurrent appender access threw: java.lang.NullPointerException: Cannot invoke &quot;org.apache.log4j.helpers.AppenderAttachableImpl.removeAppender(org.apache.log4j.Appender)&quot; because &quot;this.aai&quot; is null ==&gt; expected: &lt;null&gt; but was: &lt;java.lang.NullPo
+    <failure message="NullPointerException from Category.removeAppender racing removeAllAppenders ==&gt; expected: &lt;0&gt; but was: &lt;2655509&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: NullPointerException from Category.removeAppender racing rem
+unwrap block 6: lines 634-640 of 6 new blocks
+#### d6 · 1410e3fe50 · 2026-12-25 13:31:37 IST
+ M log4j-1.2-api/src/main/java/org/apache/log4j/Category.java
+?? log4j-1.2-api/src/test/java/org/apache/log4j/Issue4512RaceTest.java
+ log4j-1.2-api/src/main/java/org/apache/log4j/Category.java | 2 --
+ 1 file changed, 2 deletions(-)
+[ERROR] Tests run: 2, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.273 s <<< FAILURE! -- in org.apache.log4j.CategoryConcurrencyTest
+issue4512: 0 NPE in 8805994 removeAppender calls
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.171 s -- in org.apache.log4j.Issue4512RaceTest
+[ERROR] Failures: 
+[ERROR]   CategoryConcurrencyTest.concurrentRemoveAllAppendersDoesNotThrowNpe:122 Concurrent appender access threw: java.lang.NullPointerException: Cannot invoke "org.apache.log4j.helpers.AppenderAttachableImpl.removeAppender(String)" because "this.aai" is null ==> expected: <null> but was: <java.la
+[ERROR] Tests run: 3, Failures: 1, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+    <failure message="Concurrent appender access threw: java.lang.NullPointerException: Cannot invoke &quot;org.apache.log4j.helpers.AppenderAttachableImpl.removeAppender(String)&quot; because &quot;this.aai&quot; is null ==&gt; expected: &lt;null&gt; but was: &lt;java.lang.NullPointerException: Can

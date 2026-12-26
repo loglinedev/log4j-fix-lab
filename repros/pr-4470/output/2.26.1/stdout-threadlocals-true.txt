@@ -1,0 +1,7 @@
+info logger=org.apache.logging.log4j.core.async.AsyncLogger threadlocals=true
+PASS case-wrapper-enqueued expected=Repro.main:95 route=background-thread observed=Repro.main:95 thread=Log4j2-TF-1-AsyncLogger[AsyncContext@67424e82]-1
+PASS case-classic expected=Repro.main:102 route=caller-thread observed=Repro.main:102 thread=main
+PASS case-builder expected=Repro.main:104 route=caller-thread observed=Repro.main:104 thread=main
+FAIL case-explicit expected=com.example.Caller.explicitMethod:4242 route=caller-thread observed=Repro.main:105 thread=main
+FAIL case-nested expected=com.example.Caller.nestedMethod:4243 route=caller-thread observed=Repro$NestingAppender.append:71 thread=main
+PASS case-wrapper expected=Repro.main:107 route=caller-thread observed=Repro.main:107 thread=main

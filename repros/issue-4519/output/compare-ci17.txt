@@ -1,0 +1,8 @@
+test methods run: base 958, head 960
+run at base, not run at head: 0
+run at head, not run at base: 2
+  - org.apache.logging.log4j.util.internal.SerializationUtilTest#readWrappedObjectUsesObjectInputFilterOfOuterFilteredStream (test-serial-filter on 17.0.14)
+  - org.apache.logging.log4j.util.internal.SerializationUtilTest#readWrappedObjectUsesObjectInputFilterOfOuterStream (test-serial-filter on 17.0.14)
+run more than once at base: 0
+run more than once at head: 0
+run on a different execution or JDK at head: 0

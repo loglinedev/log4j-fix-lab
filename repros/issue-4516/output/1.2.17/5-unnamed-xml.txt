@@ -1,0 +1,27 @@
+== 5-unnamed.xml on 1.2.17 ==
+log4j:WARN Continuable parsing error 4 and column 45
+log4j:WARN Attribute "name" is required and must be specified for element type "appender".
+log4j:ERROR Could not parse url [file:<work>/log4j.xml].
+java.lang.NullPointerException: Cannot invoke "org.w3c.dom.Node.getNodeValue()" because "attrNode" is null
+	at org.apache.log4j.xml.DOMConfigurator.findAppenderByName(DOMConfigurator.java:165)
+	at org.apache.log4j.xml.DOMConfigurator.findAppenderByReference(DOMConfigurator.java:191)
+	at org.apache.log4j.xml.DOMConfigurator.parseChildrenOfLoggerElement(DOMConfigurator.java:523)
+	at org.apache.log4j.xml.DOMConfigurator.parseRoot(DOMConfigurator.java:492)
+	at org.apache.log4j.xml.DOMConfigurator.parse(DOMConfigurator.java:<port>)
+	at org.apache.log4j.xml.DOMConfigurator.doConfigure(DOMConfigurator.java:872)
+	at org.apache.log4j.xml.DOMConfigurator.doConfigure(DOMConfigurator.java:778)
+	at org.apache.log4j.helpers.OptionConverter.selectAndConfigure(OptionConverter.java:526)
+	at org.apache.log4j.LogManager.<clinit>(LogManager.java:127)
+	at org.apache.log4j.Logger.getLogger(Logger.java:104)
+	at repro.Repro.main(Repro.java:51)
+log4j:WARN No appenders could be found for logger (repro.App).
+log4j:WARN Please initialize the log4j system properly.
+log4j:WARN See http://logging.apache.org/log4j/1.2/faq.html#noconfig for more info.
+log4j jar            : log4j-1.2.17.jar
+configuration        : 5-unnamed.xml
+loopback connections : 0
+CountingAppender     : 0 instance(s)
+root logger appenders: []
+Log4j 2 Configuration: n/a (no Log4j 2 on the classpath)
+exit: 0
+

@@ -1,0 +1,5 @@
+RESULT events_per_ms=1042 ns_per_event=958 bytes_per_event=184
+RESULT events_per_ms=1030 ns_per_event=970 bytes_per_event=160
+RESULT events_per_ms=1016 ns_per_event=983 bytes_per_event=184
+RESULT events_per_ms=1006 ns_per_event=993 bytes_per_event=184
+RESULT events_per_ms=1032 ns_per_event=968 bytes_per_event=160

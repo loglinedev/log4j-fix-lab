@@ -1,0 +1,39 @@
+version=2.x-head-4a6005db8f
+jars=log4j-api-2.27.0-SNAPSHOT.jar log4j-core-2.27.0-SNAPSHOT.jar log4j-layout-template-json-2.27.0-SNAPSHOT.jar 
+case                   conv  result
+stable-cause           EX    PASS
+unstable-cause         EX    PASS
+wrapped-unstable       EX    PASS
+late-cause             EX    PASS
+unstable-stacktrace    EX    PASS
+stable-cause           EXQ   PASS
+unstable-cause         EXQ   PASS
+wrapped-unstable       EXQ   PASS
+late-cause             EXQ   PASS
+unstable-stacktrace    EXQ   PASS
+stable-cause           XEX   PASS
+unstable-cause         XEX   PASS
+wrapped-unstable       XEX   PASS
+late-cause             XEX   PASS
+unstable-stacktrace    XEX   PASS
+stable-cause           REX   PASS
+unstable-cause         REX   PASS
+wrapped-unstable       REX   PASS
+late-cause             REX   PASS
+unstable-stacktrace    REX   PASS
+stable-cause           JSON  PASS
+unstable-cause         JSON  PASS
+wrapped-unstable       JSON  PASS
+late-cause             JSON  PASS
+unstable-stacktrace    JSON  PASS
+unstable-cause-chain   EX    THROWN java.lang.StackOverflowError  at java.base/java.lang.Exception.<init>(Exception.java:67)
+unstable-cause-chain   EXQ   FAIL   java.lang.StackOverflowError  at java.base/java.lang.Exception.<init>(Exception.java:67)
+unstable-cause-chain   XEX   THROWN java.lang.OutOfMemoryError: Java heap space  at java.base/java.lang.StackTraceElement.of(StackTraceElement.java:537)
+unstable-cause-chain   REX   THROWN java.lang.OutOfMemoryError: Java heap space  at java.base/java.lang.StackTraceElement.of(StackTraceElement.java:537)
+unstable-cause-chain   JSON  THROWN java.lang.StackOverflowError  at java.base/java.util.IdentityHashMap.hash(IdentityHashMap.java:299)
+rendered EX    92 lines, 16 mentioning the cause
+rendered EXQ   92 lines, 16 mentioning the cause
+rendered XEX   98 lines, 22 mentioning the cause
+rendered REX   92 lines, 15 mentioning the cause
+rendered JSON  5 lines, 4 mentioning the cause
+exit: 0

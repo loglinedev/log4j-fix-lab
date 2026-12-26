@@ -1,0 +1,5 @@
+getPrevFireTime(fire + 0 ms) = fire - 1000 ms   (fire=07:02:03.000, result=07:02:02.000)
+getPrevFireTime(fire + 1 ms) = fire - 1000 ms   (fire=07:02:03.000, result=07:02:02.000)
+getPrevFireTime(fire + 50 ms) = fire - 1000 ms   (fire=07:02:03.000, result=07:02:02.000)
+getPrevFireTime(fire + 999 ms) = fire - 1000 ms   (fire=07:02:03.000, result=07:02:02.000)
+SIG PREVFIRE late0ms=fire-1000 late1ms=fire-1000 late50ms=fire-1000 late999ms=fire-1000

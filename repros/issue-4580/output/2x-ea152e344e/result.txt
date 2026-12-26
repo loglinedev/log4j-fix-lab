@@ -1,0 +1,31 @@
+date: 2026-12-25 13:48:04 IST
+worktree: $HOME/apache/log4j-wt/pr4581 (0971674975 fix: keep Delete actions away from the file a direct write rollover opens next)
+main code set to origin/2.x ea152e344e: log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/DirectWriteRolloverStrategy.java
+log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/action/DeleteAction.java
+log4j-core/src/main/java/org/apache/logging/log4j/core/async/RingBufferLogEventTranslator.java
+log4j-core/src/main/java/org/apache/logging/log4j/core/config/composite/CompositeConfiguration.java
+log4j-core/src/main/java/org/apache/logging/log4j/core/filter/ScriptFilter.java
+log4j-core/src/main/java/org/apache/logging/log4j/core/layout/Rfc5424Layout.java
+java: openjdk version "17.0.14" 2025-01-21
+ .../rolling/DirectWriteRolloverStrategy.java       | 21 +-------
+ .../core/appender/rolling/action/DeleteAction.java | 61 +---------------------
+ .../core/async/RingBufferLogEventTranslator.java   | 10 ++--
+ .../config/composite/CompositeConfiguration.java   | 34 ++++++++----
+ .../logging/log4j/core/filter/ScriptFilter.java    | 36 +++++++------
+ .../logging/log4j/core/layout/Rfc5424Layout.java   |  2 +-
+ 6 files changed, 52 insertions(+), 112 deletions(-)
+== maven exit code: 0
+[INFO] BUILD SUCCESS
+   4 	at org.apache.logging.log4j.core.appender.rolling.Issue4580ReproTest.asyncDeleteRunningAfterNextFileIsOpenedKeepsIt(Issue4580ReproTest.java:80)
+   4 [ERROR]   Issue4580ReproTest.asyncDeleteRunningAfterNextFileIsOpenedKeepsIt:80 async Delete removed the file being written: test-2.log ==> expected: <true> but was: <false>
+   1 [ERROR] org.apache.logging.log4j.core.appender.rolling.Issue4580ReproTest.asyncDeleteRunningAfterNextFileIsOpenedKeepsIt -- Time elapsed: 0.099 s <<< FAILURE!
+   1 [ERROR] org.apache.logging.log4j.core.appender.rolling.Issue4580ReproTest.asyncDeleteRunningAfterNextFileIsOpenedKeepsIt -- Time elapsed: 0.100 s <<< FAILURE!
+   1 [ERROR] org.apache.logging.log4j.core.appender.rolling.Issue4580ReproTest.asyncDeleteRunningAfterNextFileIsOpenedKeepsIt -- Time elapsed: 0.108 s <<< FAILURE!
+   1 [ERROR] org.apache.logging.log4j.core.appender.rolling.Issue4580ReproTest.asyncDeleteRunningAfterNextFileIsOpenedKeepsIt -- Time elapsed: 0.110 s <<< FAILURE!
+   1 [ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.108 s <<< FAILURE! -- in org.apache.logging.log4j.core.appender.rolling.Issue4580ReproTest
+   1 [ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.111 s <<< FAILURE! -- in org.apache.logging.log4j.core.appender.rolling.Issue4580ReproTest
+   1 [ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.119 s <<< FAILURE! -- in org.apache.logging.log4j.core.appender.rolling.Issue4580ReproTest
+   1 [ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.121 s <<< FAILURE! -- in org.apache.logging.log4j.core.appender.rolling.Issue4580ReproTest
+   4 [INFO] Running org.apache.logging.log4j.core.appender.rolling.Issue4580ReproTest
+   4 Issue4580: next file = test-2.log
+   4 Issue4580: next file exists after async Delete = false

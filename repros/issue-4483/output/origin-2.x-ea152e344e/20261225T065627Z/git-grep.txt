@@ -1,0 +1,4 @@
+ea152e344e:log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/CronTriggeringPolicy.java:47:    private volatile Date lastRollDate;
+ea152e344e:log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/CronTriggeringPolicy.java:78:            lastRollDate = lastRollForFile;
+ea152e344e:log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/CronTriggeringPolicy.java:90:        lastRollDate = lastRegularRoll;
+ea152e344e:log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/CronTriggeringPolicy.java:156:            lastRollDate = future.getFireTime();

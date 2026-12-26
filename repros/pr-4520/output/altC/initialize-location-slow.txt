@@ -1,0 +1,5 @@
+CONFIG path=initialize-location name=Repro4520A class=XmlConfiguration shutdownTimeoutMillis=5000 hookEnabled=true state=STARTED
+EVENTS seen by the probe=1
+STOP timeout=5000 thread=pool-1-thread-1
+FLUSHED=true (background work needs 2000 ms)
+EXIT_PHASE_MS=2010

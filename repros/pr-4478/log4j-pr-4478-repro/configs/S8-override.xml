@@ -1,0 +1,10 @@
+<Configuration>
+  <Loggers>
+    <Logger name="app">
+      <DynamicThresholdFilter key="loginId" defaultThreshold="ERROR">
+        <KeyValuePair key="alice" value="DEBUG"/>
+        <KeyValuePair key="bob" value="INFO"/>
+      </DynamicThresholdFilter>
+    </Logger>
+  </Loggers>
+</Configuration>

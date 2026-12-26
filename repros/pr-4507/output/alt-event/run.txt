@@ -1,0 +1,151 @@
+#### alt-event · api log4j-api-2.27.0-SNAPSHOT.jar · core log4j-core-2.27.0-SNAPSHOT.jar · patched classes first: $HOME/apache/log4j-fix-lab/repros/pr-4507/log4j-pr-4507-repro/target/alt-event:
+=== A IssueRepro on Java 17: the two statements of issue #4502, no configuration
+== 1. issue, first paragraph: EventLookup.lookup on a Log4jLogEvent built without a message
+event.getMessage() = 
+no message   | ${event:Message} -> ""
+no message   | ${event:Marker} -> null
+no message   | ${event:ThreadName} -> "main"
+no message   | ${event:Level} -> "INFO"
+no message   | ${event:ThreadId} -> "1"
+no message   | ${event:Timestamp} -> "1796335270331"
+no message   | ${event:Exception} -> null
+no message   | ${event:Logger} -> "repro.Issue4502"
+no message   | ${event:NoSuchKey} -> null
+== 1b. the same keys on an event that has a message, a marker and an exception
+with message | ${event:Message} -> "Hello, world!"
+with message | ${event:Marker} -> "M"
+with message | ${event:ThreadName} -> "main"
+with message | ${event:Level} -> "INFO"
+with message | ${event:ThreadId} -> "1"
+with message | ${event:Timestamp} -> "1796335270331"
+with message | ${event:Exception} -> "IllegalStateException"
+with message | ${event:Logger} -> "repro.Issue4502"
+with message | ${event:NoSuchKey} -> null
+== 1c. a custom LogEvent that keeps the defaults of AbstractLogEvent (every getter null or 0)
+custom event | ${event:Message} -> THROWS java.lang.NullPointerException at org.apache.logging.log4j.core.lookup.EventLookup.lookup(EventLookup.java:68)
+custom event | ${event:Marker} -> null
+custom event | ${event:ThreadName} -> null
+custom event | ${event:Level} -> THROWS java.lang.NullPointerException at org.apache.logging.log4j.core.lookup.EventLookup.lookup(EventLookup.java:47)
+custom event | ${event:ThreadId} -> "0"
+custom event | ${event:Timestamp} -> "0"
+custom event | ${event:Exception} -> null
+custom event | ${event:Logger} -> null
+custom event | ${event:NoSuchKey} -> null
+== 2. issue, second paragraph: through StrSubstitutor, three evaluations
+replace #1 -> msg=[] logger=[repro.Issue4502] level=[INFO]
+replace #2 -> msg=[] logger=[repro.Issue4502] level=[INFO]
+replace #3 -> msg=[] logger=[repro.Issue4502] level=[INFO]
+'Resolver failed to lookup event:Message' logged 0 time(s) for 3 evaluations
+status after 3 evaluations: 0 StatusLogger line(s) at WARN or above
+replace, event with a message -> msg=[Hello, world!] logger=[repro.Issue4502] level=[INFO]
+status after the event with a message: 0 StatusLogger line(s) at WARN or above
+=== C ConfigRepro, event-message.xml, default event factory
+enableThreadlocals=(default) logEventFactory=ReusableLogEventFactory
+1 info("hello") | event:Message=[hello] event:Logger=[repro.Config] event:Level=[INFO] %m=[hello]
+2 info((String) null) | event:Message=[null] event:Logger=[repro.Config] event:Level=[INFO] %m=[null]
+3 info((Message) null) | event:Message=[null] event:Logger=[repro.Config] event:Level=[INFO] %m=[null]
+4 info(Supplier returning null) | event:Message=[null] event:Logger=[repro.Config] event:Level=[INFO] %m=[null]
+5 atInfo().log((Message) null) | event:Message=[null] event:Logger=[repro.Config] event:Level=[INFO] %m=[null]
+6 atInfo().withLocation().log((Message) null) | event:Message=[null] event:Logger=[repro.Config] event:Level=[INFO] %m=[null]
+7 LoggerConfig.log(event built without a message) | event:Message=[] event:Logger=[repro.Config] event:Level=[INFO] %m=[]
+8 info("previous-message-text") | event:Message=[previous-message-text] event:Logger=[repro.Config] event:Level=[INFO] %m=[previous-message-text]
+9 info((Message) null) right after step 8 | event:Message=[previous-message-text] event:Logger=[repro.Config] event:Level=[INFO] %m=[previous-message-text]
+10 info(text that looks like lookups) | event:Message=[${java:version} ${event:Logger} ${Message}] event:Logger=[repro.Config] event:Level=[INFO] %m=[${java:version} ${event:Logger} ${Message}]
+'Resolver failed to lookup event:Message' logged 0 time(s)
+status: 0 StatusLogger line(s) at WARN or above
+=== D ConfigRepro, event-message.xml, -Dlog4j2.enableThreadlocals=false
+enableThreadlocals=false logEventFactory=DefaultLogEventFactory
+1 info("hello") | event:Message=[hello] event:Logger=[repro.Config] event:Level=[INFO] %m=[hello]
+2 info((String) null) | event:Message=[null] event:Logger=[repro.Config] event:Level=[INFO] %m=[null]
+3 info((Message) null) | event:Message=[] event:Logger=[repro.Config] event:Level=[INFO] %m=[]
+4 info(Supplier returning null) | event:Message=[null] event:Logger=[repro.Config] event:Level=[INFO] %m=[null]
+5 atInfo().log((Message) null) | event:Message=[] event:Logger=[repro.Config] event:Level=[INFO] %m=[]
+6 atInfo().withLocation().log((Message) null) | event:Message=[] event:Logger=[repro.Config] event:Level=[INFO] %m=[]
+7 LoggerConfig.log(event built without a message) | event:Message=[] event:Logger=[repro.Config] event:Level=[INFO] %m=[]
+8 info("previous-message-text") | event:Message=[previous-message-text] event:Logger=[repro.Config] event:Level=[INFO] %m=[previous-message-text]
+9 info((Message) null) right after step 8 | event:Message=[] event:Logger=[repro.Config] event:Level=[INFO] %m=[]
+10 info(text that looks like lookups) | event:Message=[${java:version} ${event:Logger} ${Message}] event:Logger=[repro.Config] event:Level=[INFO] %m=[${java:version} ${event:Logger} ${Message}]
+'Resolver failed to lookup event:Message' logged 0 time(s)
+status: 0 StatusLogger line(s) at WARN or above
+=== E ConfigRepro, event-message-property.xml (a property named Message), -Dlog4j2.enableThreadlocals=false
+enableThreadlocals=false logEventFactory=DefaultLogEventFactory
+1 info("hello") | event:Message=[hello] event:Logger=[repro.Config] event:Level=[INFO] %m=[hello]
+2 info((String) null) | event:Message=[null] event:Logger=[repro.Config] event:Level=[INFO] %m=[null]
+3 info((Message) null) | event:Message=[] event:Logger=[repro.Config] event:Level=[INFO] %m=[]
+4 info(Supplier returning null) | event:Message=[null] event:Logger=[repro.Config] event:Level=[INFO] %m=[null]
+5 atInfo().log((Message) null) | event:Message=[] event:Logger=[repro.Config] event:Level=[INFO] %m=[]
+6 atInfo().withLocation().log((Message) null) | event:Message=[] event:Logger=[repro.Config] event:Level=[INFO] %m=[]
+7 LoggerConfig.log(event built without a message) | event:Message=[] event:Logger=[repro.Config] event:Level=[INFO] %m=[]
+8 info("previous-message-text") | event:Message=[previous-message-text] event:Logger=[repro.Config] event:Level=[INFO] %m=[previous-message-text]
+9 info((Message) null) right after step 8 | event:Message=[] event:Logger=[repro.Config] event:Level=[INFO] %m=[]
+10 info(text that looks like lookups) | event:Message=[${java:version} ${event:Logger} ${Message}] event:Logger=[repro.Config] event:Level=[INFO] %m=[${java:version} ${event:Logger} ${Message}]
+'Resolver failed to lookup event:Message' logged 0 time(s)
+status: 0 StatusLogger line(s) at WARN or above
+=== F ConfigRepro, routing.xml (Routes pattern $${event:Message}), -Dlog4j2.enableThreadlocals=false
+enableThreadlocals=false logEventFactory=DefaultLogEventFactory
+1 info("hello") | route=hello %m=[hello]
+2 info((String) null) | route=default %m=[null]
+3 info((Message) null) | route=default %m=[]
+4 info(Supplier returning null) | route=default %m=[null]
+5 atInfo().log((Message) null) | route=default %m=[]
+6 atInfo().withLocation().log((Message) null) | route=default %m=[]
+7 LoggerConfig.log(event built without a message) | route=default %m=[]
+8 info("previous-message-text") | route=default %m=[previous-message-text]
+9 info((Message) null) right after step 8 | route=default %m=[]
+10 info(text that looks like lookups) | route=default %m=[${java:version} ${event:Logger} ${Message}]
+'Resolver failed to lookup event:Message' logged 0 time(s)
+status: 0 StatusLogger line(s) at WARN or above
+=== G Sweep, sweep.xml: every reader of LogEvent.getMessage() fed a Log4jLogEvent without a message
+status after configuration start: 0 StatusLogger line(s) at WARN or above
+event class Log4jLogEvent, getMessage() = 
+AsyncAppender.append(LogEvent)                                 ok     -> appended
+CsvLogEventLayout.toByteArray(LogEvent)                        ok     -> 0,1796335271538,INFO,1,main,5,,org.apache.logging.log4j.core.Logger,repro.Sweep,,,,{},[]
+CsvParameterLayout.toByteArray(LogEvent)                       ok     -> 
+sink []
+GelfLayout.toByteArray(LogEvent)                               ok     -> {"version":"1.1","host":"h","timestamp":1796335271.538,"level":6,"_thread":"main","_logger":"repro.Sweep","sho...
+HtmlLayout.toByteArray(LogEvent)                               ok     -> <tr>\n<td>248</td>\n<td title="main thread">main</td>\n<td title="Level">INFO</td>\n<td title="repro.Sweep log...
+JsonTemplateLayout (EcsLayout.json).toByteArray(LogEvent)      ok     -> {"@timestamp":"2026-12-03T22:01:11.538Z","ecs.version":"1.2.0","log.level":"INFO","message":"","process.thread...
+JsonTemplateLayout (map).toByteArray(LogEvent)                 ok     -> {}
+JsonTemplateLayout (messageParameter).toByteArray(LogEvent)    ok     -> {"p":[]}
+Log4j1SyslogLayout (log4j-1.2-api).toByteArray(LogEvent)       ok     -> <14>
+Log4j1XmlLayout (log4j-1.2-api).toByteArray(LogEvent)          ok     -> <log4j:event logger="repro.Sweep" timestamp="1796335271538" level="INFO" thread="main">\r\n<log4j:message><![C...
+MapFilter.filter(LogEvent)                                     ok     -> NEUTRAL
+MessageLayout.toByteArray(LogEvent)                            ok     -> null
+PatternLayout ${event:Message}.toByteArray(LogEvent)           ok     -> []
+PatternLayout ${map:key} (MapLookup).toByteArray(LogEvent)     ok     -> [${map:key}]
+PatternLayout ${sd:id} (StructuredDataLookup).toByteArray(LogEvent) ok     -> [${sd:id}]
+PatternLayout %K (MapPatternConverter).toByteArray(LogEvent)   ok     -> []
+PatternLayout %enc{%m}.toByteArray(LogEvent)                   ok     -> []
+PatternLayout %m.toByteArray(LogEvent)                         ok     -> []
+PatternLayout %m{ansi}.toByteArray(LogEvent)                   ok     -> []
+PatternLayout %m{nolookups}.toByteArray(LogEvent)              ok     -> []
+RegexFilter.filter(LogEvent)                                   ok     -> DENY
+sink []
+RewriteAppender + MapRewritePolicy.append(LogEvent)            ok     -> appended
+Rfc5424Layout.toByteArray(LogEvent)                            ok     -> <134>1 2026-12-04T03:31:11.538+05:30 localhost app 57036 - -
+StringMatchFilter.filter(LogEvent)                             ok     -> DENY
+StructuredDataFilter.filter(LogEvent)                          ok     -> NEUTRAL
+SyslogLayout.toByteArray(LogEvent)                             ok     -> <134>Dec  4 03:31:11 localhost
+org.apache.log4j.bridge.LogEventAdapter.getRenderedMessage()   ok     -> 
+org.apache.log4j.bridge.LogEventAdapter.getMessage()           ok     -> 
+Log4jLogEvent.toString()                                       ok     -> Logger=repro.Sweep Level=INFO Message=
+Log4jLogEvent.serialize + deserialize, getMessage()            ok     -> SimpleMessage("")
+Log4jLogEvent.createMemento, getMessage()                      ok     -> 
+MutableLogEvent.initFrom(event), getMessage()                  ok     -> SimpleMessage("")
+new MutableLogEvent(), nothing set, getMessage()               ok     -> SimpleMessage("")
+total: 33 consumers, 33 handle a null message, 0 throw
+status during the sweep: 0 StatusLogger line(s) at WARN or above
+=== H ConfigRepro, event-message.xml, all loggers asynchronous (AsyncLoggerContextSelector, disruptor 3.4.4)
+enableThreadlocals=(default) logEventFactory=ReusableLogEventFactory
+1 info("hello") | event:Message=[hello] event:Logger=[repro.Config] event:Level=[INFO] %m=[hello]
+2 info((String) null) | event:Message=[null] event:Logger=[repro.Config] event:Level=[INFO] %m=[null]
+3 info((Message) null) | event:Message=[] event:Logger=[repro.Config] event:Level=[INFO] %m=[]
+7 LoggerConfig.log(event built without a message) | event:Message=[] event:Logger=[repro.Config] event:Level=[INFO] %m=[]
+4 info(Supplier returning null) | event:Message=[null] event:Logger=[repro.Config] event:Level=[INFO] %m=[null]
+5 atInfo().log((Message) null) | event:Message=[] event:Logger=[repro.Config] event:Level=[INFO] %m=[]
+6 atInfo().withLocation().log((Message) null) | event:Message=[] event:Logger=[repro.Config] event:Level=[INFO] %m=[]
+8 info("previous-message-text") | event:Message=[previous-message-text] event:Logger=[repro.Config] event:Level=[INFO] %m=[previous-message-text]
+9 info((Message) null) right after step 8 | event:Message=[] event:Logger=[repro.Config] event:Level=[INFO] %m=[]
+10 info(text that looks like lookups) | event:Message=[${java:version} ${event:Logger} ${Message}] event:Logger=[repro.Config] event:Level=[INFO] %m=[${java:version} ${event:Logger} ${Message}]
+'Resolver failed to lookup event:Message' logged 0 time(s)
+status: 0 StatusLogger line(s) at WARN or above

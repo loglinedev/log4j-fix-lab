@@ -1,0 +1,1 @@
+2026-12-23T17:39:03.388752Z main INFO Initializing Log4j 1.2 API...2026-12-23T17:39:03.400203Z main INFO Log4j 1.2 API initialized.RESULT issue-3667 | events recorded=2 (issue expects 2)

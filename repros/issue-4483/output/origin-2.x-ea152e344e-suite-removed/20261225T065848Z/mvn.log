@@ -1,0 +1,16 @@
+Dec 25, 2026 12:30:00 PM org.junit.jupiter.engine.descriptor.AbstractExtensionContext lambda$createCloseAction$1
+WARNING: Type implements CloseableResource but not AutoCloseable: org.apache.logging.log4j.test.junit.StatusListenerExtension$ListStatusListenerHolder
+Dec 25, 2026 12:30:00 PM org.junit.jupiter.engine.descriptor.AbstractExtensionContext lambda$createCloseAction$1
+WARNING: Type implements CloseableResource but not AutoCloseable: org.apache.logging.log4j.test.junit.TempLoggingDirectory$PathHolder
+Dec 25, 2026 12:30:19 PM org.junit.jupiter.engine.descriptor.AbstractExtensionContext lambda$createCloseAction$1
+WARNING: Type implements CloseableResource but not AutoCloseable: org.apache.logging.log4j.test.junit.StatusListenerExtension$ListStatusListenerHolder
+Dec 25, 2026 12:30:19 PM org.junit.jupiter.engine.descriptor.AbstractExtensionContext lambda$createCloseAction$1
+WARNING: Type implements CloseableResource but not AutoCloseable: org.apache.logging.log4j.test.junit.TempLoggingDirectory$PathHolder
+Dec 25, 2026 12:30:34 PM org.junit.jupiter.engine.descriptor.AbstractExtensionContext lambda$createCloseAction$1
+WARNING: Type implements CloseableResource but not AutoCloseable: org.apache.logging.log4j.test.junit.StatusListenerExtension$ListStatusListenerHolder
+Dec 25, 2026 12:30:34 PM org.junit.jupiter.engine.descriptor.AbstractExtensionContext lambda$createCloseAction$1
+WARNING: Type implements CloseableResource but not AutoCloseable: org.apache.logging.log4j.test.junit.TempLoggingDirectory$PathHolder
+Dec 25, 2026 12:30:51 PM org.junit.jupiter.engine.descriptor.AbstractExtensionContext lambda$createCloseAction$1
+WARNING: Type implements CloseableResource but not AutoCloseable: org.apache.logging.log4j.test.junit.StatusListenerExtension$ListStatusListenerHolder
+Dec 25, 2026 12:30:51 PM org.junit.jupiter.engine.descriptor.AbstractExtensionContext lambda$createCloseAction$1
+WARNING: Type implements CloseableResource but not AutoCloseable: org.apache.logging.log4j.test.junit.TempLoggingDirectory$PathHolder

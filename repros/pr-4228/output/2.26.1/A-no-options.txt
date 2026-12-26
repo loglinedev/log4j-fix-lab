@@ -1,0 +1,7 @@
+warning: The `GraalVmProcessor` annotation processor is missing the recommended `log4j.graalvm.groupId` and `log4j.graalvm.artifactId` options.
+  To follow the GraalVM recommendations, please add the following options to your build tool:
+    -Alog4j.graalvm.groupId=<groupId>
+    -Alog4j.graalvm.artifactId=<artifactId>
+Note: GraalVmProcessor: writing GraalVM metadata for 1 Java classes to `META-INF/native-image/log4j-generated/d240fd40/reflect-config.json`.
+Note: PluginProcessor: writing plugin descriptor for 1 Log4j Plugins to `META-INF/org/apache/logging/log4j/core/config/plugins/Log4j2Plugins.dat`.
+1 warning

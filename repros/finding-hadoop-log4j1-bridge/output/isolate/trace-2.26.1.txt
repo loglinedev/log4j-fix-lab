@@ -1,0 +1,4 @@
+TRACE before reset: context@768b970c state=STARTED config=DefaultConfiguration
+TRACE early logger's context@768b970c state after reset=STOPPED
+TRACE after configure: context@3ee0fea4 state=STARTED config=PropertiesConfiguration
+TRACE same core logger object=false early level=OFF late level=DEBUG early log4j1 debug=false

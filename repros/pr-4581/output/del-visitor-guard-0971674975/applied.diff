@@ -1,0 +1,15 @@
+diff --git a/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/action/DeleteAction.java b/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/action/DeleteAction.java
+index 557cc4500b..3a9a25262f 100644
+--- a/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/action/DeleteAction.java
++++ b/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/action/DeleteAction.java
+@@ -234,9 +234,7 @@ public class DeleteAction extends AbstractPathAction {
+         return new DeletingVisitor(visitorBaseDir, conditions, testMode) {
+             @Override
+             protected void delete(final Path file) throws IOException {
+-                if (!isPreserved(file)) {
+-                    super.delete(file);
+-                }
++                super.delete(file);
+             }
+         };
+     }

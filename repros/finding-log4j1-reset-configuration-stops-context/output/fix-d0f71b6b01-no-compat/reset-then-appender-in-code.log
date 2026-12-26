@@ -1,0 +1,2 @@
+2026-12-13T05:32:43.064013Z main ERROR early-logger-error-line
+RESULT reset-then-appender-in-code | early debug enabled=false debug events at the appender=0 error events at the appender=1

@@ -1,0 +1,19 @@
+log4j-core 2.26.1
+
+S1 startup, 22:00-02:00 UTC, filter created 2026-11-14
+  2026-11-14T01:00 Z UTC (2026-11-14T01:00Z) | expected written | dropped | WRONG
+  2026-11-14T12:00 Z UTC (2026-11-14T12:00Z) | expected dropped | dropped | ok
+  2026-11-14T22:00 Z UTC (2026-11-14T22:00Z) | expected written | written | ok
+  2026-11-15T01:00 Z UTC (2026-11-15T01:00Z) | expected written | written | ok
+
+S2 idle days, 22:00-02:00 UTC, filter created 2026-11-12
+  2026-11-12T23:00 Z UTC (2026-11-12T23:00Z) | expected written | written | ok
+  2026-11-14T01:00 Z UTC (2026-11-14T01:00Z) | expected written | dropped | WRONG
+  2026-11-17T01:00 Z UTC (2026-11-17T01:00Z) | expected written | dropped | WRONG
+
+S11 context-wide path (no event, fixed Clock), 22:00-02:00 UTC, filter created 2026-11-14
+  2026-11-14T01:00 Z UTC (2026-11-14T01:00Z) | expected written | dropped | WRONG
+  2026-11-14T12:00 Z UTC (2026-11-14T12:00Z) | expected dropped | dropped | ok
+  2026-11-17T01:00 Z UTC (2026-11-17T01:00Z) | expected written | dropped | WRONG
+
+wrong: 5 of 10 (events.log has 3 lines)

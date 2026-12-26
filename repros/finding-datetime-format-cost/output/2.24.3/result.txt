@@ -1,0 +1,8 @@
+log4j 2.24.3, openjdk version "17.0.14" 2025-01-21, 2000000 events, 7 forks, one thread, File appender on /dev/null
+none | B/event: 0 24  | ns/event: 122 236 
+default | B/event: 0 24  | ns/event: 117 250 
+iso8601 | B/event: 0 24  | ns/event: 127 251 
+custom | B/event: 0 24  | ns/event: 138 265 
+micros | B/event: 504 528  | ns/event: 308 350 
+zone | B/event: 504 528  | ns/event: 319 410 
+text | B/event: 504 528  | ns/event: 302 402 

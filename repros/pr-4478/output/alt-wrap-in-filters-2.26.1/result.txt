@@ -1,0 +1,8 @@
+classpath: target/classes:$HOME/.m2/repository/org/apache/logging/log4j/log4j-api/2.26.1/log4j-api-2.26.1.jar:$HOME/.m2/repository/org/apache/logging/log4j/log4j-core/2.26.1/log4j-core-2.26.1.jar
+== S7
+configuration class : CompositeConfiguration
+configuration filter: Filters[ThresholdFilter(TRACE) | DynamicThresholdFilter(key=loginId, default=ERROR{bob=INFOalice=DEBUG})]
+logger 'app' filter : none
+LOGGED DEBUG loginId=alice
+LOGGED INFO  loginId=bob
+LOGGED ERROR loginId=unknown

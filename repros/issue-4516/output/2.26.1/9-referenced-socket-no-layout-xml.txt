@@ -1,0 +1,50 @@
+== 9-referenced-socket-no-layout.xml on 2.26.1 ==
+2026-12-04T00:44:03.823163Z main ERROR No layout provided for SocketAppender
+2026-12-04T00:44:03.824517Z main ERROR Could not parse <work>/log4j.xml.
+java.lang.NullPointerException: Cannot invoke "org.apache.logging.log4j.core.Appender.getName()" because "this.appender" is null
+	at org.apache.log4j.bridge.AppenderWrapper.getName(AppenderWrapper.java:114)
+	at org.apache.log4j.xml.XmlConfiguration.lambda$parse$6(XmlConfiguration.java:777)
+	at org.apache.log4j.xml.XmlConfiguration.lambda$forEachElement$8(XmlConfiguration.java:794)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:183)
+	at java.base/java.util.stream.ReferencePipeline$2$1.accept(ReferencePipeline.java:179)
+	at java.base/java.util.stream.IntPipeline$1$1.accept(IntPipeline.java:180)
+	at java.base/java.util.stream.Streams$RangeIntSpliterator.forEachRemaining(Streams.java:104)
+	at java.base/java.util.Spliterator$OfInt.forEachRemaining(Spliterator.java:711)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:150)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:173)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at org.apache.log4j.xml.XmlConfiguration.forEachElement(XmlConfiguration.java:794)
+	at org.apache.log4j.xml.XmlConfiguration.parse(XmlConfiguration.java:756)
+	at org.apache.log4j.xml.XmlConfiguration.doConfigure(XmlConfiguration.java:173)
+	at org.apache.log4j.xml.XmlConfiguration.doConfigure(XmlConfiguration.java:148)
+	at org.apache.log4j.config.Log4j1Configuration.initialize(Log4j1Configuration.java:68)
+	at org.apache.logging.log4j.core.config.AbstractConfiguration.start(AbstractConfiguration.java:324)
+	at org.apache.logging.log4j.core.LoggerContext.setConfiguration(LoggerContext.java:697)
+	at org.apache.logging.log4j.core.LoggerContext.reconfigure(LoggerContext.java:786)
+	at org.apache.logging.log4j.core.LoggerContext.reconfigure(LoggerContext.java:808)
+	at org.apache.logging.log4j.core.LoggerContext.start(LoggerContext.java:311)
+	at org.apache.logging.log4j.core.impl.Log4jContextFactory.getContext(Log4jContextFactory.java:160)
+	at org.apache.logging.log4j.core.impl.Log4jContextFactory.getContext(Log4jContextFactory.java:48)
+	at org.apache.logging.log4j.LogManager.getContext(LogManager.java:259)
+	at org.apache.log4j.Hierarchy$PrivateLogManager.getContext(Hierarchy.java:87)
+	at org.apache.log4j.Hierarchy.getContext(Hierarchy.java:103)
+	at org.apache.log4j.Category.<init>(Category.java:184)
+	at org.apache.log4j.Logger.<init>(Logger.java:57)
+	at org.apache.log4j.spi.RootLogger.<init>(RootLogger.java:38)
+	at org.apache.log4j.LogManager.<clinit>(LogManager.java:70)
+	at org.apache.log4j.Logger.getLogger(Logger.java:40)
+	at repro.Repro.main(Repro.java:51)
+
+log4j jar            : log4j-1.2-api-2.26.1.jar
+configuration        : 9-referenced-socket-no-layout.xml
+file on disk         : used-file.log (0 bytes)
+loopback connections : 0
+CountingAppender     : 0 instance(s)
+root logger appenders: []
+Log4j 2 Configuration: XmlConfiguration ["FILE_USED"]
+exit: 0
+content of used-file.log: 
+

@@ -1,0 +1,17 @@
+jars: log4j-api-2.26.1.jar log4j-core-3.0.0-SNAPSHOT.jar log4j-kit-3.0.0-SNAPSHOT.jar log4j-plugins-3.0.0-SNAPSHOT.jar 
+auto record | name=Repro4520A class=XmlConfiguration shutdownTimeoutMillis=5000 | STOP timeout=5000 |  | EXIT_PHASE_MS=1 | jvm_wall_ms=390
+auto slow | name=Repro4520A class=XmlConfiguration shutdownTimeoutMillis=5000 | STOP timeout=5000 | FLUSHED=true | EXIT_PHASE_MS=2011 | jvm_wall_ms=2395
+getcontext-uri record | name=Repro4520A class=XmlConfiguration shutdownTimeoutMillis=5000 | STOP timeout=5000 |  | EXIT_PHASE_MS=1 | jvm_wall_ms=288
+getcontext-uri slow | name=Repro4520A class=XmlConfiguration shutdownTimeoutMillis=5000 | STOP timeout=5000 | FLUSHED=true | EXIT_PHASE_MS=2004 | jvm_wall_ms=2292
+initialize-location record | name=Repro4520A class=XmlConfiguration shutdownTimeoutMillis=5000 | STOP timeout=5000 |  | EXIT_PHASE_MS=1 | jvm_wall_ms=283
+initialize-location slow | name=Repro4520A class=XmlConfiguration shutdownTimeoutMillis=5000 | STOP timeout=5000 | FLUSHED=true | EXIT_PHASE_MS=2011 | jvm_wall_ms=2287
+initialize-source record | name=Repro4520A class=XmlConfiguration shutdownTimeoutMillis=5000 | STOP timeout=5000 |  | EXIT_PHASE_MS=1 | jvm_wall_ms=288
+initialize-source slow | name=Repro4520A class=XmlConfiguration shutdownTimeoutMillis=5000 | STOP timeout=5000 | FLUSHED=true | EXIT_PHASE_MS=2011 | jvm_wall_ms=2307
+initialize-two-uris record | name=Repro4520B class=CompositeConfiguration shutdownTimeoutMillis=7000 | STOP timeout=7000 |  | EXIT_PHASE_MS=1 | jvm_wall_ms=299
+initialize-two-uris slow | name=Repro4520B class=CompositeConfiguration shutdownTimeoutMillis=7000 | STOP timeout=7000 | FLUSHED=true | EXIT_PHASE_MS=2011 | jvm_wall_ms=2309
+initialize-builder record | name=Repro4520Builder class=BuiltConfiguration shutdownTimeoutMillis=5000 | STOP timeout=5000 |  | EXIT_PHASE_MS=1 | jvm_wall_ms=275
+initialize-builder slow | name=Repro4520Builder class=BuiltConfiguration shutdownTimeoutMillis=5000 | STOP timeout=5000 | FLUSHED=true | EXIT_PHASE_MS=2011 | jvm_wall_ms=2279
+restart-noarg record | name=Repro4520A class=XmlConfiguration shutdownTimeoutMillis=5000 | STOP timeout=5000 |  | EXIT_PHASE_MS=0 | jvm_wall_ms=308
+restart-noarg slow | name=Repro4520A class=XmlConfiguration shutdownTimeoutMillis=5000 | STOP timeout=5000 | FLUSHED=true | EXIT_PHASE_MS=2011 | jvm_wall_ms=2310
+reconfigure-to-b record | name=Repro4520B class=XmlConfiguration shutdownTimeoutMillis=7000 | STOP timeout=5000 |  | EXIT_PHASE_MS=1 | jvm_wall_ms=278
+reconfigure-to-b slow | name=Repro4520B class=XmlConfiguration shutdownTimeoutMillis=7000 | STOP timeout=5000 | FLUSHED=true | EXIT_PHASE_MS=2011 | jvm_wall_ms=2296

@@ -1,0 +1,9 @@
+[Fatal Error] composite-1.yaml:1:1: Content is not allowed in prolog.
+2026-12-03T22:54:55.246917Z main ERROR Error parsing $HOME/apache/log4j-fix-lab/repros/pr-4514/output/2.26.1/j3-3.3.0/composite-1.yaml
+org.xml.sax.SAXParseException; systemId: file://$HOME/apache/log4j-fix-lab/repros/pr-4514/output/2.26.1/j3-3.3.0/composite-1.yaml; lineNumber: 1; columnNumber: 1; Content is not allowed in prolog.
+[Fatal Error] composite-2.yaml:1:1: Content is not allowed in prolog.
+2026-12-03T22:54:55.250861Z main ERROR Error parsing $HOME/apache/log4j-fix-lab/repros/pr-4514/output/2.26.1/j3-3.3.0/composite-2.yaml
+org.xml.sax.SAXParseException; systemId: file://$HOME/apache/log4j-fix-lab/repros/pr-4514/output/2.26.1/j3-3.3.0/composite-2.yaml; lineNumber: 1; columnNumber: 1; Content is not allowed in prolog.
+2026-12-03T22:54:55.262759Z main ERROR No logging configuration
+2026-12-03T22:54:55.262897Z main ERROR No logging configuration
+2026-12-03T22:54:55.263140Z main WARN No Loggers were configured, using default. Is the Loggers element missing?

@@ -1,0 +1,94 @@
+== W8-alt-failsafe (CI=true) -Dtest=org.apache.logging.log4j.util.internal.SerializationUtilTest -Dsurefire.failIfNoSpecifiedTests=false 
+[INFO] --- surefire:3.5.2:test (default-test) @ log4j-api-test ---
+[INFO] Toolchain in maven-surefire-plugin: JDK[/Library/Java/JavaVirtualMachines/zulu-8.jdk/Contents/Home]
+[WARNING] Tests run: 25, Failures: 0, Errors: 0, Skipped: 2, Time elapsed: 0.108 s -- in org.apache.logging.log4j.util.internal.SerializationUtilTest
+[WARNING] Tests run: 25, Failures: 0, Errors: 0, Skipped: 2
+[INFO] --- failsafe:3.5.2:integration-test (java9-variant-tests) @ log4j-api-test ---
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.044 s -- in org.apache.logging.log4j.util.java9.SerializationUtilJava9IT
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in org.apache.logging.log4j.util.java9.StackLocatorJava9IT
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0
+[INFO] --- failsafe:3.5.2:verify (java9-variant-tests) @ log4j-api-test ---
+[INFO] BUILD SUCCESS
+[INFO] BUILD SUCCESS
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+== W10-rename (CI=true) -Dtest=org.apache.logging.log4j.util.internal.SerializationUtilTest -Dsurefire.failIfNoSpecifiedTests=false 
+[INFO] --- surefire:3.5.2:test (default-test) @ log4j-api-test ---
+[INFO] Toolchain in maven-surefire-plugin: JDK[/Library/Java/JavaVirtualMachines/zulu-8.jdk/Contents/Home]
+[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.143 s -- in org.apache.logging.log4j.util.internal.SerializationUtilTest
+[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0
+[INFO] --- surefire:3.5.2:test (test-build-jdk) @ log4j-api-test ---
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.062 s -- in org.apache.logging.log4j.util.internal.SerializationUtilTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] --- failsafe:3.5.2:integration-test (java9-variant-tests) @ log4j-api-test ---
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.062 s -- in org.apache.logging.log4j.util.java9.StackLocatorJava9IT
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
+[INFO] --- failsafe:3.5.2:verify (java9-variant-tests) @ log4j-api-test ---
+[INFO] BUILD SUCCESS
+[INFO] BUILD SUCCESS
+== W10-rename-local (CI=unset) -Dtest=org.apache.logging.log4j.util.internal.SerializationUtilTest -Dsurefire.failIfNoSpecifiedTests=false 
+[INFO] --- surefire:3.5.2:test (default-test) @ log4j-api-test ---
+[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.171 s -- in org.apache.logging.log4j.util.internal.SerializationUtilTest
+[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0
+[INFO] --- surefire:3.5.2:test (test-build-jdk) @ log4j-api-test ---
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.095 s -- in org.apache.logging.log4j.util.internal.SerializationUtilTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] --- failsafe:3.5.2:integration-test (java9-variant-tests) @ log4j-api-test ---
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.073 s -- in org.apache.logging.log4j.util.java9.StackLocatorJava9IT
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
+[INFO] --- failsafe:3.5.2:verify (java9-variant-tests) @ log4j-api-test ---
+[INFO] BUILD SUCCESS
+[INFO] BUILD SUCCESS
+== W11-head-dtest-noflag (CI=unset) -Dtest=org.apache.logging.log4j.util.StringsTest 
+[INFO] BUILD FAILURE
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.2:test (default-test) on project log4j-api: No tests matching pattern "org.apache.logging.log4j.util.StringsTest" were executed! (Set -Dsurefire.failIfNoSpecifiedTests=false to ignore this error.) -> [Help 1]
+== W11-base-dtest-noflag (CI=unset) -Dtest=org.apache.logging.log4j.util.StringsTest 
+[INFO] BUILD FAILURE
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.2:test (default-test) on project log4j-api: No tests matching pattern "org.apache.logging.log4j.util.StringsTest" were executed! (Set -Dsurefire.failIfNoSpecifiedTests=false to ignore this error.) -> [Help 1]
+ 1 file changed, 2 insertions(+), 11 deletions(-)
+== W9-alt-whole-suite-twice (CI=true)  
+[INFO] --- surefire:3.5.2:test (default-test) @ log4j-api-test ---
+[INFO] Toolchain in maven-surefire-plugin: JDK[/Library/Java/JavaVirtualMachines/zulu-8.jdk/Contents/Home]
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.295 s -- in org.apache.logging.log4j.internal.DefaultLogBuilderTest
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.376 s -- in org.apache.logging.log4j.message.StringFormattedMessageTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.366 s -- in org.apache.logging.log4j.message.StructuredDataMessageTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.624 s -- in org.apache.logging.log4j.spi.LoggerRegistryTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.566 s -- in org.apache.logging.log4j.message.ParameterizedMessageRecursiveFormattingWithoutThreadLocalsTest
+[INFO] Tests run: 58, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.732 s -- in org.apache.logging.log4j.util.SortedArrayStringMapTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.427 s -- in org.apache.logging.log4j.TraceLoggingTest
+[INFO] Tests run: 71, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.655 s -- in org.apache.logging.log4j.LambdaLoggerTest
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.140 s -- in org.apache.logging.log4j.MarkerTest
+[WARNING] Tests run: 2, Failures: 0, Errors: 0, Skipped: 2, Time elapsed: 0.002 s -- in org.apache.logging.log4j.util.Unbox2ConfigurableTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.463 s -- in org.apache.logging.log4j.message.MessageFormatMessageTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.416 s -- in org.apache.logging.log4j.status.StatusDataTest
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.404 s -- in org.apache.logging.log4j.util.PropertySourceTokenizerTest
+[INFO] Tests run: 55, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.225 s -- in org.apache.logging.log4j.LoggerTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.740 s -- in org.apache.logging.log4j.message.ReusableParameterizedMessageTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.115 s -- in org.apache.logging.log4j.util.ProcessIdUtilTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.627 s -- in org.apache.logging.log4j.message.ReusableSimpleMessageTest
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.763 s -- in org.apache.logging.log4j.message.ReusableObjectMessageTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.450 s -- in org.apache.logging.log4j.EventLoggerTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.614 s -- in org.apache.logging.log4j.status.StatusLoggerResetTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.374 s -- in org.apache.logging.log4j.test.junit.TestPropertySourceTest
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.900 s -- in org.apache.logging.log4j.LoggerSupplierTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.190 s -- in org.apache.logging.log4j.util.LambdaUtilTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.359 s -- in org.apache.logging.log4j.message.ReusableMessageFactoryTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.249 s -- in org.apache.logging.log4j.util.Log4jCharsetsPropertiesTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.303 s -- in org.apache.logging.log4j.util.CharsTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.143 s -- in org.apache.logging.log4j.message.ObjectArrayMessageTest
+[INFO] Tests run: 49, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.716 s -- in org.apache.logging.log4j.status.StatusLoggerPropertiesUtilDoubleTest
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.288 s -- in org.apache.logging.log4j.ThreadContextInheritanceTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.435 s -- in org.apache.logging.log4j.spi.DefaultThreadContextMapTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.285 s -- in org.apache.logging.log4j.status.StatusLoggerBufferCapacityTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.236 s -- in org.apache.logging.log4j.message.LocalizedMessageFactoryTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.344 s -- in org.apache.logging.log4j.message.ThreadDumpMessageTest
+	at org.apache.logging.log4j.AbstractLoggerTest$ThrowableExpectingLogger.logMessage(AbstractLoggerTest.java:1426)
+[INFO] Tests run: 25, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.384 s -- in org.apache.logging.log4j.spi.DefaultThreadContextStackTest
+	at org.apache.logging.log4j.AbstractLoggerTest$ThrowableExpectingLogger.logMessage(AbstractLoggerTest.java:1426)
+[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.488 s -- in org.apache.logging.log4j.AbstractLoggerTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.223 s -- in org.apache.logging.log4j.util.Unbox1Test
+[INFO] BUILD SUCCESS
+[WARNING] Tests run: 956, Failures: 0, Errors: 0, Skipped: 4
+[WARNING] Tests run: 956, Failures: 0, Errors: 0, Skipped: 3
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Total time:  01:08 min
+ALLDONE

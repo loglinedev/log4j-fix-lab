@@ -1,0 +1,220 @@
+classpath: target/classes:target/pr-4493-head-jars-a34c6a7b20/log4j-api-2.27.0-SNAPSHOT.jar:target/pr-4493-head-jars-a34c6a7b20/log4j-core-2.27.0-SNAPSHOT.jar
+== S1
+  started, factory set with ConfigurationFactory.setConfigurationFactory(XmlConfigurationFactory)
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=INFO second=INFO
+2026-12-03T19:22:08.170344Z main ERROR Cannot locate file $HOME/apache/log4j-fix-lab/repros/pr-4482/log4j-pr-4482-repro/target/work/S1-24854280800473327/second.xml
+java.nio.file.NoSuchFileException: $HOME/apache/log4j-fix-lab/repros/pr-4482/log4j-pr-4482-repro/target/work/S1-24854280800473327/second.xml
+	at java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:92)
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106)
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111)
+	at java.base/sun.nio.fs.UnixFileSystemProvider.newByteChannel(UnixFileSystemProvider.java:218)
+	at java.base/java.nio.file.Files.newByteChannel(Files.java:380)
+	at java.base/java.nio.file.Files.newByteChannel(Files.java:432)
+	at java.base/java.nio.file.spi.FileSystemProvider.newInputStream(FileSystemProvider.java:422)
+	at java.base/java.nio.file.Files.newInputStream(Files.java:160)
+	at org.apache.logging.log4j.core.config.ConfigurationSource.resetInputStream(ConfigurationSource.java:286)
+	at org.apache.logging.log4j.core.config.xml.XmlConfiguration.reconfigure(XmlConfiguration.java:257)
+	at org.apache.logging.log4j.core.config.composite.CompositeConfiguration.reconfigure(CompositeConfiguration.java:167)
+	at org.apache.logging.log4j.core.LoggerContext.onChange(LoggerContext.java:858)
+	at Repro.reload(Repro.java:156)
+	at Repro.explicitFactory(Repro.java:77)
+	at Repro.main(Repro.java:34)
+
+2026-12-03T19:22:08.170987Z main WARN Unable to reload configuration second, changes to it will be ignored
+  reload, second file deleted
+    thrown: java.lang.NullPointerException at org.apache.logging.log4j.core.config.composite.DefaultMergeStrategy.mergeRootProperties | active configuration replaced: false
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=INFO second=INFO
+  reload, both files back (first=WARN second=TRACE)
+    thrown: nothing | active configuration replaced: true
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=WARN second=TRACE
+== S2
+  started, factory set with ConfigurationFactory.setConfigurationFactory(XmlConfigurationFactory)
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=INFO second=INFO
+2026-12-03T19:22:08.376503Z main ERROR Cannot locate file $HOME/apache/log4j-fix-lab/repros/pr-4482/log4j-pr-4482-repro/target/work/S2-10848346549111295991/first.xml
+java.nio.file.NoSuchFileException: $HOME/apache/log4j-fix-lab/repros/pr-4482/log4j-pr-4482-repro/target/work/S2-10848346549111295991/first.xml
+	at java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:92)
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106)
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111)
+	at java.base/sun.nio.fs.UnixFileSystemProvider.newByteChannel(UnixFileSystemProvider.java:218)
+	at java.base/java.nio.file.Files.newByteChannel(Files.java:380)
+	at java.base/java.nio.file.Files.newByteChannel(Files.java:432)
+	at java.base/java.nio.file.spi.FileSystemProvider.newInputStream(FileSystemProvider.java:422)
+	at java.base/java.nio.file.Files.newInputStream(Files.java:160)
+	at org.apache.logging.log4j.core.config.ConfigurationSource.resetInputStream(ConfigurationSource.java:286)
+	at org.apache.logging.log4j.core.config.xml.XmlConfiguration.reconfigure(XmlConfiguration.java:257)
+	at org.apache.logging.log4j.core.config.composite.CompositeConfiguration.reconfigure(CompositeConfiguration.java:167)
+	at org.apache.logging.log4j.core.LoggerContext.onChange(LoggerContext.java:858)
+	at Repro.reload(Repro.java:156)
+	at Repro.explicitFactory(Repro.java:77)
+	at Repro.main(Repro.java:37)
+
+2026-12-03T19:22:08.377135Z main WARN Unable to reload configuration first, changes to it will be ignored
+  reload, first file deleted
+    thrown: java.lang.NullPointerException at org.apache.logging.log4j.core.config.composite.CompositeConfiguration.<init> | active configuration replaced: false
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=INFO second=INFO
+  reload, both files back (first=WARN second=TRACE)
+    thrown: nothing | active configuration replaced: true
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=WARN second=TRACE
+== S3
+  started, factory set with ConfigurationFactory.setConfigurationFactory(XmlConfigurationFactory)
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=INFO second=INFO
+2026-12-03T19:22:08.600182Z main ERROR Cannot locate file $HOME/apache/log4j-fix-lab/repros/pr-4482/log4j-pr-4482-repro/target/work/S3-13124757086109693690/first.xml
+java.nio.file.NoSuchFileException: $HOME/apache/log4j-fix-lab/repros/pr-4482/log4j-pr-4482-repro/target/work/S3-13124757086109693690/first.xml
+	at java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:92)
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106)
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111)
+	at java.base/sun.nio.fs.UnixFileSystemProvider.newByteChannel(UnixFileSystemProvider.java:218)
+	at java.base/java.nio.file.Files.newByteChannel(Files.java:380)
+	at java.base/java.nio.file.Files.newByteChannel(Files.java:432)
+	at java.base/java.nio.file.spi.FileSystemProvider.newInputStream(FileSystemProvider.java:422)
+	at java.base/java.nio.file.Files.newInputStream(Files.java:160)
+	at org.apache.logging.log4j.core.config.ConfigurationSource.resetInputStream(ConfigurationSource.java:286)
+	at org.apache.logging.log4j.core.config.xml.XmlConfiguration.reconfigure(XmlConfiguration.java:257)
+	at org.apache.logging.log4j.core.config.composite.CompositeConfiguration.reconfigure(CompositeConfiguration.java:167)
+	at org.apache.logging.log4j.core.LoggerContext.onChange(LoggerContext.java:858)
+	at Repro.reload(Repro.java:156)
+	at Repro.explicitFactory(Repro.java:77)
+	at Repro.main(Repro.java:40)
+
+2026-12-03T19:22:08.600856Z main WARN Unable to reload configuration first, changes to it will be ignored
+2026-12-03T19:22:08.600958Z main ERROR Cannot locate file $HOME/apache/log4j-fix-lab/repros/pr-4482/log4j-pr-4482-repro/target/work/S3-13124757086109693690/second.xml
+java.nio.file.NoSuchFileException: $HOME/apache/log4j-fix-lab/repros/pr-4482/log4j-pr-4482-repro/target/work/S3-13124757086109693690/second.xml
+	at java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:92)
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106)
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111)
+	at java.base/sun.nio.fs.UnixFileSystemProvider.newByteChannel(UnixFileSystemProvider.java:218)
+	at java.base/java.nio.file.Files.newByteChannel(Files.java:380)
+	at java.base/java.nio.file.Files.newByteChannel(Files.java:432)
+	at java.base/java.nio.file.spi.FileSystemProvider.newInputStream(FileSystemProvider.java:422)
+	at java.base/java.nio.file.Files.newInputStream(Files.java:160)
+	at org.apache.logging.log4j.core.config.ConfigurationSource.resetInputStream(ConfigurationSource.java:286)
+	at org.apache.logging.log4j.core.config.xml.XmlConfiguration.reconfigure(XmlConfiguration.java:257)
+	at org.apache.logging.log4j.core.config.composite.CompositeConfiguration.reconfigure(CompositeConfiguration.java:167)
+	at org.apache.logging.log4j.core.LoggerContext.onChange(LoggerContext.java:858)
+	at Repro.reload(Repro.java:156)
+	at Repro.explicitFactory(Repro.java:77)
+	at Repro.main(Repro.java:40)
+
+2026-12-03T19:22:08.601152Z main WARN Unable to reload configuration second, changes to it will be ignored
+  reload, both files deleted
+    thrown: java.lang.NullPointerException at org.apache.logging.log4j.core.config.composite.CompositeConfiguration.<init> | active configuration replaced: false
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=INFO second=INFO
+  reload, both files back (first=WARN second=TRACE)
+    thrown: nothing | active configuration replaced: true
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=WARN second=TRACE
+== S4
+  started, factory set with ConfigurationFactory.setConfigurationFactory(XmlConfigurationFactory)
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=INFO second=INFO
+[Fatal Error] second.xml:1:1: Content is not allowed in prolog.
+2026-12-03T19:22:08.851867Z main ERROR Error parsing $HOME/apache/log4j-fix-lab/repros/pr-4482/log4j-pr-4482-repro/target/work/S4-4439018848469834405/second.xml
+org.xml.sax.SAXParseException; systemId: file://$HOME/apache/log4j-fix-lab/repros/pr-4482/log4j-pr-4482-repro/target/work/S4-4439018848469834405/second.xml; lineNumber: 1; columnNumber: 1; Content is not allowed in prolog.
+	at java.xml/com.sun.org.apache.xerces.internal.parsers.DOMParser.parse(DOMParser.java:262)
+	at java.xml/com.sun.org.apache.xerces.internal.jaxp.DocumentBuilderImpl.parse(DocumentBuilderImpl.java:342)
+	at org.apache.logging.log4j.core.config.xml.XmlConfiguration.<init>(XmlConfiguration.java:98)
+	at org.apache.logging.log4j.core.config.xml.XmlConfiguration.reconfigure(XmlConfiguration.java:261)
+	at org.apache.logging.log4j.core.config.composite.CompositeConfiguration.reconfigure(CompositeConfiguration.java:167)
+	at org.apache.logging.log4j.core.LoggerContext.onChange(LoggerContext.java:858)
+	at Repro.reload(Repro.java:156)
+	at Repro.explicitFactory(Repro.java:77)
+	at Repro.main(Repro.java:43)
+
+2026-12-03T19:22:08.861599Z main WARN Unable to reload configuration second, changes to it will be ignored
+  reload, second file is not XML any more
+    thrown: java.lang.NullPointerException at org.apache.logging.log4j.core.config.composite.DefaultMergeStrategy.mergeRootProperties | active configuration replaced: false
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=INFO second=INFO
+  reload, both files back (first=WARN second=TRACE)
+    thrown: nothing | active configuration replaced: true
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=WARN second=TRACE
+== S5
+  started, default factory, log4j2.configurationFile=first.xml,second.xml
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=INFO second=INFO
+2026-12-03T19:22:09.083937Z main ERROR Cannot locate file $HOME/apache/log4j-fix-lab/repros/pr-4482/log4j-pr-4482-repro/target/work/S5-10050023482152763362/second.xml
+java.nio.file.NoSuchFileException: $HOME/apache/log4j-fix-lab/repros/pr-4482/log4j-pr-4482-repro/target/work/S5-10050023482152763362/second.xml
+	at java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:92)
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106)
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111)
+	at java.base/sun.nio.fs.UnixFileSystemProvider.newByteChannel(UnixFileSystemProvider.java:218)
+	at java.base/java.nio.file.Files.newByteChannel(Files.java:380)
+	at java.base/java.nio.file.Files.newByteChannel(Files.java:432)
+	at java.base/java.nio.file.spi.FileSystemProvider.newInputStream(FileSystemProvider.java:422)
+	at java.base/java.nio.file.Files.newInputStream(Files.java:160)
+	at org.apache.logging.log4j.core.config.ConfigurationSource.resetInputStream(ConfigurationSource.java:286)
+	at org.apache.logging.log4j.core.config.xml.XmlConfiguration.reconfigure(XmlConfiguration.java:257)
+	at org.apache.logging.log4j.core.config.composite.CompositeConfiguration.reconfigure(CompositeConfiguration.java:167)
+	at org.apache.logging.log4j.core.LoggerContext.onChange(LoggerContext.java:858)
+	at Repro.reload(Repro.java:156)
+	at Repro.defaultFactory(Repro.java:96)
+	at Repro.main(Repro.java:46)
+
+2026-12-03T19:22:09.084670Z main WARN Unable to reload configuration second, changes to it will be ignored
+  reload, first=DEBUG, second file deleted
+    thrown: java.lang.NullPointerException at org.apache.logging.log4j.core.config.composite.DefaultMergeStrategy.mergeRootProperties | active configuration replaced: false
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=INFO second=INFO
+  reload, both files back (first=WARN second=TRACE)
+    thrown: nothing | active configuration replaced: true
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=WARN second=TRACE
+== S6
+  started, default factory, log4j2.configurationFile=first.xml,second.xml
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=INFO second=INFO
+[Fatal Error] second.xml:1:1: Content is not allowed in prolog.
+2026-12-03T19:22:09.342852Z main ERROR Error parsing $HOME/apache/log4j-fix-lab/repros/pr-4482/log4j-pr-4482-repro/target/work/S6-9637662774259617938/second.xml
+org.xml.sax.SAXParseException; systemId: file://$HOME/apache/log4j-fix-lab/repros/pr-4482/log4j-pr-4482-repro/target/work/S6-9637662774259617938/second.xml; lineNumber: 1; columnNumber: 1; Content is not allowed in prolog.
+	at java.xml/com.sun.org.apache.xerces.internal.parsers.DOMParser.parse(DOMParser.java:262)
+	at java.xml/com.sun.org.apache.xerces.internal.jaxp.DocumentBuilderImpl.parse(DocumentBuilderImpl.java:342)
+	at org.apache.logging.log4j.core.config.xml.XmlConfiguration.<init>(XmlConfiguration.java:98)
+	at org.apache.logging.log4j.core.config.xml.XmlConfiguration.reconfigure(XmlConfiguration.java:261)
+	at org.apache.logging.log4j.core.config.composite.CompositeConfiguration.reconfigure(CompositeConfiguration.java:167)
+	at org.apache.logging.log4j.core.LoggerContext.onChange(LoggerContext.java:858)
+	at Repro.reload(Repro.java:156)
+	at Repro.defaultFactory(Repro.java:96)
+	at Repro.main(Repro.java:49)
+
+2026-12-03T19:22:09.348601Z main WARN Unable to reload configuration second, changes to it will be ignored
+  reload, first=DEBUG, second file is not XML any more
+    thrown: java.lang.NullPointerException at org.apache.logging.log4j.core.config.composite.DefaultMergeStrategy.mergeRootProperties | active configuration replaced: false
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=INFO second=INFO
+  reload, both files back (first=WARN second=TRACE)
+    thrown: nothing | active configuration replaced: true
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=WARN second=TRACE
+== S7
+  started, monitorInterval=1 in both files
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=INFO second=INFO
+  watchers modified? [first.xml=false, second.xml=false]
+  second.xml deleted; watchers modified? [first.xml=false, second.xml=true]
+2026-12-03T19:22:09.583348Z main ERROR Cannot locate file $HOME/apache/log4j-fix-lab/repros/pr-4482/log4j-pr-4482-repro/target/work/S7-5575852615806289803/second.xml
+java.nio.file.NoSuchFileException: $HOME/apache/log4j-fix-lab/repros/pr-4482/log4j-pr-4482-repro/target/work/S7-5575852615806289803/second.xml
+	at java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:92)
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106)
+	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111)
+	at java.base/sun.nio.fs.UnixFileSystemProvider.newByteChannel(UnixFileSystemProvider.java:218)
+	at java.base/java.nio.file.Files.newByteChannel(Files.java:380)
+	at java.base/java.nio.file.Files.newByteChannel(Files.java:432)
+	at java.base/java.nio.file.spi.FileSystemProvider.newInputStream(FileSystemProvider.java:422)
+	at java.base/java.nio.file.Files.newInputStream(Files.java:160)
+	at org.apache.logging.log4j.core.config.ConfigurationSource.resetInputStream(ConfigurationSource.java:286)
+	at org.apache.logging.log4j.core.config.xml.XmlConfiguration.reconfigure(XmlConfiguration.java:257)
+	at org.apache.logging.log4j.core.config.composite.CompositeConfiguration.reconfigure(CompositeConfiguration.java:167)
+	at org.apache.logging.log4j.core.LoggerContext.onChange(LoggerContext.java:858)
+	at Repro.reload(Repro.java:156)
+	at Repro.watcherAfterFailedReload(Repro.java:119)
+	at Repro.main(Repro.java:52)
+
+2026-12-03T19:22:09.584438Z main WARN Unable to reload configuration second, changes to it will be ignored
+  reload as the watcher would call it, second file deleted
+    thrown: java.lang.NullPointerException at org.apache.logging.log4j.core.config.composite.DefaultMergeStrategy.mergeRootProperties | active configuration replaced: false
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=INFO second=INFO
+  after the failed reload; watchers modified? [first.xml=false, second.xml=true]
+  second.xml written again; watchers modified? [first.xml=false, second.xml=true]
+  reload as the watcher would call it, second file back (second=TRACE)
+    thrown: nothing | active configuration replaced: true
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=INFO second=TRACE
+  after the good reload; watchers modified? [first.xml=false, second.xml=false]
+== S8
+  started, factory set with ConfigurationFactory.setConfigurationFactory(XmlConfigurationFactory)
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=INFO second=INFO
+  reload, nothing lost, both files changed
+    thrown: nothing | active configuration replaced: true
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=DEBUG second=DEBUG
+  reload, both files back (first=WARN second=TRACE)
+    thrown: nothing | active configuration replaced: true
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=WARN second=TRACE

@@ -1,0 +1,29 @@
+log4j 2.27.0-SNAPSHOT, openjdk version "17.0.14" 2025-01-21, JMH -f 2 -wi 3 -w 2s -i 5 -r 2s, 1 thread
+CHECK route=none logger=LoggerContext ids_in_output=false line=[hello] span=4304e4aa525938e472e309d20359b70f/8f6ca84ea037be59
+CHECK route=mdc logger=LoggerContext ids_in_output=true line=[9824ee65467cb1db1289ed762fc240a9 4e8fd60c24c8c028 hello] span=9824ee65467cb1db1289ed762f
+CHECK route=provider logger=LoggerContext ids_in_output=true line=[1a7c35b917d19037061ec90bbbf8ebd1 dcc947bbc6ca9796 hello] span=1a7c35b917d19037061ec
+CHECK route=otelMap logger=LoggerContext ids_in_output=true line=[6167d7892ab3d142edf3be7f9a18d1df 6b0916377b94fffc hello] span=6167d7892ab3d142edf3be
+LATE logger=LoggerContext before=false after=true lines=[  before registration, 5447669cff7fc52567b866dc523b5f8a 505f0676f11fff44 after registration]
+CHECK route=none logger=AsyncLoggerContext ids_in_output=false line=[hello] span=5ea8f91434b249587c1db20d0a5f14a2/b62f057a1d013438
+CHECK route=mdc logger=AsyncLoggerContext ids_in_output=true line=[c382389e2d899d4229c92f8eddcf960a c5235a0087cde510 hello] span=c382389e2d899d4229c92
+CHECK route=provider logger=AsyncLoggerContext ids_in_output=true line=[9d2c61a1e4e0cf3f9c672296252c3513 cf4b7a06a5e8d8f3 hello] span=9d2c61a1e4e0cf3f
+CHECK route=otelMap logger=AsyncLoggerContext ids_in_output=true line=[aba4a1b5fd6bc3c5cedb0a1b6a93048c 28991958db884d26 hello] span=aba4a1b5fd6bc3c5c
+LATE logger=AsyncLoggerContext before=false after=true lines=[  before registration, 1e644f836cfd969cc9d50ea0ebf905ff 6861baa6dd855c59 after registrat
+mode=sync
+  TraceBench.log                     none           6067.177 ± 127.362 ops/ms
+  TraceBench.log:gc.alloc.rate.norm  none             12.003 ± 19.124 B/op
+  TraceBench.log                     mdc            4953.817 ± 557.137 ops/ms
+  TraceBench.log:gc.alloc.rate.norm  mdc              68.003 ± 19.123 B/op
+  TraceBench.log                     provider       5037.437 ± 58.463 ops/ms
+  TraceBench.log:gc.alloc.rate.norm  provider         12.003 ± 19.124 B/op
+  TraceBench.log                     otelMap        2328.742 ± 371.632 ops/ms
+  TraceBench.log:gc.alloc.rate.norm  otelMap         468.008 ± 19.123 B/op
+mode=async
+  TraceBench.log                     none           4889.316 ± 229.681 ops/ms
+  TraceBench.log:gc.alloc.rate.norm  none              0.004 ± 0.012 B/op
+  TraceBench.log                     mdc            4780.419 ± 97.179 ops/ms
+  TraceBench.log:gc.alloc.rate.norm  mdc              56.004 ± 0.012 B/op
+  TraceBench.log                     provider       4449.283 ± 63.043 ops/ms
+  TraceBench.log:gc.alloc.rate.norm  provider          0.005 ± 0.013 B/op
+  TraceBench.log                     otelMap        3067.126 ± 29.795 ops/ms
+  TraceBench.log:gc.alloc.rate.norm  otelMap         456.007 ± 0.019 B/op

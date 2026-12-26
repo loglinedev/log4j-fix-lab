@@ -1,0 +1,24 @@
+label=origin-2.x-4a6005db8f
+log4j jars: log4j-api-2.27.0-SNAPSHOT.jar log4j-core-2.27.0-SNAPSHOT.jar 
+== main class Repro
+== 1. through the configuration, pattern [%p] %m{html}%n
+[INFO] Hello
+[INFO] User &lt;b&gt;Tom &amp; Jerry&lt;/b&gt; said: &quot;it&apos;s&quot;
+== 2. layout only, one line per case
+plain | %m{html} | [Hello]
+markup | %m{html} | [User &lt;b&gt;Tom &amp; Jerry&lt;/b&gt; said: &quot;it&apos;s&quot;]
+apostrophe | %m{html} | [it&apos;s]
+control U+0001 | %m{html} | [a\uFFFDb]
+lone low surrogate | %m{html} | [a\uFFFDb]
+lone high surrogate | %m{html} | [a\uFFFDb]
+emoji pair | %m{html} | [a\uD83D\uDE00b]
+empty | %m{html} | []
+prefix kept | <td>%m{html}</td> | [<td>&lt;x&gt;</td>]
+no option | %m | [<x>]
+unknown option | %m{nosuchoption} | [<x>]
+enc html | %enc{%m}{HTML} | [it&apos;s &lt;x&gt;]
+== 3. cost of a message made only of '<'
+n=20000 outputLength=80000 ms=3
+n=40000 outputLength=160000 ms=1
+n=80000 outputLength=320000 ms=1
+n=160000 outputLength=640000 ms=2

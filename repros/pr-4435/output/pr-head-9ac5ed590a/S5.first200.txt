@@ -1,0 +1,3 @@
+INFO app - first
+INFO app - second
+RESULT S5: completed, no error

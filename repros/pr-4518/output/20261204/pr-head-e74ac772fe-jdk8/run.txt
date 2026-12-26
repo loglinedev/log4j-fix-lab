@@ -1,0 +1,62 @@
+log4j-api: $HOME/apache/log4j-fix-lab/repros/pr-4518/log4j-pr-4518-repro/target/head-e74ac772fe/log4j-api-2.27.0-SNAPSHOT.jar
+log4j-core: $HOME/apache/log4j-fix-lab/repros/pr-4518/log4j-pr-4518-repro/target/head-e74ac772fe/log4j-core-2.27.0-SNAPSHOT.jar
+log4j-layout-template-json: $HOME/apache/log4j-fix-lab/repros/pr-4518/log4j-pr-4518-repro/target/head-e74ac772fe/log4j-layout-template-json-2.27.0-SNAPSHOT.jar
+java: openjdk version "1.8.0_504"
+os: Darwin 27.0.0, net.inet.udp.maxdgram=9216, net.inet.udp.recvspace=786896
+case syslog-mid: receiver 127.0.0.1:63624 rcvbuf=1048576, JDK default sndbuf=65507
+  datagram 0: 20087 bytes | utf-8 valid | last bytes 49442d454e44 | RFC 5424: SD '-', MSG 20018 chars
+  datagram 1: 80 bytes | utf-8 valid | last bytes 2d6166746572 | RFC 5424: SD '-', MSG 11 chars
+  status logger (WARN and above): nothing
+case syslog-ascii: receiver 127.0.0.1:54808 rcvbuf=1048576, JDK default sndbuf=65507
+  datagram 0: 65507 bytes | utf-8 valid | last bytes 787878787878 | RFC 5424: SD '-', MSG 65438 chars
+  datagram 1: 80 bytes | utf-8 valid | last bytes 2d6166746572 | RFC 5424: SD '-', MSG 11 chars
+  status: WARN UDP datagram truncated from 80087 to 65507 bytes
+case syslog-utf8: receiver 127.0.0.1:64120 rcvbuf=1048576, JDK default sndbuf=65507
+  datagram 0: 65507 bytes | utf-8 INVALID (Input length = 2) | last bytes ace282ace282 | RFC 5424: SD '-', MSG 21813 chars
+  datagram 1: 65507 bytes | utf-8 INVALID (Input length = 1) | last bytes 82ace282ace2 | RFC 5424: SD '-', MSG 21814 chars
+  datagram 2: 65507 bytes | utf-8 valid | last bytes e282ace282ac | RFC 5424: SD '-', MSG 21814 chars
+  datagram 3: 80 bytes | utf-8 valid | last bytes 2d6166746572 | RFC 5424: SD '-', MSG 11 chars
+  status: WARN UDP datagram truncated from 90069 to 65507 bytes
+  status: WARN UDP datagram truncated from 90070 to 65507 bytes
+  status: WARN UDP datagram truncated from 90071 to 65507 bytes
+case syslog-sd: receiver 127.0.0.1:55112 rcvbuf=1048576, JDK default sndbuf=65507
+  datagram 0: 65507 bytes | utf-8 valid | last bytes 225c225c225c | RFC 5424: SD NOT CLOSED, ends on a lone '\' inside a PARAM-VALUE; elements [mdc@32473, login@32473]
+  datagram 1: 80 bytes | utf-8 valid | last bytes 2d6166746572 | RFC 5424: SD '-', MSG 11 chars
+  status: WARN UDP datagram truncated from 140161 to 65507 bytes
+case syslog-sd-escape: receiver 127.0.0.1:57213 rcvbuf=1048576, JDK default sndbuf=65507
+  datagram 0: 65507 bytes | utf-8 valid | last bytes 5c225c225c22 | RFC 5424: SD NOT CLOSED, ends inside a PARAM-VALUE; elements [login@32473]
+  datagram 1: 80 bytes | utf-8 valid | last bytes 2d6166746572 | RFC 5424: SD '-', MSG 11 chars
+  status: WARN UDP datagram truncated from 140120 to 65507 bytes
+case gelf-off: receiver 127.0.0.1:52984 rcvbuf=1048576, JDK default sndbuf=65507
+  datagram 0: 65507 bytes | utf-8 valid | last bytes 787878787878 | JSON: DOES NOT PARSE (premature end of input)
+  datagram 1: 152 bytes | utf-8 valid | last bytes 66746572227d | JSON: parses, keys [version, host, timestamp, level, _thread, _logger, _env, short_message]
+  status: WARN UDP datagram truncated from 80186 to 65507 bytes
+case gelf-gzip: receiver 127.0.0.1:58828 rcvbuf=1048576, JDK default sndbuf=65507
+  datagram 0: 65507 bytes | utf-8 INVALID (Input length = 1) | last bytes eb80f4ddb539 | GZIP: FAILS after 87052 inflated bytes (java.io.EOFException: Unexpected end of ZLIB input stream)
+  datagram 1: 152 bytes | utf-8 valid | last bytes 66746572227d | not GZIP: JSON: parses, keys [version, host, timestamp, level, _thread, _logger, _env, short_message]
+  status: WARN UDP datagram truncated from 90403 to 65507 bytes
+case gelf-gzip-compressible: receiver 127.0.0.1:49898 rcvbuf=1048576, JDK default sndbuf=65507
+  datagram 0: 256 bytes | utf-8 INVALID (Input length = 1) | last bytes 8a271f390100 | GZIP: ok, 80159 bytes inflated, JSON: parses, keys [version, host, timestamp, level, _thread, _logger, _env, short_message]
+  datagram 1: 152 bytes | utf-8 valid | last bytes 66746572227d | not GZIP: JSON: parses, keys [version, host, timestamp, level, _thread, _logger, _env, short_message]
+  status logger (WARN and above): nothing
+case jtl-ecs: receiver 127.0.0.1:62848 rcvbuf=1048576, JDK default sndbuf=65507
+  datagram 0: 16554 bytes | utf-8 valid | last bytes 696365227d0a | JSON: parses, keys [@timestamp, ecs.version, log.level, message, process.thread.name, log.logger, user]
+  datagram 1: 161 bytes | utf-8 valid | last bytes 556470227d0a | JSON: parses, keys [@timestamp, ecs.version, log.level, message, process.thread.name, log.logger]
+  status logger (WARN and above): nothing
+case jtl-ecs-maxlen: receiver 127.0.0.1:63482 rcvbuf=1048576, JDK default sndbuf=65507
+  datagram 0: 1153 bytes | utf-8 valid | last bytes 556470227d0a | JSON: parses, keys [@timestamp, ecs.version, log.level, message, process.thread.name, log.logger]
+  datagram 1: 161 bytes | utf-8 valid | last bytes 556470227d0a | JSON: parses, keys [@timestamp, ecs.version, log.level, message, process.thread.name, log.logger]
+  status logger (WARN and above): nothing
+case jtl-ecs-unbounded: receiver 127.0.0.1:53234 rcvbuf=1048576, JDK default sndbuf=65507
+  datagram 0: 65507 bytes | utf-8 valid | last bytes 787878787878 | JSON: DOES NOT PARSE (premature end of input)
+  datagram 1: 161 bytes | utf-8 valid | last bytes 556470227d0a | JSON: parses, keys [@timestamp, ecs.version, log.level, message, process.thread.name, log.logger]
+  status: WARN UDP datagram truncated from 80194 to 65507 bytes
+case failover: receiver 127.0.0.1:56993 rcvbuf=1048576, JDK default sndbuf=65507
+  datagram 0: 65507 bytes | utf-8 valid | last bytes 787878787878 | RFC 5424: SD '-', MSG 65438 chars
+  datagram 1: 80 bytes | utf-8 valid | last bytes 2d6166746572 | RFC 5424: SD '-', MSG 11 chars
+  failover file: 0 event(s), lengths 
+  status: WARN UDP datagram truncated from 80087 to 65507 bytes
+case status-default: receiver 127.0.0.1:50342 rcvbuf=1048576, JDK default sndbuf=65507
+  datagram 0: 65507 bytes | utf-8 valid | last bytes 787878787878 | RFC 5424: SD '-', MSG 65438 chars
+  datagram 1: 80 bytes | utf-8 valid | last bytes 2d6166746572 | RFC 5424: SD '-', MSG 11 chars
+  no listener registered, no status attribute: any line above from the default status console is all the user sees

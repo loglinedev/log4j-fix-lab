@@ -1,0 +1,25 @@
+== log4j 2.26.1, log4j-slf4j2-impl scope test
+== test run
+written by Log4j Core: [INFO example.ForeignApiUser hello workout]
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.132 s -- in example.BridgeTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+== dependency:tree -Dscope=runtime (what a consumer of the library gets at run time)
+[INFO] --------------------< example:log4j-pr-4390-repro >---------------------
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] --- dependency:3.7.0:tree (default-cli) @ log4j-pr-4390-repro ---
+[INFO] example:log4j-pr-4390-repro:jar:1.0-SNAPSHOT
+[INFO] +- org.apache.logging.log4j:log4j-api:jar:2.26.1:compile
+[INFO] \- org.slf4j:slf4j-api:jar:2.0.17:compile
+[INFO] ------------------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+== dependency:tree -Dscope=test
+[INFO] --------------------< example:log4j-pr-4390-repro >---------------------
+[INFO] --- dependency:3.7.0:tree (default-cli) @ log4j-pr-4390-repro ---
+[INFO] example:log4j-pr-4390-repro:jar:1.0-SNAPSHOT
+[INFO] +- org.apache.logging.log4j:log4j-api:jar:2.26.1:compile
+[INFO] +- org.slf4j:slf4j-api:jar:2.0.17:compile
+[INFO] +- org.apache.logging.log4j:log4j-core:jar:2.26.1:test
+[INFO] +- org.apache.logging.log4j:log4j-slf4j2-impl:jar:2.26.1:test

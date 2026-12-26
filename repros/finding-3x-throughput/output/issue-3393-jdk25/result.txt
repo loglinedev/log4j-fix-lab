@@ -1,0 +1,3 @@
+log4j-core 2.26.1, openjdk version "25.0.5.1" 2026-11-17 LTS, JMH -f 4 -wi 2 -w 2s -i 4 -r 2s -p config=file-pattern -e withException
+threads=1
+threads=8

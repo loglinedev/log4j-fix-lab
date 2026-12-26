@@ -1,0 +1,12 @@
+== 5-unnamed.xml on 2.26.1 ==
+log4j jar            : log4j-1.2-api-2.26.1.jar
+configuration        : 5-unnamed.xml
+file on disk         : used-file.log (44 bytes)
+loopback connections : 0
+CountingAppender     : 1 instance(s)
+  instance           : name= events=0
+root logger appenders: []
+Log4j 2 Configuration: XmlConfiguration ["0x71c8becc", "FILE_USED"]
+exit: 0
+content of used-file.log: INFO repro.App - hello from the application|
+

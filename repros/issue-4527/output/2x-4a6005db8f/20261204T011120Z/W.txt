@@ -1,0 +1,12 @@
+W start=06:41:42.242 size=700B max=40 periods=5 shape=one line every 25 ms
+  | # | made by | lines | bytes | first line | last line | expected name (period of the content) | actual name | actual - expected |
+  |---|---|---|---|---|---|---|---|---|
+  | 1 | size | 8 | 800 | 06:41:42.243 | 06:41:42.490 | app-20261204-064142-<i>.log | app-20261204-064142-1.log | 0 s |
+  | 2 | size | 8 | 800 | 06:41:42.525 | 06:41:42.754 | app-20261204-064142-<i>.log | app-20261204-064142-2.log | 0 s |
+  | 3 | cron or stop | 7 | 700 | 06:41:42.788 | 06:41:43.000 | app-20261204-064142-<i>.log | app-20261204-064142-3.log | 0 s |
+  | 4 | size | 30 | 3000 | 06:41:43.033 | 06:41:43.979 | app-20261204-064143-<i>.log | app-20261204-064143-4.log | 0 s |
+  | 5 | size | 32 | 3200 | 06:41:44.013 | 06:41:45.008 | app-20261204-064144-<i>.log | app-20261204-064144-5.log | 0 s |
+  | 6 | size | 29 | 2900 | 06:41:45.044 | 06:41:45.980 | app-20261204-064145-<i>.log | app-20261204-064145-6.log | 0 s |
+  | 7 | size | 30 | 3000 | 06:41:46.015 | 06:41:46.988 | app-20261204-064146-<i>.log | app-20261204-064146-7.log | 0 s |
+  | 8 | size | 15 | 1500 | 06:41:47.021 | 06:41:47.474 | app-20261204-064147-<i>.log | app-20261204-064147-8.log | 0 s |
+SIG W nameMinusContentPeriod=[0] wrongNames=0/8 lost=0 maxFileBytes=3200 limit=700 | written=159 found=159

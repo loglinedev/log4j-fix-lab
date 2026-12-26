@@ -1,0 +1,7 @@
+S4 old file: creation=01:00:20.000 modified=01:00:20.300 wanted=01:00:20.300
+  +0s i=1 lines=3 first=01:00:20.300 last=01:00:20.300 nameMinusPeriodOfFirstLine=10s OLD-FILE
+  +0s i=2 lines=8 first=01:00:32.105 last=01:00:32.869 nameMinusPeriodOfFirstLine=-2s
+  +0s i=3 lines=8 first=01:00:32.972 last=01:00:33.719 nameMinusPeriodOfFirstLine=-2s
+  +2s i=1 lines=2 first=01:00:33.830 last=01:00:33.941 nameMinusPeriodOfFirstLine=0s
+  app.log lines=7 (active file)
+SIG S4 deltas=[-2, 0] oldFileArchive=10s lost=0 | archives=4 written=28 found=28

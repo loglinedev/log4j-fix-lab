@@ -1,0 +1,43 @@
+log4j-core 2.26.1
+sentry     9.0.0-alpha.1
+logger     Logger ReusableMessageFactory
+
+info("user {} did {}", "a", 1)
+
+info("plain text")
+
+info("no placeholder", "x")
+
+printf(Level.INFO, "%s-%d", "a", 1)
+
+info((Object) 42)
+
+info(new StringMapMessage().with("k", "v"))
+
+info(new StructuredDataMessage("id1", "sd text", "audit"))
+
+info(new ObjectMessage(42))
+
+info(new MessageFormatMessage("mf {0}", "a"))
+
+info((Message) new CustomMessage())  no getFormat() override
+  log.body      = "user a did 1"  sentry.message.template = {"type":"string","value":"user {} did {}"}  parameter.0 = {"type":"string","value":"a"}
+  event.message = {"formatted":"user a did 1","message":"user {} did {}","params":["a","1"]}
+  log.body      = "plain text"  sentry.message.template = (absent)  parameter.0 = (absent)
+  event.message = {"formatted":"plain text","message":"plain text"}
+  log.body      = "no placeholder"  sentry.message.template = (absent)  parameter.0 = (absent)
+  event.message = {"formatted":"no placeholder"}
+  log.body      = "a-1"  sentry.message.template = {"type":"string","value":"%s-%d"}  parameter.0 = {"type":"string","value":"a"}
+  event.message = {"formatted":"a-1","message":"%s-%d","params":["a","1"]}
+  log.body      = "42"  sentry.message.template = (absent)  parameter.0 = (absent)
+  event.message = {"formatted":"42"}
+  log.body      = "k="v""  sentry.message.template = (absent)  parameter.0 = (absent)
+  event.message = {"formatted":"k=\"v\""}
+  log.body      = "audit [id1 ] sd text"  sentry.message.template = (absent)  parameter.0 = (absent)
+  event.message = {"formatted":"audit [id1 ] sd text"}
+  log.body      = "42"  sentry.message.template = (absent)  parameter.0 = (absent)
+  event.message = {"formatted":"42"}
+  log.body      = "mf a"  sentry.message.template = {"type":"string","value":"mf {0}"}  parameter.0 = {"type":"string","value":"a"}
+  event.message = {"formatted":"mf a","message":"mf {0}","params":["a"]}
+  log.body      = "custom text"  sentry.message.template = (absent)  parameter.0 = (absent)
+  event.message = {"formatted":"custom text"}

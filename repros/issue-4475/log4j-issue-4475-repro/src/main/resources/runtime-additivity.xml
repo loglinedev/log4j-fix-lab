@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN" xmlns="https://logging.apache.org/xml/ns">
+    <Appenders>
+        <File name="ROOT" fileName="${sys:outdir}/root-appender.log" append="false">
+            <PatternLayout pattern="%logger %msg%n"/>
+        </File>
+        <File name="CHILD" fileName="${sys:outdir}/child-appender.log" append="false">
+            <PatternLayout pattern="%logger %msg%n"/>
+        </File>
+    </Appenders>
+    <Loggers>
+        <Logger name="child.cut" level="INFO" additivity="false">
+            <AppenderRef ref="CHILD"/>
+        </Logger>
+        <Logger name="child.additive" level="INFO">
+            <AppenderRef ref="CHILD"/>
+        </Logger>
+        <Root level="INFO">
+            <AppenderRef ref="ROOT"/>
+        </Root>
+    </Loggers>
+</Configuration>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="OFF">
+  <Appenders>
+    <Console name="Hello">
+      <PatternLayout pattern="%X{step} | route=hello %%m=[%m]%n"/>
+    </Console>
+    <Console name="Other">
+      <PatternLayout pattern="%X{step} | route=default %%m=[%m]%n"/>
+    </Console>
+    <Routing name="Routing">
+      <Routes pattern="$${event:Message}">
+        <Route key="hello" ref="Hello"/>
+        <Route ref="Other"/>
+      </Routes>
+    </Routing>
+  </Appenders>
+  <Loggers>
+    <Root level="INFO">
+      <AppenderRef ref="Routing"/>
+    </Root>
+  </Loggers>
+</Configuration>

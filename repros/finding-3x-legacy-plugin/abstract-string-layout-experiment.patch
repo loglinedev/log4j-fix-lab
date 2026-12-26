@@ -1,0 +1,19 @@
+diff --git a/log4j-core/src/main/java/org/apache/logging/log4j/core/layout/AbstractStringLayout.java b/log4j-core/src/main/java/org/apache/logging/log4j/core/layout/AbstractStringLayout.java
+index fb1ec476cb..7b4b819250 100644
+--- a/log4j-core/src/main/java/org/apache/logging/log4j/core/layout/AbstractStringLayout.java
++++ b/log4j-core/src/main/java/org/apache/logging/log4j/core/layout/AbstractStringLayout.java
+@@ -115,6 +115,14 @@ public abstract class AbstractStringLayout extends AbstractLayout implements Str
+ 
+     protected final Recycler<StringBuilder> stringBuilderRecycler;
+ 
++    protected AbstractStringLayout(final Charset charset) {
++        this(new org.apache.logging.log4j.core.config.DefaultConfiguration(), charset);
++    }
++
++    protected static StringBuilder getStringBuilder() {
++        return new StringBuilder(DEFAULT_STRING_BUILDER_SIZE);
++    }
++
+     protected AbstractStringLayout(final Configuration configuration, final Charset charset) {
+         this(configuration, charset, null, (byte[]) null);
+     }

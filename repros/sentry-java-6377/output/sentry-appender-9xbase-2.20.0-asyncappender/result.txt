@@ -1,0 +1,55 @@
+log4j-core 2.20.0
+sentry     9.0.0-alpha.1
+logger     Logger ReusableMessageFactory
+
+info("user {} did {}", "a", 1)
+
+info("plain text")
+
+info("no placeholder", "x")
+
+printf(Level.INFO, "%s-%d", "a", 1)
+
+info((Object) 42)
+
+info(new StringMapMessage().with("k", "v"))
+
+info(new StructuredDataMessage("id1", "sd text", "audit"))
+
+info(new ObjectMessage(42))
+
+info(new MessageFormatMessage("mf {0}", "a"))
+
+info((Message) new CustomMessage())  no getFormat() override
+  log.body      = "user a did 1"  sentry.message.template = {"type":"string","value":"user {} did {}"}  parameter.0 = {"type":"string","value":"a"}
+  event.message = {"formatted":"user a did 1","message":"user {} did {}","params":["a","1"]}
+  log.body      = "plain text"  sentry.message.template = (absent)  parameter.0 = (absent)
+  event.message = {"formatted":"plain text","message":"plain text"}
+  log.body      = "no placeholder"  sentry.message.template = {"type":"string","value":"no placeholder"}  parameter.0 = {"type":"string","value":"x"}
+  event.message = {"formatted":"no placeholder","message":"no placeholder","params":["x"]}
+  log.body      = "a-1"  sentry.message.template = {"type":"string","value":"%s-%d"}  parameter.0 = {"type":"string","value":"a"}
+  event.message = {"formatted":"a-1","message":"%s-%d","params":["a","1"]}
+  log.body      = "42"  sentry.message.template = {"type":"string","value":"42"}  parameter.0 = {"type":"integer","value":42}
+  event.message = {"formatted":"42","params":["42"]}
+  log.body      = "k="v""  sentry.message.template = {"type":"string","value":""}  parameter.0 = {"type":"string","value":"v"}
+  event.message = {"formatted":"k=\"v\"","message":"","params":["v"]}
+  log.body      = "audit [id1 ] sd text"  sentry.message.template = {"type":"string","value":"sd text"}  parameter.0 = (absent)
+  event.message = {"formatted":"audit [id1 ] sd text","message":"sd text"}
+  log.body      = "42"  sentry.message.template = {"type":"string","value":"42"}  parameter.0 = {"type":"integer","value":42}
+  event.message = {"formatted":"42","message":"42","params":["42"]}
+  log.body      = "mf a"  sentry.message.template = {"type":"string","value":"mf {0}"}  parameter.0 = {"type":"string","value":"a"}
+  event.message = {"formatted":"mf a","message":"mf {0}","params":["a"]}
+ERROR StatusConsoleListener An exception occurred processing Appender Sentry
+ org.apache.logging.log4j.core.appender.AppenderLoggingException: java.lang.AbstractMethodError: Receiver class CustomMessage does not define or inherit an implementation of the resolved method 'abstract java.lang.String getFormat()' of interface org.apache.logging.log4j.message.Message.
+	at org.apache.logging.log4j.core.config.AppenderControl.tryCallAppender(AppenderControl.java:165)
+	at org.apache.logging.log4j.core.config.AppenderControl.callAppender0(AppenderControl.java:134)
+	at org.apache.logging.log4j.core.config.AppenderControl.callAppenderPreventRecursion(AppenderControl.java:125)
+	at org.apache.logging.log4j.core.config.AppenderControl.callAppender(AppenderControl.java:89)
+	at org.apache.logging.log4j.core.appender.AsyncAppenderEventDispatcher.dispatch(AsyncAppenderEventDispatcher.java:130)
+	at org.apache.logging.log4j.core.appender.AsyncAppenderEventDispatcher.dispatchRemaining(AsyncAppenderEventDispatcher.java:110)
+	at org.apache.logging.log4j.core.appender.AsyncAppenderEventDispatcher.run(AsyncAppenderEventDispatcher.java:75)
+Caused by: java.lang.AbstractMethodError: Receiver class CustomMessage does not define or inherit an implementation of the resolved method 'abstract java.lang.String getFormat()' of interface org.apache.logging.log4j.message.Message.
+	at io.sentry.log4j2.SentryAppender.captureLog(SentryAppender.java:230)
+	at io.sentry.log4j2.SentryAppender.append(SentryAppender.java:199)
+	at org.apache.logging.log4j.core.config.AppenderControl.tryCallAppender(AppenderControl.java:161)
+	... 6 more

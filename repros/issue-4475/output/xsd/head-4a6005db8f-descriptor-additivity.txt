@@ -1,0 +1,4 @@
+1823:        <attribute name="additivity" type="java.lang.Boolean"></attribute>
+1863:        <attribute name="additivity" type="boolean"></attribute>
+1991:        <attribute name="additivity" type="java.lang.Boolean"></attribute>
+2016:        <attribute name="additivity" type="boolean"></attribute>

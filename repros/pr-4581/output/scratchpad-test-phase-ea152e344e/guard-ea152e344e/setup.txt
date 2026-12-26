@@ -1,0 +1,16 @@
+date: 2026-12-25 12:28:36 IST
+row: guard
+base: ea152e344e Fix RFC5424Layout timestamp for events at -1 ms (#4495)
+java: openjdk version "17.0.14" 2025-01-21
+machine: Darwin arm64 Apple M2
+tests: DirectWriteDeleteNextFileTest,RollingAppenderDirect*,RollingAppenderDelete*
+== git status of the worktree
+ M log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/DirectWriteRolloverStrategy.java
+ M log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/action/DeleteAction.java
+?? log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/rolling/DirectWriteDeleteNextFileTest.java
+?? log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/rolling/Issue4580ReproTest.java
+?? src/changelog/.2.x.x/4580_fix_DirectWrite_Delete_next_file.xml
+== git diff --stat
+ .../rolling/DirectWriteRolloverStrategy.java       | 21 +++++++-
+ .../core/appender/rolling/action/DeleteAction.java | 58 +++++++++++++++++++++-
+ 2 files changed, 77 insertions(+), 2 deletions(-)

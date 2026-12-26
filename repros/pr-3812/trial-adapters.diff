@@ -1,0 +1,69 @@
+diff --git a/log4j-1.2-api/src/main/java/org/apache/log4j/legacy/core/CategoryUtil.java b/log4j-1.2-api/src/main/java/org/apache/log4j/legacy/core/CategoryUtil.java
+index d85c4c732a..6b370a64bf 100644
+--- a/log4j-1.2-api/src/main/java/org/apache/log4j/legacy/core/CategoryUtil.java
++++ b/log4j-1.2-api/src/main/java/org/apache/log4j/legacy/core/CategoryUtil.java
+@@ -27,9 +27,11 @@ import org.apache.logging.log4j.Logger;
+ import org.apache.logging.log4j.core.Appender;
+ import org.apache.logging.log4j.core.Filter;
+ import org.apache.logging.log4j.core.LogEvent;
++import org.apache.logging.log4j.core.config.ConfigurationFactory;
+ import org.apache.logging.log4j.core.config.Configurator;
+ import org.apache.logging.log4j.core.config.LoggerConfig;
+ import org.apache.logging.log4j.spi.LoggerContext;
++import org.apache.logging.log4j.util.PropertiesUtil;
+ 
+ /**
+  * Delegates to {@code Logger} methods implemented by {@code log4j-core} if appropriate.
+@@ -104,6 +106,10 @@ public final class CategoryUtil {
+         return get(logger, asCore(logger)::isAdditive, false);
+     }
+ 
++    private static boolean isCompatibilityEnabled() {
++        return PropertiesUtil.getProperties().getBooleanProperty(ConfigurationFactory.LOG4J1_EXPERIMENTAL);
++    }
++
+     private static boolean isCore(final Logger logger) {
+         return logger instanceof org.apache.logging.log4j.core.Logger;
+     }
+@@ -115,7 +121,7 @@ public final class CategoryUtil {
+      * @param additive Boolean value to indicate whether the Logger is additive or not.
+      */
+     public static void setAdditivity(final Logger logger, final boolean additive) {
+-        if (isCore(logger)) {
++        if (isCore(logger) && isCompatibilityEnabled()) {
+             asCore(logger).setAdditive(additive);
+         }
+     }
+@@ -127,7 +133,7 @@ public final class CategoryUtil {
+      * @param level The Level to use on this Logger, may be null.
+      */
+     public static void setLevel(final Logger logger, final Level level) {
+-        if (isCore(logger)) {
++        if (isCore(logger) && isCompatibilityEnabled()) {
+             Configurator.setLevel(asCore(logger), level);
+         }
+     }
+@@ -155,6 +161,9 @@ public final class CategoryUtil {
+      * @param appender A Log4j2 appender.
+      */
+     public static void addAppender(final Logger logger, final Appender appender) {
++        if (!isCompatibilityEnabled()) {
++            return;
++        }
+         if (appender instanceof AppenderAdapter.Adapter) {
+             appender.start();
+         }
+diff --git a/log4j-1.2-api/src/main/java/org/apache/log4j/legacy/core/ContextUtil.java b/log4j-1.2-api/src/main/java/org/apache/log4j/legacy/core/ContextUtil.java
+index cde8127651..cfff2a3fdd 100644
+--- a/log4j-1.2-api/src/main/java/org/apache/log4j/legacy/core/ContextUtil.java
++++ b/log4j-1.2-api/src/main/java/org/apache/log4j/legacy/core/ContextUtil.java
+@@ -69,7 +69,8 @@ public final class ContextUtil {
+      * @param loggerContext The target logger context.
+      */
+     public static void shutdown(final LoggerContext loggerContext) {
+-        if (loggerContext instanceof org.apache.logging.log4j.core.LoggerContext) {
++        if (loggerContext instanceof org.apache.logging.log4j.core.LoggerContext
++                && PropertiesUtil.getProperties().getBooleanProperty(ConfigurationFactory.LOG4J1_EXPERIMENTAL)) {
+             ((org.apache.logging.log4j.core.LoggerContext) loggerContext).close();
+         }
+     }

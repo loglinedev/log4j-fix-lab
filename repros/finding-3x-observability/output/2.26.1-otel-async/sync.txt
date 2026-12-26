@@ -1,0 +1,6 @@
+CORE=2.26.1 ctx=org.apache.logging.log4j.core.LoggerContext
+2026-12-02 21:53:14,525 ERROR probe.OtelAppenderMain mdc={span_id=711447b51bfcb531, trace_flags=03, trace_id=d3142691e99dd5129e0eff9704843680, user=alice} - boom
+2026-12-02 21:53:14,533 INFO probe.OtelAppenderMain mdc={span_id=711447b51bfcb531, trace_flags=03, trace_id=d3142691e99dd5129e0eff9704843680, user=alice} - k="v" message="mapmsg"
+EXPORTED=2
+REC sev=ERROR body=ValueString{boom} attrs=[code.filepath, code.function, code.lineno, code.namespace, exception.message, exception.stacktrace, exception.type, span_id, thread.id, thread.name, trace_flags, trace_id, user] trace=d3142691e99dd5129e0eff9704843680
+REC sev=INFO body=ValueString{mapmsg} attrs=[code.filepath, code.function, code.lineno, code.namespace, log4j.map_message.k, log4j.marker, span_id, thread.id, thread.name, trace_flags, trace_id, user] trace=d3142691e99dd5129e0eff9704843680

@@ -1,0 +1,243 @@
+== Spring Boot 3.5.16, Java 17, log4j 2.26.1, log4j-spring-boot: without ==
+-- A. log4j2-spring.xml on the class path, no profile
+RESULT boot=3.5.16 log4j=2.26.1 java=17.0.14 log4j-spring-boot on class path=false
+RESULT log line: app=repro-app profile=none Starting App using Java 17.0.14 with PID <pid> (<repro>/target/classes-2.26.1-boot3.5.16-java17 started by user in <repro>)
+RESULT log line: app=repro-app profile=none No active profile set, falling back to 1 default profile: "default"
+RESULT log line: app=repro-app profile=none Started App in <t> seconds
+RESULT startup=OK loggingSystem=org.springframework.boot.logging.log4j2.Log4J2LoggingSystem
+RESULT log line: app=repro-app profile=none probe
+RESULT configuration=XmlConfiguration appenders=[Plain]
+RESULT lookup spring -> org.springframework.boot.logging.log4j2.SpringEnvironmentLookup
+RESULT ${spring:spring.application.name} resolves to -> repro-app
+RESULT arbiter SpringProfile -> org.springframework.boot.logging.log4j2.SpringProfileArbiter
+RESULT property log4j2.reproProbe from application.properties -> fromSpring
+exit: 0
+-- B. same, --spring.profiles.active=dev
+RESULT boot=3.5.16 log4j=2.26.1 java=17.0.14 log4j-spring-boot on class path=false
+RESULT log line: app=repro-app profile=dev Starting App using Java 17.0.14 with PID <pid> (<repro>/target/classes-2.26.1-boot3.5.16-java17 started by user in <repro>)
+RESULT log line: app=repro-app profile=dev The following 1 profile is active: "dev"
+RESULT log line: app=repro-app profile=dev Started App in <t> seconds
+RESULT startup=OK loggingSystem=org.springframework.boot.logging.log4j2.Log4J2LoggingSystem
+RESULT log line: app=repro-app profile=dev probe
+RESULT configuration=XmlConfiguration appenders=[Dev, Plain]
+RESULT lookup spring -> org.springframework.boot.logging.log4j2.SpringEnvironmentLookup
+RESULT ${spring:spring.application.name} resolves to -> repro-app
+RESULT arbiter SpringProfile -> org.springframework.boot.logging.log4j2.SpringProfileArbiter
+RESULT property log4j2.reproProbe from application.properties -> fromSpring
+exit: 0
+-- C1. --logging.config=<base>?override=<override> (composite through a Spring property), profile dev
+RESULT boot=3.5.16 log4j=2.26.1 java=17.0.14 log4j-spring-boot on class path=false
+RESULT log line: app=repro-app profile=dev Starting App using Java 17.0.14 with PID <pid> (<repro>/target/classes-2.26.1-boot3.5.16-java17 started by user in <repro>)
+RESULT log line: app=repro-app profile=dev The following 1 profile is active: "dev"
+RESULT log line: app=repro-app profile=dev Started App in <t> seconds
+RESULT startup=OK loggingSystem=org.springframework.boot.logging.log4j2.Log4J2LoggingSystem
+RESULT log line: app=repro-app profile=dev probe
+RESULT configuration=XmlConfiguration appenders=[Dev, Plain]
+RESULT lookup spring -> org.springframework.boot.logging.log4j2.SpringEnvironmentLookup
+RESULT ${spring:spring.application.name} resolves to -> repro-app
+RESULT arbiter SpringProfile -> org.springframework.boot.logging.log4j2.SpringProfileArbiter
+RESULT property log4j2.reproProbe from application.properties -> fromSpring
+exit: 0
+-- C2. --log4j.configurationFile=<base>?override=<override> (Log4j property given as a Spring property), no logging.config, profile dev
+RESULT boot=3.5.16 log4j=2.26.1 java=17.0.14 log4j-spring-boot on class path=false
+RESULT startup=OK loggingSystem=org.springframework.boot.logging.log4j2.Log4J2LoggingSystem
+RESULT configuration=XmlConfiguration appenders=[Console]
+RESULT lookup spring -> org.springframework.boot.logging.log4j2.SpringEnvironmentLookup
+RESULT ${spring:spring.application.name} resolves to -> repro-app
+RESULT arbiter SpringProfile -> org.springframework.boot.logging.log4j2.SpringProfileArbiter
+RESULT property log4j2.reproProbe from application.properties -> fromSpring
+exit: 0
+-- C3. --logging.config=<base> --logging.log4j2.config.override=<override> (Spring Boot's own composite property), profile dev
+RESULT boot=3.5.16 log4j=2.26.1 java=17.0.14 log4j-spring-boot on class path=false
+RESULT log line: app=repro-app profile=dev Starting App using Java 17.0.14 with PID <pid> (<repro>/target/classes-2.26.1-boot3.5.16-java17 started by user in <repro>)
+RESULT log line: app=repro-app profile=dev The following 1 profile is active: "dev"
+RESULT log line: app=repro-app profile=dev Started App in <t> seconds
+RESULT startup=OK loggingSystem=org.springframework.boot.logging.log4j2.Log4J2LoggingSystem
+RESULT log line: app=repro-app profile=dev probe
+RESULT composite line: app=repro-app composite-probe
+RESULT configuration=CompositeConfiguration appenders=[Dev, Extra, Plain]
+RESULT lookup spring -> org.springframework.boot.logging.log4j2.SpringEnvironmentLookup
+RESULT ${spring:spring.application.name} resolves to -> repro-app
+RESULT arbiter SpringProfile -> org.springframework.boot.logging.log4j2.SpringProfileArbiter
+RESULT property log4j2.reproProbe from application.properties -> fromSpring
+exit: 0
+
+== Spring Boot 3.5.16, Java 17, log4j 2.26.1, log4j-spring-boot: module-first ==
+-- A. log4j2-spring.xml on the class path, no profile
+RESULT boot=3.5.16 log4j=2.26.1 java=17.0.14 log4j-spring-boot on class path=true
+RESULT log line: app=repro-app profile=none Starting App using Java 17.0.14 with PID <pid> (<repro>/target/classes-2.26.1-boot3.5.16-java17 started by user in <repro>)
+RESULT log line: app=repro-app profile=none No active profile set, falling back to 1 default profile: "default"
+RESULT log line: app=repro-app profile=none Started App in <t> seconds
+RESULT startup=OK loggingSystem=org.apache.logging.log4j.spring.boot.Log4j2SpringBootLoggingSystem
+RESULT log line: app=repro-app profile=none probe
+RESULT configuration=XmlConfiguration appenders=[Plain]
+RESULT lookup spring -> org.apache.logging.log4j.spring.boot.SpringLookup
+RESULT ${spring:spring.application.name} resolves to -> repro-app
+RESULT arbiter SpringProfile -> org.apache.logging.log4j.spring.boot.SpringProfileArbiter
+RESULT property log4j2.reproProbe from application.properties -> fromSpring
+exit: 0
+-- B. same, --spring.profiles.active=dev
+RESULT boot=3.5.16 log4j=2.26.1 java=17.0.14 log4j-spring-boot on class path=true
+RESULT log line: app=repro-app profile=dev Starting App using Java 17.0.14 with PID <pid> (<repro>/target/classes-2.26.1-boot3.5.16-java17 started by user in <repro>)
+RESULT log line: app=repro-app profile=dev The following 1 profile is active: "dev"
+RESULT log line: app=repro-app profile=dev Started App in <t> seconds
+RESULT startup=OK loggingSystem=org.apache.logging.log4j.spring.boot.Log4j2SpringBootLoggingSystem
+RESULT log line: app=repro-app profile=dev probe
+RESULT configuration=XmlConfiguration appenders=[Dev, Plain]
+RESULT lookup spring -> org.apache.logging.log4j.spring.boot.SpringLookup
+RESULT ${spring:spring.application.name} resolves to -> repro-app
+RESULT arbiter SpringProfile -> org.apache.logging.log4j.spring.boot.SpringProfileArbiter
+RESULT property log4j2.reproProbe from application.properties -> fromSpring
+exit: 0
+-- C1. --logging.config=<base>?override=<override> (composite through a Spring property), profile dev
+RESULT boot=3.5.16 log4j=2.26.1 java=17.0.14 log4j-spring-boot on class path=true
+RESULT log line: app=repro-app profile=dev Starting App using Java 17.0.14 with PID <pid> (<repro>/target/classes-2.26.1-boot3.5.16-java17 started by user in <repro>)
+RESULT log line: app=repro-app profile=dev The following 1 profile is active: "dev"
+RESULT log line: app=repro-app profile=dev Started App in <t> seconds
+RESULT startup=OK loggingSystem=org.apache.logging.log4j.spring.boot.Log4j2SpringBootLoggingSystem
+RESULT log line: app=repro-app profile=dev probe
+RESULT composite line: app=repro-app composite-probe
+RESULT configuration=CompositeConfiguration appenders=[Dev, Extra, Plain]
+RESULT lookup spring -> org.apache.logging.log4j.spring.boot.SpringLookup
+RESULT ${spring:spring.application.name} resolves to -> repro-app
+RESULT arbiter SpringProfile -> org.apache.logging.log4j.spring.boot.SpringProfileArbiter
+RESULT property log4j2.reproProbe from application.properties -> fromSpring
+exit: 0
+-- C2. --log4j.configurationFile=<base>?override=<override> (Log4j property given as a Spring property), no logging.config, profile dev
+RESULT boot=3.5.16 log4j=2.26.1 java=17.0.14 log4j-spring-boot on class path=true
+RESULT startup=OK loggingSystem=org.apache.logging.log4j.spring.boot.Log4j2SpringBootLoggingSystem
+RESULT configuration=XmlConfiguration appenders=[Console]
+RESULT lookup spring -> org.apache.logging.log4j.spring.boot.SpringLookup
+RESULT ${spring:spring.application.name} resolves to -> repro-app
+RESULT arbiter SpringProfile -> org.apache.logging.log4j.spring.boot.SpringProfileArbiter
+RESULT property log4j2.reproProbe from application.properties -> fromSpring
+exit: 0
+-- C3. --logging.config=<base> --logging.log4j2.config.override=<override> (Spring Boot's own composite property), profile dev
+RESULT boot=3.5.16 log4j=2.26.1 java=17.0.14 log4j-spring-boot on class path=true
+RESULT log line: app=repro-app profile=dev Starting App using Java 17.0.14 with PID <pid> (<repro>/target/classes-2.26.1-boot3.5.16-java17 started by user in <repro>)
+RESULT log line: app=repro-app profile=dev The following 1 profile is active: "dev"
+RESULT log line: app=repro-app profile=dev Started App in <t> seconds
+RESULT startup=OK loggingSystem=org.apache.logging.log4j.spring.boot.Log4j2SpringBootLoggingSystem
+RESULT log line: app=repro-app profile=dev probe
+RESULT composite line: app=repro-app composite-probe
+RESULT configuration=CompositeConfiguration appenders=[Dev, Extra, Plain]
+RESULT lookup spring -> org.apache.logging.log4j.spring.boot.SpringLookup
+RESULT ${spring:spring.application.name} resolves to -> repro-app
+RESULT arbiter SpringProfile -> org.apache.logging.log4j.spring.boot.SpringProfileArbiter
+RESULT property log4j2.reproProbe from application.properties -> fromSpring
+exit: 0
+-- S. -Dlog4j2.disableCloudConfigLoggingSystem=true, log4j2-spring.xml on the class path, profile dev
+RESULT boot=3.5.16 log4j=2.26.1 java=17.0.14 log4j-spring-boot on class path=true
+RESULT startup=OK loggingSystem=org.springframework.boot.logging.log4j2.Log4J2LoggingSystem
+RESULT configuration=XmlConfiguration appenders=[Plain]
+RESULT lookup spring -> org.apache.logging.log4j.spring.boot.SpringLookup
+RESULT ${spring:spring.application.name} resolves to -> ${spring:spring.application.name}
+RESULT arbiter SpringProfile -> org.apache.logging.log4j.spring.boot.SpringProfileArbiter
+RESULT property log4j2.reproProbe from application.properties -> fromSpring
+exit: 0
+
+== Spring Boot 3.5.16, Java 17, log4j 2.26.1, log4j-spring-boot: module-last ==
+-- A. log4j2-spring.xml on the class path, no profile
+RESULT boot=3.5.16 log4j=2.26.1 java=17.0.14 log4j-spring-boot on class path=true
+RESULT log line: app=repro-app profile=none Starting App using Java 17.0.14 with PID <pid> (<repro>/target/classes-2.26.1-boot3.5.16-java17 started by user in <repro>)
+RESULT log line: app=repro-app profile=none No active profile set, falling back to 1 default profile: "default"
+RESULT log line: app=repro-app profile=none Started App in <t> seconds
+RESULT startup=OK loggingSystem=org.springframework.boot.logging.log4j2.Log4J2LoggingSystem
+RESULT log line: app=repro-app profile=none probe
+RESULT configuration=XmlConfiguration appenders=[Plain]
+RESULT lookup spring -> org.springframework.boot.logging.log4j2.SpringEnvironmentLookup
+RESULT ${spring:spring.application.name} resolves to -> repro-app
+RESULT arbiter SpringProfile -> org.springframework.boot.logging.log4j2.SpringProfileArbiter
+RESULT property log4j2.reproProbe from application.properties -> fromSpring
+exit: 0
+-- B. same, --spring.profiles.active=dev
+RESULT boot=3.5.16 log4j=2.26.1 java=17.0.14 log4j-spring-boot on class path=true
+RESULT log line: app=repro-app profile=dev Starting App using Java 17.0.14 with PID <pid> (<repro>/target/classes-2.26.1-boot3.5.16-java17 started by user in <repro>)
+RESULT log line: app=repro-app profile=dev The following 1 profile is active: "dev"
+RESULT log line: app=repro-app profile=dev Started App in <t> seconds
+RESULT startup=OK loggingSystem=org.springframework.boot.logging.log4j2.Log4J2LoggingSystem
+RESULT log line: app=repro-app profile=dev probe
+RESULT configuration=XmlConfiguration appenders=[Dev, Plain]
+RESULT lookup spring -> org.springframework.boot.logging.log4j2.SpringEnvironmentLookup
+RESULT ${spring:spring.application.name} resolves to -> repro-app
+RESULT arbiter SpringProfile -> org.springframework.boot.logging.log4j2.SpringProfileArbiter
+RESULT property log4j2.reproProbe from application.properties -> fromSpring
+exit: 0
+-- C1. --logging.config=<base>?override=<override> (composite through a Spring property), profile dev
+RESULT boot=3.5.16 log4j=2.26.1 java=17.0.14 log4j-spring-boot on class path=true
+RESULT log line: app=repro-app profile=dev Starting App using Java 17.0.14 with PID <pid> (<repro>/target/classes-2.26.1-boot3.5.16-java17 started by user in <repro>)
+RESULT log line: app=repro-app profile=dev The following 1 profile is active: "dev"
+RESULT log line: app=repro-app profile=dev Started App in <t> seconds
+RESULT startup=OK loggingSystem=org.springframework.boot.logging.log4j2.Log4J2LoggingSystem
+RESULT log line: app=repro-app profile=dev probe
+RESULT configuration=XmlConfiguration appenders=[Dev, Plain]
+RESULT lookup spring -> org.springframework.boot.logging.log4j2.SpringEnvironmentLookup
+RESULT ${spring:spring.application.name} resolves to -> repro-app
+RESULT arbiter SpringProfile -> org.springframework.boot.logging.log4j2.SpringProfileArbiter
+RESULT property log4j2.reproProbe from application.properties -> fromSpring
+exit: 0
+-- C2. --log4j.configurationFile=<base>?override=<override> (Log4j property given as a Spring property), no logging.config, profile dev
+RESULT boot=3.5.16 log4j=2.26.1 java=17.0.14 log4j-spring-boot on class path=true
+RESULT startup=OK loggingSystem=org.springframework.boot.logging.log4j2.Log4J2LoggingSystem
+RESULT configuration=XmlConfiguration appenders=[Console]
+RESULT lookup spring -> org.springframework.boot.logging.log4j2.SpringEnvironmentLookup
+RESULT ${spring:spring.application.name} resolves to -> repro-app
+RESULT arbiter SpringProfile -> org.springframework.boot.logging.log4j2.SpringProfileArbiter
+RESULT property log4j2.reproProbe from application.properties -> fromSpring
+exit: 0
+-- C3. --logging.config=<base> --logging.log4j2.config.override=<override> (Spring Boot's own composite property), profile dev
+RESULT boot=3.5.16 log4j=2.26.1 java=17.0.14 log4j-spring-boot on class path=true
+RESULT log line: app=repro-app profile=dev Starting App using Java 17.0.14 with PID <pid> (<repro>/target/classes-2.26.1-boot3.5.16-java17 started by user in <repro>)
+RESULT log line: app=repro-app profile=dev The following 1 profile is active: "dev"
+RESULT log line: app=repro-app profile=dev Started App in <t> seconds
+RESULT startup=OK loggingSystem=org.springframework.boot.logging.log4j2.Log4J2LoggingSystem
+RESULT log line: app=repro-app profile=dev probe
+RESULT composite line: app=repro-app composite-probe
+RESULT configuration=CompositeConfiguration appenders=[Dev, Extra, Plain]
+RESULT lookup spring -> org.springframework.boot.logging.log4j2.SpringEnvironmentLookup
+RESULT ${spring:spring.application.name} resolves to -> repro-app
+RESULT arbiter SpringProfile -> org.springframework.boot.logging.log4j2.SpringProfileArbiter
+RESULT property log4j2.reproProbe from application.properties -> fromSpring
+exit: 0
+-- S. -Dlog4j2.disableCloudConfigLoggingSystem=true, log4j2-spring.xml on the class path, profile dev
+RESULT boot=3.5.16 log4j=2.26.1 java=17.0.14 log4j-spring-boot on class path=true
+RESULT log line: app=repro-app profile=dev Starting App using Java 17.0.14 with PID <pid> (<repro>/target/classes-2.26.1-boot3.5.16-java17 started by user in <repro>)
+RESULT log line: app=repro-app profile=dev The following 1 profile is active: "dev"
+RESULT log line: app=repro-app profile=dev Started App in <t> seconds
+RESULT startup=OK loggingSystem=org.springframework.boot.logging.log4j2.Log4J2LoggingSystem
+RESULT log line: app=repro-app profile=dev probe
+RESULT configuration=XmlConfiguration appenders=[Dev, Plain]
+RESULT lookup spring -> org.springframework.boot.logging.log4j2.SpringEnvironmentLookup
+RESULT ${spring:spring.application.name} resolves to -> repro-app
+RESULT arbiter SpringProfile -> org.springframework.boot.logging.log4j2.SpringProfileArbiter
+RESULT property log4j2.reproProbe from application.properties -> fromSpring
+exit: 0
+
+== Spring Boot 3.5.16, Java 17, log4j 2.26.1, log4j-spring-boot declared after the starters (pom.xml -Pwith), Maven's class path as resolved ==
+position on Maven's class path: 2:spring-boot-3.5.16.jar 19:log4j-spring-boot-2.26.1.jar
+-- M. log4j2-spring.xml on the class path, profile dev
+RESULT boot=3.5.16 log4j=2.26.1 java=17.0.14 log4j-spring-boot on class path=true
+RESULT log line: app=repro-app profile=dev Starting App using Java 17.0.14 with PID <pid> (<repro>/target/classes-2.26.1-boot3.5.16-java17 started by user in <repro>)
+RESULT log line: app=repro-app profile=dev The following 1 profile is active: "dev"
+RESULT log line: app=repro-app profile=dev Started App in <t> seconds
+RESULT startup=OK loggingSystem=org.springframework.boot.logging.log4j2.Log4J2LoggingSystem
+RESULT log line: app=repro-app profile=dev probe
+RESULT configuration=XmlConfiguration appenders=[Dev, Plain]
+RESULT lookup spring -> org.springframework.boot.logging.log4j2.SpringEnvironmentLookup
+RESULT ${spring:spring.application.name} resolves to -> repro-app
+RESULT arbiter SpringProfile -> org.springframework.boot.logging.log4j2.SpringProfileArbiter
+RESULT property log4j2.reproProbe from application.properties -> fromSpring
+exit: 0
+
+== Spring Boot 3.5.16, Java 17, log4j 2.26.1, log4j-spring-boot declared before spring-boot-starter in the pom (pom-module-declared-first.xml), Maven's class path as resolved ==
+jars Maven left out compared with the module declared last: spring-jcl-6.2.19.jar
+-- D. log4j2-spring.xml on the class path, profile dev
+RESULT boot=3.5.16 log4j=2.26.1 java=17.0.14 log4j-spring-boot on class path=true
+RESULT startup=FAILED cause[0] java.lang.NoClassDefFoundError: org/apache/commons/logging/LogFactory
+RESULT startup=FAILED cause[1] java.lang.ClassNotFoundException: org.apache.commons.logging.LogFactory
+RESULT   thrown at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641)
+RESULT   thrown at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188)
+RESULT   thrown at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:525)
+RESULT   thrown at org.springframework.boot.SpringApplication.<clinit>(SpringApplication.java:202)
+exit: 1
+

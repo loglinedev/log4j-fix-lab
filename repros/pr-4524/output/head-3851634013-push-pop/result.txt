@@ -1,0 +1,26 @@
+log4j-api: $HOME/apache/log4j-fix-lab/repros/pr-4524/log4j-pr-4524-repro/target/head-jars-3851634013/log4j-api-2.27.0-SNAPSHOT.jar
+log4j-core: $HOME/apache/log4j-fix-lab/repros/pr-4524/log4j-pr-4524-repro/target/head-jars-3851634013/log4j-core-2.27.0-SNAPSHOT.jar
+java: openjdk version "17.0.14" 2025-01-21
+== alloc (7 JVMs per mode, ThreadMXBean.getThreadAllocatedBytes on the calling thread)
+alloc push-log-pop: 247.9 B/request over 100000 requests, 838 ns/request
+alloc push-log-pop: 232.0 B/request over 100000 requests, 803 ns/request
+alloc push-log-pop: 256.0 B/request over 100000 requests, 900 ns/request
+alloc push-log-pop: 256.0 B/request over 100000 requests, 758 ns/request
+alloc push-log-pop: 252.1 B/request over 100000 requests, 732 ns/request
+alloc push-log-pop: 256.0 B/request over 100000 requests, 790 ns/request
+alloc push-log-pop: 243.4 B/request over 100000 requests, 649 ns/request
+== alloc, InheritableThreadLocal
+alloc put-remove: 123.4 B/request over 100000 requests, 196 ns/request
+alloc put-remove: 128.0 B/request over 100000 requests, 190 ns/request
+alloc put-remove: 128.0 B/request over 100000 requests, 173 ns/request
+alloc put-remove: 128.0 B/request over 100000 requests, 186 ns/request
+alloc put-remove: 102.2 B/request over 100000 requests, 176 ns/request
+alloc put-remove: 128.0 B/request over 100000 requests, 182 ns/request
+alloc put-remove: 117.4 B/request over 100000 requests, 179 ns/request
+alloc put-log-remove: 169.4 B/request over 100000 requests, 761 ns/request
+alloc put-log-remove: 194.1 B/request over 100000 requests, 910 ns/request
+alloc put-log-remove: 208.0 B/request over 100000 requests, 787 ns/request
+alloc put-log-remove: 208.0 B/request over 100000 requests, 792 ns/request
+alloc put-log-remove: 208.0 B/request over 100000 requests, 777 ns/request
+alloc put-log-remove: 197.9 B/request over 100000 requests, 914 ns/request
+alloc put-log-remove: 208.0 B/request over 100000 requests, 857 ns/request

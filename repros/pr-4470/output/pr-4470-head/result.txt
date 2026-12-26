@@ -1,0 +1,22 @@
+version=pr-4470-head
+jars=log4j-api-2.27.0-SNAPSHOT.jar log4j-core-2.27.0-SNAPSHOT.jar disruptor-4.0.0.jar 
+translator: threadlocals=true
+  info logger=org.apache.logging.log4j.core.async.AsyncLogger threadlocals=true
+  PASS case-wrapper-enqueued expected=Repro.main:95 route=background-thread observed=Repro.main:95 thread=Log4j2-TF-1-AsyncLogger[AsyncContext@67424e82]-1
+  PASS case-classic expected=Repro.main:102 route=caller-thread observed=Repro.main:102 thread=main
+  PASS case-builder expected=Repro.main:104 route=caller-thread observed=Repro.main:104 thread=main
+  PASS case-explicit expected=com.example.Caller.explicitMethod:4242 route=caller-thread observed=com.example.Caller.explicitMethod:4242 thread=main
+  PASS case-nested expected=com.example.Caller.nestedMethod:4243 route=caller-thread observed=com.example.Caller.nestedMethod:4243 thread=main
+  PASS case-wrapper expected=Repro.main:107 route=caller-thread observed=Repro.main:107 thread=main
+  status-logger (lines, first):
+    2 2026-12-03T18:32:25.874554Z main WARN LOG4J2-2031: Log4j2 logged an event out of order to prevent deadlock caused by domain objects logging from their toString method when the async queue is full
+translator: threadlocals=false
+  info logger=org.apache.logging.log4j.core.async.AsyncLogger threadlocals=false
+  PASS case-wrapper-enqueued expected=Repro.main:95 route=background-thread observed=Repro.main:95 thread=Log4j2-TF-1-AsyncLogger[AsyncContext@67424e82]-1
+  PASS case-classic expected=Repro.main:102 route=caller-thread observed=Repro.main:102 thread=main
+  PASS case-builder expected=Repro.main:104 route=caller-thread observed=Repro.main:104 thread=main
+  PASS case-explicit expected=com.example.Caller.explicitMethod:4242 route=caller-thread observed=com.example.Caller.explicitMethod:4242 thread=main
+  PASS case-nested expected=com.example.Caller.nestedMethod:4243 route=caller-thread observed=com.example.Caller.nestedMethod:4243 thread=main
+  PASS case-wrapper expected=Repro.main:107 route=caller-thread observed=Repro.main:107 thread=main
+  status-logger (lines, first):
+    2 2026-12-03T18:32:26.148401Z main WARN LOG4J2-2031: Log4j2 logged an event out of order to prevent deadlock caused by domain objects logging from their toString method when the async queue is full

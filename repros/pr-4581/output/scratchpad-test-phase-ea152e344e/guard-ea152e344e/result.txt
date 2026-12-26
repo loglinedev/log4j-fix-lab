@@ -1,0 +1,37 @@
+date: 2026-12-25 12:28:36 IST
+row: guard
+base: ea152e344e Fix RFC5424Layout timestamp for events at -1 ms (#4495)
+java: openjdk version "17.0.14" 2025-01-21
+machine: Darwin arm64 Apple M2
+tests: DirectWriteDeleteNextFileTest,RollingAppenderDirect*,RollingAppenderDelete*
+== git status of the worktree
+ M log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/DirectWriteRolloverStrategy.java
+ M log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/action/DeleteAction.java
+?? log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/rolling/DirectWriteDeleteNextFileTest.java
+?? log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/rolling/Issue4580ReproTest.java
+?? src/changelog/.2.x.x/4580_fix_DirectWrite_Delete_next_file.xml
+== git diff --stat
+ .../rolling/DirectWriteRolloverStrategy.java       | 21 +++++++-
+ .../core/appender/rolling/action/DeleteAction.java | 58 +++++++++++++++++++++-
+ 2 files changed, 77 insertions(+), 2 deletions(-)
+== maven exit code: 0
+== surefire results
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.557 s -- in org.apache.logging.log4j.core.appender.rolling.DirectWriteDeleteNextFileTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.122 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDeleteAccumulatedCount1Test
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.309 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDeleteAccumulatedCount2Test
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.180 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDeleteAccumulatedSizeTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.102 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDeleteMaxDepthTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.058 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDeleteNestedTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.430 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDeleteScriptFri13thTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.427 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDeleteScriptTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.594 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDirectCronTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.031 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDirectCustomDeleteActionTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.876 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDirectWrite1906Test
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.914 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDirectWriteStartupSizeTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0.013 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDirectWriteTempCompressedFilePatternTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.721 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDirectWriteTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.794 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDirectWriteWithFilenameTest
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.312 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDirectWriteWithHtmlLayoutTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.259 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDirectWriteWithReconfigureTest
+== failures
+none

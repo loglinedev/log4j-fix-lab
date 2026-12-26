@@ -1,0 +1,78 @@
+#### 2x-3f259a78c5-pr4594-tests-adapter-from-2x-ea152e344e · 2026-12-25 12:59:32 IST · Darwin 27.0.0 arm64
+#### java: openjdk version "17.0.14" 2025-01-21
+worktree $HOME/apache/log4j-wt/pr4594 at 353d0c42353e6769978b95c5fbe9ff5de2763aef on review/pr-4594; origin/2.x ea152e344e0d8b1fc22d7b675f1cda74a17b446a
+variant: base
+ .../org/apache/logging/log4j/spi/AbstractLoggerAdapter.java  | 12 ------------
+ 1 file changed, 12 deletions(-)
+diff --git a/log4j-api/src/main/java/org/apache/logging/log4j/spi/AbstractLoggerAdapter.java b/log4j-api/src/main/java/org/apache/logging/log4j/spi/AbstractLoggerAdapter.java
+index f969afca2b..bd38b48420 100644
+--- a/log4j-api/src/main/java/org/apache/logging/log4j/spi/AbstractLoggerAdapter.java
++++ b/log4j-api/src/main/java/org/apache/logging/log4j/spi/AbstractLoggerAdapter.java
+@@ -17,7 +17,6 @@
+ package org.apache.logging.log4j.spi;
+ 
+ import java.util.HashSet;
+-import java.util.List;
+ import java.util.Map;
+ import java.util.Set;
+ import java.util.concurrent.ConcurrentHashMap;
+@@ -143,18 +142,7 @@ public abstract class AbstractLoggerAdapter<L> implements LoggerAdapter<L>, Logg
+     public void close() {
+         lock.writeLock().lock();
+         try {
+-            final Set<LoggerContext> contexts = getLoggerContexts();
+             registry.clear();
+-            for (final LoggerContext context : contexts) {
+-                if (context instanceof LoggerContextShutdownEnabled) {
+-                    final List<LoggerContextShutdownAware> listeners =
+-                            ((LoggerContextShutdownEnabled) context).getListeners();
+-                    if (listeners != null) {
+-                        // The adapter may be registered more than once if the context was reused after a shutdown
+-                        listeners.removeIf(listener -> listener == this);
+-                    }
+-                }
+-            }
+         } finally {
+             lock.writeLock().unlock();
+         }
+== T1 org.apache.logging.log4j.spi.LoggerAdapterTest and J1 org.apache.logging.log4j.core.issue4593.Issue4593ReproTest: $HOME/apache/log4j-wt/mvn1 ./mvnw -pl log4j-api-test,log4j-core-test -am package
+[ERROR] Tests run: 4, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.084 s <<< FAILURE! -- in org.apache.logging.log4j.spi.LoggerAdapterTest
+[ERROR] org.apache.logging.log4j.spi.LoggerAdapterTest.closeRemovesShutdownListenerOfReusedContext -- Time elapsed: 0.013 s <<< FAILURE!
+	at org.apache.logging.log4j.spi.LoggerAdapterTest.closeRemovesShutdownListenerOfReusedContext(LoggerAdapterTest.java:180)
+[ERROR] org.apache.logging.log4j.spi.LoggerAdapterTest.closeRemovesShutdownListener -- Time elapsed: 0.001 s <<< FAILURE!
+	at org.apache.logging.log4j.spi.LoggerAdapterTest.closeRemovesShutdownListener(LoggerAdapterTest.java:163)
+[ERROR] Failures: 
+[ERROR]   LoggerAdapterTest.closeRemovesShutdownListener:163 expected: <[org.apache.logging.log4j.spi.LoggerAdapterTest$TestLoggerAdapter@484970b0]> but was: <[org.apache.logging.log4j.spi.LoggerAdapterTest$TestLoggerAdapter@4470f8a6, org.apache.logging.log4j.spi.LoggerAdapterTest$TestLoggerAdapter@
+[ERROR]   LoggerAdapterTest.closeRemovesShutdownListenerOfReusedContext:180 expected: <[]> but was: <[org.apache.logging.log4j.spi.LoggerAdapterTest$TestLoggerAdapter@49438269, org.apache.logging.log4j.spi.LoggerAdapterTest$TestLoggerAdapter@49438269]>
+[ERROR] Tests run: 4, Failures: 2, Errors: 0, Skipped: 0
+[ERROR] There are test failures.
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.144 s <<< FAILURE! -- in org.apache.logging.log4j.core.issue4593.Issue4593ReproTest
+[ERROR] org.apache.logging.log4j.core.issue4593.Issue4593ReproTest.closeRemovesShutdownListener -- Time elapsed: 0.136 s <<< FAILURE!
+	at org.apache.logging.log4j.core.issue4593.Issue4593ReproTest.closeRemovesShutdownListener(Issue4593ReproTest.java:55)
+[ERROR] Failures: 
+[ERROR]   Issue4593ReproTest.closeRemovesShutdownListener:55 still registered after close() ==> expected: <false> but was: <true>
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0
+[ERROR] There are test failures.
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.099 s <<< FAILURE! -- in org.apache.logging.log4j.core.issue4593.Issue4593ReproTest
+[ERROR] org.apache.logging.log4j.core.issue4593.Issue4593ReproTest.closeRemovesShutdownListener -- Time elapsed: 0.090 s <<< FAILURE!
+	at org.apache.logging.log4j.core.issue4593.Issue4593ReproTest.closeRemovesShutdownListener(Issue4593ReproTest.java:55)
+[ERROR] Failures: 
+[ERROR]   Issue4593ReproTest.closeRemovesShutdownListener:55 still registered after close() ==> expected: <false> but was: <true>
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0
+[ERROR] There are test failures.
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.131 s <<< FAILURE! -- in org.apache.logging.log4j.core.issue4593.Issue4593ReproTest
+[ERROR] org.apache.logging.log4j.core.issue4593.Issue4593ReproTest.closeRemovesShutdownListener -- Time elapsed: 0.123 s <<< FAILURE!
+	at org.apache.logging.log4j.core.issue4593.Issue4593ReproTest.closeRemovesShutdownListener(Issue4593ReproTest.java:55)
+[ERROR] Failures: 
+[ERROR]   Issue4593ReproTest.closeRemovesShutdownListener:55 still registered after close() ==> expected: <false> but was: <true>
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0
+[ERROR] There are test failures.
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.143 s <<< FAILURE! -- in org.apache.logging.log4j.core.issue4593.Issue4593ReproTest
+[ERROR] org.apache.logging.log4j.core.issue4593.Issue4593ReproTest.closeRemovesShutdownListener -- Time elapsed: 0.134 s <<< FAILURE!
+	at org.apache.logging.log4j.core.issue4593.Issue4593ReproTest.closeRemovesShutdownListener(Issue4593ReproTest.java:55)
+[ERROR] Failures: 
+[ERROR]   Issue4593ReproTest.closeRemovesShutdownListener:55 still registered after close() ==> expected: <false> but was: <true>
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0
+[ERROR] There are test failures.

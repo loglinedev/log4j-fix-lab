@@ -1,0 +1,15 @@
+label=2.26.1
+log4j jars: log4j-api-2.26.1.jar log4j-core-2.26.1.jar 
+
+== 1. reporter's steps: <MemoryMappedFile immediateFlush="true">, read getImmediateFlush()
+log4j-core 2.26.1
+appender   configured appender.getImmediateFlush manager.isImmediateFlush
+MMF_TRUE   true       false                      true                    
+MMF_FALSE  false      false                      false                   
+RAF_TRUE   true       true                       n/a                     
+
+== 2. minimal case: builder only, 100 events, count MemoryMappedFileManager.flush() = MappedByteBuffer.force()
+builder call                 appender.getImmediateFlush force() calls / 100   
+setImmediateFlush(true)      false                      0                     
+setImmediateFlush(false)     false                      0                     
+not set                      false                      0                     

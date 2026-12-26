@@ -1,0 +1,11 @@
+== 1-unreferenced.xml on 1.2.17 ==
+log4j jar            : log4j-1.2.17.jar
+configuration        : 1-unreferenced.xml
+file on disk         : used-file.log (44 bytes)
+loopback connections : 0
+CountingAppender     : 0 instance(s)
+root logger appenders: [FILE_USED]
+Log4j 2 Configuration: n/a (no Log4j 2 on the classpath)
+exit: 0
+content of used-file.log: INFO repro.App - hello from the application|
+

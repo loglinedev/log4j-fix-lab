@@ -1,0 +1,18 @@
+exit 0
+[INFO] --- spotless:2.44.5:check (default-spotless) @ log4j-bom ---
+[INFO] --- bnd-baseline:7.1.0:baseline (check-api-compat) @ log4j-bom ---
+[INFO] --- spotless:2.44.5:check (default-spotless) @ log4j ---
+[INFO] --- bnd-baseline:7.1.0:baseline (check-api-compat) @ log4j ---
+[INFO] --- spotless:2.44.5:check (default-spotless) @ log4j-api ---
+[INFO] --- bnd-baseline:7.1.0:baseline (check-api-compat) @ log4j-api ---
+[INFO] Determining the baseline version for org.apache.logging.log4j:log4j-api:jar:(,2.27.0-SNAPSHOT) using repositories [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] The baseline version was found to be 2.26.1
+[INFO] Baseline bundle $HOME/apache/log4j-wt/pr4581/log4j-api/target/log4j-api-2.27.0-SNAPSHOT.jar against baseline $HOME/.m2/repository/org/apache/logging/log4j/log4j-api/2.26.1/log4j-api-2.26.1.jar
+[INFO] Baseline check succeeded. See the report in $HOME/apache/log4j-wt/pr4581/log4j-api/target/baseline/log4j-api-2.27.0-SNAPSHOT.txt.
+[INFO] --- spotless:2.44.5:check (default-spotless) @ log4j-core ---
+[INFO] --- bnd-baseline:7.1.0:baseline (check-api-compat) @ log4j-core ---
+[INFO] Determining the baseline version for org.apache.logging.log4j:log4j-core:jar:(,2.27.0-SNAPSHOT) using repositories [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] The baseline version was found to be 2.26.1
+[INFO] Baseline bundle $HOME/apache/log4j-wt/pr4581/log4j-core/target/log4j-core-2.27.0-SNAPSHOT.jar against baseline $HOME/.m2/repository/org/apache/logging/log4j/log4j-core/2.26.1/log4j-core-2.26.1.jar
+[INFO] Baseline check succeeded. See the report in $HOME/apache/log4j-wt/pr4581/log4j-core/target/baseline/log4j-core-2.27.0-SNAPSHOT.txt.
+[INFO] BUILD SUCCESS

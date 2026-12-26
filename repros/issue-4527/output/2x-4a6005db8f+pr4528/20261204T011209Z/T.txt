@@ -1,0 +1,8 @@
+T1 DefaultRolloverStrategy max=2, daily cron, manager.rollover(yesterday 00:00, today 00:00), then two size rollovers
+  expected: {test-2026-12-03-1.log=yesterday, test-2026-12-04-1.log=today 1, test-2026-12-04-2.log=today 2, test.log=}
+  actual:   {test-2026-12-03-1.log=yesterday, test-2026-12-04-1.log=today 1, test-2026-12-04-2.log=today 2, test.log=}
+SIG T1 names as expected yesterdayKept=true
+T2 DirectWriteRolloverStrategy, daily cron, manager.rollover(today 00:00, tomorrow 00:00), then two size rollovers and one more write
+  expected: 4 files, test-2026-12-04-1.log=today, each later write in a file of its own
+  actual:   {test-2026-12-04-1.log=today, test-2026-12-05-2.log=tomorrow 1, test-2026-12-05-3.log=tomorrow 2, test-2026-12-05-4.log=tomorrow 3}
+SIG T2 files=4/4 as expected

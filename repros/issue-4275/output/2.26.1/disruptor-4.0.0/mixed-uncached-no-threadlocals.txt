@@ -1,0 +1,5 @@
+logger=org.apache.logging.log4j.core.Logger context=LoggerContext
+same worker thread for all three events: true
+PASS event 1 %t: expected task-A, observed task-A; %tp expected 5, observed 5
+PASS event 2 %t: expected task-B, observed task-B; %tp expected 10, observed 10
+PASS event 3 %t: expected pool-2-thread-1, observed pool-2-thread-1; %tp expected 5, observed 5

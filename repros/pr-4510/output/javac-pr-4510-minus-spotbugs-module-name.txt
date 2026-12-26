@@ -1,0 +1,21 @@
+## pr-4510-minus-spotbugs-module-name: log4j-core module file lists 6 annotation libraries: jspecify biz.aQute.bnd.annotation error_prone_annotations org.osgi.annotation.bundle org.osgi.annotation.versioning spotbugs-annotations
+### class path
+as published                                  javac exit 0  warnings 0  missing -
+without jspecify                              javac exit 0  warnings 0  missing -
+without biz.aQute.bnd.annotation              javac exit 1  warnings 2  missing aQute.bnd.annotation.spi.ServiceConsumer
+without error_prone_annotations               javac exit 0  warnings 0  missing -
+without org.osgi.annotation.bundle            javac exit 1  warnings 8  missing org.osgi.annotation.bundle.Requirement org.osgi.annotation.bundle.Requirements
+without org.osgi.annotation.versioning        javac exit 0  warnings 0  missing -
+without spotbugs-annotations                  javac exit 1  warnings 6  missing edu.umd.cs.findbugs.annotations.SuppressFBWarnings
+consumer adds the five 2.x libraries itself   javac exit 1  warnings 6  missing edu.umd.cs.findbugs.annotations.SuppressFBWarnings
+consumer adds the five and spotbugs itself    javac exit 0  warnings 0  missing -
+### module path, module-info requires log4j core and plugins
+as published                                  javac exit 0  warnings 0  missing -
+without jspecify                              javac exit 0  warnings 0  missing -
+without biz.aQute.bnd.annotation              javac exit 1  warnings 2  missing aQute.bnd.annotation.spi.ServiceConsumer
+without error_prone_annotations               javac exit 0  warnings 0  missing -
+without org.osgi.annotation.bundle            javac exit 1  warnings 8  missing org.osgi.annotation.bundle.Requirement org.osgi.annotation.bundle.Requirements
+without org.osgi.annotation.versioning        javac exit 0  warnings 0  missing -
+without spotbugs-annotations                  javac exit 1  warnings 6  missing edu.umd.cs.findbugs.annotations.SuppressFBWarnings
+consumer adds the five 2.x libraries itself   javac exit 1  warnings 6  missing edu.umd.cs.findbugs.annotations.SuppressFBWarnings
+consumer adds the five and spotbugs itself    javac exit 0  warnings 0  missing -

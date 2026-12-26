@@ -1,0 +1,11 @@
+-------------------------------------------------------------------------------
+Test set: org.apache.logging.log4j.core.appender.rolling.Issue4580ReproTest
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.367 s <<< FAILURE! -- in org.apache.logging.log4j.core.appender.rolling.Issue4580ReproTest
+org.apache.logging.log4j.core.appender.rolling.Issue4580ReproTest.asyncDeleteRunningAfterNextFileIsOpenedKeepsIt -- Time elapsed: 0.323 s <<< ERROR!
+java.lang.NullPointerException: Cannot invoke "org.apache.logging.log4j.core.appender.rolling.action.Action.execute()" because the return value of "org.apache.logging.log4j.core.appender.rolling.RolloverDescription.getAsynchronous()" is null
+	at org.apache.logging.log4j.core.appender.rolling.Issue4580ReproTest.asyncDeleteRunningAfterNextFileIsOpenedKeepsIt(Issue4580ReproTest.java:78)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+

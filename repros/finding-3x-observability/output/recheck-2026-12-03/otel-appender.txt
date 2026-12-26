@@ -1,0 +1,10 @@
+CORE=3.0.0-SNAPSHOT ctx=org.apache.logging.log4j.core.LoggerContext
+INSTALL=ok
+SPAN trace=c3c40c56cdc8f7a049627aaf0f8a12a6
+2026-12-03 11:58:10.571 ERROR probe.OtelAppenderMain mdc={span_id=a5362146fed7a7f4, trace_flags=03, trace_id=c3c40c56cdc8f7a049627aaf0f8a12a6, user=alice} - boom
+java.lang.IllegalStateException: x
+	at probe.OtelAppenderMain.main(OtelAppenderMain.java:34)
+2026-12-03 11:58:10.579 INFO probe.OtelAppenderMain mdc={span_id=a5362146fed7a7f4, trace_flags=03, trace_id=c3c40c56cdc8f7a049627aaf0f8a12a6, user=alice} - k="v" message="mapmsg"
+EXPORTED=2
+REC sev=ERROR body=ValueString{boom} attrs=[code.filepath, code.function, code.lineno, code.namespace, exception.message, exception.stacktrace, exception.type, span_id, thread.id, thread.name, trace_flags, trace_id, user] trace=c3c40c56cdc8f7a049627aaf0f8a12a6
+REC sev=INFO body=ValueString{mapmsg} attrs=[code.filepath, code.function, code.lineno, code.namespace, log4j.map_message.k, log4j.marker, span_id, thread.id, thread.name, trace_flags, trace_id, user] trace=c3c40c56cdc8f7a049627aaf0f8a12a6

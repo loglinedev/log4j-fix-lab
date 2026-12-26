@@ -1,0 +1,60 @@
+#### link-2.17.2 · classpath without core: log4j-api-2.17.2.jar log4j-1.2-api-2.17.2.jar · core: log4j-core-2.17.2.jar
+#### 2026-12-04 06:13:32 IST · RUNS=5 STRESS_MS=3000 CAP=200000000
+=== 0a no log4j-core, Java 17, default JVM: which classes load (Link), then the plain calls (Probe)
+org.apache.log4j.Level: links and initializes
+ERROR StatusLogger Log4j2 could not find a logging implementation. Please add log4j-core to the classpath. Using SimpleLogger to log to the console...
+org.apache.log4j.LogManager: links and initializes
+org.apache.log4j.Hierarchy: links and initializes
+org.apache.log4j.Category: links and initializes
+org.apache.log4j.Logger: links and initializes
+org.apache.log4j.helpers.AppenderAttachableImpl: links and initializes
+org.apache.log4j.AppenderSkeleton: links and initializes
+org.apache.log4j.spi.LoggingEvent: links and initializes
+org.apache.log4j.BasicConfigurator: links and initializes
+org.apache.log4j.PropertyConfigurator: NoClassDefFoundError: org/apache/logging/log4j/core/config/Configuration
+ERROR StatusLogger Log4j2 could not find a logging implementation. Please add log4j-core to the classpath. Using SimpleLogger to log to the console...
+getLogger ok: org.apache.log4j.Logger repo org.apache.log4j.Hierarchy@6438a396
+ERROR probe hello
+error: ok
+setLevel: ok
+newEvent: ok
+addAppender: ok
+callAppenders: ok
+  has appenders: true
+getAllAppenders: ok
+removeAllAppenders: ok
+=== 0b no log4j-core, Java 8, default JVM
+org.apache.log4j.Level: links and initializes
+ERROR StatusLogger Log4j2 could not find a logging implementation. Please add log4j-core to the classpath. Using SimpleLogger to log to the console...
+org.apache.log4j.LogManager: links and initializes
+org.apache.log4j.Hierarchy: links and initializes
+org.apache.log4j.Category: links and initializes
+org.apache.log4j.Logger: links and initializes
+org.apache.log4j.helpers.AppenderAttachableImpl: links and initializes
+org.apache.log4j.AppenderSkeleton: links and initializes
+org.apache.log4j.spi.LoggingEvent: links and initializes
+org.apache.log4j.BasicConfigurator: links and initializes
+org.apache.log4j.PropertyConfigurator: NoClassDefFoundError: org/apache/logging/log4j/core/config/Configuration
+ERROR StatusLogger Log4j2 could not find a logging implementation. Please add log4j-core to the classpath. Using SimpleLogger to log to the console...
+getLogger ok: org.apache.log4j.Logger repo org.apache.log4j.Hierarchy@7ab2bfe1
+ERROR probe hello
+error: ok
+setLevel: ok
+newEvent: ok
+addAppender: ok
+callAppenders: ok
+  has appenders: true
+getAllAppenders: ok
+removeAllAppenders: ok
+=== 0c no log4j-core, Java 17, bytecode verification off (-XX:+UnlockDiagnosticVMOptions -XX:-BytecodeVerificationRemote): Probe
+ERROR StatusLogger Log4j2 could not find a logging implementation. Please add log4j-core to the classpath. Using SimpleLogger to log to the console...
+getLogger ok: org.apache.log4j.Logger repo org.apache.log4j.Hierarchy@4629104a
+ERROR probe hello
+error: ok
+setLevel: ok
+newEvent: ok
+addAppender: ok
+callAppenders: ok
+  has appenders: true
+getAllAppenders: ok
+removeAllAppenders: ok

@@ -1,0 +1,3 @@
+label: main-4327-merge-00aff59963
+jars: log4j-api-2.26.1.jar log4j-core-3.0.0-SNAPSHOT.jar log4j-kit-3.0.0-SNAPSHOT.jar log4j-plugins-3.0.0-SNAPSHOT.jar 
+exit code: 0

@@ -1,0 +1,8 @@
+<Configuration status="WARN">
+  <Appenders>
+    <File name="F" fileName="${sys:bench.out}/app.log" append="false" immediateFlush="false">
+      <PatternLayout pattern="%replace{%d %p %X %m %ex}{(password|token|apiKey|card)=(&quot;?)[^\s&quot;,]+}{$1=***}%n" alwaysWriteExceptions="false"/>
+    </File>
+  </Appenders>
+  <Loggers><Root level="info"><AppenderRef ref="F"/></Root></Loggers>
+</Configuration>

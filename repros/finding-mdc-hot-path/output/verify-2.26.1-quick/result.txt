@@ -1,0 +1,21 @@
+log4j-core 2.26.1, log4j-api 2.26.1, openjdk version "17.0.14" 2025-01-21, n=50000 warm=100000 rounds=1
+CHECK sync default provider=none injector=stock layout=x ctx=LoggerContext map=DefaultThreadContextMap line=[{key00=value-0-abcdefgh, key01=value-1-abcdefgh} hello]
+CHECK sync default provider=fresh injector=stock layout=x ctx=LoggerContext map=DefaultThreadContextMap line=[{key00=value-0-abcdefgh, key01=value-1-abcdefgh, span_id=b7ad6b7169203331, trace_flags=01, trace_id=0af7651916cd43dd8448eb211c80319c} hello]
+RESULT sync default provider=none injector=stock layout=plain entries=0 app_B=0.0..0.0 bg_B=0.0..0.0 ctx=LoggerContext map=DefaultThreadContextMap
+RESULT sync default provider=none injector=stock layout=plain entries=5 app_B=56.0..56.0 bg_B=0.0..0.0 ctx=LoggerContext map=DefaultThreadContextMap
+RESULT async default provider=fresh injector=stock layout=plain entries=0 app_B=456.0..456.0 bg_B=0.0..0.0 ctx=AsyncLoggerContext map=DefaultThreadContextMap
+RESULT async default provider=fresh injector=stock layout=plain entries=5 app_B=928.0..928.0 bg_B=0.0..0.0 ctx=AsyncLoggerContext map=DefaultThreadContextMap
+RESULT sync default provider=none injector=stock layout=plain entries=5 op=empty-loop B_per_op=0.0..0.0 map=DefaultThreadContextMap
+RESULT sync default provider=none injector=stock layout=plain entries=5 op=put-existing-key B_per_op=136.0..136.0 map=DefaultThreadContextMap
+RESULT sync default provider=none injector=stock layout=plain entries=5 op=put-then-remove B_per_op=272.0..272.0 map=DefaultThreadContextMap
+RESULT sync default provider=none injector=stock layout=plain entries=5 op=closeable-put-close B_per_op=712.0..778.1 map=DefaultThreadContextMap
+RESULT sync default provider=none injector=stock layout=plain entries=5 op=getImmutableContext B_per_op=32.0..32.0 map=DefaultThreadContextMap
+RESULT sync default provider=none injector=stock layout=plain entries=5 op=getContext-copy B_per_op=328.0..448.0 map=DefaultThreadContextMap
+RESULT sync default provider=none injector=stock layout=plain entries=5 op=clear-then-putAll B_per_op=128.0..128.0 map=DefaultThreadContextMap
+RESULT sync default provider=none injector=stock layout=plain entries=20 op=empty-loop B_per_op=0.0..0.0 map=DefaultThreadContextMap
+RESULT sync default provider=none injector=stock layout=plain entries=20 op=put-existing-key B_per_op=256.0..256.0 map=DefaultThreadContextMap
+RESULT sync default provider=none injector=stock layout=plain entries=20 op=put-then-remove B_per_op=448.0..448.0 map=DefaultThreadContextMap
+RESULT sync default provider=none injector=stock layout=plain entries=20 op=closeable-put-close B_per_op=920.0..920.0 map=DefaultThreadContextMap
+RESULT sync default provider=none injector=stock layout=plain entries=20 op=getImmutableContext B_per_op=32.0..32.0 map=DefaultThreadContextMap
+RESULT sync default provider=none injector=stock layout=plain entries=20 op=getContext-copy B_per_op=904.0..904.0 map=DefaultThreadContextMap
+RESULT sync default provider=none injector=stock layout=plain entries=20 op=clear-then-putAll B_per_op=248.0..248.0 map=DefaultThreadContextMap

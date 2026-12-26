@@ -1,0 +1,21 @@
+mode: sweep
+status-lines: 12
+status: ERROR The port number is invalid
+status: ERROR Could not configure plugin element Socket: org.apache.logging.log4j.plugins.validation.ConstraintValidationException: Validation failed for port (source: private int org.apache.logging.log4j.core.appender.SocketAppender$AbstractBuilder.port) and value 70000
+status: ERROR The hostname is invalid
+status: ERROR Could not configure plugin element Socket: org.apache.logging.log4j.plugins.validation.ConstraintValidationException: Validation failed for host (source: private java.lang.String org.apache.logging.log4j.core.appender.SocketAppender$AbstractBuilder.host) and value not a host name
+status: ERROR At least one failover Appender must be specified: failovers
+status: ERROR Could not configure plugin element Failover: org.apache.logging.log4j.plugins.validation.ConstraintValidationException: Validation failed for failovers (source: final java.lang.String[] failovers) and value []
+status: ERROR No appender references defined for RewriteAppender: appenderRefs
+status: ERROR Could not configure plugin element Rewrite: org.apache.logging.log4j.plugins.validation.ConstraintValidationException: Validation failed for appenderRefs (source: final org.apache.logging.log4j.core.config.AppenderRef[] appenderRefs) and value []
+status: ERROR Skipping null child object with name Socket in element Appenders
+status: ERROR Skipping null child object with name Socket in element Appenders
+status: ERROR Skipping null child object with name Failover in element Appenders
+status: ERROR Skipping null child object with name Rewrite in element Appenders
+reported-as-invalid: []
+PASS config-loaded: 'SWP4488 hello' in sweep-app.log
+PASS validation-error-reported: a status line names 'port'
+PASS validation-error-reported: a status line names 'host'
+PASS validation-error-reported: a status line names 'failover'
+PASS no-valid-attribute-or-element-reported: falsely reported []
+RESULT sweep PASS

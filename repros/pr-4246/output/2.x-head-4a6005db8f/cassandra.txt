@@ -1,0 +1,12 @@
+startup: appender started=true ignoreExceptions=true manager=CassandraManager manager.isRunning=false
+status lines during startup: 
+    1 x WARN No Log4j 2 configuration file found. Using default configuration (logging only errors to the console), or user programmatically provided configurations. Set system proper…
+    1 x ERROR CassandraManager DB Could not perform database startup operations: com.datastax.driver.core.exceptions.NoHostAvailableException: All host(s) tried for query failed (tried… [NoHostAvailableException: All host(s) tried for query failed (tried: /127.0.0.1:59858 (com.datastax.driver.core.exceptions.TransportException: [/127.0.0.1:59858] Cannot connect))]
+write 1: returned normally (2 ms)
+write 2: returned normally (0 ms)
+write 3: returned normally (0 ms)
+status lines during the 3 writes: 
+    1 x WARN CassandraManager DB is not running; skipping database write until startup succeeds
+stop(10 s): returned true (2053 ms)
+status lines during stop: none
+non-daemon threads 3 s after stop: []

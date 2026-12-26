@@ -1,0 +1,15 @@
+<Configuration status="WARN">
+  <Appenders>
+    <File name="OneBadAttribute" fileName="" append="false" immediateFlush="true">
+      <PatternLayout pattern="%m%n"/>
+    </File>
+    <File name="App" fileName="${sys:outdir}/minimal-app.log" append="false">
+      <PatternLayout pattern="MIN4488 %m%n"/>
+    </File>
+  </Appenders>
+  <Loggers>
+    <Root level="INFO">
+      <AppenderRef ref="App"/>
+    </Root>
+  </Loggers>
+</Configuration>

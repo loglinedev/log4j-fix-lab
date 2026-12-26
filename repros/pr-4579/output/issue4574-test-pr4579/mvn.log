@@ -1,0 +1,1301 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] Apache Log4j Core                                                  [jar]
+[INFO] Apache Log4j Core Tests                                            [jar]
+[INFO] 
+[INFO] ----------------< org.apache.logging.log4j:log4j-core >-----------------
+[INFO] Building Apache Log4j Core 2.27.0-SNAPSHOT                         [1/2]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-maven-version) @ log4j-core ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-java-version) @ log4j-core ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-upper-bound-deps) @ log4j-core ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (ban-wildcard-imports) @ log4j-core ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (ban-logging-dependencies) @ log4j-core ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- build-helper:3.6.1:parse-version (parse-version) @ log4j-core ---
+[INFO] 
+[INFO] --- clean:3.4.1:clean (delete-module-descriptors) @ log4j-core ---
+[INFO] 
+[INFO] --- remote-resources:3.3.0:process (process-resource-bundles) @ log4j-core ---
+[INFO] Preparing remote bundle org.apache.apache.resources:apache-jar-resource-bundle:1.7
+[INFO] Copying 3 resources from 1 bundle.
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ log4j-core ---
+[WARNING] 2 problems were encountered while building the effective model for org.apache.yetus:audience-annotations:jar:0.5.0 during dependency collection step for plugin (use -X to see details)
+[INFO] Copying 5 resources from src/main/resources to target/classes
+[INFO] Copying 3 resources from target/maven-shared-archive-resources to target/classes
+[INFO] 
+[INFO] --- flatten:1.7.0:flatten (flatten-revision) @ log4j-core ---
+[INFO] Generating flattened POM of project org.apache.logging.log4j:log4j-core:jar:2.27.0-SNAPSHOT...
+[INFO] 
+[INFO] --- clean:3.4.1:clean (delete-module-descriptor) @ log4j-core ---
+[INFO] Deleting /tmp/work/wt-4574-pr4579/log4j-core/target/classes (includes = [module-info.class], excludes = [])
+[INFO] 
+[INFO] --- build-helper:3.6.1:bsh-property (define-log4jDocgenDescriptorFilepath) @ log4j-core ---
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ log4j-core ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 753 source files with javac [debug parameters release 8] to target/classes
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/async/RingBufferLogEvent.java:[32,42] org.apache.logging.log4j.core.impl.ThrowableProxy in org.apache.logging.log4j.core.impl has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/JmsAppender.java:[29,50] org.apache.logging.log4j.core.appender.mom.JmsManager in org.apache.logging.log4j.core.appender.mom has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/JmsAppender.java:[29,50] org.apache.logging.log4j.core.appender.mom.JmsManager in org.apache.logging.log4j.core.appender.mom has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/kafka/KafkaAppender.java:[37,44] org.apache.logging.log4j.core.layout.SerializedLayout in org.apache.logging.log4j.core.layout has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/impl/ContextDataInjectorFactory.java:[22,36] org.apache.logging.log4j.spi.CopyOnWrite in org.apache.logging.log4j.spi has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/jackson/ExtendedStackTraceElementMixIn.java:[25,42] org.apache.logging.log4j.core.impl.ExtendedClassInfo in org.apache.logging.log4j.core.impl has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/jackson/ExtendedStackTraceElementMixIn.java:[26,42] org.apache.logging.log4j.core.impl.ExtendedStackTraceElement in org.apache.logging.log4j.core.impl has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/jackson/Initializers.java:[30,42] org.apache.logging.log4j.core.impl.ExtendedStackTraceElement in org.apache.logging.log4j.core.impl has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/jackson/Initializers.java:[31,42] org.apache.logging.log4j.core.impl.ThrowableProxy in org.apache.logging.log4j.core.impl has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/jackson/LogEventMixIn.java:[47,42] org.apache.logging.log4j.core.impl.ThrowableProxy in org.apache.logging.log4j.core.impl has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/jackson/ThrowableProxyMixIn.java:[23,42] org.apache.logging.log4j.core.impl.ExtendedStackTraceElement in org.apache.logging.log4j.core.impl has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/jackson/ThrowableProxyMixIn.java:[24,42] org.apache.logging.log4j.core.impl.ThrowableProxy in org.apache.logging.log4j.core.impl has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/jackson/ThrowableProxyWithStacktraceAsStringMixIn.java:[23,42] org.apache.logging.log4j.core.impl.ExtendedStackTraceElement in org.apache.logging.log4j.core.impl has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/jackson/ThrowableProxyWithStacktraceAsStringMixIn.java:[24,42] org.apache.logging.log4j.core.impl.ThrowableProxy in org.apache.logging.log4j.core.impl has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/jackson/ThrowableProxyWithoutStacktraceMixIn.java:[23,42] org.apache.logging.log4j.core.impl.ExtendedStackTraceElement in org.apache.logging.log4j.core.impl has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/jackson/ThrowableProxyWithoutStacktraceMixIn.java:[24,42] org.apache.logging.log4j.core.impl.ThrowableProxy in org.apache.logging.log4j.core.impl has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/layout/AbstractJacksonLayout.java:[39,42] org.apache.logging.log4j.core.impl.ThrowableProxy in org.apache.logging.log4j.core.impl has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/pattern/DatePatternConverter.java:[32,51] org.apache.logging.log4j.core.util.datetime.FixedDateFormat in org.apache.logging.log4j.core.util.datetime has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/util/internal/instant/InstantPatternLegacyFormatter.java:[28,51] org.apache.logging.log4j.core.util.datetime.FastDateFormat in org.apache.logging.log4j.core.util.datetime has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/util/internal/instant/InstantPatternLegacyFormatter.java:[29,51] org.apache.logging.log4j.core.util.datetime.FixedDateFormat in org.apache.logging.log4j.core.util.datetime has been deprecated
+[WARNING] unknown enum constant java.lang.annotation.ElementType.MODULE
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/util/internal/InternalLoggerRegistry.java: unknown enum constant java.lang.annotation.ElementType.MODULE
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/util/datetime/package-info.java:[26,43] @Deprecated annotation has no effect on this package declaration
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/AbstractLogEvent.java:[117,27] getThrownProxy() in org.apache.logging.log4j.core.LogEvent has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/AbstractLogEvent.java:[57,32] getContextMap() in org.apache.logging.log4j.core.LogEvent has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/AbstractLogEvent.java:[117,12] org.apache.logging.log4j.core.impl.ThrowableProxy in org.apache.logging.log4j.core.impl has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/time/MutableInstant.java:[199,24] unchecked cast
+  required: R
+  found:    java.time.temporal.ChronoUnit
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/time/MutableInstant.java:[47,8] serializable class org.apache.logging.log4j.core.time.MutableInstant has no definition of serialVersionUID
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/async/AsyncLogger.java:[69,8] serializable class org.apache.logging.log4j.core.async.AsyncLogger has no definition of serialVersionUID
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/async/RingBufferLogEvent.java:[388,27] getThrownProxy() in org.apache.logging.log4j.core.LogEvent has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/async/RingBufferLogEvent.java:[402,32] getContextMap() in org.apache.logging.log4j.core.LogEvent has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/async/RingBufferLogEvent.java:[299,19] getFormat() in org.apache.logging.log4j.message.Message has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/async/RingBufferLogEvent.java:[194,37] getFormat() in org.apache.logging.log4j.message.Message has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/async/RingBufferLogEvent.java:[388,12] org.apache.logging.log4j.core.impl.ThrowableProxy in org.apache.logging.log4j.core.impl has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/async/RingBufferLogEvent.java:[389,37] org.apache.logging.log4j.core.impl.ThrowableProxy in org.apache.logging.log4j.core.impl has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/AsyncAppender.java:[299,19] found raw type: org.apache.logging.log4j.core.appender.AsyncAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.AsyncAppender.Builder<B>
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/AsyncAppender.java:[300,20] found raw type: org.apache.logging.log4j.core.appender.AsyncAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.AsyncAppender.Builder<B>
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/AsyncAppender.java:[339,16] found raw type: org.apache.logging.log4j.core.appender.AsyncAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.AsyncAppender.Builder<B>
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/AsyncAppender.java:[344,16] found raw type: org.apache.logging.log4j.core.appender.AsyncAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.AsyncAppender.Builder<B>
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/AsyncAppender.java:[349,16] found raw type: org.apache.logging.log4j.core.appender.AsyncAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.AsyncAppender.Builder<B>
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/AsyncAppender.java:[354,16] found raw type: org.apache.logging.log4j.core.appender.AsyncAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.AsyncAppender.Builder<B>
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/AsyncAppender.java:[359,16] found raw type: org.apache.logging.log4j.core.appender.AsyncAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.AsyncAppender.Builder<B>
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/AsyncAppender.java:[364,16] found raw type: org.apache.logging.log4j.core.appender.AsyncAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.AsyncAppender.Builder<B>
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/AsyncAppender.java:[369,16] found raw type: org.apache.logging.log4j.core.appender.AsyncAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.AsyncAppender.Builder<B>
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/AsyncAppender.java:[374,16] found raw type: org.apache.logging.log4j.core.appender.AsyncAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.AsyncAppender.Builder<B>
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/AsyncAppender.java:[379,16] found raw type: org.apache.logging.log4j.core.appender.AsyncAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.AsyncAppender.Builder<B>
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/AsyncAppender.java:[384,16] found raw type: org.apache.logging.log4j.core.appender.AsyncAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.AsyncAppender.Builder<B>
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/async/AsyncLoggerDisruptor.java:[60,45] unchecked cast
+  required: com.lmax.disruptor.EventHandler<org.apache.logging.log4j.core.async.RingBufferLogEvent>
+  found:    capture#1 of ?
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/impl/Log4jLogEvent.java:[915,27] getThrownProxy() in org.apache.logging.log4j.core.LogEvent has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/impl/Log4jLogEvent.java:[952,32] getContextMap() in org.apache.logging.log4j.core.LogEvent has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/impl/Log4jLogEvent.java:[95,13] org.apache.logging.log4j.core.impl.ThrowableProxy in org.apache.logging.log4j.core.impl has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/impl/Log4jLogEvent.java:[915,12] org.apache.logging.log4j.core.impl.ThrowableProxy in org.apache.logging.log4j.core.impl has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/impl/Log4jLogEvent.java:[917,73] org.apache.logging.log4j.core.impl.ThrowableProxy in org.apache.logging.log4j.core.impl has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/impl/Log4jLogEvent.java:[1250,23] org.apache.logging.log4j.core.impl.ThrowableProxy in org.apache.logging.log4j.core.impl has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/impl/Log4jLogEvent.java:[1308,37] getThrownProxy() in org.apache.logging.log4j.core.LogEvent has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/AbstractManager.java:[199,24] unchecked cast
+  required: M
+  found:    org.apache.logging.log4j.core.appender.AbstractManager
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/MemoryMappedFileManager.java:[99,9] OutputStreamManager(java.io.OutputStream,java.lang.String,org.apache.logging.log4j.core.Layout<?>,boolean,java.nio.ByteBuffer) in org.apache.logging.log4j.core.appender.OutputStreamManager has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/MemoryMappedFileManager.java:[136,9] OutputStreamManager(java.io.OutputStream,java.lang.String,org.apache.logging.log4j.core.Layout<?>,boolean,java.nio.ByteBuffer) in org.apache.logging.log4j.core.appender.OutputStreamManager has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/SyslogAppender.java:[265,18] deprecated item is not annotated with @Deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/db/AbstractDatabaseManager.java:[49,19] deprecated item is not annotated with @Deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/db/jdbc/JdbcDatabaseManager.java:[90,13] AbstractFactoryData(int,org.apache.logging.log4j.core.Layout<? extends java.io.Serializable>) in org.apache.logging.log4j.core.appender.db.AbstractDatabaseManager.AbstractFactoryData has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/db/jdbc/JdbcDatabaseManager.java:[598,9] AbstractDatabaseManager(java.lang.String,int) in org.apache.logging.log4j.core.appender.db.AbstractDatabaseManager has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/JmsAppender.java:[132,16] found raw type: org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder<B>
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/JmsAppender.java:[137,16] found raw type: org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder<B>
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/JmsAppender.java:[142,16] found raw type: org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder<B>
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/JmsAppender.java:[147,16] found raw type: org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder<B>
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/JmsAppender.java:[152,16] found raw type: org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder<B>
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/JmsAppender.java:[157,16] found raw type: org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder<B>
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/JmsAppender.java:[166,16] found raw type: org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder<B>
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/JmsAppender.java:[171,16] found raw type: org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder<B>
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/JmsAppender.java:[176,16] found raw type: org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder<B>
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/JmsAppender.java:[181,16] found raw type: org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder<B>
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/JmsAppender.java:[186,16] found raw type: org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder<B>
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/JmsAppender.java:[191,16] found raw type: org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder<B>
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/JmsAppender.java:[200,16] found raw type: org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder<B>
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/JmsAppender.java:[205,16] found raw type: org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder<B>
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/JmsAppender.java:[225,19] found raw type: org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder<B>
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/JmsAppender.java:[226,20] found raw type: org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder<B>
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/jeromq/JeroMqManager.java:[87,18] setBacklog(long) in org.zeromq.ZMQ.Socket has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/jeromq/JeroMqManager.java:[88,18] setDelayAttachOnConnect(boolean) in org.zeromq.ZMQ.Socket has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/jeromq/JeroMqManager.java:[92,18] setIPv4Only(boolean) in org.zeromq.ZMQ.Socket has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/jeromq/JeroMqManager.java:[93,18] setLinger(long) in org.zeromq.ZMQ.Socket has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/jeromq/JeroMqManager.java:[95,18] setRcvHWM(long) in org.zeromq.ZMQ.Socket has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/jeromq/JeroMqManager.java:[96,18] setReceiveBufferSize(long) in org.zeromq.ZMQ.Socket has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/jeromq/JeroMqManager.java:[98,18] setReconnectIVL(long) in org.zeromq.ZMQ.Socket has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/jeromq/JeroMqManager.java:[99,18] setReconnectIVLMax(long) in org.zeromq.ZMQ.Socket has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/jeromq/JeroMqManager.java:[100,18] setSendBufferSize(long) in org.zeromq.ZMQ.Socket has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/jeromq/JeroMqManager.java:[102,18] setSndHWM(long) in org.zeromq.ZMQ.Socket has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/kafka/KafkaAppender.java:[258,31] org.apache.logging.log4j.core.layout.SerializedLayout in org.apache.logging.log4j.core.layout has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/nosql/NoSqlDatabaseManager.java:[71,24] found raw type: org.apache.logging.log4j.core.appender.nosql.NoSqlDatabaseManager
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.nosql.NoSqlDatabaseManager<W>
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/nosql/NoSqlDatabaseManager.java:[139,57] found raw type: org.apache.logging.log4j.core.appender.nosql.NoSqlObject
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.nosql.NoSqlObject<W>
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/action/IfLastModified.java:[120,70] org.apache.logging.log4j.core.appender.rolling.action.Duration in org.apache.logging.log4j.core.appender.rolling.action has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/action/IfLastModified.java:[126,77] org.apache.logging.log4j.core.appender.rolling.action.Duration in org.apache.logging.log4j.core.appender.rolling.action has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/routing/RoutingAppender.java:[204,72] unchecked cast
+  required: java.util.Map<java.lang.String,org.apache.logging.log4j.core.config.AppenderControl>
+  found:    java.util.Map<java.lang.String,capture#2 of ?>
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/impl/MutableLogEvent.java:[396,27] getThrownProxy() in org.apache.logging.log4j.core.LogEvent has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/impl/MutableLogEvent.java:[428,32] getContextMap() in org.apache.logging.log4j.core.LogEvent has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/impl/MutableLogEvent.java:[290,19] getFormat() in org.apache.logging.log4j.message.Message has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/impl/MutableLogEvent.java:[261,37] getFormat() in org.apache.logging.log4j.message.Message has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/impl/MutableLogEvent.java:[396,12] org.apache.logging.log4j.core.impl.ThrowableProxy in org.apache.logging.log4j.core.impl has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/impl/MutableLogEvent.java:[397,37] org.apache.logging.log4j.core.impl.ThrowableProxy in org.apache.logging.log4j.core.impl has been deprecated
+[INFO] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/async/AsyncLoggerContext.java: Some input files additionally use or override a deprecated API.
+[INFO] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/async/DisruptorUtil.java: Some input files additionally use unchecked or unsafe operations.
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (generate-plugin-descriptors) @ log4j-core ---
+[INFO] Recompiling the module because of added or removed source files.
+[INFO] Compiling 753 source files with javac [debug release 8] to target/classes
+[WARNING] unknown enum constant java.lang.annotation.ElementType.MODULE
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/util/internal/InternalLoggerRegistry.java: unknown enum constant java.lang.annotation.ElementType.MODULE
+[INFO] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/async/RingBufferLogEvent.java: Some input files use or override a deprecated API.
+[INFO] /tmp/work/wt-4574-pr4579/log4j-core/src/main/java/org/apache/logging/log4j/core/async/RingBufferLogEvent.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- bnd:7.1.0:bnd-process (generate-module-descriptors) @ log4j-core ---
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core/.flattened-pom.xml [0:0]: jpms.jarname calculated module names from file name: [disruptor-1.2.15, javax.jms-api-2.0.1, javax.mail-api-1.6.2, jnacl-1.0.0, kafka-clients-3.9.2, org.osgi.core-6.0.0, org.osgi.resource-1.0.0, org.osgi.service.serviceloader-1.0.0, slf4j-api-1.7.13]
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ log4j-core ---
+[INFO] Not copying test resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ log4j-core ---
+[INFO] Not compiling test sources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (generate-plugin-descriptors) @ log4j-core ---
+[INFO] Not compiling test sources
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ log4j-core ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --------------< org.apache.logging.log4j:log4j-core-test >--------------
+[INFO] Building Apache Log4j Core Tests 2.27.0-SNAPSHOT                   [2/2]
+[INFO]   from /tmp/work/wt-4574-pr4579/log4j-core-test/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-maven-version) @ log4j-core-test ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-java-version) @ log4j-core-test ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-upper-bound-deps) @ log4j-core-test ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (ban-wildcard-imports) @ log4j-core-test ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (ban-logging-dependencies) @ log4j-core-test ---
+[INFO] Skipping Rule Enforcement.
+[INFO] 
+[INFO] --- build-helper:3.6.1:parse-version (parse-version) @ log4j-core-test ---
+[INFO] 
+[INFO] --- clean:3.4.1:clean (delete-module-descriptors) @ log4j-core-test ---
+[INFO] 
+[INFO] --- remote-resources:3.3.0:process (process-resource-bundles) @ log4j-core-test ---
+[INFO] Preparing remote bundle org.apache.apache.resources:apache-jar-resource-bundle:1.7
+[INFO] Copying 3 resources from 1 bundle.
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ log4j-core-test ---
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] Copying 3 resources from target/maven-shared-archive-resources to target/classes
+[INFO] 
+[INFO] --- flatten:1.7.0:flatten (flatten-revision) @ log4j-core-test ---
+[INFO] Generating flattened POM of project org.apache.logging.log4j:log4j-core-test:jar:2.27.0-SNAPSHOT...
+[INFO] 
+[INFO] --- clean:3.4.1:clean (delete-module-descriptor) @ log4j-core-test ---
+[INFO] Deleting /tmp/work/wt-4574-pr4579/log4j-core-test/target/classes (includes = [module-info.class], excludes = [])
+[INFO] 
+[INFO] --- build-helper:3.6.1:bsh-property (define-log4jDocgenDescriptorFilepath) @ log4j-core-test ---
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ log4j-core-test ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 73 source files with javac [debug parameters release 8] to target/classes
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/appender/EncodingListAppender.java:[25,44] org.apache.logging.log4j.core.layout.SerializedLayout in org.apache.logging.log4j.core.layout has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/appender/ListAppender.java:[38,44] org.apache.logging.log4j.core.layout.SerializedLayout in org.apache.logging.log4j.core.layout has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/junit/JndiRule.java:[25,37] org.springframework.mock.jndi.SimpleNamingContextBuilder in org.springframework.mock.jndi has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/appender/ListAppender.java:[101,51] org.apache.logging.log4j.core.layout.SerializedLayout in org.apache.logging.log4j.core.layout has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/appender/ListAppender.java:[114,38] org.apache.logging.log4j.core.layout.SerializedLayout in org.apache.logging.log4j.core.layout has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/appender/EncodingListAppender.java:[78,38] org.apache.logging.log4j.core.layout.SerializedLayout in org.apache.logging.log4j.core.layout has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/junit/JndiRule.java:[49,23] org.springframework.mock.jndi.SimpleNamingContextBuilder in org.springframework.mock.jndi has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/junit/JndiRule.java:[49,60] org.springframework.mock.jndi.SimpleNamingContextBuilder in org.springframework.mock.jndi has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/junit/LoggerContextRule.java:[118,37] setLevel(org.apache.logging.log4j.Level) in org.apache.logging.log4j.status.StatusLogger has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/net/mock/MockTcpSyslogServer.java:[40,9] MockSyslogServer(int,int) in org.apache.logging.log4j.core.test.net.mock.MockSyslogServer has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/net/mock/MockUdpSyslogServer.java:[38,9] MockSyslogServer(int,int) in org.apache.logging.log4j.core.test.net.mock.MockSyslogServer has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/BasicConfigurationFactory.java:[31,1] [MissingSummary] A summary line is required on public/protected Javadocs.
+    (see https://google.github.io/styleguide/javaguide.html#s7.2-summary-fragment)
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/BasicConfigurationFactory.java:[49,12] [ClassCanBeStatic] Inner class is non-static but does not reference enclosing class
+    (see https://errorprone.info/bugpattern/ClassCanBeStatic)
+  Did you mean 'public static class BasicConfiguration extends AbstractConfiguration {'?
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/ExtendedLevels.java:[25,1] [MissingSummary] A summary line is required on public/protected Javadocs.
+    (see https://google.github.io/styleguide/javaguide.html#s7.2-summary-fragment)
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/appender/AlwaysFailAppender.java:[32,1] [MissingSummary] A summary line is required on public/protected Javadocs.
+    (see https://google.github.io/styleguide/javaguide.html#s7.2-summary-fragment)
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/appender/BlockingAppender.java:[32,1] [MissingSummary] A summary line is required on public/protected Javadocs.
+    (see https://google.github.io/styleguide/javaguide.html#s7.2-summary-fragment)
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/appender/ListAppender.java:[96,27] [InconsistentCapitalization] Found the field 'newLine' with the same name as the parameter 'newline' but with different capitalization.
+    (see https://errorprone.info/bugpattern/InconsistentCapitalization)
+  Did you mean 'final boolean newLine,'?
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/appender/ListAppender.java:[135,28] [DefaultCharset] Implicit use of the platform default charset, which can result in differing behaviour between JVM executions or incorrect behavior if the encoding of the data source doesn't match expectations.
+    (see https://errorprone.info/bugpattern/DefaultCharset)
+  Did you mean 'final String str = new String(bytes, UTF_8);' or 'final String str = new String(bytes, Charset.defaultCharset());'?
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/appender/ListAppender.java:[290,17] [UnnecessaryParentheses] These grouping parentheses are unnecessary; it is unlikely the code will be misinterpreted without them
+    (see https://errorprone.info/bugpattern/UnnecessaryParentheses)
+  Did you mean 'LoggerContext.getContext(false).getConfiguration().getAppender(name));'?
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/appender/InMemoryAppender.java:[31,1] [MissingSummary] A summary line is required on public/protected Javadocs.
+    (see https://google.github.io/styleguide/javaguide.html#s7.2-summary-fragment)
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/junit/CleanFolders.java:[105,59] [UnusedVariable] The parameter 'tryIndex' is never read.
+    (see https://errorprone.info/bugpattern/UnusedVariable)
+  Did you mean 'cleanFolder(path);'?
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/junit/CleanFolders.java:[54,24] [ProtectedMembersInFinalClass] Make members of final classes package-private: printf
+    (see https://errorprone.info/bugpattern/ProtectedMembersInFinalClass)
+  Did you mean 'void printf(final String format, final Object... args) {'?
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/junit/LoggerContextRule.java:[165,35] [TypeParameterUnusedInFormals] Declaring a type parameter that is only used in the return type is a misuse of generics: operations on the type parameter are unchecked, it hides unsafe casts at invocations of the method, and it interacts badly with method overload resolution.
+    (see https://errorprone.info/bugpattern/TypeParameterUnusedInFormals)
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/layout/Log4j2_1482_Test.java:[72,38] auto-closeable resource loggerContext is never referenced in body of corresponding try statement
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/net/mock/MockSyslogServer.java:[41,52] [UnnecessaryParentheses] These grouping parentheses are unnecessary; it is unlikely the code will be misinterpreted without them
+    (see https://errorprone.info/bugpattern/UnnecessaryParentheses)
+  Did you mean 'setName(getClass().getSimpleName() + "-" +  ++threadInitNumber);'?
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/net/mock/MockSyslogServer.java:[41,53] [NonAtomicVolatileUpdate] This update of a volatile variable is non-atomic
+    (see https://errorprone.info/bugpattern/NonAtomicVolatileUpdate)
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/net/mock/MockTcpSyslogServer.java:[86,49] [DefaultCharset] Implicit use of the platform default charset, which can result in differing behaviour between JVM executions or incorrect behavior if the encoding of the data source doesn't match expectations.
+    (see https://errorprone.info/bugpattern/DefaultCharset)
+  Did you mean 'final String line = new String(buffer, 0, i, UTF_8);' or 'final String line = new String(buffer, 0, i, Charset.defaultCharset());'?
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/net/mock/MockTlsSyslogServer.java:[33,32] [HidingField] Hiding fields of superclasses may cause confusion and errors. This field is hiding MockSyslogServer.messageList.
+    (see https://errorprone.info/bugpattern/HidingField)
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/net/mock/MockTlsSyslogServer.java:[88,13] [CatchAndPrintStackTrace] Logging or rethrowing exceptions should usually be preferred to catching and calling printStackTrace
+    (see https://errorprone.info/bugpattern/CatchAndPrintStackTrace)
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/net/mock/MockTlsSyslogServer.java:[117,17] [CatchAndPrintStackTrace] Logging or rethrowing exceptions should usually be preferred to catching and calling printStackTrace
+    (see https://errorprone.info/bugpattern/CatchAndPrintStackTrace)
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/net/mock/MockTlsSyslogServer.java:[124,17] [CatchAndPrintStackTrace] Logging or rethrowing exceptions should usually be preferred to catching and calling printStackTrace
+    (see https://errorprone.info/bugpattern/CatchAndPrintStackTrace)
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/net/mock/MockUdpSyslogServer.java:[72,40] [DefaultCharset] Implicit use of the platform default charset, which can result in differing behaviour between JVM executions or incorrect behavior if the encoding of the data source doesn't match expectations.
+    (see https://errorprone.info/bugpattern/DefaultCharset)
+  Did you mean 'final String message = new String(packet.getData(), 0, packet.getLength(), UTF_8);' or 'final String message = new String(packet.getData(), 0, packet.getLength(), Charset.defaultCharset());'?
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/net/ssl/LegacyBsdTlsSyslogInputStreamReader.java:[49,42] [DefaultCharset] Implicit use of the platform default charset, which can result in differing behaviour between JVM executions or incorrect behavior if the encoding of the data source doesn't match expectations.
+    (see https://errorprone.info/bugpattern/DefaultCharset)
+  Did you mean 'message = buffer.toString(UTF_8);' or 'message = buffer.toString(Charset.defaultCharset());'?
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/net/ssl/LegacyBsdTlsSyslogInputStreamReader.java:[55,34] [DefaultCharset] Implicit use of the platform default charset, which can result in differing behaviour between JVM executions or incorrect behavior if the encoding of the data source doesn't match expectations.
+    (see https://errorprone.info/bugpattern/DefaultCharset)
+  Did you mean 'message = buffer.toString(UTF_8);' or 'message = buffer.toString(Charset.defaultCharset());'?
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/net/ssl/TlsSyslogInputStreamReader.java:[68,54] [DefaultCharset] Implicit use of the platform default charset, which can result in differing behaviour between JVM executions or incorrect behavior if the encoding of the data source doesn't match expectations.
+    (see https://errorprone.info/bugpattern/DefaultCharset)
+  Did you mean 'final String message = messageBuffer.toString(UTF_8);' or 'final String message = messageBuffer.toString(Charset.defaultCharset());'?
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/net/ssl/TlsSyslogInputStreamReader.java:[90,47] [DefaultCharset] Implicit use of the platform default charset, which can result in differing behaviour between JVM executions or incorrect behavior if the encoding of the data source doesn't match expectations.
+    (see https://errorprone.info/bugpattern/DefaultCharset)
+  Did you mean 'nextMessageLength = Integers.parseInt(new String(length, UTF_8));' or 'nextMessageLength = Integers.parseInt(new String(length, Charset.defaultCharset()));'?
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/net/ssl/TlsSyslogTestUtil.java:[32,28] [NonApiType] Prefer a java.util.List instead. 
+    (see https://errorprone.info/bugpattern/NonApiType)
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/net/ssl/TlsSyslogTestUtil.java:[36,28] [NonApiType] Prefer a java.util.List instead. 
+    (see https://errorprone.info/bugpattern/NonApiType)
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/net/ssl/TlsSyslogTestUtil.java:[47,29] [NonApiType] Prefer a java.util.List instead. 
+    (see https://errorprone.info/bugpattern/NonApiType)
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/smtp/SimpleSmtpServer.java:[125,13] [NotJavadoc] Avoid using `/**` for comments which aren't actually Javadoc.
+    (see https://errorprone.info/bugpattern/NotJavadoc)
+  Did you mean '/* @todo Should throw an appropriate exception here. */'?
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/smtp/SimpleSmtpServer.java:[34,4] [InvalidBlockTag] Tag name `todo` is unknown. If this is a commonly-used custom tag, please click 'not useful' and file a bug.
+    (see https://errorprone.info/bugpattern/InvalidBlockTag)
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/smtp/SimpleSmtpServer.java:[109,65] [DefaultCharset] Implicit use of the platform default charset, which can result in differing behaviour between JVM executions or incorrect behavior if the encoding of the data source doesn't match expectations.
+    (see https://errorprone.info/bugpattern/DefaultCharset)
+  Did you mean 'final BufferedReader input = new BufferedReader(new InputStreamReader(socket.getInputStream(), UTF_8));' or 'final BufferedReader input = new BufferedReader(new InputStreamReader(socket.getInputStream(), Charset.defaultCharset()));'?
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/smtp/SimpleSmtpServer.java:[110,41] [DefaultCharset] Implicit use of the platform default charset, which can result in differing behaviour between JVM executions or incorrect behavior if the encoding of the data source doesn't match expectations.
+    (see https://errorprone.info/bugpattern/DefaultCharset)
+  Did you mean 'final PrintWriter out = new PrintWriter(new BufferedWriter(new OutputStreamWriter(socket.getOutputStream(), UTF_8)));' or 'final PrintWriter out = new PrintWriter(new BufferedWriter(new OutputStreamWriter(socket.getOutputStream(), Charset.defaultCharset())));'?
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/smtp/SimpleSmtpServer.java:[126,13] [CatchAndPrintStackTrace] Logging or rethrowing exceptions should usually be preferred to catching and calling printStackTrace
+    (see https://errorprone.info/bugpattern/CatchAndPrintStackTrace)
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/smtp/SimpleSmtpServer.java:[132,21] [CatchAndPrintStackTrace] Logging or rethrowing exceptions should usually be preferred to catching and calling printStackTrace
+    (see https://errorprone.info/bugpattern/CatchAndPrintStackTrace)
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/smtp/SimpleSmtpServer.java:[168,8] [EmptyBlockTag] A block tag (@param, @return, @throws, @deprecated) has an empty description. Block tags without descriptions don't add much value for future readers of the code; consider removing the tag entirely or adding a description.
+    (see https://google.github.io/styleguide/javaguide.html#s7.1.3-javadoc-block-tags)
+  Did you mean '*'?
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/smtp/SmtpMessage.java:[47,16] [JdkObsolete] StringBuffer performs synchronization that is usually unnecessary; prefer StringBuilder.
+    (see https://errorprone.info/bugpattern/JdkObsolete)
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/smtp/SmtpRequest.java:[88,44] [AlreadyChecked] This condition (on VRFY equals action) is known to be false here. It (or its complement) has already been checked.
+    (see https://errorprone.info/bugpattern/AlreadyChecked)
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (generate-plugin-descriptors) @ log4j-core-test ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 73 source files with javac [debug release 8] to target/classes
+[INFO] /tmp/work/wt-4574-pr4579/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/appender/EncodingListAppender.java: Some input files use or override a deprecated API.
+[INFO] /tmp/work/wt-4574-pr4579/log4j-core-test/src/main/java/org/apache/logging/log4j/core/test/appender/EncodingListAppender.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- bnd:7.1.0:bnd-process (generate-module-descriptors) @ log4j-core-test ---
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/.flattened-pom.xml [0:0]: Unused Import-Package instructions: [org.junitpioneer.*] 
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/.flattened-pom.xml [0:0]: jpms.jarname calculated module names from file name: [awaitility-4.3.0, java-allocation-instrumenter-3.3.5, org.osgi.resource-1.0.0, org.osgi.service.serviceloader-1.0.0]
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ log4j-core-test ---
+[INFO] Copying 544 resources from src/test/resources to target/test-classes
+[INFO] Copying 3 resources from target/maven-shared-archive-resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ log4j-core-test ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 608 source files with javac [debug parameters release 8] to target/test-classes
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/XmlEvents.java:[20,32] org.apache.logging.log4j.EventLogger in org.apache.logging.log4j has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/nosql/NoSqlDatabaseManagerTest.java:[50,43] org.apache.logging.log4j.test.junit.ThreadContextStackRule in org.apache.logging.log4j.test.junit has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/rewrite/RewriteAppenderTest.java:[31,32] org.apache.logging.log4j.EventLogger in org.apache.logging.log4j has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/rolling/OnStartupTriggeringPolicyTest.java:[43,51] org.apache.logging.log4j.core.util.datetime.FastDateFormat in org.apache.logging.log4j.core.util.datetime has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/rolling/RollingAppenderDeleteAccumulatedCount2Test.java:[35,51] org.apache.logging.log4j.core.util.datetime.FixedDateFormat in org.apache.logging.log4j.core.util.datetime has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/rolling/RollingAppenderDeleteAccumulatedCount2Test.java:[36,51] org.apache.logging.log4j.core.util.datetime.FixedDateFormat in org.apache.logging.log4j.core.util.datetime has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/rolling/RollingAppenderDeleteAccumulatedCount2Test.java:[36,51] org.apache.logging.log4j.core.util.datetime.FixedDateFormat in org.apache.logging.log4j.core.util.datetime has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/rolling/RollingAppenderDeleteAccumulatedSizeTest.java:[26,51] org.apache.logging.log4j.core.util.datetime.FixedDateFormat in org.apache.logging.log4j.core.util.datetime has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/rolling/RollingAppenderDeleteAccumulatedSizeTest.java:[27,51] org.apache.logging.log4j.core.util.datetime.FixedDateFormat in org.apache.logging.log4j.core.util.datetime has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/rolling/RollingAppenderDeleteAccumulatedSizeTest.java:[27,51] org.apache.logging.log4j.core.util.datetime.FixedDateFormat in org.apache.logging.log4j.core.util.datetime has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/rolling/RollingAppenderDeleteNestedTest.java:[35,51] org.apache.logging.log4j.core.util.datetime.FixedDateFormat in org.apache.logging.log4j.core.util.datetime has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/rolling/RollingAppenderDeleteNestedTest.java:[36,51] org.apache.logging.log4j.core.util.datetime.FixedDateFormat in org.apache.logging.log4j.core.util.datetime has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/rolling/RollingAppenderDeleteNestedTest.java:[36,51] org.apache.logging.log4j.core.util.datetime.FixedDateFormat in org.apache.logging.log4j.core.util.datetime has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/rolling/RollingAppenderOnStartup2Test.java:[37,51] org.apache.logging.log4j.core.util.datetime.FastDateFormat in org.apache.logging.log4j.core.util.datetime has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/rolling/RollingAppenderRestartTest.java:[19,30] junit.framework.Assert in junit.framework has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/routing/JsonRoutingAppender2Test.java:[25,32] org.apache.logging.log4j.EventLogger in org.apache.logging.log4j has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/routing/JsonRoutingAppenderTest.java:[25,32] org.apache.logging.log4j.EventLogger in org.apache.logging.log4j has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/routing/PropertiesRoutingAppenderTest.java:[25,32] org.apache.logging.log4j.EventLogger in org.apache.logging.log4j has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/routing/RoutingAppender2767Test.java:[26,32] org.apache.logging.log4j.EventLogger in org.apache.logging.log4j has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/routing/RoutingAppenderTest.java:[25,32] org.apache.logging.log4j.EventLogger in org.apache.logging.log4j has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/routing/RoutingAppenderWithJndiTest.java:[29,32] org.apache.logging.log4j.EventLogger in org.apache.logging.log4j has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/routing/RoutingAppenderWithPurgingTest.java:[28,32] org.apache.logging.log4j.EventLogger in org.apache.logging.log4j has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/routing/RoutingDefaultAppenderTest.java:[25,32] org.apache.logging.log4j.EventLogger in org.apache.logging.log4j has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/async/RingBufferLogEventTest.java:[37,42] org.apache.logging.log4j.core.impl.ThrowableProxy in org.apache.logging.log4j.core.impl has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/config/plugins/convert/TypeConvertersTest.java:[38,61] org.apache.logging.log4j.core.appender.rolling.action.Duration in org.apache.logging.log4j.core.appender.rolling.action has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/layout/CsvLogEventLayoutTest.java:[33,43] org.apache.logging.log4j.test.junit.ThreadContextRule in org.apache.logging.log4j.test.junit has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/layout/CsvParameterLayoutTest.java:[40,43] org.apache.logging.log4j.test.junit.ThreadContextRule in org.apache.logging.log4j.test.junit has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/layout/HtmlLayoutTest.java:[19,58] org.apache.logging.log4j.core.util.datetime.FixedDateFormat in org.apache.logging.log4j.core.util.datetime has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/layout/LogEventFixtures.java:[32,42] org.apache.logging.log4j.core.impl.ThrowableProxy in org.apache.logging.log4j.core.impl has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/layout/XmlLayoutTest.java:[49,43] org.apache.logging.log4j.test.junit.ThreadContextRule in org.apache.logging.log4j.test.junit has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/util/datetime/FixedDateFormatTest.java:[19,58] org.apache.logging.log4j.core.util.datetime.FixedDateFormat in org.apache.logging.log4j.core.util.datetime has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/util/datetime/FixedDateFormatTest.java:[37,51] org.apache.logging.log4j.core.util.datetime.FixedDateFormat in org.apache.logging.log4j.core.util.datetime has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/util/datetime/FixedDateFormatTest.java:[37,51] org.apache.logging.log4j.core.util.datetime.FixedDateFormat in org.apache.logging.log4j.core.util.datetime has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/foo/TestFriendlyException.java:[60,14] serializable class foo.TestFriendlyException has no definition of serialVersionUID
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/EventParameterMemoryLeakTest.java:[114,26] serializable class org.apache.logging.log4j.core.EventParameterMemoryLeakTest.ObjectThrowable has no definition of serialVersionUID
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/LoggerContextTest.java:[55,24] redundant cast to org.apache.logging.log4j.message.MessageFactory
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/LoggerContextTest.java:[110,12] setExternalContext(java.lang.Object) in org.apache.logging.log4j.core.LoggerContext has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/LoggerContextTest.java:[111,38] getExternalContext() in org.apache.logging.log4j.core.LoggerContext has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/LoggerContextTest.java:[118,12] setExternalContext(java.lang.Object) in org.apache.logging.log4j.core.LoggerContext has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/LoggerContextTest.java:[121,40] getExternalContext() in org.apache.logging.log4j.core.LoggerContext has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/LoggerMessageFactoryCustomizationTest.java:[67,19] serializable class org.apache.logging.log4j.core.LoggerMessageFactoryCustomizationTest.TestMessageFactory has no definition of serialVersionUID
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/LoggerMessageFactoryCustomizationTest.java:[75,19] serializable class org.apache.logging.log4j.core.LoggerMessageFactoryCustomizationTest.AlternativeTestMessageFactory has no definition of serialVersionUID
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/LoggerMessageFactoryCustomizationTest.java:[77,19] serializable class org.apache.logging.log4j.core.LoggerMessageFactoryCustomizationTest.TestFlowMessageFactory has no definition of serialVersionUID
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/LoggerMessageFactoryCustomizationTest.java:[79,19] serializable class org.apache.logging.log4j.core.LoggerMessageFactoryCustomizationTest.AlternativeTestFlowMessageFactory has no definition of serialVersionUID
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/LoggerMessageFactoryDefaultsTlaDisabledTest.java:[38,24] redundant cast to org.apache.logging.log4j.message.MessageFactory
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/LoggerMessageFactoryDefaultsTlaEnabledTest.java:[39,24] redundant cast to org.apache.logging.log4j.message.MessageFactory
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/LoggerTest.java:[477,56] getFormat() in org.apache.logging.log4j.message.Message has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/LoggerTest.java:[484,15] entry(java.lang.Object...) in org.apache.logging.log4j.Logger has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/LoggerTest.java:[492,15] entry(java.lang.Object...) in org.apache.logging.log4j.Logger has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/LoggerTest.java:[493,15] <R>exit(R) in org.apache.logging.log4j.Logger has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/MonitorResourcesTest.java:[62,17] addAttribute(java.lang.String,java.lang.String) in org.apache.logging.log4j.core.config.builder.api.ComponentBuilder has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/MonitorResourcesTest.java:[65,17] addAttribute(java.lang.String,java.lang.String) in org.apache.logging.log4j.core.config.builder.api.ComponentBuilder has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/TestPatternConverters.java:[73,49] getFormat() in org.apache.logging.log4j.message.Message has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/XmlEvents.java:[41,9] org.apache.logging.log4j.EventLogger in org.apache.logging.log4j has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/XmlEvents.java:[43,9] org.apache.logging.log4j.EventLogger in org.apache.logging.log4j has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/LineReadingTcpServer.java:[53,7] auto-closeable resource org.apache.logging.log4j.core.appender.LineReadingTcpServer has a member method close() that could throw InterruptedException
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/MemoryMappedFileAppenderCreateOnDemandTest.java:[44,39] withPattern(java.lang.String) in org.apache.logging.log4j.core.layout.PatternLayout.Builder has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/MemoryMappedFileAppenderCreateOnDemandTest.java:[53,54] withPattern(java.lang.String) in org.apache.logging.log4j.core.layout.PatternLayout.Builder has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/OutputStreamAppenderTest.java:[69,35] found raw type: org.apache.logging.log4j.core.appender.OutputStreamAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.OutputStreamAppender.Builder<B>
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/OutputStreamManagerTest.java:[47,53] getStatusData() in org.apache.logging.log4j.status.StatusLogger has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/RandomAccessFileAppenderCreateOnDemandTest.java:[44,39] withPattern(java.lang.String) in org.apache.logging.log4j.core.layout.PatternLayout.Builder has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/RandomAccessFileAppenderCreateOnDemandTest.java:[53,54] withPattern(java.lang.String) in org.apache.logging.log4j.core.layout.PatternLayout.Builder has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/ReconfigureAppenderTest.java:[108,94] unchecked cast
+  required: java.util.Map<java.lang.String,org.apache.logging.log4j.core.appender.AbstractManager>
+  found:    java.lang.Object
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/ReconfigureAppenderTest.java:[142,43] withPattern(java.lang.String) in org.apache.logging.log4j.core.layout.PatternLayout.Builder has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/SocketAppenderTest.java:[168,28] getThrownProxy() in org.apache.logging.log4j.core.LogEvent has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/SocketAppenderTest.java:[169,42] getThrownProxy() in org.apache.logging.log4j.core.LogEvent has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/SocketAppenderReconnectTest.java:[77,41] auto-closeable resource org.apache.logging.log4j.core.appender.LineReadingTcpServer has a member method close() that could throw InterruptedException
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/SocketAppenderReconnectTest.java:[96,23] explicit call to close() on an auto-closeable resource
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/SocketAppenderReconnectTest.java:[112,41] auto-closeable resource org.apache.logging.log4j.core.appender.LineReadingTcpServer has a member method close() that could throw InterruptedException
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/SocketAppenderReconnectTest.java:[113,44] auto-closeable resource org.apache.logging.log4j.core.appender.LineReadingTcpServer has a member method close() that could throw InterruptedException
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/SocketAppenderReconnectTest.java:[140,34] explicit call to close() on an auto-closeable resource
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/SocketAppenderReconnectTest.java:[161,41] auto-closeable resource org.apache.logging.log4j.core.appender.LineReadingTcpServer has a member method close() that could throw InterruptedException
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/SocketAppenderReconnectTest.java:[268,41] auto-closeable resource org.apache.logging.log4j.core.appender.LineReadingTcpServer has a member method close() that could throw InterruptedException
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/SocketAppenderReconnectTest.java:[269,44] auto-closeable resource org.apache.logging.log4j.core.appender.LineReadingTcpServer has a member method close() that could throw InterruptedException
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/SocketAppenderReconnectTest.java:[310,24] explicit call to close() on an auto-closeable resource
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/SocketAppenderSslSocketOptionsTest.java:[95,41] auto-closeable resource org.apache.logging.log4j.core.appender.LineReadingTcpServer has a member method close() that could throw InterruptedException
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/TlsSocketAppenderTest.java:[173,35] auto-closeable resource org.apache.logging.log4j.core.appender.LineReadingTcpServer has a member method close() that could throw InterruptedException
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/TlsSocketAppenderTest.java:[200,35] auto-closeable resource org.apache.logging.log4j.core.appender.LineReadingTcpServer has a member method close() that could throw InterruptedException
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/TlsSocketAppenderTest.java:[224,35] auto-closeable resource org.apache.logging.log4j.core.appender.LineReadingTcpServer has a member method close() that could throw InterruptedException
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/TlsSocketAppenderTest.java:[282,29] LoggerContext(java.lang.String,java.lang.Object,java.net.URI) in org.apache.logging.log4j.core.LoggerContext has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/db/AbstractDatabaseAppenderTest.java:[55,13] AbstractDatabaseManager(java.lang.String,int) in org.apache.logging.log4j.core.appender.db.AbstractDatabaseManager has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/db/AbstractDatabaseManagerTest.java:[47,13] AbstractDatabaseManager(java.lang.String,int) in org.apache.logging.log4j.core.appender.db.AbstractDatabaseManager has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/db/jdbc/AbstractH2Test.java:[32,25] deleteDir() in org.apache.logging.log4j.core.test.appender.db.jdbc.JdbcH2TestHelper has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/db/jdbc/JdbcAppenderColumnMappingLiteralTest.java:[48,33] TEST_CONFIGURATION_SOURCE_TMPDIR in org.apache.logging.log4j.core.test.appender.db.jdbc.JdbcH2TestHelper has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/db/jdbc/JdbcAppenderH2DataSourceTest.java:[31,25] deleteDir() in org.apache.logging.log4j.core.test.appender.db.jdbc.JdbcH2TestHelper has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/db/jdbc/JdbcAppenderH2DataSourceTest.java:[36,25] deleteDir() in org.apache.logging.log4j.core.test.appender.db.jdbc.JdbcH2TestHelper has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/db/jdbc/JdbcAppenderH2FactoryMethodTest.java:[44,25] deleteDir() in org.apache.logging.log4j.core.test.appender.db.jdbc.JdbcH2TestHelper has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/db/jdbc/JdbcAppenderH2FactoryMethodTest.java:[49,25] deleteDir() in org.apache.logging.log4j.core.test.appender.db.jdbc.JdbcH2TestHelper has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/db/jdbc/JdbcAppenderMapMessageDataSourceTest.java:[79,25] deleteDir() in org.apache.logging.log4j.core.test.appender.db.jdbc.JdbcH2TestHelper has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/db/jdbc/JdbcAppenderMapMessageDataSourceTest.java:[84,25] deleteDir() in org.apache.logging.log4j.core.test.appender.db.jdbc.JdbcH2TestHelper has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/db/jdbc/JdbcAppenderMapMessageDataSourceTest.java:[109,19] found raw type: org.apache.logging.log4j.message.MapMessage
+  missing type arguments for generic class org.apache.logging.log4j.message.MapMessage<M,V>
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/db/jdbc/JdbcAppenderMapMessageDataSourceTest.java:[109,47] found raw type: org.apache.logging.log4j.message.MapMessage
+  missing type arguments for generic class org.apache.logging.log4j.message.MapMessage<M,V>
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/db/jdbc/JdbcAppenderMapMessageDataSourceTest.java:[134,19] found raw type: org.apache.logging.log4j.message.MapMessage
+  missing type arguments for generic class org.apache.logging.log4j.message.MapMessage<M,V>
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/db/jdbc/JdbcAppenderMapMessageDataSourceTest.java:[134,47] found raw type: org.apache.logging.log4j.message.MapMessage
+  missing type arguments for generic class org.apache.logging.log4j.message.MapMessage<M,V>
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/mom/JmsAppenderTest.java:[147,15] org.apache.logging.log4j.core.appender.mom.JmsAppender in org.apache.logging.log4j.core.appender.mom has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/mom/JmsAppenderTest.java:[147,39] org.apache.logging.log4j.core.appender.mom.JmsAppender in org.apache.logging.log4j.core.appender.mom has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/mom/JmsAppenderTest.java:[160,15] org.apache.logging.log4j.core.appender.mom.JmsAppender in org.apache.logging.log4j.core.appender.mom has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/mom/JmsAppenderTest.java:[160,39] org.apache.logging.log4j.core.appender.mom.JmsAppender in org.apache.logging.log4j.core.appender.mom has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/mom/JmsAppenderTest.java:[173,15] org.apache.logging.log4j.core.appender.mom.JmsAppender in org.apache.logging.log4j.core.appender.mom has been deprecated
+[WARNING] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/mom/JmsAppenderTest.java:[173,39] org.apache.logging.log4j.core.appender.mom.JmsAppender in org.apache.logging.log4j.core.appender.mom has been deprecated
+[INFO] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/mom/JmsAppenderTest.java: Some input files additionally use or override a deprecated API.
+[INFO] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/nosql/NoSqlDatabaseManagerTest.java: Some input files additionally use unchecked or unsafe operations.
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (generate-plugin-descriptors) @ log4j-core-test ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 608 source files with javac [debug release 8] to target/test-classes
+[INFO] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/XmlEvents.java: Some input files use or override a deprecated API.
+[INFO] /tmp/work/wt-4574-pr4579/log4j-core-test/src/test/java/org/apache/logging/log4j/core/XmlEvents.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ log4j-core-test ---
+[INFO] Tests will run in random order. To reproduce ordering use flag -Dsurefire.runOrder.random.seed=1128564984699833
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.apache.logging.log4j.core.appender.rolling.RollingFileManagerTest
+[INFO] Running org.apache.logging.log4j.core.appender.rolling.Issue4574ReproTest
+12:23:39.588 main ERROR Unable to copy file /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/testRolloverOfDeletedFile10160239029206091812log to /tmp/work/wt-4574-pr4579/log4j-core-test/testRolloverOfDeletedFile.log.2026-12-25: java.nio.file.NoSuchFileException /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/testRolloverOfDeletedFile10160239029206091812log
+12:23:39.625 main ERROR RollingFileManager /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/junit-4173622285313147816/app.log Failed to create file after rollover: java.io.FileNotFoundException: /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/junit-4173622285313147816/app.log (Is a directory)
+java.io.FileNotFoundException: /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/junit-4173622285313147816/app.log (Is a directory)
+	at java.base/java.io.FileOutputStream.open0(Native Method)
+	at java.base/java.io.FileOutputStream.open(FileOutputStream.java:293)
+	at java.base/java.io.FileOutputStream.<init>(FileOutputStream.java:235)
+	at org.apache.logging.log4j.core.appender.FileManager.createOutputStream(FileManager.java:267)
+	at org.apache.logging.log4j.core.appender.rolling.RollingFileManager.createFileAfterRollover(RollingFileManager.java:653)
+	at org.apache.logging.log4j.core.appender.rolling.RollingFileManager.rollover(RollingFileManager.java:626)
+	at org.apache.logging.log4j.core.appender.rolling.Issue4574ReproTest.resumesWritingAfterTransientReopenFailure(Issue4574ReproTest.java:72)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:786)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:514)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:161)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:152)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:91)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:112)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:94)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:87)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$4(TestMethodTestDescriptor.java:221)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:217)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:159)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:157)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:161)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:161)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:230)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:204)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:172)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:101)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:64)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:150)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:63)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:109)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:91)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$1(InterceptingLauncher.java:39)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:38)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:120)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+
+4574 write after restore: ok
+4574 active exists=true content=marker
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.315 s -- in org.apache.logging.log4j.core.appender.rolling.Issue4574ReproTest
+Dec 25, 2026 12:23:39 PM org.junit.jupiter.engine.descriptor.AbstractExtensionContext lambda$createCloseAction$1
+WARNING: Type implements CloseableResource but not AutoCloseable: org.apache.logging.log4j.test.junit.StatusListenerExtension$ListStatusListenerHolder
+12:23:40.089 main ERROR FailingReopenManager /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/junit-1161783424883702578/reopen.log Failed to create file after rollover: java.io.IOException: Simulated transient failure
+java.io.IOException: Simulated transient failure
+	at org.apache.logging.log4j.core.appender.rolling.RollingFileManagerTest$1FailingReopenManager.createOutputStream(RollingFileManagerTest.java:108)
+	at org.apache.logging.log4j.core.appender.rolling.RollingFileManager.createFileAfterRollover(RollingFileManager.java:653)
+	at org.apache.logging.log4j.core.appender.rolling.RollingFileManager.rollover(RollingFileManager.java:626)
+	at org.apache.logging.log4j.core.appender.rolling.RollingFileManagerTest.testReopensFileAfterRolloverOpenFailure(RollingFileManagerTest.java:116)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:786)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:514)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:161)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:152)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:91)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:112)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:94)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:87)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$4(TestMethodTestDescriptor.java:221)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:217)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:159)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:157)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:161)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:161)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:230)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:204)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:172)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:101)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:64)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:150)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:63)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:109)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:91)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$1(InterceptingLauncher.java:39)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:38)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:120)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+
+[INFO] Tests run: 50, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.068 s -- in org.apache.logging.log4j.core.appender.rolling.RollingFileManagerTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 51, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- surefire:3.5.2:test (test-disruptor-4) @ log4j-core-test ---
+[INFO] Tests will run in random order. To reproduce ordering use flag -Dsurefire.runOrder.random.seed=1128568296497291
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- surefire:3.5.2:test (test-serial-filter) @ log4j-core-test ---
+[INFO] Tests will run in random order. To reproduce ordering use flag -Dsurefire.runOrder.random.seed=1128568464436625
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- surefire:3.5.2:test (test-without-jackson-databind) @ log4j-core-test ---
+[INFO] Tests will run in random order. To reproduce ordering use flag -Dsurefire.runOrder.random.seed=1128568620944208
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.apache.logging.log4j.core.appender.rolling.Issue4574ReproTest
+[INFO] Running org.apache.logging.log4j.core.appender.rolling.RollingFileManagerTest
+12:23:43.299 main ERROR RollingFileManager /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/junit-17213486288129717997/app.log Failed to create file after rollover: java.io.FileNotFoundException: /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/junit-17213486288129717997/app.log (Is a directory)
+java.io.FileNotFoundException: /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/junit-17213486288129717997/app.log (Is a directory)
+	at java.base/java.io.FileOutputStream.open0(Native Method)
+	at java.base/java.io.FileOutputStream.open(FileOutputStream.java:293)
+	at java.base/java.io.FileOutputStream.<init>(FileOutputStream.java:235)
+	at org.apache.logging.log4j.core.appender.FileManager.createOutputStream(FileManager.java:267)
+	at org.apache.logging.log4j.core.appender.rolling.RollingFileManager.createFileAfterRollover(RollingFileManager.java:653)
+	at org.apache.logging.log4j.core.appender.rolling.RollingFileManager.rollover(RollingFileManager.java:626)
+	at org.apache.logging.log4j.core.appender.rolling.Issue4574ReproTest.resumesWritingAfterTransientReopenFailure(Issue4574ReproTest.java:72)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:786)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:514)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:161)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:152)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:91)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:112)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:94)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:87)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$4(TestMethodTestDescriptor.java:221)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:217)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:159)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:157)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:161)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:161)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:230)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:204)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:172)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:101)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:64)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:150)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:63)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:109)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:91)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$1(InterceptingLauncher.java:39)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:38)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:120)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+
+4574 write after restore: ok
+4574 active exists=true content=marker
+12:23:43.316 main ERROR Unable to copy file /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/testRolloverOfDeletedFile15404534306117244867log to /tmp/work/wt-4574-pr4579/log4j-core-test/testRolloverOfDeletedFile.log.2026-12-25: java.nio.file.NoSuchFileException /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/testRolloverOfDeletedFile15404534306117244867log
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.306 s -- in org.apache.logging.log4j.core.appender.rolling.Issue4574ReproTest
+Dec 25, 2026 12:23:43 PM org.junit.jupiter.engine.descriptor.AbstractExtensionContext lambda$createCloseAction$1
+WARNING: Type implements CloseableResource but not AutoCloseable: org.apache.logging.log4j.test.junit.StatusListenerExtension$ListStatusListenerHolder
+12:23:43.626 main ERROR FailingReopenManager /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/junit-1812805794364799307/reopen.log Failed to create file after rollover: java.io.IOException: Simulated transient failure
+java.io.IOException: Simulated transient failure
+	at org.apache.logging.log4j.core.appender.rolling.RollingFileManagerTest$1FailingReopenManager.createOutputStream(RollingFileManagerTest.java:108)
+	at org.apache.logging.log4j.core.appender.rolling.RollingFileManager.createFileAfterRollover(RollingFileManager.java:653)
+	at org.apache.logging.log4j.core.appender.rolling.RollingFileManager.rollover(RollingFileManager.java:626)
+	at org.apache.logging.log4j.core.appender.rolling.RollingFileManagerTest.testReopensFileAfterRolloverOpenFailure(RollingFileManagerTest.java:116)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:786)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:514)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:161)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:152)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:91)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:112)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:94)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:87)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$4(TestMethodTestDescriptor.java:221)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:217)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:159)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:157)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:161)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:161)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:230)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:204)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:172)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:101)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:64)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:150)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:63)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:109)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:91)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$1(InterceptingLauncher.java:39)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:38)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:120)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+
+[INFO] Tests run: 50, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.849 s -- in org.apache.logging.log4j.core.appender.rolling.RollingFileManagerTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 51, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- surefire:3.5.2:test (test-without-jackson-dataformat-yaml) @ log4j-core-test ---
+[INFO] Tests will run in random order. To reproduce ordering use flag -Dsurefire.runOrder.random.seed=1128571813414291
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.apache.logging.log4j.core.appender.rolling.RollingFileManagerTest
+[INFO] Running org.apache.logging.log4j.core.appender.rolling.Issue4574ReproTest
+12:23:46.992 main ERROR Unable to copy file /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/testRolloverOfDeletedFile9031830075415920072log to /tmp/work/wt-4574-pr4579/log4j-core-test/testRolloverOfDeletedFile.log.2026-12-25: java.nio.file.NoSuchFileException /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/testRolloverOfDeletedFile9031830075415920072log
+12:23:47.223 main ERROR RollingFileManager /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/junit-17242442948064599522/app.log Failed to create file after rollover: java.io.FileNotFoundException: /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/junit-17242442948064599522/app.log (Is a directory)
+java.io.FileNotFoundException: /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/junit-17242442948064599522/app.log (Is a directory)
+	at java.base/java.io.FileOutputStream.open0(Native Method)
+	at java.base/java.io.FileOutputStream.open(FileOutputStream.java:293)
+	at java.base/java.io.FileOutputStream.<init>(FileOutputStream.java:235)
+	at org.apache.logging.log4j.core.appender.FileManager.createOutputStream(FileManager.java:267)
+	at org.apache.logging.log4j.core.appender.rolling.RollingFileManager.createFileAfterRollover(RollingFileManager.java:653)
+	at org.apache.logging.log4j.core.appender.rolling.RollingFileManager.rollover(RollingFileManager.java:626)
+	at org.apache.logging.log4j.core.appender.rolling.Issue4574ReproTest.resumesWritingAfterTransientReopenFailure(Issue4574ReproTest.java:72)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:786)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:514)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:161)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:152)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:91)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:112)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:94)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:87)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$4(TestMethodTestDescriptor.java:221)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:217)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:159)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:157)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:161)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:161)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:230)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:204)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:172)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:101)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:64)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:150)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:63)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:109)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:91)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$1(InterceptingLauncher.java:39)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:38)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:120)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+
+4574 write after restore: ok
+4574 active exists=true content=marker
+Dec 25, 2026 12:23:47 PM org.junit.jupiter.engine.descriptor.AbstractExtensionContext lambda$createCloseAction$1
+WARNING: Type implements CloseableResource but not AutoCloseable: org.apache.logging.log4j.test.junit.StatusListenerExtension$ListStatusListenerHolder
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.942 s -- in org.apache.logging.log4j.core.appender.rolling.Issue4574ReproTest
+12:23:48.312 main ERROR FailingReopenManager /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/junit-9060126107309454095/reopen.log Failed to create file after rollover: java.io.IOException: Simulated transient failure
+java.io.IOException: Simulated transient failure
+	at org.apache.logging.log4j.core.appender.rolling.RollingFileManagerTest$1FailingReopenManager.createOutputStream(RollingFileManagerTest.java:108)
+	at org.apache.logging.log4j.core.appender.rolling.RollingFileManager.createFileAfterRollover(RollingFileManager.java:653)
+	at org.apache.logging.log4j.core.appender.rolling.RollingFileManager.rollover(RollingFileManager.java:626)
+	at org.apache.logging.log4j.core.appender.rolling.RollingFileManagerTest.testReopensFileAfterRolloverOpenFailure(RollingFileManagerTest.java:116)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:786)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:514)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:161)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:152)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:91)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:112)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:94)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:87)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$4(TestMethodTestDescriptor.java:221)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:217)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:159)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:157)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:161)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:161)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:230)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:204)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:172)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:101)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:64)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:150)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:63)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:109)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:91)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$1(InterceptingLauncher.java:39)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:38)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:120)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+
+[INFO] Tests run: 50, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.506 s -- in org.apache.logging.log4j.core.appender.rolling.RollingFileManagerTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 51, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- surefire:3.5.2:test (test-with-jackson-3) @ log4j-core-test ---
+[INFO] Tests will run in random order. To reproduce ordering use flag -Dsurefire.runOrder.random.seed=1128576702957125
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.apache.logging.log4j.core.appender.rolling.Issue4574ReproTest
+[INFO] Running org.apache.logging.log4j.core.appender.rolling.RollingFileManagerTest
+12:23:51.286 main ERROR RollingFileManager /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/junit-570135135076301318/app.log Failed to create file after rollover: java.io.FileNotFoundException: /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/junit-570135135076301318/app.log (Is a directory)
+java.io.FileNotFoundException: /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/junit-570135135076301318/app.log (Is a directory)
+	at java.base/java.io.FileOutputStream.open0(Native Method)
+	at java.base/java.io.FileOutputStream.open(FileOutputStream.java:293)
+	at java.base/java.io.FileOutputStream.<init>(FileOutputStream.java:235)
+	at org.apache.logging.log4j.core.appender.FileManager.createOutputStream(FileManager.java:267)
+	at org.apache.logging.log4j.core.appender.rolling.RollingFileManager.createFileAfterRollover(RollingFileManager.java:653)
+	at org.apache.logging.log4j.core.appender.rolling.RollingFileManager.rollover(RollingFileManager.java:626)
+	at org.apache.logging.log4j.core.appender.rolling.Issue4574ReproTest.resumesWritingAfterTransientReopenFailure(Issue4574ReproTest.java:72)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:786)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:514)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:161)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:152)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:91)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:112)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:94)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:87)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$4(TestMethodTestDescriptor.java:221)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:217)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:159)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:157)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:161)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:161)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:230)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:204)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:172)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:101)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:64)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:150)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:63)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:109)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:91)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$1(InterceptingLauncher.java:39)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:38)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:120)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+
+4574 write after restore: ok
+4574 active exists=true content=marker
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.312 s -- in org.apache.logging.log4j.core.appender.rolling.Issue4574ReproTest
+12:23:51.346 main ERROR Unable to copy file /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/testRolloverOfDeletedFile4596854282860413605log to /tmp/work/wt-4574-pr4579/log4j-core-test/testRolloverOfDeletedFile.log.2026-12-25: java.nio.file.NoSuchFileException /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/testRolloverOfDeletedFile4596854282860413605log
+Dec 25, 2026 12:23:51 PM org.junit.jupiter.engine.descriptor.AbstractExtensionContext lambda$createCloseAction$1
+WARNING: Type implements CloseableResource but not AutoCloseable: org.apache.logging.log4j.test.junit.StatusListenerExtension$ListStatusListenerHolder
+12:23:51.780 main ERROR FailingReopenManager /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/junit-13257770328224288757/reopen.log Failed to create file after rollover: java.io.IOException: Simulated transient failure
+java.io.IOException: Simulated transient failure
+	at org.apache.logging.log4j.core.appender.rolling.RollingFileManagerTest$1FailingReopenManager.createOutputStream(RollingFileManagerTest.java:108)
+	at org.apache.logging.log4j.core.appender.rolling.RollingFileManager.createFileAfterRollover(RollingFileManager.java:653)
+	at org.apache.logging.log4j.core.appender.rolling.RollingFileManager.rollover(RollingFileManager.java:626)
+	at org.apache.logging.log4j.core.appender.rolling.RollingFileManagerTest.testReopensFileAfterRolloverOpenFailure(RollingFileManagerTest.java:116)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at org.junit.platform.commons.util.ReflectionUtils.invokeMethod(ReflectionUtils.java:786)
+	at org.junit.platform.commons.support.ReflectionSupport.invokeMethod(ReflectionSupport.java:514)
+	at org.junit.jupiter.engine.execution.MethodInvocation.proceed(MethodInvocation.java:60)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$ValidatingInvocation.proceed(InvocationInterceptorChain.java:131)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.intercept(TimeoutExtension.java:161)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestableMethod(TimeoutExtension.java:152)
+	at org.junit.jupiter.engine.extension.TimeoutExtension.interceptTestMethod(TimeoutExtension.java:91)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker$ReflectiveInterceptorCall.lambda$ofVoidMethod$0(InterceptingExecutableInvoker.java:112)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.lambda$invoke$0(InterceptingExecutableInvoker.java:94)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain$InterceptedInvocation.proceed(InvocationInterceptorChain.java:106)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.proceed(InvocationInterceptorChain.java:64)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.chainAndInvoke(InvocationInterceptorChain.java:45)
+	at org.junit.jupiter.engine.execution.InvocationInterceptorChain.invoke(InvocationInterceptorChain.java:37)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:93)
+	at org.junit.jupiter.engine.execution.InterceptingExecutableInvoker.invoke(InterceptingExecutableInvoker.java:87)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$invokeTestMethod$4(TestMethodTestDescriptor.java:221)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.invokeTestMethod(TestMethodTestDescriptor.java:217)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:159)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.execute(TestMethodTestDescriptor.java:70)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:157)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:161)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:161)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:147)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:145)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:101)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:230)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:204)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:172)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:101)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:64)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:150)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:63)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:109)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:91)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$1(InterceptingLauncher.java:39)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:38)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
+	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:120)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
+
+[INFO] Tests run: 50, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.024 s -- in org.apache.logging.log4j.core.appender.rolling.RollingFileManagerTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 51, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for Apache Log4j Core 2.27.0-SNAPSHOT:
+[INFO] 
+[INFO] Apache Log4j Core .................................. SUCCESS [ 52.247 s]
+[INFO] Apache Log4j Core Tests ............................ SUCCESS [ 45.332 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:39 min
+[INFO] Finished at: 2026-12-25T12:23:53+05:30
+[INFO] ------------------------------------------------------------------------

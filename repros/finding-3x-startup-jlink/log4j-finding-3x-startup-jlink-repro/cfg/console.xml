@@ -1,0 +1,6 @@
+<Configuration status="WARN">
+  <Appenders>
+    <Console name="A"><PatternLayout pattern="LOGGED %p %c - %m%n"/></Console>
+  </Appenders>
+  <Loggers><Root level="info"><AppenderRef ref="A"/></Root></Loggers>
+</Configuration>

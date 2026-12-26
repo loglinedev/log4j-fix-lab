@@ -1,0 +1,312 @@
+log4j-api: $HOME/apache/log4j-fix-lab/repros/pr-4524/log4j-pr-4524-repro/target/head-jars-3851634013/log4j-api-2.27.0-SNAPSHOT.jar
+log4j-core: $HOME/apache/log4j-fix-lab/repros/pr-4524/log4j-pr-4524-repro/target/head-jars-3851634013/log4j-core-2.27.0-SNAPSHOT.jar
+java: openjdk version "17.0.14" 2025-01-21
+== behave (plain ThreadLocal)
+inheritable=false
+state [never used]: isEmpty=true; size=0; get=null; containsKey=false; getCopy=HashMap mutable, size after a put=1; toMap={}; getImmutableMapOrNull=null; toString={}; hashCode=0; equals(itself)=true; equals(never-used DefaultThreadContextMap)=false/false; equals(DefaultThreadContextMap emptied by remove)=false/false; equals(empty SortedArrayStringMap)=false; forEach visits=0; put after: get=after size=1 getImmutableMapOrNull={k=after}; remove then putAll: {k=viaPutAll}
+state [put, remove]: isEmpty=true; size=0; get=null; containsKey=false; getCopy=HashMap mutable, size after a put=1; toMap={}; getImmutableMapOrNull=null; toString={}; hashCode=0; equals(itself)=true; equals(never-used DefaultThreadContextMap)=false/false; equals(DefaultThreadContextMap emptied by remove)=false/false; equals(empty SortedArrayStringMap)=false; forEach visits=0; put after: get=after size=1 getImmutableMapOrNull={k=after}; remove then putAll: {k=viaPutAll}
+state [put x2, removeAll]: isEmpty=true; size=0; get=null; containsKey=false; getCopy=HashMap mutable, size after a put=1; toMap={}; getImmutableMapOrNull=null; toString={}; hashCode=0; equals(itself)=true; equals(never-used DefaultThreadContextMap)=false/false; equals(DefaultThreadContextMap emptied by remove)=false/false; equals(empty SortedArrayStringMap)=false; forEach visits=0; put after: get=after size=1 getImmutableMapOrNull={k=after}; remove then putAll: {k=viaPutAll}
+state [put, clear]: isEmpty=true; size=0; get=null; containsKey=false; getCopy=HashMap mutable, size after a put=1; toMap={}; getImmutableMapOrNull=null; toString={}; hashCode=0; equals(itself)=true; equals(never-used DefaultThreadContextMap)=false/false; equals(DefaultThreadContextMap emptied by remove)=false/false; equals(empty SortedArrayStringMap)=false; forEach visits=0; put after: get=after size=1 getImmutableMapOrNull={k=after}; remove then putAll: {k=viaPutAll}
+two DefaultThreadContextMap instances holding {k=v}: equals=false, same hashCode=true
+child started after the parent was emptied sees: {} isEmpty=true
+child started after the parent put again sees: {} isEmpty=true
+child removed the inherited key and put its own: child={c=child}, parent after={k=again}
+ThreadContext.getThreadContextMap(): null
+ThreadContext after put, remove: isEmpty=true, getContext={}, getImmutableContext={} empty=true, containsKey=false, get=null
+inside CloseableThreadContext: {k=v}
+after CloseableThreadContext.close: isEmpty=true, getContext={}
+inside nested CloseableThreadContext: {outer=o, k=v}
+after nested close: {outer=o}
+== behave (InheritableThreadLocal)
+inheritable=true
+state [never used]: isEmpty=true; size=0; get=null; containsKey=false; getCopy=HashMap mutable, size after a put=1; toMap={}; getImmutableMapOrNull=null; toString={}; hashCode=0; equals(itself)=true; equals(never-used DefaultThreadContextMap)=false/false; equals(DefaultThreadContextMap emptied by remove)=false/false; equals(empty SortedArrayStringMap)=false; forEach visits=0; put after: get=after size=1 getImmutableMapOrNull={k=after}; remove then putAll: {k=viaPutAll}
+state [put, remove]: isEmpty=true; size=0; get=null; containsKey=false; getCopy=HashMap mutable, size after a put=1; toMap={}; getImmutableMapOrNull=null; toString={}; hashCode=0; equals(itself)=true; equals(never-used DefaultThreadContextMap)=false/false; equals(DefaultThreadContextMap emptied by remove)=false/false; equals(empty SortedArrayStringMap)=false; forEach visits=0; put after: get=after size=1 getImmutableMapOrNull={k=after}; remove then putAll: {k=viaPutAll}
+state [put x2, removeAll]: isEmpty=true; size=0; get=null; containsKey=false; getCopy=HashMap mutable, size after a put=1; toMap={}; getImmutableMapOrNull=null; toString={}; hashCode=0; equals(itself)=true; equals(never-used DefaultThreadContextMap)=false/false; equals(DefaultThreadContextMap emptied by remove)=false/false; equals(empty SortedArrayStringMap)=false; forEach visits=0; put after: get=after size=1 getImmutableMapOrNull={k=after}; remove then putAll: {k=viaPutAll}
+state [put, clear]: isEmpty=true; size=0; get=null; containsKey=false; getCopy=HashMap mutable, size after a put=1; toMap={}; getImmutableMapOrNull=null; toString={}; hashCode=0; equals(itself)=true; equals(never-used DefaultThreadContextMap)=false/false; equals(DefaultThreadContextMap emptied by remove)=false/false; equals(empty SortedArrayStringMap)=false; forEach visits=0; put after: get=after size=1 getImmutableMapOrNull={k=after}; remove then putAll: {k=viaPutAll}
+two DefaultThreadContextMap instances holding {k=v}: equals=false, same hashCode=true
+child started after the parent was emptied sees: {} isEmpty=true
+child started after the parent put again sees: {k=again} isEmpty=false
+child removed the inherited key and put its own: child={c=child}, parent after={k=again}
+ThreadContext.getThreadContextMap(): null
+ThreadContext after put, remove: isEmpty=true, getContext={}, getImmutableContext={} empty=true, containsKey=false, get=null
+inside CloseableThreadContext: {k=v}
+after CloseableThreadContext.close: isEmpty=true, getContext={}
+inside nested CloseableThreadContext: {outer=o, k=v}
+after nested close: {outer=o}
+== pool (default map, plain ThreadLocal)
+map class: org.apache.logging.log4j.spi.DefaultThreadContextMap, ThreadLocal class: java.lang.ThreadLocal
+stack class: org.apache.logging.log4j.spi.DefaultThreadContextStack
+ThreadContext.getThreadContextMap(): null
+pool put-log-remove: 1000 requests done, 4 of 4 idle pool threads: map entry absent; stack entry present in threadLocals, value=null
+pool put-log-remove-log: 1000 requests done, 4 of 4 idle pool threads: map entry present in threadLocals, value=null; stack entry present in threadLocals, value=null
+pool closeable-put-push-log: 1000 requests done, 4 of 4 idle pool threads: map entry absent; stack entry present in threadLocals, value=org.apache.logging.log4j.spi.MutableThreadContextStack([])
+op m01 put, remove (last key): map entry absent; stack entry absent
+op m02 put, put, removeAll (both keys): map entry absent; stack entry absent
+op m03 put, clearMap: map entry absent; stack entry absent
+op m04 putAll(empty map) on an unused thread: map entry present in threadLocals, value=Object[1]{0}; stack entry absent
+op m05 CloseableThreadContext.put, close (restores an empty state): map entry absent; stack entry absent
+op m06 put, remove, isEmpty(): map entry present in threadLocals, value=null; stack entry absent
+op m07 put, remove, one log event: map entry present in threadLocals, value=null; stack entry present in threadLocals, value=null
+op m08 put, remove, remove again: map entry present in threadLocals, value=null; stack entry absent
+op m09 remove on an unused thread: map entry present in threadLocals, value=null; stack entry absent
+op m10 get on an unused thread: map entry present in threadLocals, value=null; stack entry absent
+op m11 put, remove, put (not empty): map entry present in threadLocals, value=Object[3]{1,k,v}; stack entry absent
+op m12 put, put, remove one (not empty): map entry present in threadLocals, value=Object[5]{1,k2,v2,null,null}; stack entry absent
+op m13 put, removeAll of a key that is absent (not empty): map entry present in threadLocals, value=Object[3]{1,k,v}; stack entry absent
+op s01 push, pop: map entry absent; stack entry present in threadLocals, value=org.apache.logging.log4j.spi.MutableThreadContextStack([])
+op s02 push, clearStack: map entry absent; stack entry absent
+op s03 CloseableThreadContext.push, close: map entry absent; stack entry present in threadLocals, value=org.apache.logging.log4j.spi.MutableThreadContextStack([])
+op s04 push, trim(0): map entry absent; stack entry present in threadLocals, value=org.apache.logging.log4j.spi.MutableThreadContextStack([])
+op s05 push, stack.remove(o): map entry absent; stack entry present in threadLocals, value=org.apache.logging.log4j.spi.MutableThreadContextStack([])
+op s06 push, stack.removeAll: map entry absent; stack entry present in threadLocals, value=org.apache.logging.log4j.spi.MutableThreadContextStack([])
+op s07 push, stack.retainAll(other): map entry absent; stack entry present in threadLocals, value=org.apache.logging.log4j.spi.MutableThreadContextStack([])
+op s08 peek on an unused thread: map entry absent; stack entry present in threadLocals, value=null
+op s09 push, pop, push (not empty): map entry absent; stack entry present in threadLocals, value=org.apache.logging.log4j.spi.MutableThreadContextStack([m])
+log file: 4001 lines, request lines with the right requestId=3000, with a wrong one=0, lines written after the remove=1000, of those still carrying a requestId=0
+== pool (default map, InheritableThreadLocal)
+map class: org.apache.logging.log4j.spi.DefaultThreadContextMap, ThreadLocal class: org.apache.logging.log4j.spi.DefaultThreadContextMap$1
+stack class: org.apache.logging.log4j.spi.DefaultThreadContextStack
+ThreadContext.getThreadContextMap(): null
+pool put-log-remove: 1000 requests done, 4 of 4 idle pool threads: map entry absent; stack entry present in threadLocals, value=null
+pool put-log-remove-log: 1000 requests done, 4 of 4 idle pool threads: map entry present in inheritableThreadLocals, value=null; stack entry present in threadLocals, value=null
+pool closeable-put-push-log: 1000 requests done, 4 of 4 idle pool threads: map entry absent; stack entry present in threadLocals, value=org.apache.logging.log4j.spi.MutableThreadContextStack([])
+op m01 put, remove (last key): map entry absent; stack entry absent
+op m02 put, put, removeAll (both keys): map entry absent; stack entry absent
+op m03 put, clearMap: map entry absent; stack entry absent
+op m04 putAll(empty map) on an unused thread: map entry present in inheritableThreadLocals, value=Object[1]{0}; stack entry absent
+op m05 CloseableThreadContext.put, close (restores an empty state): map entry absent; stack entry absent
+op m06 put, remove, isEmpty(): map entry present in inheritableThreadLocals, value=null; stack entry absent
+op m07 put, remove, one log event: map entry present in inheritableThreadLocals, value=null; stack entry present in threadLocals, value=null
+op m08 put, remove, remove again: map entry present in inheritableThreadLocals, value=null; stack entry absent
+op m09 remove on an unused thread: map entry present in inheritableThreadLocals, value=null; stack entry absent
+op m10 get on an unused thread: map entry present in inheritableThreadLocals, value=null; stack entry absent
+op m11 put, remove, put (not empty): map entry present in inheritableThreadLocals, value=Object[3]{1,k,v}; stack entry absent
+op m12 put, put, remove one (not empty): map entry present in inheritableThreadLocals, value=Object[5]{1,k2,v2,null,null}; stack entry absent
+op m13 put, removeAll of a key that is absent (not empty): map entry present in inheritableThreadLocals, value=Object[3]{1,k,v}; stack entry absent
+op s01 push, pop: map entry absent; stack entry present in threadLocals, value=org.apache.logging.log4j.spi.MutableThreadContextStack([])
+op s02 push, clearStack: map entry absent; stack entry absent
+op s03 CloseableThreadContext.push, close: map entry absent; stack entry present in threadLocals, value=org.apache.logging.log4j.spi.MutableThreadContextStack([])
+op s04 push, trim(0): map entry absent; stack entry present in threadLocals, value=org.apache.logging.log4j.spi.MutableThreadContextStack([])
+op s05 push, stack.remove(o): map entry absent; stack entry present in threadLocals, value=org.apache.logging.log4j.spi.MutableThreadContextStack([])
+op s06 push, stack.removeAll: map entry absent; stack entry present in threadLocals, value=org.apache.logging.log4j.spi.MutableThreadContextStack([])
+op s07 push, stack.retainAll(other): map entry absent; stack entry present in threadLocals, value=org.apache.logging.log4j.spi.MutableThreadContextStack([])
+op s08 peek on an unused thread: map entry absent; stack entry present in threadLocals, value=null
+op s09 push, pop, push (not empty): map entry absent; stack entry present in threadLocals, value=org.apache.logging.log4j.spi.MutableThreadContextStack([m])
+log file: 4001 lines, request lines with the right requestId=3000, with a wrong one=0, lines written after the remove=1000, of those still carrying a requestId=0
+== pool (garbage-free map)
+map class: org.apache.logging.log4j.core.context.internal.GarbageFreeSortedArrayThreadContextMap, ThreadLocal class: java.lang.ThreadLocal
+stack class: org.apache.logging.log4j.spi.DefaultThreadContextStack
+ThreadContext.getThreadContextMap(): org.apache.logging.log4j.core.context.internal.GarbageFreeSortedArrayThreadContextMap, same object each call=true, same object as the map=true
+pool put-log-remove: 1000 requests done, 4 of 4 idle pool threads: map entry present in threadLocals, value=org.apache.logging.log4j.util.SortedArrayStringMap({}); stack entry present in threadLocals, value=null
+pool put-log-remove-log: 1000 requests done, 4 of 4 idle pool threads: map entry present in threadLocals, value=org.apache.logging.log4j.util.SortedArrayStringMap({}); stack entry present in threadLocals, value=null
+pool closeable-put-push-log: 1000 requests done, 4 of 4 idle pool threads: map entry present in threadLocals, value=org.apache.logging.log4j.util.SortedArrayStringMap({}); stack entry present in threadLocals, value=org.apache.logging.log4j.spi.MutableThreadContextStack([])
+op m01 put, remove (last key): map entry present in threadLocals, value=org.apache.logging.log4j.util.SortedArrayStringMap({}); stack entry absent
+op m02 put, put, removeAll (both keys): map entry present in threadLocals, value=org.apache.logging.log4j.util.SortedArrayStringMap({}); stack entry absent
+op m03 put, clearMap: map entry present in threadLocals, value=org.apache.logging.log4j.util.SortedArrayStringMap({}); stack entry absent
+op m04 putAll(empty map) on an unused thread: map entry absent; stack entry absent
+op m05 CloseableThreadContext.put, close (restores an empty state): map entry present in threadLocals, value=org.apache.logging.log4j.util.SortedArrayStringMap({}); stack entry absent
+op m06 put, remove, isEmpty(): map entry present in threadLocals, value=org.apache.logging.log4j.util.SortedArrayStringMap({}); stack entry absent
+op m07 put, remove, one log event: map entry present in threadLocals, value=org.apache.logging.log4j.util.SortedArrayStringMap({}); stack entry present in threadLocals, value=null
+op m08 put, remove, remove again: map entry present in threadLocals, value=org.apache.logging.log4j.util.SortedArrayStringMap({}); stack entry absent
+op m09 remove on an unused thread: map entry present in threadLocals, value=null; stack entry absent
+op m10 get on an unused thread: map entry present in threadLocals, value=null; stack entry absent
+op m11 put, remove, put (not empty): map entry present in threadLocals, value=org.apache.logging.log4j.util.SortedArrayStringMap({k=v}); stack entry absent
+op m12 put, put, remove one (not empty): map entry present in threadLocals, value=org.apache.logging.log4j.util.SortedArrayStringMap({k2=v2}); stack entry absent
+op m13 put, removeAll of a key that is absent (not empty): map entry present in threadLocals, value=org.apache.logging.log4j.util.SortedArrayStringMap({k=v}); stack entry absent
+op s01 push, pop: map entry absent; stack entry present in threadLocals, value=org.apache.logging.log4j.spi.MutableThreadContextStack([])
+op s02 push, clearStack: map entry absent; stack entry absent
+op s03 CloseableThreadContext.push, close: map entry absent; stack entry present in threadLocals, value=org.apache.logging.log4j.spi.MutableThreadContextStack([])
+op s04 push, trim(0): map entry absent; stack entry present in threadLocals, value=org.apache.logging.log4j.spi.MutableThreadContextStack([])
+op s05 push, stack.remove(o): map entry absent; stack entry present in threadLocals, value=org.apache.logging.log4j.spi.MutableThreadContextStack([])
+op s06 push, stack.removeAll: map entry absent; stack entry present in threadLocals, value=org.apache.logging.log4j.spi.MutableThreadContextStack([])
+op s07 push, stack.retainAll(other): map entry absent; stack entry present in threadLocals, value=org.apache.logging.log4j.spi.MutableThreadContextStack([])
+op s08 peek on an unused thread: map entry absent; stack entry present in threadLocals, value=null
+op s09 push, pop, push (not empty): map entry absent; stack entry present in threadLocals, value=org.apache.logging.log4j.spi.MutableThreadContextStack([m])
+log file: 4001 lines, request lines with the right requestId=3000, with a wrong one=0, lines written after the remove=1000, of those still carrying a requestId=0
+== classloader (log4j-api, log4j-core and the app class in a child URLClassLoader, pool thread outlives it; 3 JVMs per mode)
+classloader none: no entry of the pool thread has a child-loaded key or value
+classloader none: pool thread alive=true, child loader collected after 1 GC
+classloader none: no entry of the pool thread has a child-loaded key or value
+classloader none: pool thread alive=true, child loader collected after 1 GC
+classloader none: no entry of the pool thread has a child-loaded key or value
+classloader none: pool thread alive=true, child loader collected after 1 GC
+classloader pin-control: threadLocals: key java.lang.ThreadLocal (weak), value WebApp$Value(WebApp$Value@3b07d329) (strong, child-loaded class)
+classloader pin-control: pool thread alive=true, child loader still reachable after 30 GC
+classloader pin-control: threadLocals: key java.lang.ThreadLocal (weak), value WebApp$Value(WebApp$Value@3b07d329) (strong, child-loaded class)
+classloader pin-control: pool thread alive=true, child loader still reachable after 30 GC
+classloader pin-control: threadLocals: key java.lang.ThreadLocal (weak), value WebApp$Value(WebApp$Value@776ec8df) (strong, child-loaded class)
+classloader pin-control: pool thread alive=true, child loader still reachable after 30 GC
+classloader map-untouched: no entry of the pool thread has a child-loaded key or value
+classloader map-untouched: pool thread alive=true, child loader collected after 1 GC
+classloader map-untouched: no entry of the pool thread has a child-loaded key or value
+classloader map-untouched: pool thread alive=true, child loader collected after 1 GC
+classloader map-untouched: no entry of the pool thread has a child-loaded key or value
+classloader map-untouched: pool thread alive=true, child loader collected after 1 GC
+classloader map-put-only: no entry of the pool thread has a child-loaded key or value
+classloader map-put-only: pool thread alive=true, child loader collected after 1 GC
+classloader map-put-only: no entry of the pool thread has a child-loaded key or value
+classloader map-put-only: pool thread alive=true, child loader collected after 1 GC
+classloader map-put-only: no entry of the pool thread has a child-loaded key or value
+classloader map-put-only: pool thread alive=true, child loader collected after 1 GC
+classloader map-put-remove: no entry of the pool thread has a child-loaded key or value
+classloader map-put-remove: pool thread alive=true, child loader collected after 1 GC
+classloader map-put-remove: no entry of the pool thread has a child-loaded key or value
+classloader map-put-remove: pool thread alive=true, child loader collected after 1 GC
+classloader map-put-remove: no entry of the pool thread has a child-loaded key or value
+classloader map-put-remove: pool thread alive=true, child loader collected after 1 GC
+classloader map-put-remove-read: no entry of the pool thread has a child-loaded key or value
+classloader map-put-remove-read: pool thread alive=true, child loader collected after 1 GC
+classloader map-put-remove-read: no entry of the pool thread has a child-loaded key or value
+classloader map-put-remove-read: pool thread alive=true, child loader collected after 1 GC
+classloader map-put-remove-read: no entry of the pool thread has a child-loaded key or value
+classloader map-put-remove-read: pool thread alive=true, child loader collected after 1 GC
+classloader map-put-removeAll: no entry of the pool thread has a child-loaded key or value
+classloader map-put-removeAll: pool thread alive=true, child loader collected after 1 GC
+classloader map-put-removeAll: no entry of the pool thread has a child-loaded key or value
+classloader map-put-removeAll: pool thread alive=true, child loader collected after 1 GC
+classloader map-put-removeAll: no entry of the pool thread has a child-loaded key or value
+classloader map-put-removeAll: pool thread alive=true, child loader collected after 1 GC
+classloader map-put-clear: no entry of the pool thread has a child-loaded key or value
+classloader map-put-clear: pool thread alive=true, child loader collected after 1 GC
+classloader map-put-clear: no entry of the pool thread has a child-loaded key or value
+classloader map-put-clear: pool thread alive=true, child loader collected after 1 GC
+classloader map-put-clear: no entry of the pool thread has a child-loaded key or value
+classloader map-put-clear: pool thread alive=true, child loader collected after 1 GC
+classloader map-putAll-empty: no entry of the pool thread has a child-loaded key or value
+classloader map-putAll-empty: pool thread alive=true, child loader collected after 1 GC
+classloader map-putAll-empty: no entry of the pool thread has a child-loaded key or value
+classloader map-putAll-empty: pool thread alive=true, child loader collected after 1 GC
+classloader map-putAll-empty: no entry of the pool thread has a child-loaded key or value
+classloader map-putAll-empty: pool thread alive=true, child loader collected after 1 GC
+classloader closeable-map: no entry of the pool thread has a child-loaded key or value
+classloader closeable-map: pool thread alive=true, child loader collected after 1 GC
+classloader closeable-map: no entry of the pool thread has a child-loaded key or value
+classloader closeable-map: pool thread alive=true, child loader collected after 1 GC
+classloader closeable-map: no entry of the pool thread has a child-loaded key or value
+classloader closeable-map: pool thread alive=true, child loader collected after 1 GC
+classloader stack-peek-only: no entry of the pool thread has a child-loaded key or value
+classloader stack-peek-only: pool thread alive=true, child loader collected after 1 GC
+classloader stack-peek-only: no entry of the pool thread has a child-loaded key or value
+classloader stack-peek-only: pool thread alive=true, child loader collected after 1 GC
+classloader stack-peek-only: no entry of the pool thread has a child-loaded key or value
+classloader stack-peek-only: pool thread alive=true, child loader collected after 1 GC
+classloader stack-push-pop: threadLocals: key java.lang.ThreadLocal (weak), value org.apache.logging.log4j.spi.MutableThreadContextStack([]) (strong, child-loaded class)
+classloader stack-push-pop: pool thread alive=true, child loader still reachable after 30 GC
+classloader stack-push-pop: threadLocals: key java.lang.ThreadLocal (weak), value org.apache.logging.log4j.spi.MutableThreadContextStack([]) (strong, child-loaded class)
+classloader stack-push-pop: pool thread alive=true, child loader still reachable after 30 GC
+classloader stack-push-pop: threadLocals: key java.lang.ThreadLocal (weak), value org.apache.logging.log4j.spi.MutableThreadContextStack([]) (strong, child-loaded class)
+classloader stack-push-pop: pool thread alive=true, child loader still reachable after 30 GC
+classloader stack-push-clear: no entry of the pool thread has a child-loaded key or value
+classloader stack-push-clear: pool thread alive=true, child loader collected after 1 GC
+classloader stack-push-clear: no entry of the pool thread has a child-loaded key or value
+classloader stack-push-clear: pool thread alive=true, child loader collected after 1 GC
+classloader stack-push-clear: no entry of the pool thread has a child-loaded key or value
+classloader stack-push-clear: pool thread alive=true, child loader collected after 1 GC
+classloader stack-push-trim: threadLocals: key java.lang.ThreadLocal (weak), value org.apache.logging.log4j.spi.MutableThreadContextStack([]) (strong, child-loaded class)
+classloader stack-push-trim: pool thread alive=true, child loader still reachable after 30 GC
+classloader stack-push-trim: threadLocals: key java.lang.ThreadLocal (weak), value org.apache.logging.log4j.spi.MutableThreadContextStack([]) (strong, child-loaded class)
+classloader stack-push-trim: pool thread alive=true, child loader still reachable after 30 GC
+classloader stack-push-trim: threadLocals: key java.lang.ThreadLocal (weak), value org.apache.logging.log4j.spi.MutableThreadContextStack([]) (strong, child-loaded class)
+classloader stack-push-trim: pool thread alive=true, child loader still reachable after 30 GC
+classloader closeable-stack: threadLocals: key java.lang.ThreadLocal (weak), value org.apache.logging.log4j.spi.MutableThreadContextStack([]) (strong, child-loaded class)
+classloader closeable-stack: pool thread alive=true, child loader still reachable after 30 GC
+classloader closeable-stack: threadLocals: key java.lang.ThreadLocal (weak), value org.apache.logging.log4j.spi.MutableThreadContextStack([]) (strong, child-loaded class)
+classloader closeable-stack: pool thread alive=true, child loader still reachable after 30 GC
+classloader closeable-stack: threadLocals: key java.lang.ThreadLocal (weak), value org.apache.logging.log4j.spi.MutableThreadContextStack([]) (strong, child-loaded class)
+classloader closeable-stack: pool thread alive=true, child loader still reachable after 30 GC
+== classloader, InheritableThreadLocal
+classloader map-put-only: inheritableThreadLocals: key org.apache.logging.log4j.spi.DefaultThreadContextMap$1 (weak, child-loaded class), value Object[3]{1,requestId,r-1} (strong)
+classloader map-put-only: pool thread alive=true, child loader collected after 1 GC
+classloader map-put-only: inheritableThreadLocals: key org.apache.logging.log4j.spi.DefaultThreadContextMap$1 (weak, child-loaded class), value Object[3]{1,requestId,r-1} (strong)
+classloader map-put-only: pool thread alive=true, child loader collected after 1 GC
+classloader map-put-only: inheritableThreadLocals: key org.apache.logging.log4j.spi.DefaultThreadContextMap$1 (weak, child-loaded class), value Object[3]{1,requestId,r-1} (strong)
+classloader map-put-only: pool thread alive=true, child loader collected after 1 GC
+classloader map-put-remove: no entry of the pool thread has a child-loaded key or value
+classloader map-put-remove: pool thread alive=true, child loader collected after 1 GC
+classloader map-put-remove: no entry of the pool thread has a child-loaded key or value
+classloader map-put-remove: pool thread alive=true, child loader collected after 1 GC
+classloader map-put-remove: no entry of the pool thread has a child-loaded key or value
+classloader map-put-remove: pool thread alive=true, child loader collected after 1 GC
+classloader map-put-remove-read: inheritableThreadLocals: key org.apache.logging.log4j.spi.DefaultThreadContextMap$1 (weak, child-loaded class), value null (strong)
+classloader map-put-remove-read: pool thread alive=true, child loader collected after 1 GC
+classloader map-put-remove-read: inheritableThreadLocals: key org.apache.logging.log4j.spi.DefaultThreadContextMap$1 (weak, child-loaded class), value null (strong)
+classloader map-put-remove-read: pool thread alive=true, child loader collected after 1 GC
+classloader map-put-remove-read: inheritableThreadLocals: key org.apache.logging.log4j.spi.DefaultThreadContextMap$1 (weak, child-loaded class), value null (strong)
+classloader map-put-remove-read: pool thread alive=true, child loader collected after 1 GC
+classloader map-put-removeAll: no entry of the pool thread has a child-loaded key or value
+classloader map-put-removeAll: pool thread alive=true, child loader collected after 1 GC
+classloader map-put-removeAll: no entry of the pool thread has a child-loaded key or value
+classloader map-put-removeAll: pool thread alive=true, child loader collected after 1 GC
+classloader map-put-removeAll: no entry of the pool thread has a child-loaded key or value
+classloader map-put-removeAll: pool thread alive=true, child loader collected after 1 GC
+classloader map-put-clear: no entry of the pool thread has a child-loaded key or value
+classloader map-put-clear: pool thread alive=true, child loader collected after 1 GC
+classloader map-put-clear: no entry of the pool thread has a child-loaded key or value
+classloader map-put-clear: pool thread alive=true, child loader collected after 1 GC
+classloader map-put-clear: no entry of the pool thread has a child-loaded key or value
+classloader map-put-clear: pool thread alive=true, child loader collected after 1 GC
+== alloc (7 JVMs per mode, ThreadMXBean.getThreadAllocatedBytes on the calling thread)
+alloc put-remove: 122.1 B/request over 100000 requests, 163 ns/request
+alloc put-remove: 128.0 B/request over 100000 requests, 165 ns/request
+alloc put-remove: 119.3 B/request over 100000 requests, 160 ns/request
+alloc put-remove: 126.0 B/request over 100000 requests, 167 ns/request
+alloc put-remove: 128.0 B/request over 100000 requests, 165 ns/request
+alloc put-remove: 128.0 B/request over 100000 requests, 152 ns/request
+alloc put-remove: 119.6 B/request over 100000 requests, 167 ns/request
+alloc put-log-remove: 175.0 B/request over 100000 requests, 751 ns/request
+alloc put-log-remove: 208.0 B/request over 100000 requests, 667 ns/request
+alloc put-log-remove: 176.0 B/request over 100000 requests, 624 ns/request
+alloc put-log-remove: 208.0 B/request over 100000 requests, 657 ns/request
+alloc put-log-remove: 184.0 B/request over 100000 requests, 624 ns/request
+alloc put-log-remove: 208.0 B/request over 100000 requests, 688 ns/request
+alloc put-log-remove: 208.0 B/request over 100000 requests, 636 ns/request
+alloc put-log-remove-log: 232.0 B/request over 100000 requests, 877 ns/request
+alloc put-log-remove-log: 200.1 B/request over 100000 requests, 877 ns/request
+alloc put-log-remove-log: 182.4 B/request over 100000 requests, 1152 ns/request
+alloc put-log-remove-log: 203.2 B/request over 100000 requests, 922 ns/request
+alloc put-log-remove-log: 232.0 B/request over 100000 requests, 724 ns/request
+alloc put-log-remove-log: 198.6 B/request over 100000 requests, 995 ns/request
+alloc put-log-remove-log: 228.1 B/request over 100000 requests, 1286 ns/request
+alloc put2-log-removeAll: 576.0 B/request over 100000 requests, 775 ns/request
+alloc put2-log-removeAll: 566.1 B/request over 100000 requests, 900 ns/request
+alloc put2-log-removeAll: 576.0 B/request over 100000 requests, 975 ns/request
+alloc put2-log-removeAll: 565.8 B/request over 100000 requests, 874 ns/request
+alloc put2-log-removeAll: 559.3 B/request over 100000 requests, 718 ns/request
+alloc put2-log-removeAll: 548.3 B/request over 100000 requests, 812 ns/request
+alloc put2-log-removeAll: 552.8 B/request over 100000 requests, 697 ns/request
+alloc closeable-log: 752.0 B/request over 100000 requests, 770 ns/request
+alloc closeable-log: 798.5 B/request over 100000 requests, 937 ns/request
+alloc closeable-log: 775.5 B/request over 100000 requests, 898 ns/request
+alloc closeable-log: 763.0 B/request over 100000 requests, 1212 ns/request
+alloc closeable-log: 723.3 B/request over 100000 requests, 819 ns/request
+alloc closeable-log: 681.6 B/request over 100000 requests, 801 ns/request
+alloc closeable-log: 685.6 B/request over 100000 requests, 927 ns/request
+alloc put-log-clear: 170.8 B/request over 100000 requests, 641 ns/request
+alloc put-log-clear: 176.0 B/request over 100000 requests, 615 ns/request
+alloc put-log-clear: 176.0 B/request over 100000 requests, 669 ns/request
+alloc put-log-clear: 152.0 B/request over 100000 requests, 530 ns/request
+alloc put-log-clear: 152.0 B/request over 100000 requests, 647 ns/request
+alloc put-log-clear: 176.0 B/request over 100000 requests, 718 ns/request
+alloc put-log-clear: 171.7 B/request over 100000 requests, 650 ns/request
+alloc outer-put-log-remove: 288.0 B/request over 100000 requests, 619 ns/request
+alloc outer-put-log-remove: 288.0 B/request over 100000 requests, 621 ns/request
+alloc outer-put-log-remove: 288.0 B/request over 100000 requests, 621 ns/request
+alloc outer-put-log-remove: 277.4 B/request over 100000 requests, 683 ns/request
+alloc outer-put-log-remove: 270.4 B/request over 100000 requests, 553 ns/request
+alloc outer-put-log-remove: 265.4 B/request over 100000 requests, 590 ns/request
+alloc outer-put-log-remove: 283.5 B/request over 100000 requests, 639 ns/request
+== alloc, InheritableThreadLocal
+alloc put-remove: 128.0 B/request over 100000 requests, 157 ns/request
+alloc put-remove: 128.0 B/request over 100000 requests, 167 ns/request
+alloc put-remove: 128.0 B/request over 100000 requests, 165 ns/request
+alloc put-remove: 123.8 B/request over 100000 requests, 167 ns/request
+alloc put-remove: 115.8 B/request over 100000 requests, 158 ns/request
+alloc put-remove: 121.5 B/request over 100000 requests, 155 ns/request
+alloc put-remove: 104.0 B/request over 100000 requests, 150 ns/request
+alloc put-log-remove: 202.2 B/request over 100000 requests, 674 ns/request
+alloc put-log-remove: 172.2 B/request over 100000 requests, 788 ns/request
+alloc put-log-remove: 186.0 B/request over 100000 requests, 805 ns/request
+alloc put-log-remove: 186.6 B/request over 100000 requests, 587 ns/request
+alloc put-log-remove: 208.0 B/request over 100000 requests, 753 ns/request
+alloc put-log-remove: 182.5 B/request over 100000 requests, 789 ns/request
+alloc put-log-remove: 207.6 B/request over 100000 requests, 612 ns/request

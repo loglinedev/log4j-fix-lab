@@ -1,0 +1,40 @@
+diff --git a/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/RollingFileManager.java b/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/RollingFileManager.java
+index 22f273f3fa..ff50d87c5b 100644
+--- a/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/RollingFileManager.java
++++ b/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/RollingFileManager.java
+@@ -625,7 +625,6 @@ public class RollingFileManager extends FileManager {
+                     initialTime = System.currentTimeMillis();
+                     createFileAfterRollover();
+                 } catch (final IOException e) {
+-                    setOutputStream(null);
+                     logError("Failed to create file after rollover", e);
+                 }
+             }
+@@ -650,6 +649,7 @@ public class RollingFileManager extends FileManager {
+     }
+ 
+     protected void createFileAfterRollover() throws IOException {
++        setOutputStream(null);
+         setOutputStream(createOutputStream());
+     }
+ 
+diff --git a/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/RollingRandomAccessFileManager.java b/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/RollingRandomAccessFileManager.java
+index 60c51b353b..71b67e0f8b 100644
+--- a/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/RollingRandomAccessFileManager.java
++++ b/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/RollingRandomAccessFileManager.java
+@@ -324,6 +324,7 @@ public class RollingRandomAccessFileManager extends RollingFileManager {
+         try {
+             if (randomAccessFile == null) {
+                 createFileAfterRollover();
++                size = randomAccessFile.length();
+             }
+             randomAccessFile.write(bytes, offset, length);
+             size += length;
+@@ -348,6 +349,7 @@ public class RollingRandomAccessFileManager extends RollingFileManager {
+             value = "PATH_TRAVERSAL_IN",
+             justification = "The name of the accessed files is based on a configuration value.")
+     private void createFileAfterRollover(final String fileName) throws IOException {
++        this.randomAccessFile = null;
+         this.randomAccessFile = new RandomAccessFile(fileName, "rw");
+         if (isAttributeViewEnabled()) {
+             defineAttributeView(Paths.get(fileName));

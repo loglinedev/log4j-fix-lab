@@ -1,0 +1,45 @@
+classpath: target/classes:$HOME/apache/log4j-fix-lab/repros/pr-4478/log4j-pr-4478-repro/target/head-jars-586fbc0a16/log4j-api-2.27.0-SNAPSHOT.jar:$HOME/apache/log4j-fix-lab/repros/pr-4478/log4j-pr-4478-repro/target/head-jars-586fbc0a16/log4j-core-2.27.0-SNAPSHOT.jar
+== S1
+configuration class : CompositeConfiguration
+configuration filter: Filters[ThresholdFilter(TRACE) | DynamicThresholdFilter(key=loginId, default=ERROR{bob=INFOalice=DEBUG})]
+logger 'app' filter : none
+LOGGED DEBUG loginId=alice
+LOGGED INFO  loginId=bob
+LOGGED ERROR loginId=unknown
+== S2
+configuration class : CompositeConfiguration
+configuration filter: Filters[ThresholdFilter(TRACE) | MarkerFilter(blocked) | Filters[DynamicThresholdFilter(key=loginId, default=ERROR{bob=INFOalice=DEBUG}) | LevelRangeFilter([FATAL,TRACE])]]
+logger 'app' filter : none
+LOGGED DEBUG loginId=alice
+LOGGED INFO  loginId=bob
+LOGGED ERROR loginId=unknown
+== S3
+configuration class : CompositeConfiguration
+configuration filter: Filters[ThresholdFilter(TRACE) | Filters[DynamicThresholdFilter(key=loginId, default=ERROR{bob=INFOalice=DEBUG})]]
+logger 'app' filter : none
+LOGGED DEBUG loginId=alice
+LOGGED INFO  loginId=bob
+LOGGED ERROR loginId=unknown
+== S4
+configuration class : CompositeConfiguration
+configuration filter: Filters[ThresholdFilter(TRACE) | ThreadContextMapFilter(isAnd=true, {loginId=[bob]})]
+logger 'app' filter : none
+LOGGED DEBUG loginId=alice
+LOGGED INFO  loginId=unknown
+LOGGED ERROR loginId=unknown
+== S5
+configuration class : CompositeConfiguration
+configuration filter: none
+logger 'app' filter : ThresholdFilter(TRACE)
+LOGGED DEBUG loginId=alice
+LOGGED DEBUG loginId=bob
+LOGGED INFO  loginId=bob
+LOGGED INFO  loginId=unknown
+LOGGED ERROR loginId=unknown
+== S6
+configuration class : CompositeConfiguration
+configuration filter: none
+logger 'app' filter : Filters[ThresholdFilter(TRACE) | MarkerFilter(blocked) | DynamicThresholdFilter(key=loginId, default=ERROR{bob=INFOalice=DEBUG})]
+LOGGED DEBUG loginId=alice
+LOGGED INFO  loginId=bob
+LOGGED ERROR loginId=unknown

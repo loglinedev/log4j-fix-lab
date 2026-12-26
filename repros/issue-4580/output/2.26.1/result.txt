@@ -1,0 +1,8 @@
+date: 2026-12-25 13:47:16 IST
+log4j-api: $HOME/.m2/repository/org/apache/logging/log4j/log4j-api/2.26.1/log4j-api-2.26.1.jar
+log4j-core: $HOME/.m2/repository/org/apache/logging/log4j/log4j-core/2.26.1/log4j-core-2.26.1.jar
+java: openjdk version "17.0.14" 2025-01-21
+== standalone Repro.java
+next file = test-2.log
+next file exists after async Delete = false
+FAIL async Delete removed the file being written: test-2.log

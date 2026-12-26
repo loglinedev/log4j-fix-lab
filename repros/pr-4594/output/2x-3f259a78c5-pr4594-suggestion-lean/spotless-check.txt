@@ -1,0 +1,2 @@
+[INFO] --- spotless:2.44.5:check (default-cli) @ log4j-api ---
+[INFO] BUILD SUCCESS

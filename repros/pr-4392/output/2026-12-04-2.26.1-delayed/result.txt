@@ -1,0 +1,8 @@
+classpath log4j jars: $HOME/.m2/repository/org/apache/logging/log4j/log4j-api/2.26.1/log4j-api-2.26.1.jar $HOME/.m2/repository/org/apache/logging/log4j/log4j-core/2.26.1/log4j-core-2.26.1.jar 
+2026-12-04T07:08:32.550413Z main ERROR RollingFile contains an invalid element or attribute "maxRandomDelay"
+archives at return=1
+non-daemon threads at return=[]
+main returning at 1796368112567
+files left: app-1.log.gz=110 app.log=413 
+PASS control: archive written and valid observed=gz=1 corrupt=0
+PASS JVM exits on its own after main returns observed=process gone after 0.3s (cap 25s)

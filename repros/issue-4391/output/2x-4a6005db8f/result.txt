@@ -1,0 +1,7 @@
+classpath log4j jars: $HOME/apache/log4j-fix-lab/repros/issue-4391/log4j-issue-4391-repro/target/jars/2x-4a6005db8f/log4j-api-2.27.0-SNAPSHOT.jar $HOME/apache/log4j-fix-lab/repros/issue-4391/log4j-issue-4391-repro/target/jars/2x-4a6005db8f/log4j-core-2.27.0-SNAPSHOT.jar 
+RollingFileManager non-daemon threads 3 s after the last rollover=0
+first names=[]
+main returning
+PASS control: all 30 appenders rolled observed=gz=60
+PASS no idle RollingFileManager thread observed=0
+PASS JVM exits on its own after main returns observed=process gone after 3.5s (cap 20s)

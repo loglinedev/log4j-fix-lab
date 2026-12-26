@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration name="Repro4520A" status="WARN" shutdownTimeout="5000">
+  <Loggers>
+    <Root level="INFO"/>
+  </Loggers>
+</Configuration>

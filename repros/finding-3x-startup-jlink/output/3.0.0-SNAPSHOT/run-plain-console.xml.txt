@@ -1,0 +1,16 @@
+Exception in thread "main" java.lang.NoClassDefFoundError: org/xml/sax/SAXException
+	at org.apache.logging.log4j.core@3.0.0.SNAPSHOT/org.apache.logging.log4j.core.config.xml.XmlConfigurationFactory.getConfiguration(XmlConfigurationFactory.java:48)
+	at org.apache.logging.log4j.core@3.0.0.SNAPSHOT/org.apache.logging.log4j.core.config.DefaultConfigurationFactory.getConfiguration(DefaultConfigurationFactory.java:187)
+	at org.apache.logging.log4j.core@3.0.0.SNAPSHOT/org.apache.logging.log4j.core.config.DefaultConfigurationFactory.getConfiguration(DefaultConfigurationFactory.java:88)
+	at org.apache.logging.log4j.core@3.0.0.SNAPSHOT/org.apache.logging.log4j.core.LoggerContext.getConfiguration(LoggerContext.java:625)
+	at org.apache.logging.log4j.core@3.0.0.SNAPSHOT/org.apache.logging.log4j.core.impl.Log4jContextFactory.startContext(Log4jContextFactory.java:363)
+	at org.apache.logging.log4j.core@3.0.0.SNAPSHOT/org.apache.logging.log4j.core.impl.Log4jContextFactory.getContext(Log4jContextFactory.java:156)
+	at org.apache.logging.log4j.core@3.0.0.SNAPSHOT/org.apache.logging.log4j.core.impl.Log4jContextFactory.getContext(Log4jContextFactory.java:49)
+	at org.apache.logging.log4j@2.26.1/org.apache.logging.log4j.LogManager.getContext(LogManager.java:139)
+	at org.apache.logging.log4j@2.26.1/org.apache.logging.log4j.LogManager.getLogger(LogManager.java:557)
+	at HelloBase.main(HelloBase.java:6)
+Caused by: java.lang.ClassNotFoundException: org.xml.sax.SAXException
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641)
+	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:525)
+	... 10 more

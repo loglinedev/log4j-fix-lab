@@ -1,0 +1,8 @@
+label=2.26.1 run=20261204T072829Z api=log4j-api-2.26.1.jar core=log4j-core-2.26.1.jar sha1=194135953771
+run=A start=1796369366004 period=1796369340000 offsetInPeriod=26004
+run=A logged=189 end=1796369386057
+run=B start=1796369509003 period=1796369460000 offsetInPeriod=49003
+run=B logged=237 end=1796369534076
+FILE logFile.log linesA=0 linesB=134
+FILE logFile.log.2026-12-04-13-01 linesA=0 linesB=103 name-minus-period-of-first-line=0s
+SIG written=426 found=237 lost=189 | run A's lines are in: no file

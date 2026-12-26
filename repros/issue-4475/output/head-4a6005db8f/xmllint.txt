@@ -1,0 +1,30 @@
+== schema published (b4f637a43faa)
+log4j2.xml:12: element Logger: Schemas validity error : Element '{https://logging.apache.org/xml/ns}Logger', attribute 'additivity': The attribute 'additivity' is not allowed.
+log4j2.xml:15: element Logger: Schemas validity error : Element '{https://logging.apache.org/xml/ns}Logger', attribute 'additivity': The attribute 'additivity' is not allowed.
+log4j2.xml fails to validate
+log4j2-minimal.xml:7: element Logger: Schemas validity error : Element '{https://logging.apache.org/xml/ns}Logger', attribute 'additivity': The attribute 'additivity' is not allowed.
+log4j2-minimal.xml fails to validate
+log4j2-no-additivity.xml validates
+log4j2-minimal-no-additivity.xml validates
+log4j2-root-additivity.xml validates
+log4j2-charset.xml:8: element PatternLayout: Schemas validity error : Element '{https://logging.apache.org/xml/ns}PatternLayout', attribute 'charset': The attribute 'charset' is not allowed.
+log4j2-charset.xml fails to validate
+== schema head-4a6005db8f-docgen-0.9.0 (472261d1e627)
+log4j2.xml:12: element Logger: Schemas validity error : Element '{https://logging.apache.org/xml/ns}Logger', attribute 'additivity': The attribute 'additivity' is not allowed.
+log4j2.xml:15: element Logger: Schemas validity error : Element '{https://logging.apache.org/xml/ns}Logger', attribute 'additivity': The attribute 'additivity' is not allowed.
+log4j2.xml fails to validate
+log4j2-minimal.xml:7: element Logger: Schemas validity error : Element '{https://logging.apache.org/xml/ns}Logger', attribute 'additivity': The attribute 'additivity' is not allowed.
+log4j2-minimal.xml fails to validate
+log4j2-no-additivity.xml validates
+log4j2-minimal-no-additivity.xml validates
+log4j2-root-additivity.xml validates
+log4j2-charset.xml:8: element PatternLayout: Schemas validity error : Element '{https://logging.apache.org/xml/ns}PatternLayout', attribute 'charset': The attribute 'charset' is not allowed.
+log4j2-charset.xml fails to validate
+== schema logging-site-pr23-2.26.0 (5a4b29b62e78)
+log4j2.xml validates
+log4j2-minimal.xml validates
+log4j2-no-additivity.xml validates
+log4j2-minimal-no-additivity.xml validates
+log4j2-root-additivity.xml validates
+log4j2-charset.xml:8: element PatternLayout: Schemas validity error : Element '{https://logging.apache.org/xml/ns}PatternLayout', attribute 'charset': The attribute 'charset' is not allowed.
+log4j2-charset.xml fails to validate

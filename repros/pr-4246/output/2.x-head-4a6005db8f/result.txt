@@ -1,0 +1,96 @@
+version=2.x-head-4a6005db8f
+jars=log4j-api-2.27.0-SNAPSHOT.jar log4j-core-2.27.0-SNAPSHOT.jar log4j-cassandra-2.27.0-SNAPSHOT.jar cassandra-driver-core-3.11.5.jar h2-2.2.224.jar 
+== stub ==
+  startup: appender started=true ignoreExceptions=true manager=StubManager manager.isRunning=false
+  status lines during startup: 
+      1 x ERROR StubManager STUB Could not perform database startup operations: org.h2.jdbc.JdbcSQLNonTransientConnectionException: Database "mem:missing" not found, and IFEXISTS=true, s… [JdbcSQLNonTransientConnectionException: Database "mem:missing" not found, and IFEXISTS=true, so we cant auto-crea
+  write 1: returned normally (2 ms)
+  write 2: returned normally (0 ms)
+  write 3: returned normally (0 ms)
+  status lines during the 3 writes: 
+      1 x WARN StubManager STUB is not running; skipping database write until startup succeeds
+  stub: writeInternal calls=0 shutdownInternal calls=0 (before stop)
+  stop(10 s): returned true (1 ms)
+  status lines during stop: none
+  stub: shutdownInternal calls=1 (after stop)
+  non-daemon threads 3 s after stop: []
+  jvm: JVM exited on its own after main returned (exit 0)
+
+== stub-strict ==
+  startup: appender started=true ignoreExceptions=false manager=StubManager manager.isRunning=false
+  status lines during startup: 
+      1 x ERROR StubManager STUB Could not perform database startup operations: org.h2.jdbc.JdbcSQLNonTransientConnectionException: Database "mem:missing" not found, and IFEXISTS=true, s… [JdbcSQLNonTransientConnectionException: Database "mem:missing" not found, and IFEXISTS=true, so we cant auto-crea
+  write 1: returned normally (2 ms)
+  write 2: returned normally (0 ms)
+  write 3: returned normally (0 ms)
+  status lines during the 3 writes: 
+      1 x WARN StubManager STUB is not running; skipping database write until startup succeeds
+  stub: writeInternal calls=0 shutdownInternal calls=0 (before stop)
+  stop(10 s): returned true (1 ms)
+  status lines during stop: none
+  stub: shutdownInternal calls=1 (after stop)
+  non-daemon threads 3 s after stop: []
+  jvm: JVM exited on its own after main returned (exit 0)
+
+== cassandra ==
+  startup: appender started=true ignoreExceptions=true manager=CassandraManager manager.isRunning=false
+  status lines during startup: 
+      1 x WARN No Log4j 2 configuration file found. Using default configuration (logging only errors to the console), or user programmatically provided configurations. Set system proper…
+      1 x ERROR CassandraManager DB Could not perform database startup operations: com.datastax.driver.core.exceptions.NoHostAvailableException: All host(s) tried for query failed (tried… [NoHostAvailableException: All host(s) tried for query failed (tried: /127.0.0.1:<port> (com.datastax.driver.core.
+  write 1: returned normally (2 ms)
+  write 2: returned normally (0 ms)
+  write 3: returned normally (0 ms)
+  status lines during the 3 writes: 
+      1 x WARN CassandraManager DB is not running; skipping database write until startup succeeds
+  stop(10 s): returned true (2053 ms)
+  status lines during stop: none
+  non-daemon threads 3 s after stop: []
+  jvm: JVM exited on its own after main returned (exit 0)
+
+== cassandra-strict ==
+  startup: appender started=true ignoreExceptions=false manager=CassandraManager manager.isRunning=false
+  status lines during startup: 
+      1 x WARN No Log4j 2 configuration file found. Using default configuration (logging only errors to the console), or user programmatically provided configurations. Set system proper…
+      1 x ERROR CassandraManager DB Could not perform database startup operations: com.datastax.driver.core.exceptions.NoHostAvailableException: All host(s) tried for query failed (tried… [NoHostAvailableException: All host(s) tried for query failed (tried: /127.0.0.1:<port> (com.datastax.driver.core.
+  write 1: returned normally (2 ms)
+  write 2: returned normally (0 ms)
+  write 3: returned normally (0 ms)
+  status lines during the 3 writes: 
+      1 x WARN CassandraManager DB is not running; skipping database write until startup succeeds
+  stop(10 s): returned true (2046 ms)
+  status lines during stop: none
+  non-daemon threads 3 s after stop: []
+  jvm: JVM exited on its own after main returned (exit 0)
+
+== jdbc-h2 ==
+  startup: appender started=true ignoreExceptions=true manager=JdbcDatabaseManager manager.isRunning=true
+  status lines during startup: none
+  write 1: returned normally (5041 ms)
+  write 2: returned normally (0 ms)
+  write 3: returned normally (0 ms)
+  status lines during the 3 writes: 
+      1 x ERROR Unable to write to database [JdbcManager{name=DB, bufferSize=0, tableName=logs, columnConfigs=[{ name=message, layout=%m, literal=null, timestamp=false }], columnMappings… [AppenderLoggingException: Error sending to JdbcManager{name=DB, bufferSize=0, tableName=logs, columnConfigs=[{ na
+      1 x ERROR An exception occurred processing Appender DB [AppenderLoggingException: Error sending to JdbcManager{name=DB, bufferSize=0, tableName=logs, columnConfigs=[{ name=message, layout=%m, literal=null, timestamp=false }], columnMappings=[]} for Fac…]
+      2 x ERROR Unable to write to database [JdbcManager{name=DB, bufferSize=0, tableName=logs, columnConfigs=[{ name=message, layout=%m, literal=null, timestamp=false }], columnMappings… [AppenderLoggingException: Error writing to JDBC Manager 'JdbcManager{name=DB, bufferSize=0, tableName=logs, colum
+      2 x ERROR An exception occurred processing Appender DB [AppenderLoggingException: Error writing to JDBC Manager 'JdbcManager{name=DB, bufferSize=0, tableName=logs, columnConfigs=[{ name=message, layout=%m, literal=null, timestamp=false }], columnMappin…]
+  stop(10 s): returned true (6 ms)
+  status lines during stop: none
+  non-daemon threads 3 s after stop: []
+  jvm: JVM exited on its own after main returned (exit 0)
+
+== jdbc-h2-strict ==
+  startup: appender started=true ignoreExceptions=false manager=JdbcDatabaseManager manager.isRunning=true
+  status lines during startup: none
+  write 1: threw org.apache.logging.log4j.core.appender.AppenderLoggingException: Error sending to JdbcManager{name=DB, bufferSize=0, tableName=logs, columnConfigs=[{ name=message, layout=%m, literal=null, timestamp=false }], columnMappings=[]} for Fac… (5042 ms)
+  write 2: threw org.apache.logging.log4j.core.appender.AppenderLoggingException: Error writing to JDBC Manager 'JdbcManager{name=DB, bufferSize=0, tableName=logs, columnConfigs=[{ name=message, layout=%m, literal=null, timestamp=false }], columnMappin… (0 ms)
+  write 3: threw org.apache.logging.log4j.core.appender.AppenderLoggingException: Error writing to JDBC Manager 'JdbcManager{name=DB, bufferSize=0, tableName=logs, columnConfigs=[{ name=message, layout=%m, literal=null, timestamp=false }], columnMappin… (0 ms)
+  status lines during the 3 writes: 
+      1 x ERROR Unable to write to database [JdbcManager{name=DB, bufferSize=0, tableName=logs, columnConfigs=[{ name=message, layout=%m, literal=null, timestamp=false }], columnMappings… [AppenderLoggingException: Error sending to JdbcManager{name=DB, bufferSize=0, tableName=logs, columnConfigs=[{ na
+      1 x ERROR An exception occurred processing Appender DB [AppenderLoggingException: Error sending to JdbcManager{name=DB, bufferSize=0, tableName=logs, columnConfigs=[{ name=message, layout=%m, literal=null, timestamp=false }], columnMappings=[]} for Fac…]
+      2 x ERROR Unable to write to database [JdbcManager{name=DB, bufferSize=0, tableName=logs, columnConfigs=[{ name=message, layout=%m, literal=null, timestamp=false }], columnMappings… [AppenderLoggingException: Error writing to JDBC Manager 'JdbcManager{name=DB, bufferSize=0, tableName=logs, colum
+      2 x ERROR An exception occurred processing Appender DB [AppenderLoggingException: Error writing to JDBC Manager 'JdbcManager{name=DB, bufferSize=0, tableName=logs, columnConfigs=[{ name=message, layout=%m, literal=null, timestamp=false }], columnMappin…]
+  stop(10 s): returned true (6 ms)
+  status lines during stop: none
+  non-daemon threads 3 s after stop: []
+  jvm: JVM exited on its own after main returned (exit 0)
+

@@ -1,0 +1,9 @@
+label=2x-4a6005db8f run=20261203T194847Z lines=70
+api=log4j-api-2.27.0-SNAPSHOT.jar core=log4j-core-2.27.0-SNAPSHOT.jar sha1=4cfa2b45ed9d
+bytecode: field declared=1 putfield=3 getfield=0
+SIG S1 deltas=[0] oldFileArchive=none lost=0 | archives=3 written=70 found=70
+S2 old file: creation=01:18:48.000 modified=01:18:48.300 wanted=01:18:48.300
+SIG S2 deltas=[0] oldFileArchive=0s lost=0 | archives=5 written=73 found=73
+SIG S3 deltas=[-2, 0] oldFileArchive=none lost=0 | archives=11 written=70 found=70
+S4 old file: creation=01:19:08.000 modified=01:19:08.300 wanted=01:19:08.300
+SIG S4 deltas=[-10, -2, 0] oldFileArchive=0s lost=0 | archives=12 written=73 found=73

@@ -1,0 +1,7 @@
+log4j-api-2.26.1.jar
+log4j-core-2.26.1.jar
+log4j-layout-template-json-2.26.1.jar
+opentelemetry-api-1.68.0.jar
+opentelemetry-log4j-context-data-2.17-autoconfigure-2.34.0-alpha.jar
+opentelemetry-proto-1.11.1-alpha.jar
+opentelemetry-sdk-1.68.0.jar

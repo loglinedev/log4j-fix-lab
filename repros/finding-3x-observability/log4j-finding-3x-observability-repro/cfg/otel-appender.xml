@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+  <Appenders>
+    <Console name="Console"><PatternLayout pattern="%d %p %c mdc=%X - %m%n"/></Console>
+    <OpenTelemetry name="OTel" captureExperimentalAttributes="true" captureContextDataAttributes="*" captureMapMessageAttributes="true" captureMarkerAttribute="true" captureCodeAttributes="true"/>
+  </Appenders>
+  <Loggers>
+    <Root level="INFO"><AppenderRef ref="Console"/><AppenderRef ref="OTel"/></Root>
+  </Loggers>
+</Configuration>

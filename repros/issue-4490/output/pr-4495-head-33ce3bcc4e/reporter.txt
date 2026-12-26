@@ -1,0 +1,8 @@
+log4j-core 2.27.0-SNAPSHOT | user.timezone=UTC
+FAIL | R1 reporter's test as written: new layout, setTimeMillis(-1), no message | expected=1969-12-31T23:59:59.999Z | observed=<NullPointerException at org.apache.logging.log4j.core.layout.Rfc5424Layout.appendMessage>
+PASS | R1m reporter's test with a message, as the PR's test has it | expected=1969-12-31T23:59:59.999Z | observed=1969-12-31T23:59:59.999Z
+     full record: <128>1 1969-12-31T23:59:59.999Z localhost app 45169 - - m
+PASS | R2 claim: stays null for every -1 ms event until another time arrives (-1,-1,1,-1 on one layout) | expected=[1969-12-31T23:59:59.999Z, 1969-12-31T23:59:59.999Z, 1970-01-01T00:00:00.001Z, 1969-12-31T23:59:59.999Z] | observed=[1969-12-31T23:59:59.999Z, 1969-12-31T23:59:59.999Z, 1970-01-01T00:00:00.001Z, 1969-12-31T23:59:59.999Z]
+PASS | R3 claim: -2 ms is always correct (new layout) | expected=1969-12-31T23:59:59.998Z | observed=1969-12-31T23:59:59.998Z
+FAIL | R4 the issue's Related note, a separate defect: year 999 (DATE-FULLYEAR = 4DIGIT) | expected=0999-06-15T00:00:00.000Z | observed=999-06-10T00:00:00.000Z
+INFO | what java.time prints for the same instants with uuuu-MM-dd'T'HH:mm:ss.SSSXXX: -1 ms=1969-12-31T23:59:59.999Z, year 999=0999-06-15T00:00:00.000Z, 1000 ms=1970-01-01T00:00:01.000Z

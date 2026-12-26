@@ -1,0 +1,6 @@
+FILE app-2026-12-04-12-53-47.log linesA=25 linesB=0 name-minus-period-of-first-line=3s
+FILE app-2026-12-04-12-53-51.log linesA=14 linesB=0 name-minus-period-of-first-line=3s
+FILE app-2026-12-04-12-53-59.log linesA=0 linesB=25 name-minus-period-of-first-line=3s
+FILE app-2026-12-04-12-54-03.log linesA=0 linesB=38 name-minus-period-of-first-line=3s
+FILE app.log linesA=0 linesB=21
+SIG written=123 found=123 lost=0 | run A's lines are in: [app-2026-12-04-12-53-47.log (name minus period of run A's file = 3s), app-2026-12-04-12-53-51.log (name minus period of run A's file = 7s)]

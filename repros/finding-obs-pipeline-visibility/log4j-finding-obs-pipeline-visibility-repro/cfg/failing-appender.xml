@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+  <Appenders>
+    <Http name="H" url="http://127.0.0.1:9/logs" connectTimeoutMillis="200" readTimeoutMillis="200">
+      <PatternLayout pattern="%m%n"/>
+    </Http>
+  </Appenders>
+  <Loggers><Root level="INFO"><AppenderRef ref="H"/></Root></Loggers>
+</Configuration>

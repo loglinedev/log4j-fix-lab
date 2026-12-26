@@ -1,0 +1,5 @@
+Spring Boot 3.4.3 (Tomcat), log4j-core 2.26.1, openjdk version "21.0.12.1" 2026-08-18 LTS, ab -k -c 16, 5 runs of 30000 requests after 10000 warm-up, 2 INFO + 8 DEBUG lines per request, every 100th request fails
+mode | requests | failed requests | with full trail | lines written | MB written | requests/s
+all-debug | 160001 | 1600 | 1600 | 1600010 | 120.7 | 17080-25339
+info-only | 160001 | 1600 | 0 | 320002 | 20.4 | 16775-25028
+buffered | 160000 | 1600 | 1600 | 16000 | 1.2 | 14222-25817

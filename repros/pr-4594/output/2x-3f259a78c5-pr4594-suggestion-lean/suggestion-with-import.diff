@@ -1,0 +1,34 @@
+diff --git a/log4j-api/src/main/java/org/apache/logging/log4j/spi/AbstractLoggerAdapter.java b/log4j-api/src/main/java/org/apache/logging/log4j/spi/AbstractLoggerAdapter.java
+index f969afca2b..56541b224d 100644
+--- a/log4j-api/src/main/java/org/apache/logging/log4j/spi/AbstractLoggerAdapter.java
++++ b/log4j-api/src/main/java/org/apache/logging/log4j/spi/AbstractLoggerAdapter.java
+@@ -17,7 +17,6 @@
+ package org.apache.logging.log4j.spi;
+ 
+ import java.util.HashSet;
+-import java.util.List;
+ import java.util.Map;
+ import java.util.Set;
+ import java.util.concurrent.ConcurrentHashMap;
+@@ -143,18 +142,12 @@ public abstract class AbstractLoggerAdapter<L> implements LoggerAdapter<L>, Logg
+     public void close() {
+         lock.writeLock().lock();
+         try {
+-            final Set<LoggerContext> contexts = getLoggerContexts();
+-            registry.clear();
+-            for (final LoggerContext context : contexts) {
++            for (final LoggerContext context : registry.keySet()) {
+                 if (context instanceof LoggerContextShutdownEnabled) {
+-                    final List<LoggerContextShutdownAware> listeners =
+-                            ((LoggerContextShutdownEnabled) context).getListeners();
+-                    if (listeners != null) {
+-                        // The adapter may be registered more than once if the context was reused after a shutdown
+-                        listeners.removeIf(listener -> listener == this);
+-                    }
++                    ((LoggerContextShutdownEnabled) context).getListeners().removeIf(listener -> listener == this);
+                 }
+             }
++            registry.clear();
+         } finally {
+             lock.writeLock().unlock();
+         }

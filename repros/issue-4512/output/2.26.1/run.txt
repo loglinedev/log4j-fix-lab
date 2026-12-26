@@ -1,0 +1,137 @@
+#### 2.26.1 · classpath without core: log4j-api-2.26.1.jar log4j-1.2-api-2.26.1.jar · core: log4j-core-2.26.1.jar
+#### 2026-12-04 06:09:05 IST · RUNS=5 STRESS_MS=3000 CAP=200000000
+=== 0a no log4j-core, Java 17, default JVM: which classes load (Link), then the plain calls (Probe)
+org.apache.log4j.Level: links and initializes
+org.apache.log4j.LogManager: NoClassDefFoundError: org/apache/logging/log4j/core/LogEvent
+org.apache.log4j.Hierarchy: links and initializes
+org.apache.log4j.Category: NoClassDefFoundError: org/apache/logging/log4j/core/LogEvent
+org.apache.log4j.Logger: NoClassDefFoundError: org/apache/logging/log4j/core/LogEvent
+org.apache.log4j.helpers.AppenderAttachableImpl: links and initializes
+org.apache.log4j.AppenderSkeleton: links and initializes
+org.apache.log4j.spi.LoggingEvent: links and initializes
+org.apache.log4j.BasicConfigurator: links and initializes
+org.apache.log4j.PropertyConfigurator: NoClassDefFoundError: org/apache/logging/log4j/core/config/Configuration
+Exception in thread "main" java.lang.NoClassDefFoundError: org/apache/logging/log4j/core/LogEvent
+	at Probe.main(Probe.java:6)
+Caused by: java.lang.ClassNotFoundException: org.apache.logging.log4j.core.LogEvent
+=== 0b no log4j-core, Java 8, default JVM
+org.apache.log4j.Level: links and initializes
+org.apache.log4j.LogManager: NoClassDefFoundError: org/apache/logging/log4j/core/LogEvent
+org.apache.log4j.Hierarchy: links and initializes
+org.apache.log4j.Category: NoClassDefFoundError: org/apache/logging/log4j/core/LogEvent
+org.apache.log4j.Logger: NoClassDefFoundError: org/apache/logging/log4j/core/LogEvent
+org.apache.log4j.helpers.AppenderAttachableImpl: links and initializes
+org.apache.log4j.AppenderSkeleton: links and initializes
+org.apache.log4j.spi.LoggingEvent: links and initializes
+org.apache.log4j.BasicConfigurator: links and initializes
+org.apache.log4j.PropertyConfigurator: NoClassDefFoundError: org/apache/logging/log4j/core/config/Configuration
+Exception in thread "main" java.lang.NoClassDefFoundError: org/apache/logging/log4j/core/LogEvent
+	at Probe.main(Probe.java:6)
+Caused by: java.lang.ClassNotFoundException: org.apache.logging.log4j.core.LogEvent
+=== 0c no log4j-core, Java 17, bytecode verification off (-XX:+UnlockDiagnosticVMOptions -XX:-BytecodeVerificationRemote): Probe
+2026-12-04T00:39:05.500186Z main ERROR Log4j API could not find a logging provider.
+getLogger ok: org.apache.log4j.Logger repo org.apache.log4j.Hierarchy@368102c8
+ERROR probe hello
+error: ok
+setLevel: ok
+newEvent: ok
+addAppender: ok
+callAppenders: ok
+  has appenders: true
+getAllAppenders: ok
+removeAllAppenders: ok
+=== 1 reporter's sketch, no log4j-core, default JVM: one thread log.info in a loop, one thread addAppender+removeAllAppenders
+--- run 1 of 1
+log4j-core on the classpath: false · Category from log4j-1.2-api-2.26.1.jar · java 17.0.14 mixed mode, sharing
+Exception in thread "main" java.lang.NoClassDefFoundError: org/apache/logging/log4j/core/LogEvent
+	at Repro.race(Repro.java:111)
+	at Repro.main(Repro.java:76)
+Caused by: java.lang.ClassNotFoundException: org.apache.logging.log4j.core.LogEvent
+>>> 1 reporter's sketch, no log4j-core, default JVM: one thread log.info in a loop, one thread addAppender+removeAllAppenders: 0 failing runs in 1 runs
+=== 2 reporter's sketch, with log4j-core (quiet.xml: root INFO to a Null appender)
+--- run 1 of 1
+log4j-core on the classpath: true · Category from log4j-1.2-api-2.26.1.jar · java 17.0.14 mixed mode, sharing
+log.info("m") calls: 17264209 · addAppender+removeAllAppenders cycles: 21389539 · events the appender received: 17264209 · calls that threw: 0
+>>> 2 reporter's sketch, with log4j-core (quiet.xml: root INFO to a Null appender): 0 failing runs in 1 runs
+=== 2b with log4j-core, one thread: add, look up, remove all, look up
+log4j-core on the classpath: true · Category from log4j-1.2-api-2.26.1.jar · java 17.0.14 mixed mode, sharing
+S after addAppender(A): getAppender("A") found: true · isAttached(A): false
+S after removeAllAppenders(): getAppender("A") found: true · isAttached(A): false · getAllAppenders() has elements: true
+=== 3 no log4j-core, verification off: one thread add, look up, remove all, look up; then the deterministic cases (latches, one pass)
+log4j-core on the classpath: false · Category from log4j-1.2-api-2.26.1.jar · java 17.0.14 mixed mode, sharing
+2026-12-04T00:39:09.073225Z main ERROR Log4j API could not find a logging provider.
+S after addAppender(A): getAppender("A") found: true · isAttached(A): true
+S after removeAllAppenders(): getAppender("A") found: false · isAttached(A): false · getAllAppenders() has elements: false
+log4j-core on the classpath: false · Category from log4j-1.2-api-2.26.1.jar · java 17.0.14 mixed mode, sharing
+2026-12-04T00:39:09.171714Z main ERROR Log4j API could not find a logging provider.
+D1 callAppenders is inside Appender.doAppend, a second thread calls removeAllAppenders():
+   appender reached: true · removeAllAppenders() returned while callAppenders was still inside doAppend: true
+D2 removeAppender(Appender) is between its null check and its second read of aai, a second thread calls removeAllAppenders():
+   hook between the two reads fired: true · removeAllAppenders() returned inside the hook: true · result: java.lang.NullPointerException at org.apache.log4j.Category.removeAppender(Category.java:600) at Repro.removeAppenderNpe(Repro.java:264)
+D3 removeAllAppenders() is firing its remove event, a second thread calls addAppender(B):
+   remove-event hook fired: true · addAppender(B) returned inside the hook: true · B attached when both threads are done: false · removeAllAppenders: no exception
+=== 4 deterministic cases, with log4j-core
+log4j-core on the classpath: true · Category from log4j-1.2-api-2.26.1.jar · java 17.0.14 mixed mode, sharing
+D1 callAppenders is inside Appender.doAppend, a second thread calls removeAllAppenders():
+   appender reached: true · removeAllAppenders() returned while callAppenders was still inside doAppend: true
+D2 removeAppender(Appender) is between its null check and its second read of aai, a second thread calls removeAllAppenders():
+   hook between the two reads fired: false · removeAllAppenders() returned inside the hook: false · result: no exception
+D3 removeAllAppenders() is firing its remove event, a second thread calls addAppender(B):
+   remove-event hook fired: false · addAppender(B) returned inside the hook: false · B attached when both threads are done: true · removeAllAppenders: no exception
+=== 5 stress, no log4j-core, verification off, default JIT: one thread callAppenders(event), one thread addAppender+removeAllAppenders
+--- run 1 of 5
+log4j-core on the classpath: false · Category from log4j-1.2-api-2.26.1.jar · java 17.0.14 mixed mode, sharing
+2026-12-04T00:39:09.478095Z main ERROR Log4j API could not find a logging provider.
+callAppenders(event) calls: 13844625 · addAppender+removeAllAppenders cycles: 13409245 · events the appender received: 266960 · calls that threw: 0
+--- run 2 of 5
+log4j-core on the classpath: false · Category from log4j-1.2-api-2.26.1.jar · java 17.0.14 mixed mode, sharing
+2026-12-04T00:39:12.563747Z main ERROR Log4j API could not find a logging provider.
+callAppenders(event) calls: 13137964 · addAppender+removeAllAppenders cycles: 12647964 · events the appender received: 351352 · calls that threw: 0
+--- run 3 of 5
+log4j-core on the classpath: false · Category from log4j-1.2-api-2.26.1.jar · java 17.0.14 mixed mode, sharing
+2026-12-04T00:39:15.649262Z main ERROR Log4j API could not find a logging provider.
+callAppenders(event) calls: 11516406 · addAppender+removeAllAppenders cycles: 10650826 · events the appender received: 697251 · calls that threw: 1
+  1 x java.lang.NullPointerException at org.apache.log4j.Category.callAppenders(Category.java:249) at Repro.lambda$race$0(Repro.java:126)
+--- run 4 of 5
+log4j-core on the classpath: false · Category from log4j-1.2-api-2.26.1.jar · java 17.0.14 mixed mode, sharing
+2026-12-04T00:39:18.735498Z main ERROR Log4j API could not find a logging provider.
+callAppenders(event) calls: 11834629 · addAppender+removeAllAppenders cycles: 11338541 · events the appender received: 364183 · calls that threw: 2
+  2 x java.lang.NullPointerException at org.apache.log4j.Category.callAppenders(Category.java:249) at Repro.lambda$race$0(Repro.java:126)
+--- run 5 of 5
+log4j-core on the classpath: false · Category from log4j-1.2-api-2.26.1.jar · java 17.0.14 mixed mode, sharing
+2026-12-04T00:39:21.821519Z main ERROR Log4j API could not find a logging provider.
+callAppenders(event) calls: 13242720 · addAppender+removeAllAppenders cycles: 12709304 · events the appender received: 284905 · calls that threw: 1
+  1 x java.lang.NullPointerException at org.apache.log4j.Category.callAppenders(Category.java:249) at Repro.lambda$race$0(Repro.java:126)
+>>> 5 stress, no log4j-core, verification off, default JIT: one thread callAppenders(event), one thread addAppender+removeAllAppenders: 3 failing runs in 5 runs
+=== 6 stress, no log4j-core, verification off, interpreter only (-Xint)
+--- run 1 of 5
+log4j-core on the classpath: false · Category from log4j-1.2-api-2.26.1.jar · java 17.0.14 interpreted mode, sharing
+2026-12-04T00:39:24.918429Z main ERROR Log4j API could not find a logging provider.
+callAppenders(event) calls: 638565 · addAppender+removeAllAppenders cycles: 313920 · events the appender received: 323182 · calls that threw: 12
+  12 x java.lang.NullPointerException at org.apache.log4j.Category.callAppenders(Category.java:249) at Repro.lambda$race$0(Repro.java:126)
+--- run 2 of 5
+log4j-core on the classpath: false · Category from log4j-1.2-api-2.26.1.jar · java 17.0.14 interpreted mode, sharing
+2026-12-04T00:39:28.020033Z main ERROR Log4j API could not find a logging provider.
+callAppenders(event) calls: 633439 · addAppender+removeAllAppenders cycles: 313192 · events the appender received: 320244 · calls that threw: 8
+  8 x java.lang.NullPointerException at org.apache.log4j.Category.callAppenders(Category.java:249) at Repro.lambda$race$0(Repro.java:126)
+--- run 3 of 5
+log4j-core on the classpath: false · Category from log4j-1.2-api-2.26.1.jar · java 17.0.14 interpreted mode, sharing
+2026-12-04T00:39:31.121977Z main ERROR Log4j API could not find a logging provider.
+callAppenders(event) calls: 630323 · addAppender+removeAllAppenders cycles: 311313 · events the appender received: 326727 · calls that threw: 10
+  10 x java.lang.NullPointerException at org.apache.log4j.Category.callAppenders(Category.java:249) at Repro.lambda$race$0(Repro.java:126)
+--- run 4 of 5
+log4j-core on the classpath: false · Category from log4j-1.2-api-2.26.1.jar · java 17.0.14 interpreted mode, sharing
+2026-12-04T00:39:34.224556Z main ERROR Log4j API could not find a logging provider.
+callAppenders(event) calls: 637915 · addAppender+removeAllAppenders cycles: 314824 · events the appender received: 329225 · calls that threw: 17
+  17 x java.lang.NullPointerException at org.apache.log4j.Category.callAppenders(Category.java:249) at Repro.lambda$race$0(Repro.java:126)
+--- run 5 of 5
+log4j-core on the classpath: false · Category from log4j-1.2-api-2.26.1.jar · java 17.0.14 interpreted mode, sharing
+2026-12-04T00:39:37.329320Z main ERROR Log4j API could not find a logging provider.
+callAppenders(event) calls: 616264 · addAppender+removeAllAppenders cycles: 305317 · events the appender received: 311689 · calls that threw: 11
+  11 x java.lang.NullPointerException at org.apache.log4j.Category.callAppenders(Category.java:249) at Repro.lambda$race$0(Repro.java:126)
+>>> 6 stress, no log4j-core, verification off, interpreter only (-Xint): 5 failing runs in 5 runs
+=== 7 stress, with log4j-core, default JIT
+--- run 1 of 1
+log4j-core on the classpath: true · Category from log4j-1.2-api-2.26.1.jar · java 17.0.14 mixed mode, sharing
+callAppenders(event) calls: 22126000 · addAppender+removeAllAppenders cycles: 24348806 · events the appender received: 22126000 · calls that threw: 0
+>>> 7 stress, with log4j-core, default JIT: 0 failing runs in 1 runs

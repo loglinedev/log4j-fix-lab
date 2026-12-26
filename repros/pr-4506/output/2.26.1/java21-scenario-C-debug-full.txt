@@ -1,0 +1,168 @@
+2026-12-03T21:28:40.831514Z main DEBUG Loaded provider:
+Provider 'org.apache.logging.log4j.core.impl.Log4jProvider'
+	priority = 10
+	loggerContextFactory = org.apache.logging.log4j.core.impl.Log4jContextFactory
+2026-12-03T21:28:40.834248Z main INFO Using provider:
+Provider 'org.apache.logging.log4j.core.impl.Log4jProvider'
+	priority = 10
+	loggerContextFactory = org.apache.logging.log4j.core.impl.Log4jContextFactory
+2026-12-03T21:28:40.837721Z main DEBUG Using ShutdownCallbackRegistry class org.apache.logging.log4j.core.util.DefaultShutdownCallbackRegistry
+2026-12-03T21:28:40.885889Z main DEBUG Took 0.030039 seconds to load 228 plugins from jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5
+2026-12-03T21:28:40.886084Z main DEBUG PluginManager 'Lookup' found 15 plugins
+2026-12-03T21:28:40.893239Z main DEBUG AsyncLogger.ThreadNameStrategy=UNCACHED (user specified null, default is UNCACHED)
+2026-12-03T21:28:40.893638Z main TRACE Using default SystemClock for timestamps.
+2026-12-03T21:28:40.893821Z main DEBUG org.apache.logging.log4j.core.util.SystemClock supports precise timestamps.
+2026-12-03T21:28:40.896718Z main DEBUG PluginManager 'Lookup' found 15 plugins
+2026-12-03T21:28:40.898117Z main DEBUG Starting OutputStreamManager SYSTEM_OUT.false.false-1
+2026-12-03T21:28:40.898679Z main DEBUG Starting LoggerContext[name=2c854dc5, org.apache.logging.log4j.core.LoggerContext@69b0fd6f]...
+2026-12-03T21:28:40.898864Z main DEBUG Reconfiguration started for context[name=2c854dc5] at URI null (org.apache.logging.log4j.core.LoggerContext@69b0fd6f) with optional ClassLoader: null
+2026-12-03T21:28:40.899557Z main DEBUG PluginManager 'Lookup' found 15 plugins
+2026-12-03T21:28:40.899859Z main DEBUG PluginManager 'ConfigurationFactory' found 4 plugins
+2026-12-03T21:28:40.906993Z main DEBUG PluginManager 'Lookup' found 15 plugins
+2026-12-03T21:28:40.907301Z main DEBUG PluginManager 'Lookup' found 15 plugins
+2026-12-03T21:28:40.907579Z main DEBUG Missing dependencies for Yaml support, ConfigurationFactory org.apache.logging.log4j.core.config.yaml.YamlConfigurationFactory is inactive
+2026-12-03T21:28:40.907683Z main DEBUG PluginManager 'Lookup' found 15 plugins
+2026-12-03T21:28:40.907954Z main DEBUG Missing dependencies for Json support, ConfigurationFactory org.apache.logging.log4j.core.config.json.JsonConfigurationFactory is inactive
+2026-12-03T21:28:40.908073Z main DEBUG PluginManager 'Lookup' found 15 plugins
+2026-12-03T21:28:40.909587Z main DEBUG Using configurationFactory org.apache.logging.log4j.core.config.ConfigurationFactory$Factory@35a50a4c
+2026-12-03T21:28:40.909842Z main TRACE Trying to find [log4j2-test2c854dc5.properties] using context class loader jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5.
+2026-12-03T21:28:40.910070Z main TRACE Trying to find [log4j2-test2c854dc5.properties] using jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5 class loader.
+2026-12-03T21:28:40.910138Z main TRACE Trying to find [log4j2-test2c854dc5.properties] using jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5 class loader.
+2026-12-03T21:28:40.910194Z main TRACE Trying to find [log4j2-test2c854dc5.properties] using ClassLoader.getSystemResource().
+2026-12-03T21:28:40.910252Z main TRACE Trying to find [log4j2-test2c854dc5.yml] using context class loader jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5.
+2026-12-03T21:28:40.910430Z main TRACE Trying to find [log4j2-test2c854dc5.yml] using jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5 class loader.
+2026-12-03T21:28:40.910517Z main TRACE Trying to find [log4j2-test2c854dc5.yml] using jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5 class loader.
+2026-12-03T21:28:40.910578Z main TRACE Trying to find [log4j2-test2c854dc5.yml] using ClassLoader.getSystemResource().
+2026-12-03T21:28:40.910640Z main TRACE Trying to find [log4j2-test2c854dc5.yaml] using context class loader jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5.
+2026-12-03T21:28:40.910751Z main TRACE Trying to find [log4j2-test2c854dc5.yaml] using jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5 class loader.
+2026-12-03T21:28:40.910823Z main TRACE Trying to find [log4j2-test2c854dc5.yaml] using jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5 class loader.
+2026-12-03T21:28:40.910881Z main TRACE Trying to find [log4j2-test2c854dc5.yaml] using ClassLoader.getSystemResource().
+2026-12-03T21:28:40.910943Z main TRACE Trying to find [log4j2-test2c854dc5.json] using context class loader jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5.
+2026-12-03T21:28:40.911067Z main TRACE Trying to find [log4j2-test2c854dc5.json] using jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5 class loader.
+2026-12-03T21:28:40.911195Z main TRACE Trying to find [log4j2-test2c854dc5.json] using jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5 class loader.
+2026-12-03T21:28:40.911260Z main TRACE Trying to find [log4j2-test2c854dc5.json] using ClassLoader.getSystemResource().
+2026-12-03T21:28:40.911322Z main TRACE Trying to find [log4j2-test2c854dc5.jsn] using context class loader jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5.
+2026-12-03T21:28:40.911450Z main TRACE Trying to find [log4j2-test2c854dc5.jsn] using jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5 class loader.
+2026-12-03T21:28:40.911514Z main TRACE Trying to find [log4j2-test2c854dc5.jsn] using jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5 class loader.
+2026-12-03T21:28:40.911589Z main TRACE Trying to find [log4j2-test2c854dc5.jsn] using ClassLoader.getSystemResource().
+2026-12-03T21:28:40.911651Z main TRACE Trying to find [log4j2-test2c854dc5.xml] using context class loader jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5.
+2026-12-03T21:28:40.911747Z main TRACE Trying to find [log4j2-test2c854dc5.xml] using jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5 class loader.
+2026-12-03T21:28:40.911810Z main TRACE Trying to find [log4j2-test2c854dc5.xml] using jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5 class loader.
+2026-12-03T21:28:40.911862Z main TRACE Trying to find [log4j2-test2c854dc5.xml] using ClassLoader.getSystemResource().
+2026-12-03T21:28:40.911927Z main TRACE Trying to find [log4j2-test.properties] using context class loader jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5.
+2026-12-03T21:28:40.912086Z main TRACE Trying to find [log4j2-test.properties] using jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5 class loader.
+2026-12-03T21:28:40.912155Z main TRACE Trying to find [log4j2-test.properties] using jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5 class loader.
+2026-12-03T21:28:40.912215Z main TRACE Trying to find [log4j2-test.properties] using ClassLoader.getSystemResource().
+2026-12-03T21:28:40.912285Z main TRACE Trying to find [log4j2-test.yml] using context class loader jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5.
+2026-12-03T21:28:40.912409Z main TRACE Trying to find [log4j2-test.yml] using jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5 class loader.
+2026-12-03T21:28:40.912479Z main TRACE Trying to find [log4j2-test.yml] using jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5 class loader.
+2026-12-03T21:28:40.912547Z main TRACE Trying to find [log4j2-test.yml] using ClassLoader.getSystemResource().
+2026-12-03T21:28:40.912617Z main TRACE Trying to find [log4j2-test.yaml] using context class loader jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5.
+2026-12-03T21:28:40.912715Z main TRACE Trying to find [log4j2-test.yaml] using jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5 class loader.
+2026-12-03T21:28:40.912777Z main TRACE Trying to find [log4j2-test.yaml] using jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5 class loader.
+2026-12-03T21:28:40.912832Z main TRACE Trying to find [log4j2-test.yaml] using ClassLoader.getSystemResource().
+2026-12-03T21:28:40.912897Z main TRACE Trying to find [log4j2-test.json] using context class loader jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5.
+2026-12-03T21:28:40.912992Z main TRACE Trying to find [log4j2-test.json] using jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5 class loader.
+2026-12-03T21:28:40.913048Z main TRACE Trying to find [log4j2-test.json] using jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5 class loader.
+2026-12-03T21:28:40.913138Z main TRACE Trying to find [log4j2-test.json] using ClassLoader.getSystemResource().
+2026-12-03T21:28:40.913230Z main TRACE Trying to find [log4j2-test.jsn] using context class loader jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5.
+2026-12-03T21:28:40.913406Z main TRACE Trying to find [log4j2-test.jsn] using jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5 class loader.
+2026-12-03T21:28:40.913491Z main TRACE Trying to find [log4j2-test.jsn] using jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5 class loader.
+2026-12-03T21:28:40.913583Z main TRACE Trying to find [log4j2-test.jsn] using ClassLoader.getSystemResource().
+2026-12-03T21:28:40.913641Z main TRACE Trying to find [log4j2-test.xml] using context class loader jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5.
+2026-12-03T21:28:40.913762Z main TRACE Trying to find [log4j2-test.xml] using jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5 class loader.
+2026-12-03T21:28:40.913823Z main TRACE Trying to find [log4j2-test.xml] using jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5 class loader.
+2026-12-03T21:28:40.913870Z main TRACE Trying to find [log4j2-test.xml] using ClassLoader.getSystemResource().
+2026-12-03T21:28:40.913924Z main TRACE Trying to find [log4j22c854dc5.properties] using context class loader jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5.
+2026-12-03T21:28:40.914026Z main TRACE Trying to find [log4j22c854dc5.properties] using jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5 class loader.
+2026-12-03T21:28:40.914087Z main TRACE Trying to find [log4j22c854dc5.properties] using jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5 class loader.
+2026-12-03T21:28:40.914142Z main TRACE Trying to find [log4j22c854dc5.properties] using ClassLoader.getSystemResource().
+2026-12-03T21:28:40.914200Z main TRACE Trying to find [log4j22c854dc5.yml] using context class loader jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5.
+2026-12-03T21:28:40.914375Z main TRACE Trying to find [log4j22c854dc5.yml] using jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5 class loader.
+2026-12-03T21:28:40.914441Z main TRACE Trying to find [log4j22c854dc5.yml] using jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5 class loader.
+2026-12-03T21:28:40.914502Z main TRACE Trying to find [log4j22c854dc5.yml] using ClassLoader.getSystemResource().
+2026-12-03T21:28:40.914560Z main TRACE Trying to find [log4j22c854dc5.yaml] using context class loader jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5.
+2026-12-03T21:28:40.914655Z main TRACE Trying to find [log4j22c854dc5.yaml] using jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5 class loader.
+2026-12-03T21:28:40.914723Z main TRACE Trying to find [log4j22c854dc5.yaml] using jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5 class loader.
+2026-12-03T21:28:40.914777Z main TRACE Trying to find [log4j22c854dc5.yaml] using ClassLoader.getSystemResource().
+2026-12-03T21:28:40.914847Z main TRACE Trying to find [log4j22c854dc5.json] using context class loader jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5.
+2026-12-03T21:28:40.914943Z main TRACE Trying to find [log4j22c854dc5.json] using jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5 class loader.
+2026-12-03T21:28:40.915002Z main TRACE Trying to find [log4j22c854dc5.json] using jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5 class loader.
+2026-12-03T21:28:40.915048Z main TRACE Trying to find [log4j22c854dc5.json] using ClassLoader.getSystemResource().
+2026-12-03T21:28:40.915116Z main TRACE Trying to find [log4j22c854dc5.jsn] using context class loader jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5.
+2026-12-03T21:28:40.915245Z main TRACE Trying to find [log4j22c854dc5.jsn] using jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5 class loader.
+2026-12-03T21:28:40.915328Z main TRACE Trying to find [log4j22c854dc5.jsn] using jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5 class loader.
+2026-12-03T21:28:40.915378Z main TRACE Trying to find [log4j22c854dc5.jsn] using ClassLoader.getSystemResource().
+2026-12-03T21:28:40.915428Z main TRACE Trying to find [log4j22c854dc5.xml] using context class loader jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5.
+2026-12-03T21:28:40.915516Z main TRACE Trying to find [log4j22c854dc5.xml] using jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5 class loader.
+2026-12-03T21:28:40.915598Z main TRACE Trying to find [log4j22c854dc5.xml] using jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5 class loader.
+2026-12-03T21:28:40.915642Z main TRACE Trying to find [log4j22c854dc5.xml] using ClassLoader.getSystemResource().
+2026-12-03T21:28:40.915698Z main TRACE Trying to find [log4j2.properties] using context class loader jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5.
+2026-12-03T21:28:40.915788Z main TRACE Trying to find [log4j2.properties] using jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5 class loader.
+2026-12-03T21:28:40.915838Z main TRACE Trying to find [log4j2.properties] using jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5 class loader.
+2026-12-03T21:28:40.915887Z main TRACE Trying to find [log4j2.properties] using ClassLoader.getSystemResource().
+2026-12-03T21:28:40.915943Z main TRACE Trying to find [log4j2.yml] using context class loader jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5.
+2026-12-03T21:28:40.916025Z main TRACE Trying to find [log4j2.yml] using jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5 class loader.
+2026-12-03T21:28:40.916076Z main TRACE Trying to find [log4j2.yml] using jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5 class loader.
+2026-12-03T21:28:40.916123Z main TRACE Trying to find [log4j2.yml] using ClassLoader.getSystemResource().
+2026-12-03T21:28:40.916180Z main TRACE Trying to find [log4j2.yaml] using context class loader jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5.
+2026-12-03T21:28:40.916273Z main TRACE Trying to find [log4j2.yaml] using jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5 class loader.
+2026-12-03T21:28:40.916319Z main TRACE Trying to find [log4j2.yaml] using jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5 class loader.
+2026-12-03T21:28:40.916420Z main TRACE Trying to find [log4j2.yaml] using ClassLoader.getSystemResource().
+2026-12-03T21:28:40.916476Z main TRACE Trying to find [log4j2.json] using context class loader jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5.
+2026-12-03T21:28:40.916561Z main TRACE Trying to find [log4j2.json] using jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5 class loader.
+2026-12-03T21:28:40.916610Z main TRACE Trying to find [log4j2.json] using jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5 class loader.
+2026-12-03T21:28:40.916652Z main TRACE Trying to find [log4j2.json] using ClassLoader.getSystemResource().
+2026-12-03T21:28:40.916705Z main TRACE Trying to find [log4j2.jsn] using context class loader jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5.
+2026-12-03T21:28:40.916800Z main TRACE Trying to find [log4j2.jsn] using jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5 class loader.
+2026-12-03T21:28:40.916865Z main TRACE Trying to find [log4j2.jsn] using jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5 class loader.
+2026-12-03T21:28:40.916910Z main TRACE Trying to find [log4j2.jsn] using ClassLoader.getSystemResource().
+2026-12-03T21:28:40.916973Z main TRACE Trying to find [log4j2.xml] using context class loader jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5.
+2026-12-03T21:28:40.917054Z main TRACE Trying to find [log4j2.xml] using jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5 class loader.
+2026-12-03T21:28:40.917130Z main TRACE Trying to find [log4j2.xml] using jdk.internal.loader.ClassLoaders$AppClassLoader@2c854dc5 class loader.
+2026-12-03T21:28:40.917176Z main TRACE Trying to find [log4j2.xml] using ClassLoader.getSystemResource().
+2026-12-03T21:28:40.917225Z main WARN No Log4j 2 configuration file found. Using default configuration (logging only errors to the console), or user programmatically provided configurations. Set system property 'log4j2.debug' to show Log4j 2 internal initialization logging. See https://logging.apache.org/log4j/2.x/manual/configuration.html for instructions on how to configure Log4j 2
+2026-12-03T21:28:40.917309Z main DEBUG PluginManager 'Lookup' found 15 plugins
+2026-12-03T21:28:40.917691Z main DEBUG Starting OutputStreamManager SYSTEM_OUT.false.false-2
+[resolver] lookupByName localhost, sleeping 1500 ms
+2026-12-03T21:28:42.442804Z main DEBUG Apache Log4j Core 2.26 initializing configuration org.apache.logging.log4j.core.config.DefaultConfiguration@1f021e6c
+2026-12-03T21:28:42.443897Z main DEBUG PluginManager 'Core' found 134 plugins
+2026-12-03T21:28:42.444095Z main DEBUG PluginManager 'Level' found 0 plugins
+2026-12-03T21:28:42.444707Z main DEBUG Configuration org.apache.logging.log4j.core.config.DefaultConfiguration@1f021e6c initialized
+2026-12-03T21:28:42.444842Z main INFO Starting configuration org.apache.logging.log4j.core.config.DefaultConfiguration@1f021e6c...
+2026-12-03T21:28:42.444981Z main INFO Configuration org.apache.logging.log4j.core.config.DefaultConfiguration@1f021e6c started.
+2026-12-03T21:28:42.447479Z main INFO Stopping configuration org.apache.logging.log4j.core.config.DefaultConfiguration@42d8062c...
+2026-12-03T21:28:42.447764Z main TRACE DefaultConfiguration notified 1 ReliabilityStrategies that config will be stopped.
+2026-12-03T21:28:42.447919Z main TRACE DefaultConfiguration stopping root LoggerConfig.
+2026-12-03T21:28:42.448024Z main TRACE DefaultConfiguration notifying ReliabilityStrategies that appenders will be stopped.
+2026-12-03T21:28:42.448190Z main TRACE DefaultConfiguration stopping remaining Appenders.
+2026-12-03T21:28:42.448327Z main DEBUG Shutting down OutputStreamManager SYSTEM_OUT.false.false-1
+2026-12-03T21:28:42.448448Z main DEBUG OutputStream closed
+2026-12-03T21:28:42.448565Z main DEBUG Shut down OutputStreamManager SYSTEM_OUT.false.false-1, all resources released: true
+2026-12-03T21:28:42.448667Z main DEBUG Appender DefaultConsole-1 stopped with status true
+2026-12-03T21:28:42.448746Z main TRACE DefaultConfiguration stopped 1 remaining Appenders.
+2026-12-03T21:28:42.448838Z main TRACE DefaultConfiguration cleaning Appenders from 1 LoggerConfigs.
+2026-12-03T21:28:42.448980Z main INFO Configuration org.apache.logging.log4j.core.config.DefaultConfiguration@42d8062c stopped.
+2026-12-03T21:28:42.450901Z main TRACE Using default SystemClock for timestamps.
+2026-12-03T21:28:42.451005Z main DEBUG org.apache.logging.log4j.core.util.SystemClock supports precise timestamps.
+2026-12-03T21:28:42.451247Z main TRACE Using DummyNanoClock for nanosecond timestamps.
+2026-12-03T21:28:42.451374Z main DEBUG Reconfiguration complete for context[name=2c854dc5] at URI NULL_SOURCE (org.apache.logging.log4j.core.LoggerContext@69b0fd6f) with optional ClassLoader: null
+2026-12-03T21:28:42.451479Z main DEBUG Shutdown hook enabled. Registering a new one.
+2026-12-03T21:28:42.452142Z main DEBUG LoggerContext[name=2c854dc5, org.apache.logging.log4j.core.LoggerContext@69b0fd6f] started OK.
+first getLogger 1682 ms, second getLogger 0 ms
+${hostName} = localhost, configuration DefaultConfiguration
+2026-12-03T21:28:42.455001Z pool-1-thread-1 DEBUG Stopping LoggerContext[name=2c854dc5, org.apache.logging.log4j.core.LoggerContext@69b0fd6f]
+2026-12-03T21:28:42.455120Z pool-1-thread-1 DEBUG Stopping LoggerContext[name=2c854dc5, org.apache.logging.log4j.core.LoggerContext@69b0fd6f]...
+2026-12-03T21:28:42.456241Z pool-1-thread-1 INFO Stopping configuration org.apache.logging.log4j.core.config.DefaultConfiguration@1f021e6c...
+2026-12-03T21:28:42.456353Z pool-1-thread-1 TRACE DefaultConfiguration notified 1 ReliabilityStrategies that config will be stopped.
+2026-12-03T21:28:42.456423Z pool-1-thread-1 TRACE DefaultConfiguration stopping root LoggerConfig.
+2026-12-03T21:28:42.456505Z pool-1-thread-1 TRACE DefaultConfiguration notifying ReliabilityStrategies that appenders will be stopped.
+2026-12-03T21:28:42.456578Z pool-1-thread-1 TRACE DefaultConfiguration stopping remaining Appenders.
+2026-12-03T21:28:42.456658Z pool-1-thread-1 DEBUG Shutting down OutputStreamManager SYSTEM_OUT.false.false-2
+2026-12-03T21:28:42.456733Z pool-1-thread-1 DEBUG OutputStream closed
+2026-12-03T21:28:42.456804Z pool-1-thread-1 DEBUG Shut down OutputStreamManager SYSTEM_OUT.false.false-2, all resources released: true
+2026-12-03T21:28:42.456871Z pool-1-thread-1 DEBUG Appender DefaultConsole-2 stopped with status true
+2026-12-03T21:28:42.456932Z pool-1-thread-1 TRACE DefaultConfiguration stopped 1 remaining Appenders.
+2026-12-03T21:28:42.456987Z pool-1-thread-1 TRACE DefaultConfiguration cleaning Appenders from 1 LoggerConfigs.
+2026-12-03T21:28:42.457060Z pool-1-thread-1 INFO Configuration org.apache.logging.log4j.core.config.DefaultConfiguration@1f021e6c stopped.
+2026-12-03T21:28:42.457194Z pool-1-thread-1 DEBUG Stopped LoggerContext[name=2c854dc5, org.apache.logging.log4j.core.LoggerContext@69b0fd6f] with status true

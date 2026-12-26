@@ -1,0 +1,4 @@
+appender     | info(String, Object...): passes   | ParameterizedMessage: passes   | log4j-core 2.26.1 messageFactory ParameterizedMessageFactory logger Logger
+appenderref  | info(String, Object...): passes   | ParameterizedMessage: passes   | log4j-core 2.26.1 messageFactory ParameterizedMessageFactory logger Logger
+logger       | info(String, Object...): passes   | ParameterizedMessage: passes   | log4j-core 2.26.1 messageFactory ParameterizedMessageFactory logger Logger
+context      | info(String, Object...): passes   | ParameterizedMessage: passes   | log4j-core 2.26.1 messageFactory ParameterizedMessageFactory logger Logger

@@ -1,0 +1,69 @@
+log4j-core 2.26.1
+
+S1 startup, 22:00-02:00 UTC, filter created 2026-11-14
+  2026-11-14T01:00 Z UTC (2026-11-14T01:00Z) | expected written | dropped | WRONG
+  2026-11-14T12:00 Z UTC (2026-11-14T12:00Z) | expected dropped | dropped | ok
+  2026-11-14T22:00 Z UTC (2026-11-14T22:00Z) | expected written | written | ok
+  2026-11-15T01:00 Z UTC (2026-11-15T01:00Z) | expected written | written | ok
+
+S2 idle days, 22:00-02:00 UTC, filter created 2026-11-12
+  2026-11-12T23:00 Z UTC (2026-11-12T23:00Z) | expected written | written | ok
+  2026-11-14T01:00 Z UTC (2026-11-14T01:00Z) | expected written | dropped | WRONG
+  2026-11-17T01:00 Z UTC (2026-11-17T01:00Z) | expected written | dropped | WRONG
+
+S3 quiet day, 22:00-02:00 UTC, filter created 2026-11-13
+  2026-11-13T23:00 Z UTC (2026-11-13T23:00Z) | expected written | written | ok
+  2026-11-14T01:59 Z UTC (2026-11-14T01:59Z) | expected written | written | ok
+  2026-11-15T00:30 Z UTC (2026-11-15T00:30Z) | expected written | dropped | WRONG
+  2026-11-15T03:00 Z UTC (2026-11-15T03:00Z) | expected dropped | dropped | ok
+
+S4 manual example, 16:00-08:00 Asia/Kolkata, filter created 2026-11-14
+  2026-11-14T07:00 +05:30 Asia/Kolkata (2026-11-14T01:30Z) | expected written | dropped | WRONG
+  2026-11-14T09:00 +05:30 Asia/Kolkata (2026-11-14T03:30Z) | expected dropped | dropped | ok
+  2026-11-14T17:00 +05:30 Asia/Kolkata (2026-11-14T11:30Z) | expected written | written | ok
+
+S5 idle then exactly at end, 22:00-02:00 UTC, filter created 2026-11-12
+  2026-11-12T23:00 Z UTC (2026-11-12T23:00Z) | expected written | written | ok
+  2026-11-14T02:00 Z UTC (2026-11-14T02:00Z) | expected written | dropped | WRONG
+  2026-11-12T23:00 Z UTC (2026-11-12T23:00Z) | expected written | written | ok
+  2026-11-14T02:00:00.001 Z UTC (2026-11-14T02:00:00.001Z) | expected dropped | dropped | ok
+
+S6 spring forward, 22:00-02:00 America/Los_Angeles, filter created 2020-03-08
+  2020-03-08T01:00 -08:00 America/Los_Angeles (2020-03-08T09:00Z) | expected written | dropped | WRONG
+  2020-03-08T03:00 -07:00 America/Los_Angeles (2020-03-08T10:00Z) | expected - | dropped | (no expectation)
+  2020-03-08T03:00:00.001 -07:00 America/Los_Angeles (2020-03-08T10:00:00.001Z) | expected dropped | dropped | ok
+  2020-03-08T22:30 -07:00 America/Los_Angeles (2020-03-09T05:30Z) | expected written | written | ok
+
+S7 fall back, 22:00-02:00 America/Los_Angeles, filter created 2020-11-01
+  2020-11-01T00:30 -07:00 America/Los_Angeles (2020-11-01T07:30Z) | expected written | dropped | WRONG
+  2020-11-01T01:30 -07:00 America/Los_Angeles (2020-11-01T08:30Z) | expected written | dropped | WRONG
+  2020-11-01T01:30 -08:00 America/Los_Angeles (2020-11-01T09:30Z) | expected - | dropped | (no expectation)
+  2020-11-01T22:30 -08:00 America/Los_Angeles (2020-11-02T06:30Z) | expected written | written | ok
+
+S8 same-day control, 08:00-16:00 UTC, filter created 2026-11-14
+  2026-11-14T07:00 Z UTC (2026-11-14T07:00Z) | expected dropped | dropped | ok
+  2026-11-14T09:00 Z UTC (2026-11-14T09:00Z) | expected written | written | ok
+  2026-11-17T09:00 Z UTC (2026-11-17T09:00Z) | expected written | written | ok
+  2026-11-17T17:00 Z UTC (2026-11-17T17:00Z) | expected dropped | dropped | ok
+
+S9 start == end, 05:00-05:00 UTC, filter created 2026-11-14
+  2026-11-14T03:00 Z UTC (2026-11-14T03:00Z) | expected - | dropped | (no expectation)
+  2026-11-14T06:00 Z UTC (2026-11-14T06:00Z) | expected - | written | (no expectation)
+  2026-11-16T03:00 Z UTC (2026-11-16T03:00Z) | expected - | dropped | (no expectation)
+  2026-11-16T06:00 Z UTC (2026-11-16T06:00Z) | expected - | written | (no expectation)
+
+S10 workaround without the PR: two same-day filters, 22:00-end of day and 00:00-02:00 UTC, created 2026-11-14
+  2026-11-14T01:00 Z UTC (2026-11-14T01:00Z) | expected written | written | ok
+  2026-11-14T12:00 Z UTC (2026-11-14T12:00Z) | expected dropped | dropped | ok
+  2026-11-14T22:00 Z UTC (2026-11-14T22:00Z) | expected written | written | ok
+  2026-11-14T23:59:59.999 Z UTC (2026-11-14T23:59:59.999Z) | expected written | written | ok
+  2026-11-15T00:00 Z UTC (2026-11-15T00:00Z) | expected written | written | ok
+  2026-11-18T01:00 Z UTC (2026-11-18T01:00Z) | expected written | written | ok
+  2026-11-18T02:00:00.001 Z UTC (2026-11-18T02:00:00.001Z) | expected dropped | dropped | ok
+
+S11 context-wide path (no event, fixed Clock), 22:00-02:00 UTC, filter created 2026-11-14
+  2026-11-14T01:00 Z UTC (2026-11-14T01:00Z) | expected written | dropped | WRONG
+  2026-11-14T12:00 Z UTC (2026-11-14T12:00Z) | expected dropped | dropped | ok
+  2026-11-17T01:00 Z UTC (2026-11-17T01:00Z) | expected written | dropped | WRONG
+
+wrong: 11 of 44 (events.log has 19 lines)

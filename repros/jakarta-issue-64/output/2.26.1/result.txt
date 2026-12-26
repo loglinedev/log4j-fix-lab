@@ -1,0 +1,13 @@
+log4j-jakarta-web: 2.26.1
+classpath: log4j-jakarta-web-2.26.1.jar log4j-api-2.26.1.jar log4j-core-2.26.1.jar jakarta.servlet-api-5.0.0.jar
+java: openjdk version "17.0.14" 2025-01-21
+== isLog4jAutoShutdownDisabled=true
+A. listeners registered by Log4jServletContainerInitializer: []
+B. Log4jServletContextListener.contextInitialized: IllegalStateException: Do not use Log4jServletContextListener when isLog4jAutoShutdownDisabled is true. Please use Log4jShutdownOnContextDestroyedListener instead of Log4jServletContextListener.
+C. Log4jShutdownOnContextDestroyedListener.contextInitialized: no exception
+C. Log4jShutdownOnContextDestroyedListener.contextDestroyed: no exception
+== isLog4jAutoShutdownDisabled=null
+A. listeners registered by Log4jServletContainerInitializer: [Log4jServletContextListener]
+B. Log4jServletContextListener.contextInitialized: no exception
+C. Log4jShutdownOnContextDestroyedListener.contextInitialized: no exception
+C. Log4jShutdownOnContextDestroyedListener.contextDestroyed: no exception

@@ -1,0 +1,64 @@
+log4j-api: $HOME/.m2/repository/org/apache/logging/log4j/log4j-api/2.23.1/log4j-api-2.23.1.jar
+log4j-core: $HOME/.m2/repository/org/apache/logging/log4j/log4j-core/2.23.1/log4j-core-2.23.1.jar
+java: openjdk version "17.0.14" 2025-01-21
+== reporter's steps, the map this version picks by default
+thread context map: org.apache.logging.log4j.spi.CopyOnWriteSortedArrayThreadContextMap
+after put, try, finally remove on a pooled thread, ThreadContext.isEmpty() not yet called: ThreadLocal entry present in threadLocals, value=org.apache.logging.log4j.util.SortedArrayStringMap({})
+next task on the same thread: isEmpty=true, ThreadLocal entry present in threadLocals, value=org.apache.logging.log4j.util.SortedArrayStringMap({})
+log file: [value|work]
+== reporter's steps, DefaultThreadContextMap asked for by name
+thread context map: org.apache.logging.log4j.spi.DefaultThreadContextMap
+after put, try, finally remove on a pooled thread, ThreadContext.isEmpty() not yet called: ThreadLocal entry present in threadLocals, value=java.util.Collections$UnmodifiableMap({})
+next task on the same thread: isEmpty=true, ThreadLocal entry present in threadLocals, value=java.util.Collections$UnmodifiableMap({})
+log file: [value|work]
+== reporter's steps, CopyOnWriteSortedArrayThreadContextMap asked for by name
+thread context map: org.apache.logging.log4j.spi.CopyOnWriteSortedArrayThreadContextMap
+after put, try, finally remove on a pooled thread, ThreadContext.isEmpty() not yet called: ThreadLocal entry present in threadLocals, value=org.apache.logging.log4j.util.SortedArrayStringMap({})
+next task on the same thread: isEmpty=true, ThreadLocal entry present in threadLocals, value=org.apache.logging.log4j.util.SortedArrayStringMap({})
+log file: [value|work]
+== minimal: DefaultThreadContextMap alone, log4j-api only
+new map: absent
+put: present in threadLocals, value=java.util.Collections$UnmodifiableMap({key=value})
+remove (last key): present in threadLocals, value=java.util.Collections$UnmodifiableMap({})
+put, put, removeAll (both keys): present in threadLocals, value=java.util.Collections$UnmodifiableMap({})
+put, clear: absent
+isEmpty=true, then: present in threadLocals, value=null
+== web application: log4j-api, log4j-core and the app class in a child URLClassLoader, the pooled thread outlives it (3 JVMs per mode)
+classloader none: no entry of the pool thread has a child-loaded key or value
+classloader none: pool thread alive=true, child loader collected after 1 GC
+classloader none: no entry of the pool thread has a child-loaded key or value
+classloader none: pool thread alive=true, child loader collected after 1 GC
+classloader none: no entry of the pool thread has a child-loaded key or value
+classloader none: pool thread alive=true, child loader collected after 1 GC
+classloader pin-control: threadLocals: key java.lang.ThreadLocal (weak), value WebApp$Value(WebApp$Value@3b07d329) (strong, child-loaded class)
+classloader pin-control: pool thread alive=true, child loader still reachable after 30 GC
+classloader pin-control: threadLocals: key java.lang.ThreadLocal (weak), value WebApp$Value(WebApp$Value@3b07d329) (strong, child-loaded class)
+classloader pin-control: pool thread alive=true, child loader still reachable after 30 GC
+classloader pin-control: threadLocals: key java.lang.ThreadLocal (weak), value WebApp$Value(WebApp$Value@3b07d329) (strong, child-loaded class)
+classloader pin-control: pool thread alive=true, child loader still reachable after 30 GC
+classloader reporter: threadLocals: key java.lang.ThreadLocal (weak), value org.apache.logging.log4j.util.SortedArrayStringMap({}) (strong, child-loaded class)
+classloader reporter: pool thread alive=true, child loader still reachable after 30 GC
+classloader reporter: threadLocals: key java.lang.ThreadLocal (weak), value org.apache.logging.log4j.util.SortedArrayStringMap({}) (strong, child-loaded class)
+classloader reporter: pool thread alive=true, child loader still reachable after 30 GC
+classloader reporter: threadLocals: key java.lang.ThreadLocal (weak), value org.apache.logging.log4j.util.SortedArrayStringMap({}) (strong, child-loaded class)
+classloader reporter: pool thread alive=true, child loader still reachable after 30 GC
+== web application, DefaultThreadContextMap asked for by name
+2026-12-04T00:16:34.083221Z pool-1-thread-1 ERROR Unable to locate configured ThreadContextMap org.apache.logging.log4j.spi.DefaultThreadContextMap
+classloader reporter: threadLocals: key java.lang.ThreadLocal (weak), value org.apache.logging.log4j.util.SortedArrayStringMap({}) (strong, child-loaded class)
+classloader reporter: threadLocals: key java.lang.ThreadLocal$SuppliedThreadLocal (weak), value org.apache.logging.log4j.message.ParameterizedMessage$FormatBufferHolder(org.apache.logging.log4j.message.ParameterizedMessage$FormatBufferHolder@1d81eb93) (strong, child-loaded class)
+classloader reporter: pool thread alive=true, child loader still reachable after 30 GC
+2026-12-04T00:16:37.635825Z pool-1-thread-1 ERROR Unable to locate configured ThreadContextMap org.apache.logging.log4j.spi.DefaultThreadContextMap
+classloader reporter: threadLocals: key java.lang.ThreadLocal (weak), value org.apache.logging.log4j.util.SortedArrayStringMap({}) (strong, child-loaded class)
+classloader reporter: threadLocals: key java.lang.ThreadLocal$SuppliedThreadLocal (weak), value org.apache.logging.log4j.message.ParameterizedMessage$FormatBufferHolder(org.apache.logging.log4j.message.ParameterizedMessage$FormatBufferHolder@1d81eb93) (strong, child-loaded class)
+classloader reporter: pool thread alive=true, child loader still reachable after 30 GC
+2026-12-04T00:16:41.183071Z pool-1-thread-1 ERROR Unable to locate configured ThreadContextMap org.apache.logging.log4j.spi.DefaultThreadContextMap
+classloader reporter: threadLocals: key java.lang.ThreadLocal (weak), value org.apache.logging.log4j.util.SortedArrayStringMap({}) (strong, child-loaded class)
+classloader reporter: threadLocals: key java.lang.ThreadLocal$SuppliedThreadLocal (weak), value org.apache.logging.log4j.message.ParameterizedMessage$FormatBufferHolder(org.apache.logging.log4j.message.ParameterizedMessage$FormatBufferHolder@1d81eb93) (strong, child-loaded class)
+classloader reporter: pool thread alive=true, child loader still reachable after 30 GC
+== web application, CopyOnWriteSortedArrayThreadContextMap asked for by name
+classloader reporter: threadLocals: key java.lang.ThreadLocal (weak), value org.apache.logging.log4j.util.SortedArrayStringMap({}) (strong, child-loaded class)
+classloader reporter: pool thread alive=true, child loader still reachable after 30 GC
+classloader reporter: threadLocals: key java.lang.ThreadLocal (weak), value org.apache.logging.log4j.util.SortedArrayStringMap({}) (strong, child-loaded class)
+classloader reporter: pool thread alive=true, child loader still reachable after 30 GC
+classloader reporter: threadLocals: key java.lang.ThreadLocal (weak), value org.apache.logging.log4j.util.SortedArrayStringMap({}) (strong, child-loaded class)
+classloader reporter: pool thread alive=true, child loader still reachable after 30 GC

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+  <Appenders>
+    <Console name="Extra" target="SYSTEM_OUT">
+      <PatternLayout pattern="RESULT composite line: app=${spring:spring.application.name} %m%n"/>
+    </Console>
+  </Appenders>
+  <Loggers>
+    <Logger name="extra" level="INFO" additivity="false">
+      <AppenderRef ref="Extra"/>
+    </Logger>
+  </Loggers>
+</Configuration>

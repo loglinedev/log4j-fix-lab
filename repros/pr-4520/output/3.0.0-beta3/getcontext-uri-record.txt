@@ -1,0 +1,4 @@
+CONFIG path=getcontext-uri name=Repro4520A class=XmlConfiguration shutdownTimeoutMillis=5000 hookEnabled=true state=STARTED
+EVENTS seen by the probe=1
+STOP timeout=0 thread=pool-1-thread-1
+EXIT_PHASE_MS=1

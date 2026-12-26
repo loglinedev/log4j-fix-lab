@@ -1,0 +1,2 @@
+classpath-log4j: log4j-api-2.24.3.jar log4j-core-3.0.0-beta3.jar log4j-kit-3.0.0-beta3.jar log4j-plugins-3.0.0-beta3.jar 
+property: -Dlog4j.configuration.location=log4j2.xml

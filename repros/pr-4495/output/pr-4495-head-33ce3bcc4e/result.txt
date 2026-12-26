@@ -1,0 +1,246 @@
+log4j-core 2.27.0-SNAPSHOT | user.timezone=UTC | log4j2.instantFormatter=<default> | log4j2.enableThreadlocals=<default> | groups=[rfc5424, pattern, json, other]
+PASS | FRESH | Rfc5424Layout TIMESTAMP | t=-2208988800000 | expected=1900-01-01T00:00:00.000Z | first=1900-01-01T00:00:00.000Z | repeat=1900-01-01T00:00:00.000Z
+PASS | FRESH | Rfc5424Layout TIMESTAMP | t=-86400000 | expected=1969-12-31T00:00:00.000Z | first=1969-12-31T00:00:00.000Z | repeat=1969-12-31T00:00:00.000Z
+PASS | FRESH | Rfc5424Layout TIMESTAMP | t=-60000 | expected=1969-12-31T23:59:00.000Z | first=1969-12-31T23:59:00.000Z | repeat=1969-12-31T23:59:00.000Z
+PASS | FRESH | Rfc5424Layout TIMESTAMP | t=-1000 | expected=1969-12-31T23:59:59.000Z | first=1969-12-31T23:59:59.000Z | repeat=1969-12-31T23:59:59.000Z
+PASS | FRESH | Rfc5424Layout TIMESTAMP | t=-999 | expected=1969-12-31T23:59:59.001Z | first=1969-12-31T23:59:59.001Z | repeat=1969-12-31T23:59:59.001Z
+PASS | FRESH | Rfc5424Layout TIMESTAMP | t=-1 | expected=1969-12-31T23:59:59.999Z | first=1969-12-31T23:59:59.999Z | repeat=1969-12-31T23:59:59.999Z
+PASS | FRESH | Rfc5424Layout TIMESTAMP | t=1 | expected=1970-01-01T00:00:00.001Z | first=1970-01-01T00:00:00.001Z | repeat=1970-01-01T00:00:00.001Z
+PASS | FRESH | Rfc5424Layout TIMESTAMP | t=999 | expected=1970-01-01T00:00:00.999Z | first=1970-01-01T00:00:00.999Z | repeat=1970-01-01T00:00:00.999Z
+PASS | FRESH | Rfc5424Layout TIMESTAMP | t=1000 | expected=1970-01-01T00:00:01.000Z | first=1970-01-01T00:00:01.000Z | repeat=1970-01-01T00:00:01.000Z
+PASS | REUSED | Rfc5424Layout TIMESTAMP | one instance, one thread, all instants ascending then descending | wrong=[]
+PASS | FRESH | SyslogLayout (BSD) date | t=-2208988800000 | expected=Jan  1 00:00:00 | first=Jan  1 00:00:00 | repeat=Jan  1 00:00:00
+PASS | FRESH | SyslogLayout (BSD) date | t=-86400000 | expected=Dec 31 00:00:00 | first=Dec 31 00:00:00 | repeat=Dec 31 00:00:00
+PASS | FRESH | SyslogLayout (BSD) date | t=-60000 | expected=Dec 31 23:59:00 | first=Dec 31 23:59:00 | repeat=Dec 31 23:59:00
+PASS | FRESH | SyslogLayout (BSD) date | t=-1000 | expected=Dec 31 23:59:59 | first=Dec 31 23:59:59 | repeat=Dec 31 23:59:59
+PASS | FRESH | SyslogLayout (BSD) date | t=-999 | expected=Dec 31 23:59:59 | first=Dec 31 23:59:59 | repeat=Dec 31 23:59:59
+PASS | FRESH | SyslogLayout (BSD) date | t=-1 | expected=Dec 31 23:59:59 | first=Dec 31 23:59:59 | repeat=Dec 31 23:59:59
+PASS | FRESH | SyslogLayout (BSD) date | t=1 | expected=Jan  1 00:00:00 | first=Jan  1 00:00:00 | repeat=Jan  1 00:00:00
+PASS | FRESH | SyslogLayout (BSD) date | t=999 | expected=Jan  1 00:00:00 | first=Jan  1 00:00:00 | repeat=Jan  1 00:00:00
+PASS | FRESH | SyslogLayout (BSD) date | t=1000 | expected=Jan  1 00:00:01 | first=Jan  1 00:00:01 | repeat=Jan  1 00:00:01
+PASS | REUSED | SyslogLayout (BSD) date | one instance, one thread, all instants ascending then descending | wrong=[]
+FAIL | FRESH | GelfLayout timestamp | t=-2208988800000 | expected=-2208988800.000 | first=0 | repeat=0
+FAIL | FRESH | GelfLayout timestamp | t=-86400000 | expected=-86400.000 | first=0 | repeat=0
+FAIL | FRESH | GelfLayout timestamp | t=-60000 | expected=-60.000 | first=0 | repeat=0
+FAIL | FRESH | GelfLayout timestamp | t=-1000 | expected=-1.000 | first=0 | repeat=0
+FAIL | FRESH | GelfLayout timestamp | t=-999 | expected=-0.999 | first=0 | repeat=0
+FAIL | FRESH | GelfLayout timestamp | t=-1 | expected=-0.001 | first=0 | repeat=0
+FAIL | FRESH | GelfLayout timestamp | t=1 | expected=0.001 | first=0 | repeat=0
+FAIL | FRESH | GelfLayout timestamp | t=999 | expected=0.999 | first=0 | repeat=0
+PASS | FRESH | GelfLayout timestamp | t=1000 | expected=1.000 | first=1.000 | repeat=1.000
+FAIL | REUSED | GelfLayout timestamp | one instance, one thread, all instants ascending then descending | wrong=[-2208988800000->0, -86400000->0, -60000->0, -1000->0, -999->0, -1->0, 1->0, 999->0, 999->0, 1->0, -1->0, -999->0, -1000->0, -60000->0, -86400000->0, -2208988800000->0]
+PASS | FRESH | HtmlLayout Time column (event time minus JVM start) | t=-2208988800000 | expected=-2208988800000 | first=-2208988800000 | repeat=-2208988800000
+PASS | FRESH | HtmlLayout Time column (event time minus JVM start) | t=-86400000 | expected=-86400000 | first=-86400000 | repeat=-86400000
+PASS | FRESH | HtmlLayout Time column (event time minus JVM start) | t=-60000 | expected=-60000 | first=-60000 | repeat=-60000
+PASS | FRESH | HtmlLayout Time column (event time minus JVM start) | t=-1000 | expected=-1000 | first=-1000 | repeat=-1000
+PASS | FRESH | HtmlLayout Time column (event time minus JVM start) | t=-999 | expected=-999 | first=-999 | repeat=-999
+PASS | FRESH | HtmlLayout Time column (event time minus JVM start) | t=-1 | expected=-1 | first=-1 | repeat=-1
+PASS | FRESH | HtmlLayout Time column (event time minus JVM start) | t=1 | expected=1 | first=1 | repeat=1
+PASS | FRESH | HtmlLayout Time column (event time minus JVM start) | t=999 | expected=999 | first=999 | repeat=999
+PASS | FRESH | HtmlLayout Time column (event time minus JVM start) | t=1000 | expected=1000 | first=1000 | repeat=1000
+PASS | REUSED | HtmlLayout Time column (event time minus JVM start) | one instance, one thread, all instants ascending then descending | wrong=[]
+PASS | FRESH | log4j-1.2-api ISO8601DateFormat | t=-2208988800000 | expected=1900-01-01 00:00:00,000 | first=1900-01-01 00:00:00,000 | repeat=1900-01-01 00:00:00,000
+PASS | FRESH | log4j-1.2-api ISO8601DateFormat | t=-86400000 | expected=1969-12-31 00:00:00,000 | first=1969-12-31 00:00:00,000 | repeat=1969-12-31 00:00:00,000
+PASS | FRESH | log4j-1.2-api ISO8601DateFormat | t=-60000 | expected=1969-12-31 23:59:00,000 | first=1969-12-31 23:59:00,000 | repeat=1969-12-31 23:59:00,000
+PASS | FRESH | log4j-1.2-api ISO8601DateFormat | t=-1000 | expected=1969-12-31 23:59:59,000 | first=1969-12-31 23:59:59,000 | repeat=1969-12-31 23:59:59,000
+FAIL | FRESH | log4j-1.2-api ISO8601DateFormat | t=-999 | expected=1969-12-31 23:59:59,001 | first=1969-12-31 23:59:59,00-999 | repeat=1969-12-31 23:59:59,00-999
+FAIL | FRESH | log4j-1.2-api ISO8601DateFormat | t=-1 | expected=1969-12-31 23:59:59,999 | first=1969-12-31 23:59:59,00-1 | repeat=1969-12-31 23:59:59,00-1
+FAIL | FRESH | log4j-1.2-api ISO8601DateFormat | t=1 | expected=1970-01-01 00:00:00,001 | first=1969-12-31 23:59:59,001 | repeat=1969-12-31 23:59:59,001
+FAIL | FRESH | log4j-1.2-api ISO8601DateFormat | t=999 | expected=1970-01-01 00:00:00,999 | first=1969-12-31 23:59:59,999 | repeat=1969-12-31 23:59:59,999
+PASS | FRESH | log4j-1.2-api ISO8601DateFormat | t=1000 | expected=1970-01-01 00:00:01,000 | first=1970-01-01 00:00:01,000 | repeat=1970-01-01 00:00:01,000
+FAIL | REUSED | log4j-1.2-api ISO8601DateFormat | one instance, one thread, all instants ascending then descending | wrong=[-999->1969-12-31 23:59:59,00-999, -1->1969-12-31 23:59:59,00-1, 1->1969-12-31 23:59:59,001, 999->1969-12-31 23:59:59,999, -1->1970-01-01 00:00:00,00-1, -999->1970-01-01 00:00:00,00-999]
+PASS | FRESH | log4j-1.2-api AbsoluteTimeDateFormat | t=-2208988800000 | expected=00:00:00,000 | first=00:00:00,000 | repeat=00:00:00,000
+PASS | FRESH | log4j-1.2-api AbsoluteTimeDateFormat | t=-86400000 | expected=00:00:00,000 | first=00:00:00,000 | repeat=00:00:00,000
+PASS | FRESH | log4j-1.2-api AbsoluteTimeDateFormat | t=-60000 | expected=23:59:00,000 | first=23:59:00,000 | repeat=23:59:00,000
+PASS | FRESH | log4j-1.2-api AbsoluteTimeDateFormat | t=-1000 | expected=23:59:59,000 | first=23:59:59,000 | repeat=23:59:59,000
+FAIL | FRESH | log4j-1.2-api AbsoluteTimeDateFormat | t=-999 | expected=23:59:59,001 | first=23:59:59,00-999 | repeat=23:59:59,00-999
+FAIL | FRESH | log4j-1.2-api AbsoluteTimeDateFormat | t=-1 | expected=23:59:59,999 | first=23:59:59,00-1 | repeat=23:59:59,00-1
+FAIL | FRESH | log4j-1.2-api AbsoluteTimeDateFormat | t=1 | expected=00:00:00,001 | first=23:59:59,001 | repeat=23:59:59,001
+FAIL | FRESH | log4j-1.2-api AbsoluteTimeDateFormat | t=999 | expected=00:00:00,999 | first=23:59:59,999 | repeat=23:59:59,999
+PASS | FRESH | log4j-1.2-api AbsoluteTimeDateFormat | t=1000 | expected=00:00:01,000 | first=00:00:01,000 | repeat=00:00:01,000
+FAIL | REUSED | log4j-1.2-api AbsoluteTimeDateFormat | one instance, one thread, all instants ascending then descending | wrong=[-999->23:59:59,00-999, -1->23:59:59,00-1, 1->23:59:59,001, 999->23:59:59,999, -1->00:00:00,00-1, -999->00:00:00,00-999]
+PASS | FRESH | log4j-1.2-api DateTimeDateFormat | t=-2208988800000 | expected=01 Jan 1900 00:00:00,000 | first=01 Jan 1900 00:00:00,000 | repeat=01 Jan 1900 00:00:00,000
+PASS | FRESH | log4j-1.2-api DateTimeDateFormat | t=-86400000 | expected=31 Dec 1969 00:00:00,000 | first=31 Dec 1969 00:00:00,000 | repeat=31 Dec 1969 00:00:00,000
+PASS | FRESH | log4j-1.2-api DateTimeDateFormat | t=-60000 | expected=31 Dec 1969 23:59:00,000 | first=31 Dec 1969 23:59:00,000 | repeat=31 Dec 1969 23:59:00,000
+PASS | FRESH | log4j-1.2-api DateTimeDateFormat | t=-1000 | expected=31 Dec 1969 23:59:59,000 | first=31 Dec 1969 23:59:59,000 | repeat=31 Dec 1969 23:59:59,000
+FAIL | FRESH | log4j-1.2-api DateTimeDateFormat | t=-999 | expected=31 Dec 1969 23:59:59,001 | first=31 Dec 1969 23:59:59,00-999 | repeat=31 Dec 1969 23:59:59,00-999
+FAIL | FRESH | log4j-1.2-api DateTimeDateFormat | t=-1 | expected=31 Dec 1969 23:59:59,999 | first=31 Dec 1969 23:59:59,00-1 | repeat=31 Dec 1969 23:59:59,00-1
+FAIL | FRESH | log4j-1.2-api DateTimeDateFormat | t=1 | expected=01 Jan 1970 00:00:00,001 | first=01 Jan 1970 23:59:59,001 | repeat=01 Jan 1970 23:59:59,001
+FAIL | FRESH | log4j-1.2-api DateTimeDateFormat | t=999 | expected=01 Jan 1970 00:00:00,999 | first=01 Jan 1970 23:59:59,999 | repeat=01 Jan 1970 23:59:59,999
+PASS | FRESH | log4j-1.2-api DateTimeDateFormat | t=1000 | expected=01 Jan 1970 00:00:01,000 | first=01 Jan 1970 00:00:01,000 | repeat=01 Jan 1970 00:00:01,000
+FAIL | REUSED | log4j-1.2-api DateTimeDateFormat | one instance, one thread, all instants ascending then descending | wrong=[-999->31 Dec 1969 23:59:59,00-999, -1->31 Dec 1969 23:59:59,00-1, 1->01 Jan 1970 23:59:59,001, 999->01 Jan 1970 23:59:59,999, -1->31 Dec 1969 00:00:00,00-1, -999->31 Dec 1969 00:00:00,00-999]
+PASS | FRESH | PatternLayout %d{yyyy-MM-dd'T'HH:mm:ss.SSS}{UTC} | t=-2208988800000 | expected=1900-01-01T00:00:00.000 | first=1900-01-01T00:00:00.000 | repeat=1900-01-01T00:00:00.000
+PASS | FRESH | PatternLayout %d{yyyy-MM-dd'T'HH:mm:ss.SSS}{UTC} | t=-86400000 | expected=1969-12-31T00:00:00.000 | first=1969-12-31T00:00:00.000 | repeat=1969-12-31T00:00:00.000
+PASS | FRESH | PatternLayout %d{yyyy-MM-dd'T'HH:mm:ss.SSS}{UTC} | t=-60000 | expected=1969-12-31T23:59:00.000 | first=1969-12-31T23:59:00.000 | repeat=1969-12-31T23:59:00.000
+PASS | FRESH | PatternLayout %d{yyyy-MM-dd'T'HH:mm:ss.SSS}{UTC} | t=-1000 | expected=1969-12-31T23:59:59.000 | first=1969-12-31T23:59:59.000 | repeat=1969-12-31T23:59:59.000
+PASS | FRESH | PatternLayout %d{yyyy-MM-dd'T'HH:mm:ss.SSS}{UTC} | t=-999 | expected=1969-12-31T23:59:59.001 | first=1969-12-31T23:59:59.001 | repeat=1969-12-31T23:59:59.001
+FAIL | FRESH | PatternLayout %d{yyyy-MM-dd'T'HH:mm:ss.SSS}{UTC} | t=-1 | expected=1969-12-31T23:59:59.999 | first= | repeat=
+PASS | FRESH | PatternLayout %d{yyyy-MM-dd'T'HH:mm:ss.SSS}{UTC} | t=1 | expected=1970-01-01T00:00:00.001 | first=1970-01-01T00:00:00.001 | repeat=1970-01-01T00:00:00.001
+PASS | FRESH | PatternLayout %d{yyyy-MM-dd'T'HH:mm:ss.SSS}{UTC} | t=999 | expected=1970-01-01T00:00:00.999 | first=1970-01-01T00:00:00.999 | repeat=1970-01-01T00:00:00.999
+PASS | FRESH | PatternLayout %d{yyyy-MM-dd'T'HH:mm:ss.SSS}{UTC} | t=1000 | expected=1970-01-01T00:00:01.000 | first=1970-01-01T00:00:01.000 | repeat=1970-01-01T00:00:01.000
+PASS | REUSED | PatternLayout %d{yyyy-MM-dd'T'HH:mm:ss.SSS}{UTC} | one instance, one thread, all instants ascending then descending | wrong=[]
+PASS | FRESH | PatternLayout %d{HH:mm:ss}{UTC} | t=-2208988800000 | expected=00:00:00 | first=00:00:00 | repeat=00:00:00
+PASS | FRESH | PatternLayout %d{HH:mm:ss}{UTC} | t=-86400000 | expected=00:00:00 | first=00:00:00 | repeat=00:00:00
+PASS | FRESH | PatternLayout %d{HH:mm:ss}{UTC} | t=-60000 | expected=23:59:00 | first=23:59:00 | repeat=23:59:00
+FAIL | FRESH | PatternLayout %d{HH:mm:ss}{UTC} | t=-1000 | expected=23:59:59 | first= | repeat=
+FAIL | FRESH | PatternLayout %d{HH:mm:ss}{UTC} | t=-999 | expected=23:59:59 | first= | repeat=
+FAIL | FRESH | PatternLayout %d{HH:mm:ss}{UTC} | t=-1 | expected=23:59:59 | first= | repeat=
+PASS | FRESH | PatternLayout %d{HH:mm:ss}{UTC} | t=1 | expected=00:00:00 | first=00:00:00 | repeat=00:00:00
+PASS | FRESH | PatternLayout %d{HH:mm:ss}{UTC} | t=999 | expected=00:00:00 | first=00:00:00 | repeat=00:00:00
+PASS | FRESH | PatternLayout %d{HH:mm:ss}{UTC} | t=1000 | expected=00:00:01 | first=00:00:01 | repeat=00:00:01
+PASS | REUSED | PatternLayout %d{HH:mm:ss}{UTC} | one instance, one thread, all instants ascending then descending | wrong=[]
+PASS | FRESH | PatternLayout %d{yyyy-MM-dd HH:mm}{UTC} | t=-2208988800000 | expected=1900-01-01 00:00 | first=1900-01-01 00:00 | repeat=1900-01-01 00:00
+PASS | FRESH | PatternLayout %d{yyyy-MM-dd HH:mm}{UTC} | t=-86400000 | expected=1969-12-31 00:00 | first=1969-12-31 00:00 | repeat=1969-12-31 00:00
+PASS | FRESH | PatternLayout %d{yyyy-MM-dd HH:mm}{UTC} | t=-60000 | expected=1969-12-31 23:59 | first=1969-12-31 23:59 | repeat=1969-12-31 23:59
+FAIL | FRESH | PatternLayout %d{yyyy-MM-dd HH:mm}{UTC} | t=-1000 | expected=1969-12-31 23:59 | first= | repeat=
+FAIL | FRESH | PatternLayout %d{yyyy-MM-dd HH:mm}{UTC} | t=-999 | expected=1969-12-31 23:59 | first= | repeat=
+FAIL | FRESH | PatternLayout %d{yyyy-MM-dd HH:mm}{UTC} | t=-1 | expected=1969-12-31 23:59 | first= | repeat=
+PASS | FRESH | PatternLayout %d{yyyy-MM-dd HH:mm}{UTC} | t=1 | expected=1970-01-01 00:00 | first=1970-01-01 00:00 | repeat=1970-01-01 00:00
+PASS | FRESH | PatternLayout %d{yyyy-MM-dd HH:mm}{UTC} | t=999 | expected=1970-01-01 00:00 | first=1970-01-01 00:00 | repeat=1970-01-01 00:00
+PASS | FRESH | PatternLayout %d{yyyy-MM-dd HH:mm}{UTC} | t=1000 | expected=1970-01-01 00:00 | first=1970-01-01 00:00 | repeat=1970-01-01 00:00
+PASS | REUSED | PatternLayout %d{yyyy-MM-dd HH:mm}{UTC} | one instance, one thread, all instants ascending then descending | wrong=[]
+PASS | FRESH | PatternLayout %d{DEFAULT}{UTC} | t=-2208988800000 | expected=1900-01-01 00:00:00,000 | first=1900-01-01 00:00:00,000 | repeat=1900-01-01 00:00:00,000
+PASS | FRESH | PatternLayout %d{DEFAULT}{UTC} | t=-86400000 | expected=1969-12-31 00:00:00,000 | first=1969-12-31 00:00:00,000 | repeat=1969-12-31 00:00:00,000
+PASS | FRESH | PatternLayout %d{DEFAULT}{UTC} | t=-60000 | expected=1969-12-31 23:59:00,000 | first=1969-12-31 23:59:00,000 | repeat=1969-12-31 23:59:00,000
+PASS | FRESH | PatternLayout %d{DEFAULT}{UTC} | t=-1000 | expected=1969-12-31 23:59:59,000 | first=1969-12-31 23:59:59,000 | repeat=1969-12-31 23:59:59,000
+PASS | FRESH | PatternLayout %d{DEFAULT}{UTC} | t=-999 | expected=1969-12-31 23:59:59,001 | first=1969-12-31 23:59:59,001 | repeat=1969-12-31 23:59:59,001
+FAIL | FRESH | PatternLayout %d{DEFAULT}{UTC} | t=-1 | expected=1969-12-31 23:59:59,999 | first= | repeat=
+PASS | FRESH | PatternLayout %d{DEFAULT}{UTC} | t=1 | expected=1970-01-01 00:00:00,001 | first=1970-01-01 00:00:00,001 | repeat=1970-01-01 00:00:00,001
+PASS | FRESH | PatternLayout %d{DEFAULT}{UTC} | t=999 | expected=1970-01-01 00:00:00,999 | first=1970-01-01 00:00:00,999 | repeat=1970-01-01 00:00:00,999
+PASS | FRESH | PatternLayout %d{DEFAULT}{UTC} | t=1000 | expected=1970-01-01 00:00:01,000 | first=1970-01-01 00:00:01,000 | repeat=1970-01-01 00:00:01,000
+PASS | REUSED | PatternLayout %d{DEFAULT}{UTC} | one instance, one thread, all instants ascending then descending | wrong=[]
+PASS | FRESH | PatternLayout %d{UNIX}{UTC} | t=-2208988800000 | expected=-2208988800 | first=-2208988800 | repeat=-2208988800
+PASS | FRESH | PatternLayout %d{UNIX}{UTC} | t=-86400000 | expected=-86400 | first=-86400 | repeat=-86400
+PASS | FRESH | PatternLayout %d{UNIX}{UTC} | t=-60000 | expected=-60 | first=-60 | repeat=-60
+PASS | FRESH | PatternLayout %d{UNIX}{UTC} | t=-1000 | expected=-1 | first=-1 | repeat=-1
+PASS | FRESH | PatternLayout %d{UNIX}{UTC} | t=-999 | expected=-1 | first=-1 | repeat=-1
+PASS | FRESH | PatternLayout %d{UNIX}{UTC} | t=-1 | expected=-1 | first=-1 | repeat=-1
+PASS | FRESH | PatternLayout %d{UNIX}{UTC} | t=1 | expected=0 | first=0 | repeat=0
+PASS | FRESH | PatternLayout %d{UNIX}{UTC} | t=999 | expected=0 | first=0 | repeat=0
+PASS | FRESH | PatternLayout %d{UNIX}{UTC} | t=1000 | expected=1 | first=1 | repeat=1
+PASS | REUSED | PatternLayout %d{UNIX}{UTC} | one instance, one thread, all instants ascending then descending | wrong=[]
+PASS | FRESH | PatternLayout %d{UNIX_MILLIS}{UTC} | t=-2208988800000 | expected=-2208988800000 | first=-2208988800000 | repeat=-2208988800000
+PASS | FRESH | PatternLayout %d{UNIX_MILLIS}{UTC} | t=-86400000 | expected=-86400000 | first=-86400000 | repeat=-86400000
+PASS | FRESH | PatternLayout %d{UNIX_MILLIS}{UTC} | t=-60000 | expected=-60000 | first=-60000 | repeat=-60000
+PASS | FRESH | PatternLayout %d{UNIX_MILLIS}{UTC} | t=-1000 | expected=-1000 | first=-1000 | repeat=-1000
+PASS | FRESH | PatternLayout %d{UNIX_MILLIS}{UTC} | t=-999 | expected=-999 | first=-999 | repeat=-999
+PASS | FRESH | PatternLayout %d{UNIX_MILLIS}{UTC} | t=-1 | expected=-1 | first=-1 | repeat=-1
+PASS | FRESH | PatternLayout %d{UNIX_MILLIS}{UTC} | t=1 | expected=1 | first=1 | repeat=1
+PASS | FRESH | PatternLayout %d{UNIX_MILLIS}{UTC} | t=999 | expected=999 | first=999 | repeat=999
+PASS | FRESH | PatternLayout %d{UNIX_MILLIS}{UTC} | t=1000 | expected=1000 | first=1000 | repeat=1000
+PASS | REUSED | PatternLayout %d{UNIX_MILLIS}{UTC} | one instance, one thread, all instants ascending then descending | wrong=[]
+PASS | FRESH | JsonTemplateLayout timestamp pattern yyyy-MM-dd'T'HH:mm:ss.SSS UTC | t=-2208988800000 | expected=1900-01-01T00:00:00.000 | first=1900-01-01T00:00:00.000 | repeat=1900-01-01T00:00:00.000
+PASS | FRESH | JsonTemplateLayout timestamp pattern yyyy-MM-dd'T'HH:mm:ss.SSS UTC | t=-86400000 | expected=1969-12-31T00:00:00.000 | first=1969-12-31T00:00:00.000 | repeat=1969-12-31T00:00:00.000
+PASS | FRESH | JsonTemplateLayout timestamp pattern yyyy-MM-dd'T'HH:mm:ss.SSS UTC | t=-60000 | expected=1969-12-31T23:59:00.000 | first=1969-12-31T23:59:00.000 | repeat=1969-12-31T23:59:00.000
+PASS | FRESH | JsonTemplateLayout timestamp pattern yyyy-MM-dd'T'HH:mm:ss.SSS UTC | t=-1000 | expected=1969-12-31T23:59:59.000 | first=1969-12-31T23:59:59.000 | repeat=1969-12-31T23:59:59.000
+PASS | FRESH | JsonTemplateLayout timestamp pattern yyyy-MM-dd'T'HH:mm:ss.SSS UTC | t=-999 | expected=1969-12-31T23:59:59.001 | first=1969-12-31T23:59:59.001 | repeat=1969-12-31T23:59:59.001
+FAIL | FRESH | JsonTemplateLayout timestamp pattern yyyy-MM-dd'T'HH:mm:ss.SSS UTC | t=-1 | expected=1969-12-31T23:59:59.999 | first= | repeat=
+PASS | FRESH | JsonTemplateLayout timestamp pattern yyyy-MM-dd'T'HH:mm:ss.SSS UTC | t=1 | expected=1970-01-01T00:00:00.001 | first=1970-01-01T00:00:00.001 | repeat=1970-01-01T00:00:00.001
+PASS | FRESH | JsonTemplateLayout timestamp pattern yyyy-MM-dd'T'HH:mm:ss.SSS UTC | t=999 | expected=1970-01-01T00:00:00.999 | first=1970-01-01T00:00:00.999 | repeat=1970-01-01T00:00:00.999
+PASS | FRESH | JsonTemplateLayout timestamp pattern yyyy-MM-dd'T'HH:mm:ss.SSS UTC | t=1000 | expected=1970-01-01T00:00:01.000 | first=1970-01-01T00:00:01.000 | repeat=1970-01-01T00:00:01.000
+PASS | REUSED | JsonTemplateLayout timestamp pattern yyyy-MM-dd'T'HH:mm:ss.SSS UTC | one instance, one thread, all instants ascending then descending | wrong=[]
+PASS | FRESH | JsonTemplateLayout timestamp pattern HH:mm:ss UTC | t=-2208988800000 | expected=00:00:00 | first=00:00:00 | repeat=00:00:00
+PASS | FRESH | JsonTemplateLayout timestamp pattern HH:mm:ss UTC | t=-86400000 | expected=00:00:00 | first=00:00:00 | repeat=00:00:00
+PASS | FRESH | JsonTemplateLayout timestamp pattern HH:mm:ss UTC | t=-60000 | expected=23:59:00 | first=23:59:00 | repeat=23:59:00
+FAIL | FRESH | JsonTemplateLayout timestamp pattern HH:mm:ss UTC | t=-1000 | expected=23:59:59 | first= | repeat=
+FAIL | FRESH | JsonTemplateLayout timestamp pattern HH:mm:ss UTC | t=-999 | expected=23:59:59 | first= | repeat=
+FAIL | FRESH | JsonTemplateLayout timestamp pattern HH:mm:ss UTC | t=-1 | expected=23:59:59 | first= | repeat=
+PASS | FRESH | JsonTemplateLayout timestamp pattern HH:mm:ss UTC | t=1 | expected=00:00:00 | first=00:00:00 | repeat=00:00:00
+PASS | FRESH | JsonTemplateLayout timestamp pattern HH:mm:ss UTC | t=999 | expected=00:00:00 | first=00:00:00 | repeat=00:00:00
+PASS | FRESH | JsonTemplateLayout timestamp pattern HH:mm:ss UTC | t=1000 | expected=00:00:01 | first=00:00:01 | repeat=00:00:01
+PASS | REUSED | JsonTemplateLayout timestamp pattern HH:mm:ss UTC | one instance, one thread, all instants ascending then descending | wrong=[]
+PASS | FRESH | JsonTemplateLayout timestamp epoch nanos | t=-2208988800000 | expected=-2208988800000000000 | first=-2208988800000000000 | repeat=-2208988800000000000
+PASS | FRESH | JsonTemplateLayout timestamp epoch nanos | t=-86400000 | expected=-86400000000000 | first=-86400000000000 | repeat=-86400000000000
+PASS | FRESH | JsonTemplateLayout timestamp epoch nanos | t=-60000 | expected=-60000000000 | first=-60000000000 | repeat=-60000000000
+PASS | FRESH | JsonTemplateLayout timestamp epoch nanos | t=-1000 | expected=-1000000000 | first=-1000000000 | repeat=-1000000000
+PASS | FRESH | JsonTemplateLayout timestamp epoch nanos | t=-999 | expected=-999000000 | first=-999000000 | repeat=-999000000
+PASS | FRESH | JsonTemplateLayout timestamp epoch nanos | t=-1 | expected=-1000000 | first=-1000000 | repeat=-1000000
+PASS | FRESH | JsonTemplateLayout timestamp epoch nanos | t=1 | expected=1000000 | first=1000000 | repeat=1000000
+PASS | FRESH | JsonTemplateLayout timestamp epoch nanos | t=999 | expected=999000000 | first=999000000 | repeat=999000000
+PASS | FRESH | JsonTemplateLayout timestamp epoch nanos | t=1000 | expected=1000000000 | first=1000000000 | repeat=1000000000
+PASS | REUSED | JsonTemplateLayout timestamp epoch nanos | one instance, one thread, all instants ascending then descending | wrong=[]
+PASS | FRESH | JsonTemplateLayout timestamp epoch millis | t=-2208988800000 | expected=-2208988800000.000000 | first=-2208988800000.000000 | repeat=-2208988800000.000000
+PASS | FRESH | JsonTemplateLayout timestamp epoch millis | t=-86400000 | expected=-86400000.000000 | first=-86400000.000000 | repeat=-86400000.000000
+PASS | FRESH | JsonTemplateLayout timestamp epoch millis | t=-60000 | expected=-60000.000000 | first=-60000.000000 | repeat=-60000.000000
+PASS | FRESH | JsonTemplateLayout timestamp epoch millis | t=-1000 | expected=-1000.000000 | first=-1000.000000 | repeat=-1000.000000
+PASS | FRESH | JsonTemplateLayout timestamp epoch millis | t=-999 | expected=-999.000000 | first=-999.000000 | repeat=-999.000000
+PASS | FRESH | JsonTemplateLayout timestamp epoch millis | t=-1 | expected=-1.000000 | first=-1.000000 | repeat=-1.000000
+PASS | FRESH | JsonTemplateLayout timestamp epoch millis | t=1 | expected=1.000000 | first=1.000000 | repeat=1.000000
+PASS | FRESH | JsonTemplateLayout timestamp epoch millis | t=999 | expected=999.000000 | first=999.000000 | repeat=999.000000
+PASS | FRESH | JsonTemplateLayout timestamp epoch millis | t=1000 | expected=1000.000000 | first=1000.000000 | repeat=1000.000000
+PASS | REUSED | JsonTemplateLayout timestamp epoch millis | one instance, one thread, all instants ascending then descending | wrong=[]
+PASS | FRESH | JsonTemplateLayout timestamp epoch millis rounded | t=-2208988800000 | expected=-2208988800000 | first=-2208988800000 | repeat=-2208988800000
+PASS | FRESH | JsonTemplateLayout timestamp epoch millis rounded | t=-86400000 | expected=-86400000 | first=-86400000 | repeat=-86400000
+PASS | FRESH | JsonTemplateLayout timestamp epoch millis rounded | t=-60000 | expected=-60000 | first=-60000 | repeat=-60000
+PASS | FRESH | JsonTemplateLayout timestamp epoch millis rounded | t=-1000 | expected=-1000 | first=-1000 | repeat=-1000
+PASS | FRESH | JsonTemplateLayout timestamp epoch millis rounded | t=-999 | expected=-999 | first=-999 | repeat=-999
+PASS | FRESH | JsonTemplateLayout timestamp epoch millis rounded | t=-1 | expected=-1 | first=-1 | repeat=-1
+PASS | FRESH | JsonTemplateLayout timestamp epoch millis rounded | t=1 | expected=1 | first=1 | repeat=1
+PASS | FRESH | JsonTemplateLayout timestamp epoch millis rounded | t=999 | expected=999 | first=999 | repeat=999
+PASS | FRESH | JsonTemplateLayout timestamp epoch millis rounded | t=1000 | expected=1000 | first=1000 | repeat=1000
+PASS | REUSED | JsonTemplateLayout timestamp epoch millis rounded | one instance, one thread, all instants ascending then descending | wrong=[]
+PASS | FRESH | JsonTemplateLayout timestamp epoch millis.nanos (no documented value before the epoch) | t=-2208988800000 | expected=0 | first=0 | repeat=0
+PASS | FRESH | JsonTemplateLayout timestamp epoch millis.nanos (no documented value before the epoch) | t=-86400000 | expected=0 | first=0 | repeat=0
+PASS | FRESH | JsonTemplateLayout timestamp epoch millis.nanos (no documented value before the epoch) | t=-60000 | expected=0 | first=0 | repeat=0
+PASS | FRESH | JsonTemplateLayout timestamp epoch millis.nanos (no documented value before the epoch) | t=-1000 | expected=0 | first=0 | repeat=0
+PASS | FRESH | JsonTemplateLayout timestamp epoch millis.nanos (no documented value before the epoch) | t=-999 | expected=0 | first=0 | repeat=0
+PASS | FRESH | JsonTemplateLayout timestamp epoch millis.nanos (no documented value before the epoch) | t=-1 | expected=0 | first=0 | repeat=0
+PASS | FRESH | JsonTemplateLayout timestamp epoch millis.nanos (no documented value before the epoch) | t=1 | expected=0 | first=0 | repeat=0
+PASS | FRESH | JsonTemplateLayout timestamp epoch millis.nanos (no documented value before the epoch) | t=999 | expected=0 | first=0 | repeat=0
+PASS | FRESH | JsonTemplateLayout timestamp epoch millis.nanos (no documented value before the epoch) | t=1000 | expected=0 | first=0 | repeat=0
+PASS | REUSED | JsonTemplateLayout timestamp epoch millis.nanos (no documented value before the epoch) | one instance, one thread, all instants ascending then descending | wrong=[]
+PASS | FRESH | JsonTemplateLayout timestamp epoch secs | t=-2208988800000 | expected=-2208988800.000000000 | first=-2208988800.000000000 | repeat=-2208988800.000000000
+PASS | FRESH | JsonTemplateLayout timestamp epoch secs | t=-86400000 | expected=-86400.000000000 | first=-86400.000000000 | repeat=-86400.000000000
+PASS | FRESH | JsonTemplateLayout timestamp epoch secs | t=-60000 | expected=-60.000000000 | first=-60.000000000 | repeat=-60.000000000
+PASS | FRESH | JsonTemplateLayout timestamp epoch secs | t=-1000 | expected=-1.000000000 | first=-1.000000000 | repeat=-1.000000000
+FAIL | FRESH | JsonTemplateLayout timestamp epoch secs | t=-999 | expected=-0.999000000 | first=-.999000000 | repeat=-.999000000
+FAIL | FRESH | JsonTemplateLayout timestamp epoch secs | t=-1 | expected=-0.001000000 | first={"t".:-1000000} | repeat={"t".:-1000000}
+FAIL | FRESH | JsonTemplateLayout timestamp epoch secs | t=1 | expected=0.001000000 | first={"t.":1000000} | repeat={"t.":1000000}
+FAIL | FRESH | JsonTemplateLayout timestamp epoch secs | t=999 | expected=0.999000000 | first=.999000000 | repeat=.999000000
+PASS | FRESH | JsonTemplateLayout timestamp epoch secs | t=1000 | expected=1.000000000 | first=1.000000000 | repeat=1.000000000
+FAIL | REUSED | JsonTemplateLayout timestamp epoch secs | one instance, one thread, all instants ascending then descending | wrong=[-999->-.999000000, -1->{"t".:-1000000}, 1->{"t.":1000000}, 999->.999000000, 999->.999000000, 1->{"t.":1000000}, -1->{"t".:-1000000}, -999->-.999000000]
+PASS | FRESH | JsonTemplateLayout timestamp epoch secs rounded | t=-2208988800000 | expected=-2208988800 | first=-2208988800 | repeat=-2208988800
+PASS | FRESH | JsonTemplateLayout timestamp epoch secs rounded | t=-86400000 | expected=-86400 | first=-86400 | repeat=-86400
+PASS | FRESH | JsonTemplateLayout timestamp epoch secs rounded | t=-60000 | expected=-60 | first=-60 | repeat=-60
+PASS | FRESH | JsonTemplateLayout timestamp epoch secs rounded | t=-1000 | expected=-1 | first=-1 | repeat=-1
+PASS | FRESH | JsonTemplateLayout timestamp epoch secs rounded | t=-999 | expected=-1 | first=-1 | repeat=-1
+PASS | FRESH | JsonTemplateLayout timestamp epoch secs rounded | t=-1 | expected=-1 | first=-1 | repeat=-1
+PASS | FRESH | JsonTemplateLayout timestamp epoch secs rounded | t=1 | expected=0 | first=0 | repeat=0
+PASS | FRESH | JsonTemplateLayout timestamp epoch secs rounded | t=999 | expected=0 | first=0 | repeat=0
+PASS | FRESH | JsonTemplateLayout timestamp epoch secs rounded | t=1000 | expected=1 | first=1 | repeat=1
+PASS | REUSED | JsonTemplateLayout timestamp epoch secs rounded | one instance, one thread, all instants ascending then descending | wrong=[]
+PASS | FRESH | JsonTemplateLayout timestamp epoch secs.nanos (java.time nano-of-second) | t=-2208988800000 | expected=0 | first=0 | repeat=0
+PASS | FRESH | JsonTemplateLayout timestamp epoch secs.nanos (java.time nano-of-second) | t=-86400000 | expected=0 | first=0 | repeat=0
+PASS | FRESH | JsonTemplateLayout timestamp epoch secs.nanos (java.time nano-of-second) | t=-60000 | expected=0 | first=0 | repeat=0
+PASS | FRESH | JsonTemplateLayout timestamp epoch secs.nanos (java.time nano-of-second) | t=-1000 | expected=0 | first=0 | repeat=0
+PASS | FRESH | JsonTemplateLayout timestamp epoch secs.nanos (java.time nano-of-second) | t=-999 | expected=1000000 | first=1000000 | repeat=1000000
+PASS | FRESH | JsonTemplateLayout timestamp epoch secs.nanos (java.time nano-of-second) | t=-1 | expected=999000000 | first=999000000 | repeat=999000000
+PASS | FRESH | JsonTemplateLayout timestamp epoch secs.nanos (java.time nano-of-second) | t=1 | expected=1000000 | first=1000000 | repeat=1000000
+PASS | FRESH | JsonTemplateLayout timestamp epoch secs.nanos (java.time nano-of-second) | t=999 | expected=999000000 | first=999000000 | repeat=999000000
+PASS | FRESH | JsonTemplateLayout timestamp epoch secs.nanos (java.time nano-of-second) | t=1000 | expected=0 | first=0 | repeat=0
+PASS | REUSED | JsonTemplateLayout timestamp epoch secs.nanos (java.time nano-of-second) | one instance, one thread, all instants ascending then descending | wrong=[]
+PASS | SEED | Rfc5424Layout, events -1,-1,1,-1 ms on one layout | observed=[1969-12-31T23:59:59.999Z, 1969-12-31T23:59:59.999Z, 1970-01-01T00:00:00.001Z, 1969-12-31T23:59:59.999Z]
+INFO | SEED | Rfc5424Layout, first event at Long.MIN_VALUE ms | observed=null
+--- summary (pass/not-pass rows per formatter)
+ok   | Rfc5424Layout TIMESTAMP | 10 of 10 rows
+ok   | SyslogLayout (BSD) date | 10 of 10 rows
+DIFF | GelfLayout timestamp | 9 of 10 rows differ
+ok   | HtmlLayout Time column (event time minus JVM start) | 10 of 10 rows
+DIFF | log4j-1.2-api ISO8601DateFormat | 5 of 10 rows differ
+DIFF | log4j-1.2-api AbsoluteTimeDateFormat | 5 of 10 rows differ
+DIFF | log4j-1.2-api DateTimeDateFormat | 5 of 10 rows differ
+DIFF | PatternLayout %d{yyyy-MM-dd'T'HH:mm:ss.SSS}{UTC} | 1 of 10 rows differ
+DIFF | PatternLayout %d{HH:mm:ss}{UTC} | 3 of 10 rows differ
+DIFF | PatternLayout %d{yyyy-MM-dd HH:mm}{UTC} | 3 of 10 rows differ
+DIFF | PatternLayout %d{DEFAULT}{UTC} | 1 of 10 rows differ
+ok   | PatternLayout %d{UNIX}{UTC} | 10 of 10 rows
+ok   | PatternLayout %d{UNIX_MILLIS}{UTC} | 10 of 10 rows
+DIFF | JsonTemplateLayout timestamp pattern yyyy-MM-dd'T'HH:mm:ss.SSS UTC | 1 of 10 rows differ
+DIFF | JsonTemplateLayout timestamp pattern HH:mm:ss UTC | 3 of 10 rows differ
+ok   | JsonTemplateLayout timestamp epoch nanos | 10 of 10 rows
+ok   | JsonTemplateLayout timestamp epoch millis | 10 of 10 rows
+ok   | JsonTemplateLayout timestamp epoch millis rounded | 10 of 10 rows
+ok   | JsonTemplateLayout timestamp epoch millis.nanos (no documented value before the epoch) | 10 of 10 rows
+DIFF | JsonTemplateLayout timestamp epoch secs | 5 of 10 rows differ
+ok   | JsonTemplateLayout timestamp epoch secs rounded | 10 of 10 rows
+ok   | JsonTemplateLayout timestamp epoch secs.nanos (java.time nano-of-second) | 10 of 10 rows

@@ -1,0 +1,13 @@
+mode: minimal
+status-lines: 6
+status: ERROR The parameter is null or empty: fileName
+status: ERROR Could not configure plugin element File: org.apache.logging.log4j.plugins.validation.ConstraintValidationException: Validation failed for fileName (source: private java.lang.String org.apache.logging.log4j.core.appender.FileAppender$Builder.fileName) and value 
+status: ERROR File contains invalid attributes "name", "append", "immediateFlush"
+status: ERROR appender File has no field or parameter that matches element PatternLayout
+status: ERROR Skipping null child object with name File in element Appenders
+status: ERROR Appenders has no field or parameter that matches element File
+reported-as-invalid: [File:name, File:append, File:immediateFlush, File:<PatternLayout>, Appenders:<File>]
+PASS config-loaded: 'MIN4488 hello' in minimal-app.log
+PASS validation-error-reported: a status line names 'fileName'
+FAIL no-valid-attribute-or-element-reported: falsely reported [File:name, File:append, File:immediateFlush, File:<PatternLayout>, Appenders:<File>]
+RESULT minimal FAIL

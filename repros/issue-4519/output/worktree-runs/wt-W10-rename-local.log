@@ -1,0 +1,653 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] Apache Log4j BOM                                                   [pom]
+[INFO] Apache Log4j Parent                                                [pom]
+[INFO] Apache Log4j API                                                   [jar]
+[INFO] Apache Log4j API Tests                                             [jar]
+[INFO] 
+[INFO] -----------------< org.apache.logging.log4j:log4j-bom >-----------------
+[INFO] Building Apache Log4j BOM 2.27.0-SNAPSHOT                          [1/4]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-maven-version) @ log4j-bom ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireMavenVersion passed
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-java-version) @ log4j-bom ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-upper-bound-deps) @ log4j-bom ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.RequireUpperBoundDeps passed
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (ban-wildcard-imports) @ log4j-bom ---
+[INFO] Rule 0: org.apache.maven.plugins.enforcer.RestrictImports passed
+[INFO] 
+[INFO] --- build-helper:3.6.1:parse-version (parse-version) @ log4j-bom ---
+[INFO] 
+[INFO] --- xml:1.1.0:validate (validate-changelog) @ log4j-bom ---
+[INFO] 
+[INFO] --- remote-resources:3.3.0:process (process-resource-bundles) @ log4j-bom ---
+[INFO] Preparing remote bundle org.apache.apache.resources:apache-jar-resource-bundle:1.7
+[INFO] Copying 3 resources from 1 bundle.
+[INFO] 
+[INFO] --- flatten:1.7.0:flatten (flatten-revision) @ log4j-bom ---
+[INFO] Generating flattened POM of project org.apache.logging.log4j:log4j-bom:pom:2.27.0-SNAPSHOT...
+[INFO] 
+[INFO] --- flatten:1.7.0:flatten (flatten-bom) @ log4j-bom ---
+[INFO] Generating flattened POM of project org.apache.logging.log4j:log4j-bom:pom:2.27.0-SNAPSHOT...
+[INFO] 
+[INFO] --- clean:3.4.1:clean (delete-module-descriptor) @ log4j-bom ---
+[INFO] 
+[INFO] --- bnd:7.1.0:bnd-process (generate-module-descriptors) @ log4j-bom ---
+[INFO] 
+[INFO] --- cyclonedx:2.9.1:makeAggregateBom (generate-sbom) @ log4j-bom ---
+[INFO] CycloneDX: Resolving Aggregated Dependencies
+[INFO] CycloneDX: Creating BOM version 1.6 with 28 component(s)
+[INFO] CycloneDX: Writing and validating BOM (XML): $HOME/apache/log4j-wt/pr4523/target/bom.xml
+[INFO]            attaching as log4j-bom-2.27.0-SNAPSHOT-cyclonedx.xml
+[INFO] 
+[INFO] >>> spotbugs:4.9.3.0:check (default-spotbugs) > :spotbugs @ log4j-bom >>>
+[INFO] 
+[INFO] --- spotbugs:4.9.3.0:spotbugs (spotbugs) @ log4j-bom ---
+[INFO] Skipping com.github.spotbugs:spotbugs-maven-plugin:4.9.3.0:spotbugs report goal
+[INFO] 
+[INFO] <<< spotbugs:4.9.3.0:check (default-spotbugs) < :spotbugs @ log4j-bom <<<
+[INFO] 
+[INFO] 
+[INFO] --- spotbugs:4.9.3.0:check (default-spotbugs) @ log4j-bom ---
+[INFO] 
+[INFO] --- apache-rat:0.16.1:check (default) @ log4j-bom ---
+[INFO] Rat check: Summary over all files. Unapproved: 0, unknown: 0, generated: 1, approved: 405 licenses.
+[INFO] 
+[INFO] --- spotless:2.44.5:check (default-spotless) @ log4j-bom ---
+[INFO] Spotless.Format is keeping 79 files clean - 0 needs changes to be clean, 0 were already clean, 79 were skipped because caching determined they were already clean
+[INFO] Spotless.Format is keeping 67 files clean - 0 needs changes to be clean, 0 were already clean, 67 were skipped because caching determined they were already clean
+[INFO] Spotless.Java is keeping 15 files clean - 0 needs changes to be clean, 0 were already clean, 15 were skipped because caching determined they were already clean
+[INFO] Spotless.Pom is keeping 1 files clean - 0 needs changes to be clean, 0 were already clean, 1 were skipped because caching determined they were already clean
+[INFO] Spotless.Yaml is keeping 82 files clean - 0 needs changes to be clean, 0 were already clean, 82 were skipped because caching determined they were already clean
+[INFO] 
+[INFO] --- bnd-baseline:7.1.0:baseline (check-api-compat) @ log4j-bom ---
+[INFO] skip project with packaging=pom
+[INFO] 
+[INFO] -------------------< org.apache.logging.log4j:log4j >-------------------
+[INFO] Building Apache Log4j Parent 2.27.0-SNAPSHOT                       [2/4]
+[INFO]   from log4j-parent/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-maven-version) @ log4j ---
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-java-version) @ log4j ---
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-upper-bound-deps) @ log4j ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.RequireUpperBoundDeps passed
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (ban-wildcard-imports) @ log4j ---
+[INFO] Rule 0: org.apache.maven.plugins.enforcer.RestrictImports passed
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (ban-logging-dependencies) @ log4j ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- build-helper:3.6.1:parse-version (parse-version) @ log4j ---
+[INFO] 
+[INFO] --- clean:3.4.1:clean (delete-module-descriptors) @ log4j ---
+[INFO] 
+[INFO] --- remote-resources:3.3.0:process (process-resource-bundles) @ log4j ---
+[INFO] Preparing remote bundle org.apache.apache.resources:apache-jar-resource-bundle:1.7
+[INFO] Copying 3 resources from 1 bundle.
+[INFO] 
+[INFO] --- flatten:1.7.0:flatten (flatten-revision) @ log4j ---
+[INFO] Generating flattened POM of project org.apache.logging.log4j:log4j:pom:2.27.0-SNAPSHOT...
+[INFO] 
+[INFO] --- clean:3.4.1:clean (delete-module-descriptor) @ log4j ---
+[INFO] 
+[INFO] --- bnd:7.1.0:bnd-process (generate-module-descriptors) @ log4j ---
+[INFO] 
+[INFO] --- cyclonedx:2.9.1:makeAggregateBom (generate-sbom) @ log4j ---
+[INFO] CycloneDX: Resolving Dependencies
+[INFO] CycloneDX: Creating BOM version 1.6 with 6 component(s)
+[INFO] CycloneDX: Writing and validating BOM (XML): $HOME/apache/log4j-wt/pr4523/log4j-parent/target/bom.xml
+[INFO]            attaching as log4j-2.27.0-SNAPSHOT-cyclonedx.xml
+[INFO] 
+[INFO] --- gradle-module-metadata:1.2:gmm (default) @ log4j ---
+[INFO] 
+[INFO] >>> spotbugs:4.9.3.0:check (default-spotbugs) > :spotbugs @ log4j >>>
+[INFO] 
+[INFO] --- spotbugs:4.9.3.0:spotbugs (spotbugs) @ log4j ---
+[INFO] Skipping com.github.spotbugs:spotbugs-maven-plugin:4.9.3.0:spotbugs report goal
+[INFO] 
+[INFO] <<< spotbugs:4.9.3.0:check (default-spotbugs) < :spotbugs @ log4j <<<
+[INFO] 
+[INFO] 
+[INFO] --- spotbugs:4.9.3.0:check (default-spotbugs) @ log4j ---
+[INFO] 
+[INFO] --- apache-rat:0.16.1:check (default) @ log4j ---
+[INFO] Rat check: Summary over all files. Unapproved: 0, unknown: 0, generated: 0, approved: 3 licenses.
+[INFO] 
+[INFO] --- spotless:2.44.5:check (default-spotless) @ log4j ---
+[INFO] Spotless.Pom is keeping 1 files clean - 0 needs changes to be clean, 0 were already clean, 1 were skipped because caching determined they were already clean
+[INFO] 
+[INFO] --- bnd-baseline:7.1.0:baseline (check-api-compat) @ log4j ---
+[INFO] skip project with packaging=pom
+[INFO] 
+[INFO] --- gplus:4.2.0:execute (ban-static-transitive) @ log4j ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 4.0.33 to perform execute.
+[INFO] Skipping module descriptor check, since the project type is not `jar`.
+[INFO] 
+[INFO] -----------------< org.apache.logging.log4j:log4j-api >-----------------
+[INFO] Building Apache Log4j API 2.27.0-SNAPSHOT                          [3/4]
+[INFO]   from log4j-api/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-maven-version) @ log4j-api ---
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-java-version) @ log4j-api ---
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-upper-bound-deps) @ log4j-api ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.RequireUpperBoundDeps passed
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (ban-wildcard-imports) @ log4j-api ---
+[INFO] Rule 0: org.apache.maven.plugins.enforcer.RestrictImports passed
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (ban-logging-dependencies) @ log4j-api ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- build-helper:3.6.1:parse-version (parse-version) @ log4j-api ---
+[INFO] 
+[INFO] --- clean:3.4.1:clean (delete-module-descriptors) @ log4j-api ---
+[INFO] Deleting $HOME/apache/log4j-wt/pr4523/log4j-api/target/classes (includes = [module-info.class, META-INF/versions/**], excludes = [])
+[INFO] 
+[INFO] --- remote-resources:3.3.0:process (process-resource-bundles) @ log4j-api ---
+[INFO] Preparing remote bundle org.apache.apache.resources:apache-jar-resource-bundle:1.7
+[INFO] Copying 3 resources from 1 bundle.
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ log4j-api ---
+[WARNING] 2 problems were encountered while building the effective model for org.apache.yetus:audience-annotations:jar:0.5.0 during dependency collection step for plugin (use -X to see details)
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] Copying 3 resources from target/maven-shared-archive-resources to target/classes
+[INFO] 
+[INFO] --- flatten:1.7.0:flatten (flatten-revision) @ log4j-api ---
+[INFO] Generating flattened POM of project org.apache.logging.log4j:log4j-api:jar:2.27.0-SNAPSHOT...
+[INFO] 
+[INFO] --- clean:3.4.1:clean (delete-module-descriptor) @ log4j-api ---
+[INFO] Deleting $HOME/apache/log4j-wt/pr4523/log4j-api/target/classes (includes = [module-info.class], excludes = [])
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ log4j-api ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- bnd:7.1.0:bnd-process (generate-module-descriptors) @ log4j-api ---
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api/.flattened-pom.xml [0:0]: jpms.jarname calculated module names from file name: [org.osgi.core-6.0.0, org.osgi.resource-1.0.0, org.osgi.service.serviceloader-1.0.0]
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ log4j-api ---
+[INFO] skip non existing resourceDirectory $HOME/apache/log4j-wt/pr4523/log4j-api/src/test/resources
+[INFO] Copying 3 resources from target/maven-shared-archive-resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ log4j-api ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ log4j-api ---
+[INFO] Tests will run in random order. To reproduce ordering use flag -Dsurefire.runOrder.random.seed=326462426498291
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (compile-java9) @ log4j-api ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 3 source files with javac [debug parameters release 9] to target/classes/META-INF/versions/9
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ log4j-api ---
+[INFO] Building jar: $HOME/apache/log4j-wt/pr4523/log4j-api/target/log4j-api-2.27.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- cyclonedx:2.9.1:makeAggregateBom (generate-sbom) @ log4j-api ---
+[INFO] CycloneDX: Resolving Dependencies
+[INFO] CycloneDX: Creating BOM version 1.6 with 8 component(s)
+[INFO] CycloneDX: Writing and validating BOM (XML): $HOME/apache/log4j-wt/pr4523/log4j-api/target/bom.xml
+[INFO]            attaching as log4j-api-2.27.0-SNAPSHOT-cyclonedx.xml
+[INFO] 
+[INFO] --- gradle-module-metadata:1.2:gmm (default) @ log4j-api ---
+[INFO] 
+[INFO] >>> spotbugs:4.9.3.0:check (default-spotbugs) > :spotbugs @ log4j-api >>>
+[INFO] 
+[INFO] --- spotbugs:4.9.3.0:spotbugs (spotbugs) @ log4j-api ---
+[INFO] Fork Value is true
+[INFO] Done SpotBugs Analysis....
+[INFO] Rendering content with org.apache.maven.skins:maven-fluido-skin:jar:2.0.0-M9 skin
+[INFO] 
+[INFO] <<< spotbugs:4.9.3.0:check (default-spotbugs) < :spotbugs @ log4j-api <<<
+[INFO] 
+[INFO] 
+[INFO] --- spotbugs:4.9.3.0:check (default-spotbugs) @ log4j-api ---
+[INFO] BugInstance size is 0
+[INFO] Error size is 0
+[INFO] No errors/warnings found
+[INFO] 
+[INFO] --- apache-rat:0.16.1:check (default) @ log4j-api ---
+[INFO] Rat check: Summary over all files. Unapproved: 0, unknown: 0, generated: 0, approved: 158 licenses.
+[INFO] 
+[INFO] --- spotless:2.44.5:check (default-spotless) @ log4j-api ---
+[INFO] Spotless.Format is keeping 1 files clean - 0 needs changes to be clean, 0 were already clean, 1 were skipped because caching determined they were already clean
+[INFO] Spotless.Java is keeping 152 files clean - 0 needs changes to be clean, 0 were already clean, 152 were skipped because caching determined they were already clean
+[INFO] Spotless.Pom is keeping 1 files clean - 0 needs changes to be clean, 0 were already clean, 1 were skipped because caching determined they were already clean
+[INFO] 
+[INFO] --- bnd-baseline:7.1.0:baseline (check-api-compat) @ log4j-api ---
+[INFO] Determining the baseline version for org.apache.logging.log4j:log4j-api:jar:(,2.27.0-SNAPSHOT) using repositories [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] The baseline version was found to be 2.26.1
+[INFO] Baseline bundle $HOME/apache/log4j-wt/pr4523/log4j-api/target/log4j-api-2.27.0-SNAPSHOT.jar against baseline $HOME/.m2/repository/org/apache/logging/log4j/log4j-api/2.26.1/log4j-api-2.26.1.jar
+[INFO] Baseline check succeeded. See the report in $HOME/apache/log4j-wt/pr4523/log4j-api/target/baseline/log4j-api-2.27.0-SNAPSHOT.txt.
+[INFO] 
+[INFO] --- gplus:4.2.0:execute (ban-static-transitive) @ log4j-api ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 4.0.33 to perform execute.
+[INFO] Successfully verified module descriptor in `$HOME/apache/log4j-wt/pr4523/log4j-api/target/log4j-api-2.27.0-SNAPSHOT.jar`.
+[INFO] 
+[INFO] --------------< org.apache.logging.log4j:log4j-api-test >---------------
+[INFO] Building Apache Log4j API Tests 2.27.0-SNAPSHOT                    [4/4]
+[INFO]   from log4j-api-test/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-maven-version) @ log4j-api-test ---
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-java-version) @ log4j-api-test ---
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-upper-bound-deps) @ log4j-api-test ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.RequireUpperBoundDeps passed
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (ban-wildcard-imports) @ log4j-api-test ---
+[INFO] Rule 0: org.apache.maven.plugins.enforcer.RestrictImports passed
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (ban-logging-dependencies) @ log4j-api-test ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- build-helper:3.6.1:parse-version (parse-version) @ log4j-api-test ---
+[INFO] 
+[INFO] --- clean:3.4.1:clean (delete-module-descriptors) @ log4j-api-test ---
+[INFO] Deleting $HOME/apache/log4j-wt/pr4523/log4j-api-test/target/classes (includes = [module-info.class, META-INF/versions/**], excludes = [])
+[INFO] 
+[INFO] --- remote-resources:3.3.0:process (process-resource-bundles) @ log4j-api-test ---
+[INFO] Preparing remote bundle org.apache.apache.resources:apache-jar-resource-bundle:1.7
+[INFO] Copying 3 resources from 1 bundle.
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ log4j-api-test ---
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] Copying 3 resources from target/maven-shared-archive-resources to target/classes
+[INFO] 
+[INFO] --- flatten:1.7.0:flatten (flatten-revision) @ log4j-api-test ---
+[INFO] Generating flattened POM of project org.apache.logging.log4j:log4j-api-test:jar:2.27.0-SNAPSHOT...
+[INFO] 
+[INFO] --- clean:3.4.1:clean (delete-module-descriptor) @ log4j-api-test ---
+[INFO] Deleting $HOME/apache/log4j-wt/pr4523/log4j-api-test/target/classes (includes = [module-info.class], excludes = [])
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ log4j-api-test ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 52 source files with javac [debug parameters release 8] to target/classes
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/main/java/org/apache/logging/log4j/test/junit/SerialUtil.java:[30,37] org.apache.logging.log4j.util.FilteredObjectInputStream in org.apache.logging.log4j.util has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/main/java/org/apache/logging/log4j/test/junit/StatusListenerExtension.java:[32,62] org.junit.jupiter.api.extension.ExtensionContext.Store.CloseableResource in org.junit.jupiter.api.extension.ExtensionContext.Store has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/main/java/org/apache/logging/log4j/test/junit/TempLoggingDirectory.java:[36,62] org.junit.jupiter.api.extension.ExtensionContext.Store.CloseableResource in org.junit.jupiter.api.extension.ExtensionContext.Store has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/main/java/org/apache/logging/log4j/test/junit/ThreadContextInitializer.java:[24,62] org.junit.jupiter.api.extension.ExtensionContext.Store.CloseableResource in org.junit.jupiter.api.extension.ExtensionContext.Store has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/main/java/org/apache/logging/log4j/test/TestLoggerContext.java:[48,19] getExternalContext() in org.apache.logging.log4j.spi.LoggerContext has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/main/java/org/apache/logging/log4j/test/UnserializableMessage.java:[48,19] getFormat() in org.apache.logging.log4j.message.Message has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/main/java/org/apache/logging/log4j/test/junit/SerialUtil.java:[145,23] org.apache.logging.log4j.util.FilteredObjectInputStream in org.apache.logging.log4j.util has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/main/java/org/apache/logging/log4j/test/junit/StatusListenerExtension.java:[112,62] org.junit.jupiter.api.extension.ExtensionContext.Store.CloseableResource in org.junit.jupiter.api.extension.ExtensionContext.Store has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/main/java/org/apache/logging/log4j/test/junit/StatusLoggerLevelExtension.java:[37,15] setLevel(org.apache.logging.log4j.Level) in org.apache.logging.log4j.status.StatusLogger has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/main/java/org/apache/logging/log4j/test/junit/StatusLoggerLevelExtension.java:[42,33] setLevel(org.apache.logging.log4j.Level) in org.apache.logging.log4j.status.StatusLogger has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/main/java/org/apache/logging/log4j/test/junit/TempLoggingDirectory.java:[176,48] org.junit.jupiter.api.extension.ExtensionContext.Store.CloseableResource in org.junit.jupiter.api.extension.ExtensionContext.Store has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/main/java/org/apache/logging/log4j/test/junit/ThreadContextInitializer.java:[50,21] org.junit.jupiter.api.extension.ExtensionContext.Store.CloseableResource in org.junit.jupiter.api.extension.ExtensionContext.Store has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/main/java/org/apache/logging/log4j/test/junit/ThreadContextMapExtension.java:[25,87] org.junit.jupiter.api.extension.ExtensionContext.Store.CloseableResource in org.junit.jupiter.api.extension.ExtensionContext.Store has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/main/java/org/apache/logging/log4j/test/TestLogger.java:[35,1] [MissingSummary] A summary line is required on public/protected Javadocs.
+    (see https://google.github.io/styleguide/javaguide.html#s7.2-summary-fragment)
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/main/java/org/apache/logging/log4j/test/TestLoggerContext.java:[28,1] [MissingSummary] A summary line is required on public/protected Javadocs.
+    (see https://google.github.io/styleguide/javaguide.html#s7.2-summary-fragment)
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/main/java/org/apache/logging/log4j/test/TestLoggerContextFactory.java:[26,1] [MissingSummary] A summary line is required on public/protected Javadocs.
+    (see https://google.github.io/styleguide/javaguide.html#s7.2-summary-fragment)
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/main/java/org/apache/logging/log4j/test/ThreadContextHolder.java:[46,8] [EmptyBlockTag] A block tag (@param, @return, @throws, @deprecated) has an empty description. Block tags without descriptions don't add much value for future readers of the code; consider removing the tag entirely or adding a description.
+    (see https://google.github.io/styleguide/javaguide.html#s7.1.3-javadoc-block-tags)
+  Did you mean '*'?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/main/java/org/apache/logging/log4j/test/ThreadContextHolder.java:[47,8] [EmptyBlockTag] A block tag (@param, @return, @throws, @deprecated) has an empty description. Block tags without descriptions don't add much value for future readers of the code; consider removing the tag entirely or adding a description.
+    (see https://google.github.io/styleguide/javaguide.html#s7.1.3-javadoc-block-tags)
+  Did you mean '*'?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/main/java/org/apache/logging/log4j/test/junit/AbstractFileCleaner.java:[55,38] [UnnecessaryAsync] Variables which are initialized and do not escape the current scope do not need to worry about concurrency. Using the non-concurrent type will reduce overhead and verbosity.
+    (see https://errorprone.info/bugpattern/UnnecessaryAsync)
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/main/java/org/apache/logging/log4j/test/junit/SerialUtil.java:[83,25] [TypeParameterUnusedInFormals] Declaring a type parameter that is only used in the return type is a misuse of generics: operations on the type parameter are unchecked, it hides unsafe casts at invocations of the method, and it interacts badly with method overload resolution.
+    (see https://errorprone.info/bugpattern/TypeParameterUnusedInFormals)
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/main/java/org/apache/logging/log4j/test/junit/SerialUtil.java:[96,25] [TypeParameterUnusedInFormals] Declaring a type parameter that is only used in the return type is a misuse of generics: operations on the type parameter are unchecked, it hides unsafe casts at invocations of the method, and it interacts badly with method overload resolution.
+    (see https://errorprone.info/bugpattern/TypeParameterUnusedInFormals)
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/main/java/org/apache/logging/log4j/test/junit/SetTestProperty.java:[35,4] [UnrecognisedJavadocTag] This Javadoc tag wasn't recognised by the parser. Is it malformed somehow, perhaps with mismatched braces?
+    (see https://errorprone.info/bugpattern/UnrecognisedJavadocTag)
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/main/java/org/apache/logging/log4j/test/util/OsgiServiceLocatorTest.java:[31,8] [EmptyBlockTag] A block tag (@param, @return, @throws, @deprecated) has an empty description. Block tags without descriptions don't add much value for future readers of the code; consider removing the tag entirely or adding a description.
+    (see https://google.github.io/styleguide/javaguide.html#s7.1.3-javadoc-block-tags)
+  Did you mean '*'?
+[INFO] 
+[INFO] --- bnd:7.1.0:bnd-process (generate-module-descriptors) @ log4j-api-test ---
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/.flattened-pom.xml [0:0]: Unused Import-Package instructions: [org.apache.commons.lang3.*] 
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/.flattened-pom.xml [0:0]: jpms.jarname calculated module names from file name: [org.osgi.resource-1.0.0, org.osgi.service.serviceloader-1.0.0]
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ log4j-api-test ---
+[INFO] Copying 15 resources from src/test/resources to target/test-classes
+[INFO] Copying 3 resources from target/maven-shared-archive-resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ log4j-api-test ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 95 source files with javac [debug parameters release 8] to target/test-classes
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/util/internal/SerializationUtilTest.java:[32,37] org.apache.logging.log4j.util.FilteredObjectInputStream in org.apache.logging.log4j.util has been deprecated
+[WARNING] Cannot find annotation method 'value()' in type 'edu.umd.cs.findbugs.annotations.SuppressFBWarnings': class file for edu.umd.cs.findbugs.annotations.SuppressFBWarnings not found
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/AbstractLoggerTest.java:[901,73] getStatusData() in org.apache.logging.log4j.status.StatusLogger has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/AbstractLoggerTest.java:[919,73] getStatusData() in org.apache.logging.log4j.status.StatusLogger has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/AbstractLoggerTest.java:[943,23] getFormat() in org.apache.logging.log4j.message.Message has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/AbstractLoggerTest.java:[928,26] serializable class org.apache.logging.log4j.AbstractLoggerTest.TestMessage has no definition of serialVersionUID
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/EventLoggerTest.java:[49,9] org.apache.logging.log4j.EventLogger in org.apache.logging.log4j has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/LambdaLoggerTest.java:[274,11] found raw type: org.apache.logging.log4j.util.Supplier
+  missing type arguments for generic class org.apache.logging.log4j.util.Supplier<T>
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/LambdaLoggerTest.java:[274,43] found raw type: org.apache.logging.log4j.util.Supplier
+  missing type arguments for generic class org.apache.logging.log4j.util.Supplier<T>
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/LambdaLoggerTest.java:[275,11] found raw type: org.apache.logging.log4j.util.Supplier
+  missing type arguments for generic class org.apache.logging.log4j.util.Supplier<T>
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/LambdaLoggerTest.java:[275,43] found raw type: org.apache.logging.log4j.util.Supplier
+  missing type arguments for generic class org.apache.logging.log4j.util.Supplier<T>
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/LoggerTest.java:[93,15] entry() in org.apache.logging.log4j.spi.AbstractLogger has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/LoggerTest.java:[94,15] exit() in org.apache.logging.log4j.spi.AbstractLogger has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/message/JsonMessage.java:[52,19] getFormat() in org.apache.logging.log4j.message.Message has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/message/MapMessageTest.java:[354,27] Time(int,int,int) in java.sql.Time has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/message/ObjectMessageTest.java:[93,9] Class NonSerializable overrides equals, but neither it nor any superclass overrides hashCode method
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/message/ParameterizedMessageTest.java:[165,9] Class NonSerializable overrides equals, but neither it nor any superclass overrides hashCode method
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/spi/DefaultThreadContextStackTest.java:[67,49] DefaultThreadContextStack(boolean) in org.apache.logging.log4j.spi.DefaultThreadContextStack has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/spi/DefaultThreadContextStackTest.java:[74,49] DefaultThreadContextStack(boolean) in org.apache.logging.log4j.spi.DefaultThreadContextStack has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/spi/DefaultThreadContextStackTest.java:[102,49] DefaultThreadContextStack(boolean) in org.apache.logging.log4j.spi.DefaultThreadContextStack has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/spi/DefaultThreadContextStackTest.java:[114,49] DefaultThreadContextStack(boolean) in org.apache.logging.log4j.spi.DefaultThreadContextStack has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/spi/DefaultThreadContextStackTest.java:[125,49] DefaultThreadContextStack(boolean) in org.apache.logging.log4j.spi.DefaultThreadContextStack has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/spi/DefaultThreadContextStackTest.java:[158,49] DefaultThreadContextStack(boolean) in org.apache.logging.log4j.spi.DefaultThreadContextStack has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/spi/DefaultThreadContextStackTest.java:[219,49] DefaultThreadContextStack(boolean) in org.apache.logging.log4j.spi.DefaultThreadContextStack has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/spi/DefaultThreadContextStackTest.java:[330,49] DefaultThreadContextStack(boolean) in org.apache.logging.log4j.spi.DefaultThreadContextStack has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/util/DeserializerHelper.java:[38,22] org.apache.logging.log4j.util.FilteredObjectInputStream in org.apache.logging.log4j.util has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/util/FilteredObjectInputStreamTest.java:[38,20] org.apache.logging.log4j.util.FilteredObjectInputStream in org.apache.logging.log4j.util has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/util/FilteredObjectInputStreamTest.java:[39,20] org.apache.logging.log4j.util.FilteredObjectInputStream in org.apache.logging.log4j.util has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/util/FilteredObjectInputStreamTest.java:[69,15] org.apache.logging.log4j.util.FilteredObjectInputStream in org.apache.logging.log4j.util has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/util/FilteredObjectInputStreamTest.java:[69,54] org.apache.logging.log4j.util.FilteredObjectInputStream in org.apache.logging.log4j.util has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/util/SortedArrayStringMapTest.java:[71,43] unchecked method invocation: constructor <init> in class org.apache.logging.log4j.util.SortedArrayStringMap is applied to given types
+  required: java.util.Map<java.lang.String,?>
+  found:    java.util.Map
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/util/SortedArrayStringMapTest.java:[71,68] unchecked conversion
+  required: java.util.Map<java.lang.String,?>
+  found:    java.util.Map
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/AbstractLoggerTest.java:[996,66] [InconsistentCapitalization] Found the field 'MARKER' with the same name as the parameter 'marker' but with different capitalization.
+    (see https://errorprone.info/bugpattern/InconsistentCapitalization)
+  Did you mean 'public boolean isEnabled(final Level level, final Marker MARKER, final Message data, final Throwable t) {'?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/AbstractLoggerTest.java:[1039,66] [InconsistentCapitalization] Found the field 'MARKER' with the same name as the parameter 'marker' but with different capitalization.
+    (see https://errorprone.info/bugpattern/InconsistentCapitalization)
+  Did you mean 'public boolean isEnabled(final Level level, final Marker MARKER, final CharSequence data, final Throwable t) {'?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/AbstractLoggerTest.java:[1045,66] [InconsistentCapitalization] Found the field 'MARKER' with the same name as the parameter 'marker' but with different capitalization.
+    (see https://errorprone.info/bugpattern/InconsistentCapitalization)
+  Did you mean 'public boolean isEnabled(final Level level, final Marker MARKER, final Object data, final Throwable t) {'?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/AbstractLoggerTest.java:[1051,66] [InconsistentCapitalization] Found the field 'MARKER' with the same name as the parameter 'marker' but with different capitalization.
+    (see https://errorprone.info/bugpattern/InconsistentCapitalization)
+  Did you mean 'public boolean isEnabled(final Level level, final Marker MARKER, final String data) {'?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/AbstractLoggerTest.java:[1056,66] [InconsistentCapitalization] Found the field 'MARKER' with the same name as the parameter 'marker' but with different capitalization.
+    (see https://errorprone.info/bugpattern/InconsistentCapitalization)
+  Did you mean 'public boolean isEnabled(final Level level, final Marker MARKER, final String data, final Object... p1) {'?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/AbstractLoggerTest.java:[1061,66] [InconsistentCapitalization] Found the field 'MARKER' with the same name as the parameter 'marker' but with different capitalization.
+    (see https://errorprone.info/bugpattern/InconsistentCapitalization)
+  Did you mean 'public boolean isEnabled(final Level level, final Marker MARKER, final String message, final Object p0) {'?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/AbstractLoggerTest.java:[1067,49] [InconsistentCapitalization] Found the field 'MARKER' with the same name as the parameter 'marker' but with different capitalization.
+    (see https://errorprone.info/bugpattern/InconsistentCapitalization)
+  Did you mean 'final Level level, final Marker MARKER, final String message, final Object p0, final Object p1) {'?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/AbstractLoggerTest.java:[1074,30] [InconsistentCapitalization] Found the field 'MARKER' with the same name as the parameter 'marker' but with different capitalization.
+    (see https://errorprone.info/bugpattern/InconsistentCapitalization)
+  Did you mean 'final Marker MARKER,'?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/AbstractLoggerTest.java:[1085,30] [InconsistentCapitalization] Found the field 'MARKER' with the same name as the parameter 'marker' but with different capitalization.
+    (see https://errorprone.info/bugpattern/InconsistentCapitalization)
+  Did you mean 'final Marker MARKER,'?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/AbstractLoggerTest.java:[1097,30] [InconsistentCapitalization] Found the field 'MARKER' with the same name as the parameter 'marker' but with different capitalization.
+    (see https://errorprone.info/bugpattern/InconsistentCapitalization)
+  Did you mean 'final Marker MARKER,'?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/AbstractLoggerTest.java:[1110,30] [InconsistentCapitalization] Found the field 'MARKER' with the same name as the parameter 'marker' but with different capitalization.
+    (see https://errorprone.info/bugpattern/InconsistentCapitalization)
+  Did you mean 'final Marker MARKER,'?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/AbstractLoggerTest.java:[1124,30] [InconsistentCapitalization] Found the field 'MARKER' with the same name as the parameter 'marker' but with different capitalization.
+    (see https://errorprone.info/bugpattern/InconsistentCapitalization)
+  Did you mean 'final Marker MARKER,'?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/AbstractLoggerTest.java:[1139,30] [InconsistentCapitalization] Found the field 'MARKER' with the same name as the parameter 'marker' but with different capitalization.
+    (see https://errorprone.info/bugpattern/InconsistentCapitalization)
+  Did you mean 'final Marker MARKER,'?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/AbstractLoggerTest.java:[1155,30] [InconsistentCapitalization] Found the field 'MARKER' with the same name as the parameter 'marker' but with different capitalization.
+    (see https://errorprone.info/bugpattern/InconsistentCapitalization)
+  Did you mean 'final Marker MARKER,'?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/AbstractLoggerTest.java:[1173,30] [InconsistentCapitalization] Found the field 'MARKER' with the same name as the parameter 'marker' but with different capitalization.
+    (see https://errorprone.info/bugpattern/InconsistentCapitalization)
+  Did you mean 'final Marker MARKER,'?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/AbstractLoggerTest.java:[1190,66] [InconsistentCapitalization] Found the field 'MARKER' with the same name as the parameter 'marker' but with different capitalization.
+    (see https://errorprone.info/bugpattern/InconsistentCapitalization)
+  Did you mean 'public boolean isEnabled(final Level level, final Marker MARKER, final String data, final Throwable t) {'?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/AbstractLoggerTest.java:[1196,68] [InconsistentCapitalization] Found the field 'MARKER' with the same name as the parameter 'marker' but with different capitalization.
+    (see https://errorprone.info/bugpattern/InconsistentCapitalization)
+  Did you mean 'final String fqcn, final Level level, final Marker MARKER, final Message data, final Throwable t) {'?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/AbstractLoggerTest.java:[1260,66] [InconsistentCapitalization] Found the field 'MARKER' with the same name as the parameter 'marker' but with different capitalization.
+    (see https://errorprone.info/bugpattern/InconsistentCapitalization)
+  Did you mean 'public boolean isEnabled(final Level level, final Marker MARKER, final Message message, final Throwable t) {'?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/AbstractLoggerTest.java:[1266,49] [InconsistentCapitalization] Found the field 'MARKER' with the same name as the parameter 'marker' but with different capitalization.
+    (see https://errorprone.info/bugpattern/InconsistentCapitalization)
+  Did you mean 'final Level level, final Marker MARKER, final CharSequence message, final Throwable t) {'?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/AbstractLoggerTest.java:[1271,66] [InconsistentCapitalization] Found the field 'MARKER' with the same name as the parameter 'marker' but with different capitalization.
+    (see https://errorprone.info/bugpattern/InconsistentCapitalization)
+  Did you mean 'public boolean isEnabled(final Level level, final Marker MARKER, final Object message, final Throwable t) {'?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/AbstractLoggerTest.java:[1276,66] [InconsistentCapitalization] Found the field 'MARKER' with the same name as the parameter 'marker' but with different capitalization.
+    (see https://errorprone.info/bugpattern/InconsistentCapitalization)
+  Did you mean 'public boolean isEnabled(final Level level, final Marker MARKER, final String message, final Throwable t) {'?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/AbstractLoggerTest.java:[1281,66] [InconsistentCapitalization] Found the field 'MARKER' with the same name as the parameter 'marker' but with different capitalization.
+    (see https://errorprone.info/bugpattern/InconsistentCapitalization)
+  Did you mean 'public boolean isEnabled(final Level level, final Marker MARKER, final String message) {'?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/AbstractLoggerTest.java:[1286,66] [InconsistentCapitalization] Found the field 'MARKER' with the same name as the parameter 'marker' but with different capitalization.
+    (see https://errorprone.info/bugpattern/InconsistentCapitalization)
+  Did you mean 'public boolean isEnabled(final Level level, final Marker MARKER, final String message, final Object... params) {'?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/AbstractLoggerTest.java:[1291,66] [InconsistentCapitalization] Found the field 'MARKER' with the same name as the parameter 'marker' but with different capitalization.
+    (see https://errorprone.info/bugpattern/InconsistentCapitalization)
+  Did you mean 'public boolean isEnabled(final Level level, final Marker MARKER, final String message, final Object p0) {'?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/AbstractLoggerTest.java:[1297,49] [InconsistentCapitalization] Found the field 'MARKER' with the same name as the parameter 'marker' but with different capitalization.
+    (see https://errorprone.info/bugpattern/InconsistentCapitalization)
+  Did you mean 'final Level level, final Marker MARKER, final String message, final Object p0, final Object p1) {'?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/AbstractLoggerTest.java:[1304,30] [InconsistentCapitalization] Found the field 'MARKER' with the same name as the parameter 'marker' but with different capitalization.
+    (see https://errorprone.info/bugpattern/InconsistentCapitalization)
+  Did you mean 'final Marker MARKER,'?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/AbstractLoggerTest.java:[1315,30] [InconsistentCapitalization] Found the field 'MARKER' with the same name as the parameter 'marker' but with different capitalization.
+    (see https://errorprone.info/bugpattern/InconsistentCapitalization)
+  Did you mean 'final Marker MARKER,'?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/AbstractLoggerTest.java:[1327,30] [InconsistentCapitalization] Found the field 'MARKER' with the same name as the parameter 'marker' but with different capitalization.
+    (see https://errorprone.info/bugpattern/InconsistentCapitalization)
+  Did you mean 'final Marker MARKER,'?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/AbstractLoggerTest.java:[1340,30] [InconsistentCapitalization] Found the field 'MARKER' with the same name as the parameter 'marker' but with different capitalization.
+    (see https://errorprone.info/bugpattern/InconsistentCapitalization)
+  Did you mean 'final Marker MARKER,'?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/AbstractLoggerTest.java:[1354,30] [InconsistentCapitalization] Found the field 'MARKER' with the same name as the parameter 'marker' but with different capitalization.
+    (see https://errorprone.info/bugpattern/InconsistentCapitalization)
+  Did you mean 'final Marker MARKER,'?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/AbstractLoggerTest.java:[1369,30] [InconsistentCapitalization] Found the field 'MARKER' with the same name as the parameter 'marker' but with different capitalization.
+    (see https://errorprone.info/bugpattern/InconsistentCapitalization)
+  Did you mean 'final Marker MARKER,'?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/AbstractLoggerTest.java:[1385,30] [InconsistentCapitalization] Found the field 'MARKER' with the same name as the parameter 'marker' but with different capitalization.
+    (see https://errorprone.info/bugpattern/InconsistentCapitalization)
+  Did you mean 'final Marker MARKER,'?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/AbstractLoggerTest.java:[1402,30] [InconsistentCapitalization] Found the field 'MARKER' with the same name as the parameter 'marker' but with different capitalization.
+    (see https://errorprone.info/bugpattern/InconsistentCapitalization)
+  Did you mean 'final Marker MARKER,'?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/AbstractLoggerTest.java:[1419,68] [InconsistentCapitalization] Found the field 'MARKER' with the same name as the parameter 'marker' but with different capitalization.
+    (see https://errorprone.info/bugpattern/InconsistentCapitalization)
+  Did you mean 'final String fqcn, final Level level, final Marker MARKER, final Message message, final Throwable t) {'?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/AbstractLoggerTest.java:[58,36] [StaticAssignmentOfThrowable] Saving instances of Throwable in static fields is discouraged, prefer to create them on-demand when an exception is thrown
+    (see https://errorprone.info/bugpattern/StaticAssignmentOfThrowable)
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/CloseableThreadContextTest.java:[261,60] auto-closeable resource ctc3 is never referenced in body of corresponding try statement
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/CloseableThreadContextTest.java:[258,56] auto-closeable resource ctc2 is never referenced in body of corresponding try statement
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/CloseableThreadContextTest.java:[257,52] auto-closeable resource ctc1 is never referenced in body of corresponding try statement
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/CloseableThreadContextTest.java:[293,60] auto-closeable resource ctc3 is never referenced in body of corresponding try statement
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/CloseableThreadContextTest.java:[290,56] auto-closeable resource ctc2 is never referenced in body of corresponding try statement
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/CloseableThreadContextTest.java:[289,52] auto-closeable resource ctc1 is never referenced in body of corresponding try statement
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/LogManagerTest.java:[129,29] [UnusedVariable] The local variable 'loggerContext' is never read.
+    (see https://errorprone.info/bugpattern/UnusedVariable)
+  Did you mean to remove this line or 'LogManager.getContext(false);'?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/LogManagerTest.java:[34,5] [ClassCanBeStatic] Inner class is non-static but does not reference enclosing class
+    (see https://errorprone.info/bugpattern/ClassCanBeStatic)
+  Did you mean 'static     class Inner {'?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/LogManagerTest.java:[39,5] [ClassCanBeStatic] Inner class is non-static but does not reference enclosing class
+    (see https://errorprone.info/bugpattern/ClassCanBeStatic)
+  Did you mean 'static     class InnerByClass {'?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/LoggerTest.java:[654,21] [UnusedMethod] Method 'setMessage' is never used.
+    (see https://errorprone.info/bugpattern/UnusedMethod)
+  Did you mean to remove this line?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/LoggerTest.java:[646,21] [UnusedMethod] Method 'setStatus' is never used.
+    (see https://errorprone.info/bugpattern/UnusedMethod)
+  Did you mean to remove this line?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/LoggerTest.java:[650,23] [UnusedMethod] Method 'getMessage' is never used.
+    (see https://errorprone.info/bugpattern/UnusedMethod)
+  Did you mean to remove this line?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/LoggerTest.java:[642,20] [UnusedMethod] Method 'getStatus' is never used.
+    (see https://errorprone.info/bugpattern/UnusedMethod)
+  Did you mean to remove this line?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/LoggerTest.java:[219,22] [JavaUtilDate] Date has a bad API that leads to bugs; prefer java.time.Instant or LocalDate.
+    (see https://errorprone.info/bugpattern/JavaUtilDate)
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/ThreadContextInheritanceTest.java:[131,16] [UnusedMethod] Constructor 'TestThread' is never used.
+    (see https://errorprone.info/bugpattern/UnusedMethod)
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/ThreadContextInheritanceTest.java:[127,20] [UnusedNestedClass] This nested class is unused, and can be removed.
+    (see https://errorprone.info/bugpattern/UnusedNestedClass)
+  Did you mean to remove this line?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/TraceLoggingTest.java:[66,34] [UnusedVariable] The field 'charSeq' is never read.
+    (see https://errorprone.info/bugpattern/UnusedVariable)
+  Did you mean to remove this line or 'static { new SimpleMessage(CHAR_SEQ); }'?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/TraceLoggingTest.java:[37,17] [UnusedVariable] The field 'charSeqCount' is never read.
+    (see https://errorprone.info/bugpattern/UnusedVariable)
+  Did you mean to remove this line?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/TraceLoggingTest.java:[70,34] [UnusedVariable] The field 'param' is never read.
+    (see https://errorprone.info/bugpattern/UnusedVariable)
+  Did you mean to remove this line or 'static { new ParameterizedMessage(pattern, p1, p2); }'?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/TraceLoggingTest.java:[67,34] [UnusedVariable] The field 'simple' is never read.
+    (see https://errorprone.info/bugpattern/UnusedVariable)
+  Did you mean to remove this line or 'static { new SimpleMessage("Hello"); }'?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/TraceLoggingTest.java:[38,17] [UnusedVariable] The field 'objectCount' is never read.
+    (see https://errorprone.info/bugpattern/UnusedVariable)
+  Did you mean to remove this line?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/TraceLoggingTest.java:[68,34] [UnusedVariable] The field 'object' is never read.
+    (see https://errorprone.info/bugpattern/UnusedVariable)
+  Did you mean to remove this line or 'static { new ObjectMessage(obj); }'?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/TraceLoggingTest.java:[59,36] [UnusedVariable] The field 't' is never read.
+    (see https://errorprone.info/bugpattern/UnusedVariable)
+  Did you mean to remove this line or 'static { new UnsupportedOperationException("Test"); }'?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/TraceLoggingTest.java:[72,33] [UnusedVariable] The field 'marker' is never read.
+    (see https://errorprone.info/bugpattern/UnusedVariable)
+  Did you mean to remove this line?
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/TraceLoggingTest.java:[59,36] [StaticAssignmentOfThrowable] Saving instances of Throwable in static fields is discouraged, prefer to create them on-demand when an exception is thrown
+    (see https://errorprone.info/bugpattern/StaticAssignmentOfThrowable)
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/internal/map/UnmodifiableArrayBackedMapTest.java:[44,20] [NonApiType] Prefer a java.util.Map instead. 
+    (see https://errorprone.info/bugpattern/NonApiType)
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/internal/map/UnmodifiableArrayBackedMapTest.java:[48,20] [NonApiType] Prefer a java.util.Map instead. 
+    (see https://errorprone.info/bugpattern/NonApiType)
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/internal/map/UnmodifiableArrayBackedMapTest.java:[178,15] [EmptyCatch] Caught exceptions should not be ignored
+    (see https://google.github.io/styleguide/javaguide.html#s6.2-caught-exceptions)
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/internal/map/UnmodifiableArrayBackedMapTest.java:[183,29] [ModifyCollectionInEnhancedForLoop] Modifying a collection while iterating over it in a loop may cause a ConcurrentModificationException to be thrown or lead to undefined behavior.
+    (see https://errorprone.info/bugpattern/ModifyCollectionInEnhancedForLoop)
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/internal/map/UnmodifiableArrayBackedMapTest.java:[185,15] [EmptyCatch] Caught exceptions should not be ignored
+    (see https://google.github.io/styleguide/javaguide.html#s6.2-caught-exceptions)
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/internal/map/UnmodifiableArrayBackedMapTest.java:[190,32] [ModifyCollectionInEnhancedForLoop] Modifying a collection while iterating over it in a loop may cause a ConcurrentModificationException to be thrown or lead to undefined behavior.
+    (see https://errorprone.info/bugpattern/ModifyCollectionInEnhancedForLoop)
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/internal/map/UnmodifiableArrayBackedMapTest.java:[192,15] [EmptyCatch] Caught exceptions should not be ignored
+    (see https://google.github.io/styleguide/javaguide.html#s6.2-caught-exceptions)
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api-test/src/test/java/org/apache/logging/log4j/internal/map/UnmodifiableArrayBackedMapTest.java:[303,11] [EmptyCatch] Caught exceptions should not be ignored
+    (see https://google.github.io/styleguide/javaguide.html#s6.2-caught-exceptions)
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ log4j-api-test ---
+[INFO] Tests will run in random order. To reproduce ordering use flag -Dsurefire.runOrder.random.seed=326483774027083
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.apache.logging.log4j.util.internal.SerializationUtilTest
+[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.171 s -- in org.apache.logging.log4j.util.internal.SerializationUtilTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- surefire:3.5.2:test (test-build-jdk) @ log4j-api-test ---
+[INFO] Tests will run in random order. To reproduce ordering use flag -Dsurefire.runOrder.random.seed=326484657805750
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.apache.logging.log4j.util.internal.SerializationUtilTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.095 s -- in org.apache.logging.log4j.util.internal.SerializationUtilTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ log4j-api-test ---
+[INFO] Building jar: $HOME/apache/log4j-wt/pr4523/log4j-api-test/target/log4j-api-test-2.27.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- cyclonedx:2.9.1:makeAggregateBom (generate-sbom) @ log4j-api-test ---
+[INFO] CycloneDX: Resolving Dependencies
+[INFO] CycloneDX: Creating BOM version 1.6 with 24 component(s)
+[INFO] CycloneDX: Writing and validating BOM (XML): $HOME/apache/log4j-wt/pr4523/log4j-api-test/target/bom.xml
+[INFO]            attaching as log4j-api-test-2.27.0-SNAPSHOT-cyclonedx.xml
+[INFO] 
+[INFO] --- gradle-module-metadata:1.2:gmm (default) @ log4j-api-test ---
+[INFO] 
+[INFO] --- failsafe:3.5.2:integration-test (java9-variant-tests) @ log4j-api-test ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running org.apache.logging.log4j.util.java9.StackLocatorJava9IT
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.073 s -- in org.apache.logging.log4j.util.java9.StackLocatorJava9IT
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- failsafe:3.5.2:verify (java9-variant-tests) @ log4j-api-test ---
+[INFO] 
+[INFO] >>> spotbugs:4.9.3.0:check (default-spotbugs) > :spotbugs @ log4j-api-test >>>
+[INFO] 
+[INFO] --- spotbugs:4.9.3.0:spotbugs (spotbugs) @ log4j-api-test ---
+[INFO] Fork Value is true
+[INFO] Done SpotBugs Analysis....
+[INFO] Rendering content with org.apache.maven.skins:maven-fluido-skin:jar:2.0.0-M9 skin
+[INFO] 
+[INFO] <<< spotbugs:4.9.3.0:check (default-spotbugs) < :spotbugs @ log4j-api-test <<<
+[INFO] 
+[INFO] 
+[INFO] --- spotbugs:4.9.3.0:check (default-spotbugs) @ log4j-api-test ---
+[INFO] BugInstance size is 0
+[INFO] Error size is 0
+[INFO] No errors/warnings found
+[INFO] 
+[INFO] --- apache-rat:0.16.1:check (default) @ log4j-api-test ---
+[INFO] Rat check: Summary over all files. Unapproved: 0, unknown: 0, generated: 0, approved: 149 licenses.
+[INFO] 
+[INFO] --- spotless:2.44.5:check (default-spotless) @ log4j-api-test ---
+[INFO] Spotless.Format is keeping 11 files clean - 0 needs changes to be clean, 0 were already clean, 11 were skipped because caching determined they were already clean
+[INFO] Spotless.Java is keeping 147 files clean - 0 needs changes to be clean, 0 were already clean, 147 were skipped because caching determined they were already clean
+[INFO] Spotless.Pom is keeping 1 files clean - 0 needs changes to be clean, 0 were already clean, 1 were skipped because caching determined they were already clean
+[INFO] 
+[INFO] --- bnd-baseline:7.1.0:baseline (check-api-compat) @ log4j-api-test ---
+[INFO] Determining the baseline version for org.apache.logging.log4j:log4j-api-test:jar:(,2.27.0-SNAPSHOT) using repositories [central (https://repo.maven.apache.org/maven2, default, releases)]
+[INFO] The baseline version was found to be 2.26.1
+[INFO] Baseline bundle $HOME/apache/log4j-wt/pr4523/log4j-api-test/target/log4j-api-test-2.27.0-SNAPSHOT.jar against baseline $HOME/.m2/repository/org/apache/logging/log4j/log4j-api-test/2.26.1/log4j-api-test-2.26.1.jar
+[INFO] Baseline check succeeded. See the report in $HOME/apache/log4j-wt/pr4523/log4j-api-test/target/baseline/log4j-api-test-2.27.0-SNAPSHOT.txt.
+[INFO] 
+[INFO] --- gplus:4.2.0:execute (ban-static-transitive) @ log4j-api-test ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 4.0.33 to perform execute.
+[INFO] Successfully verified module descriptor in `$HOME/apache/log4j-wt/pr4523/log4j-api-test/target/log4j-api-test-2.27.0-SNAPSHOT.jar`.
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for Apache Log4j BOM 2.27.0-SNAPSHOT:
+[INFO] 
+[INFO] Apache Log4j BOM ................................... SUCCESS [  7.681 s]
+[INFO] Apache Log4j Parent ................................ SUCCESS [  1.043 s]
+[INFO] Apache Log4j API ................................... SUCCESS [ 13.504 s]
+[INFO] Apache Log4j API Tests ............................. SUCCESS [ 16.399 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  39.003 s
+[INFO] Finished at: 2026-12-04T05:14:09+05:30
+[INFO] ------------------------------------------------------------------------

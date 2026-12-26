@@ -1,0 +1,61 @@
+CTRIAL 2x-4a6005db8f+pr4530 0 lead=26135us start=225964us tick=07:52:27.000 expected=app-075226.log lineAin=app-075227.log started-after-the-tick files={app-075227.log=A: in app.log before the start|B: logged right after the start, app.log=C: logged after the second fire}
+CTRIAL 2x-4a6005db8f+pr4530 1 lead=36738us start=17668us tick=07:52:30.000 expected=app-075229.log lineAin=app-075229.log ok
+CTRIAL 2x-4a6005db8f+pr4530 2 lead=42869us start=29079us tick=07:52:33.000 expected=app-075232.log lineAin=app-075232.log ok
+CTRIAL 2x-4a6005db8f+pr4530 3 lead=34307us start=13356us tick=07:52:36.000 expected=app-075235.log lineAin=app-075235.log ok
+CTRIAL 2x-4a6005db8f+pr4530 4 lead=30818us start=12258us tick=07:52:39.000 expected=app-075238.log lineAin=app-075238.log ok
+CTRIAL 2x-4a6005db8f+pr4530 5 lead=5386us start=7621us tick=07:52:42.000 expected=app-075241.log lineAin=app-075242.log started-after-the-tick files={app-075242.log=A: in app.log before the start|B: logged right after the start, app.log=C: logged after the second fire}
+CTRIAL 2x-4a6005db8f+pr4530 6 lead=18418us start=9211us tick=07:52:45.000 expected=app-075244.log lineAin=app-075244.log ok
+CTRIAL 2x-4a6005db8f+pr4530 7 lead=29255us start=4751us tick=07:52:48.000 expected=app-075247.log lineAin=app-075247.log ok
+CTRIAL 2x-4a6005db8f+pr4530 8 lead=34832us start=14264us tick=07:52:51.000 expected=app-075250.log lineAin=app-075250.log ok
+CTRIAL 2x-4a6005db8f+pr4530 9 lead=38215us start=9027us tick=07:52:54.000 expected=app-075253.log lineAin=app-075253.log ok
+CTRIAL 2x-4a6005db8f+pr4530 10 lead=42779us start=12719us tick=07:52:57.000 expected=app-075256.log lineAin=app-075256.log ok
+CTRIAL 2x-4a6005db8f+pr4530 11 lead=24448us start=7712us tick=07:53:00.000 expected=app-075259.log lineAin=app-075259.log ok
+CTRIAL 2x-4a6005db8f+pr4530 12 lead=41461us start=15468us tick=07:53:03.000 expected=app-075302.log lineAin=app-075302.log ok
+CTRIAL 2x-4a6005db8f+pr4530 13 lead=11846us start=6223us tick=07:53:06.000 expected=app-075305.log lineAin=app-075305.log ok
+CTRIAL 2x-4a6005db8f+pr4530 14 lead=14153us start=10449us tick=07:53:09.000 expected=app-075308.log lineAin=app-075308.log ok
+CTRIAL 2x-4a6005db8f+pr4530 15 lead=17667us start=8174us tick=07:53:12.000 expected=app-075311.log lineAin=app-075311.log ok
+CTRIAL 2x-4a6005db8f+pr4530 16 lead=41181us start=16155us tick=07:53:15.000 expected=app-075314.log lineAin=app-075314.log ok
+CTRIAL 2x-4a6005db8f+pr4530 17 lead=3214us start=5125us tick=07:53:18.000 expected=app-075317.log lineAin=app-075318.log started-after-the-tick files={app-075318.log=A: in app.log before the start|B: logged right after the start, app.log=C: logged after the second fire}
+CTRIAL 2x-4a6005db8f+pr4530 18 lead=10038us start=12120us tick=07:53:21.000 expected=app-075320.log lineAin=app-075321.log started-after-the-tick files={app-075321.log=A: in app.log before the start|B: logged right after the start, app.log=C: logged after the second fire}
+CTRIAL 2x-4a6005db8f+pr4530 19 lead=16452us start=6335us tick=07:53:24.000 expected=app-075323.log lineAin=app-075323.log ok
+CTRIAL 2x-4a6005db8f+pr4530 20 lead=17114us start=10244us tick=07:53:27.000 expected=app-075326.log lineAin=app-075326.log ok
+CTRIAL 2x-4a6005db8f+pr4530 21 lead=9601us start=5474us tick=07:53:30.000 expected=app-075329.log lineAin=app-075329.log ok
+CTRIAL 2x-4a6005db8f+pr4530 22 lead=27852us start=13205us tick=07:53:33.000 expected=app-075332.log lineAin=app-075332.log ok
+CTRIAL 2x-4a6005db8f+pr4530 23 lead=1074us start=4645us tick=07:53:36.000 expected=app-075335.log lineAin=app-075336.log started-after-the-tick files={app-075336.log=A: in app.log before the start|B: logged right after the start, app.log=C: logged after the second fire}
+CTRIAL 2x-4a6005db8f+pr4530 24 lead=36902us start=12264us tick=07:53:39.000 expected=app-075338.log lineAin=app-075338.log ok
+CTRIAL 2x-4a6005db8f+pr4530 25 lead=47089us start=6795us tick=07:53:42.000 expected=app-075341.log lineAin=app-075341.log ok
+CTRIAL 2x-4a6005db8f+pr4530 26 lead=44820us start=14897us tick=07:53:45.000 expected=app-075344.log lineAin=app-075344.log ok
+CTRIAL 2x-4a6005db8f+pr4530 27 lead=34884us start=6807us tick=07:53:48.000 expected=app-075347.log lineAin=app-075347.log ok
+CTRIAL 2x-4a6005db8f+pr4530 28 lead=12437us start=8079us tick=07:53:51.000 expected=app-075350.log lineAin=app-075350.log ok
+CTRIAL 2x-4a6005db8f+pr4530 29 lead=3392us start=7550us tick=07:53:54.000 expected=app-075353.log lineAin=app-075354.log started-after-the-tick files={app-075354.log=A: in app.log before the start|B: logged right after the start, app.log=C: logged after the second fire}
+CTRIAL 2x-4a6005db8f+pr4530 30 lead=14341us start=12210us tick=07:53:57.000 expected=app-075356.log lineAin=app-075356.log ok
+CTRIAL 2x-4a6005db8f+pr4530 31 lead=44458us start=9182us tick=07:54:00.000 expected=app-075359.log lineAin=app-075359.log ok
+CTRIAL 2x-4a6005db8f+pr4530 32 lead=7650us start=11544us tick=07:54:03.000 expected=app-075402.log lineAin=app-075403.log started-after-the-tick files={app-075403.log=A: in app.log before the start|B: logged right after the start, app.log=C: logged after the second fire}
+CTRIAL 2x-4a6005db8f+pr4530 33 lead=27363us start=5781us tick=07:54:06.000 expected=app-075405.log lineAin=app-075405.log ok
+CTRIAL 2x-4a6005db8f+pr4530 34 lead=41446us start=12996us tick=07:54:09.000 expected=app-075408.log lineAin=app-075408.log ok
+CTRIAL 2x-4a6005db8f+pr4530 35 lead=20289us start=4888us tick=07:54:12.000 expected=app-075411.log lineAin=app-075411.log ok
+CTRIAL 2x-4a6005db8f+pr4530 36 lead=5041us start=9401us tick=07:54:15.000 expected=app-075414.log lineAin=app-075415.log started-after-the-tick files={app-075415.log=A: in app.log before the start|B: logged right after the start, app.log=C: logged after the second fire}
+CTRIAL 2x-4a6005db8f+pr4530 37 lead=34153us start=7034us tick=07:54:18.000 expected=app-075417.log lineAin=app-075417.log ok
+CTRIAL 2x-4a6005db8f+pr4530 38 lead=10287us start=9864us tick=07:54:21.000 expected=app-075420.log lineAin=app-075420.log ok
+CTRIAL 2x-4a6005db8f+pr4530 39 lead=21313us start=3453us tick=07:54:24.000 expected=app-075423.log lineAin=app-075423.log ok
+CTRIAL 2x-4a6005db8f+pr4530 40 lead=26822us start=10933us tick=07:54:27.000 expected=app-075426.log lineAin=app-075426.log ok
+CTRIAL 2x-4a6005db8f+pr4530 41 lead=15302us start=5240us tick=07:54:30.000 expected=app-075429.log lineAin=app-075429.log ok
+CTRIAL 2x-4a6005db8f+pr4530 42 lead=26127us start=13151us tick=07:54:33.000 expected=app-075432.log lineAin=app-075432.log ok
+CTRIAL 2x-4a6005db8f+pr4530 43 lead=13769us start=5516us tick=07:54:36.000 expected=app-075435.log lineAin=app-075435.log ok
+CTRIAL 2x-4a6005db8f+pr4530 44 lead=7329us start=7817us tick=07:54:39.000 expected=app-075438.log lineAin=app-075438.log ok
+CTRIAL 2x-4a6005db8f+pr4530 45 lead=24472us start=5882us tick=07:54:42.000 expected=app-075441.log lineAin=app-075441.log ok
+CTRIAL 2x-4a6005db8f+pr4530 46 lead=19129us start=9319us tick=07:54:45.000 expected=app-075444.log lineAin=app-075444.log ok
+CTRIAL 2x-4a6005db8f+pr4530 47 lead=974us start=4068us tick=07:54:48.000 expected=app-075447.log lineAin=app-075448.log started-after-the-tick files={app-075448.log=A: in app.log before the start|B: logged right after the start, app.log=C: logged after the second fire}
+CTRIAL 2x-4a6005db8f+pr4530 48 lead=14415us start=11704us tick=07:54:51.000 expected=app-075450.log lineAin=app-075450.log ok
+CTRIAL 2x-4a6005db8f+pr4530 49 lead=42148us start=7321us tick=07:54:54.000 expected=app-075453.log lineAin=app-075453.log ok
+CTRIAL 2x-4a6005db8f+pr4530 50 lead=8937us start=8368us tick=07:54:57.000 expected=app-075456.log lineAin=app-075456.log ok
+CTRIAL 2x-4a6005db8f+pr4530 51 lead=4865us start=3760us tick=07:55:00.000 expected=app-075459.log lineAin=app-075459.log ok
+CTRIAL 2x-4a6005db8f+pr4530 52 lead=28024us start=10754us tick=07:55:03.000 expected=app-075502.log lineAin=app-075502.log ok
+CTRIAL 2x-4a6005db8f+pr4530 53 lead=31450us start=5921us tick=07:55:06.000 expected=app-075505.log lineAin=app-075505.log ok
+CTRIAL 2x-4a6005db8f+pr4530 54 lead=46520us start=15356us tick=07:55:09.000 expected=app-075508.log lineAin=app-075508.log ok
+CTRIAL 2x-4a6005db8f+pr4530 55 lead=20451us start=5374us tick=07:55:12.000 expected=app-075511.log lineAin=app-075511.log ok
+CTRIAL 2x-4a6005db8f+pr4530 56 lead=37447us start=10555us tick=07:55:15.000 expected=app-075514.log lineAin=app-075514.log ok
+CTRIAL 2x-4a6005db8f+pr4530 57 lead=18597us start=3944us tick=07:55:18.000 expected=app-075517.log lineAin=app-075517.log ok
+CTRIAL 2x-4a6005db8f+pr4530 58 lead=10155us start=10094us tick=07:55:21.000 expected=app-075520.log lineAin=app-075520.log ok
+CTRIAL 2x-4a6005db8f+pr4530 59 lead=25936us start=4926us tick=07:55:24.000 expected=app-075523.log lineAin=app-075523.log ok
+SIG CONFIG 2x-4a6005db8f+pr4530 config=cron-only.xml maxLead=50000us lineA-lost=0 of 60 starts (first archive named right: 51, start passed the tick, named right for the next one: 9, other: 0)

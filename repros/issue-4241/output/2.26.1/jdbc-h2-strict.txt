@@ -1,0 +1,13 @@
+startup: appender started=true ignoreExceptions=false manager=JdbcDatabaseManager manager.isRunning=true
+status lines during startup: none
+write 1: threw org.apache.logging.log4j.core.appender.AppenderLoggingException: Error sending to JdbcManager{name=DB, bufferSize=0, tableName=logs, columnConfigs=[{ name=message, layout=%m, literal=null, timestamp=false }], columnMappings=[]} for Fac… (5042 ms)
+write 2: threw org.apache.logging.log4j.core.appender.AppenderLoggingException: Error writing to JDBC Manager 'JdbcManager{name=DB, bufferSize=0, tableName=logs, columnConfigs=[{ name=message, layout=%m, literal=null, timestamp=false }], columnMappin… (0 ms)
+write 3: threw org.apache.logging.log4j.core.appender.AppenderLoggingException: Error writing to JDBC Manager 'JdbcManager{name=DB, bufferSize=0, tableName=logs, columnConfigs=[{ name=message, layout=%m, literal=null, timestamp=false }], columnMappin… (0 ms)
+status lines during the 3 writes: 
+    1 x ERROR Unable to write to database [JdbcManager{name=DB, bufferSize=0, tableName=logs, columnConfigs=[{ name=message, layout=%m, literal=null, timestamp=false }], columnMappings… [AppenderLoggingException: Error sending to JdbcManager{name=DB, bufferSize=0, tableName=logs, columnConfigs=[{ name=message, layout=%m, literal=null, timestamp=false }], columnMappings=[]} for Fac…]
+    1 x ERROR An exception occurred processing Appender DB [AppenderLoggingException: Error sending to JdbcManager{name=DB, bufferSize=0, tableName=logs, columnConfigs=[{ name=message, layout=%m, literal=null, timestamp=false }], columnMappings=[]} for Fac…]
+    2 x ERROR Unable to write to database [JdbcManager{name=DB, bufferSize=0, tableName=logs, columnConfigs=[{ name=message, layout=%m, literal=null, timestamp=false }], columnMappings… [AppenderLoggingException: Error writing to JDBC Manager 'JdbcManager{name=DB, bufferSize=0, tableName=logs, columnConfigs=[{ name=message, layout=%m, literal=null, timestamp=false }], columnMappin…]
+    2 x ERROR An exception occurred processing Appender DB [AppenderLoggingException: Error writing to JDBC Manager 'JdbcManager{name=DB, bufferSize=0, tableName=logs, columnConfigs=[{ name=message, layout=%m, literal=null, timestamp=false }], columnMappin…]
+stop(10 s): returned true (5 ms)
+status lines during stop: none
+non-daemon threads 3 s after stop: []

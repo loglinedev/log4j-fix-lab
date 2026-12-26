@@ -1,0 +1,47 @@
+== log4j 2.26.1, h2 2.5.252, java 17.0.14
+-- A-source-first-varchar | H2 2.5.252 | logs (id VARCHAR(255), level VARCHAR(255), msg VARCHAR(255)) | message: map
+   log call 1: returned
+   row 1: id=[ERROR] level=[id="7" resourceId="res-1" text="hello"] msg=NULL
+   rows: 1
+-- B-source-first-int | H2 2.5.252 | logs (id INTEGER, level VARCHAR(255), msg VARCHAR(255)) | message: map
+   log call 1: THROWS NumberFormatException: For input string: "ERROR"
+   rows: 0
+-- C-source-middle | H2 2.5.252 | logs (level VARCHAR(255), id VARCHAR(255), msg VARCHAR(255)) | message: map
+   log call 1: returned
+   row 1: level=[ERROR] id=[id="7" resourceId="res-1" text="hello"] msg=NULL
+   rows: 1
+-- D-literal-default-type | H2 2.5.252 | logs (seq INTEGER, level VARCHAR(255), ts TIMESTAMP, msg VARCHAR(255)) | message: plain
+   log call 1: returned
+   row 1: seq=[42] level=[ERROR] ts=<timestamp> msg=[plain text]
+   rows: 1
+-- E-literal-date-type-first | H2 2.5.252 | logs (created TIMESTAMP, level VARCHAR(255), msg VARCHAR(255)) | message: plain
+   log call 1: THROWS JdbcSQLDataException: Invalid value "3" for parameter "parameterIndex" [90008-252]
+   rows: 0
+-- F-literal-date-type-last | H2 2.5.252 | logs (level VARCHAR(255), msg VARCHAR(255), created TIMESTAMP) | message: plain
+   log call 1: THROWS JdbcSQLDataException: Invalid value "3" for parameter "parameterIndex" [90008-252]
+   rows: 0
+-- G-literal-contextmap-type | H2 2.5.252 | logs (tag VARCHAR(255), level VARCHAR(255), msg VARCHAR(255)) | message: plain
+   log call 1: THROWS JdbcSQLDataException: Invalid value "3" for parameter "parameterIndex" [90008-252]
+   rows: 0
+-- H-mapping-plus-column | H2 2.5.252 | logs (id VARCHAR(255), level VARCHAR(255), ts TIMESTAMP) | message: map
+   log call 1: THROWS JdbcSQLDataException: Parameter "#3" is not set; SQL statement:
+   rows: 0
+-- I-manual-example | H2 2.5.252 | logs (seq INTEGER, level VARCHAR(255), msg VARCHAR(255), ts TIMESTAMP, mdc OTHER, resource VARCHAR(255)) | message: map
+   log call 1: returned
+   row 1: seq=[42] level=[ERROR] msg=[id="7" resourceId="res-1" text="hello"] ts=<timestamp> mdc=<object> resource=[res-1]
+   rows: 1
+-- J-all-source | H2 2.5.252 | logs (id VARCHAR(255), msg VARCHAR(255)) | message: map
+   log call 1: returned
+   row 1: id=[7] msg=[hello]
+   rows: 1
+-- K-source-first-plain | H2 2.5.252 | logs (id VARCHAR(255), level VARCHAR(255), msg VARCHAR(255)) | message: plain
+   log call 1: THROWS JdbcSQLDataException: Parameter "#3" is not set; SQL statement:
+   rows: 0
+-- L-buffered | H2 2.5.252 | logs (id VARCHAR(255), level VARCHAR(255), msg VARCHAR(255)) | message: map2
+   log call 1: returned
+   log call 2: THROWS JdbcSQLDataException: Parameter "#3" is not set [90012-252]
+   rows: 0
+-- M-buffered-all-source | H2 2.5.252 | logs (id VARCHAR(255), msg VARCHAR(255)) | message: map2
+   log call 1: returned
+   log call 2: THROWS JdbcSQLDataException: Parameter "#1" is not set [90012-252]
+   rows: 0

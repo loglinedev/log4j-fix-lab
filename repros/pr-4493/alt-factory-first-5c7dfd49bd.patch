@@ -1,0 +1,24 @@
+diff --git a/log4j-core/src/main/java/org/apache/logging/log4j/core/config/composite/CompositeConfiguration.java b/log4j-core/src/main/java/org/apache/logging/log4j/core/config/composite/CompositeConfiguration.java
+index f11574da20..d4bbf3811a 100644
+--- a/log4j-core/src/main/java/org/apache/logging/log4j/core/config/composite/CompositeConfiguration.java
++++ b/log4j-core/src/main/java/org/apache/logging/log4j/core/config/composite/CompositeConfiguration.java
+@@ -158,14 +158,16 @@ public class CompositeConfiguration extends AbstractConfiguration implements Rec
+             final ConfigurationSource source = config.getConfigurationSource();
+             final URI sourceURI = source.getURI();
+             Configuration currentConfig = config;
+-            if (config instanceof Reconfigurable) {
++            if (sourceURI != null) {
++                currentConfig = factory.getConfiguration(getLoggerContext(), config.getName(), sourceURI);
++            }
++            if (config instanceof Reconfigurable
++                    && (sourceURI == null || currentConfig == null || currentConfig.getClass() != config.getClass())) {
+                 currentConfig = ((Reconfigurable) config).reconfigure();
+             } else if (sourceURI == null) {
+                 LOGGER.warn(
+                         "Unable to determine URI for configuration {}, changes to it will be ignored",
+                         config.getName());
+-            } else {
+-                currentConfig = factory.getConfiguration(getLoggerContext(), config.getName(), sourceURI);
+             }
+             if (currentConfig == null) {
+                 LOGGER.warn(

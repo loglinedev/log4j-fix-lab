@@ -1,0 +1,13 @@
+log4j version: 2.26.1
+jars: log4j-api-2.26.1.jar log4j-core-2.26.1.jar log4j-layout-template-json-2.26.1.jar 
+java: openjdk version "17.0.14" 2025-01-21
+machine: Darwin arm64
+run: 2026-12-25T07:03:43Z
+== compile: javac -d out --module-path lib src/main/java/module-info.java src/main/java/example/Main.java
+== M1 module path alone: java --module-path lib:out -m example/example.Main
+2026-12-25T07:03:44.259951Z main ERROR Console contains an invalid element or attribute "JsonTemplateLayout"
+Hello!
+== M2 module path + root module: java --module-path lib:out --add-modules org.apache.logging.log4j.layout.template.json -m example/example.Main
+{"@timestamp":"2026-12-25T07:03:44.496Z","ecs.version":"1.2.0","log.level":"INFO","message":"Hello!","process.thread.name":"main","log.logger":"example.Main"}
+== C1 class path: java -cp 'lib/*:out' example.Main
+{"@timestamp":"2026-12-25T07:03:44.716Z","ecs.version":"1.2.0","log.level":"INFO","message":"Hello!","process.thread.name":"main","log.logger":"example.Main"}

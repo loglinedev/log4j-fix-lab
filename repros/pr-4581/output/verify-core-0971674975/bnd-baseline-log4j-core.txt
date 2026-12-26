@@ -1,0 +1,55 @@
+===============================================================
+  Name                                               Type       Delta      New        Old        Suggest    
+  org.apache.logging.log4j.core                      BUNDLE     MAJOR      2.27.0.SNAPSHOT 2.26.1     -          
+===============================================================
+  Name                                               Type       Delta      New        Old        Suggest    If Prov.
+  org.apache.logging.log4j.core                      PACKAGE    MINOR      2.26.0     2.25.3     ok         -
+  org.apache.logging.log4j.core.appender             PACKAGE    MINOR      2.27.0     2.26.0     ok         -
+  org.apache.logging.log4j.core.appender.db          PACKAGE    UNCHANGED  2.21.0     2.21.0     ok         -
+  org.apache.logging.log4j.core.appender.db.jdbc     PACKAGE    UNCHANGED  2.25.3     2.25.3     ok         -
+  org.apache.logging.log4j.core.appender.mom         PACKAGE    UNCHANGED  2.25.0     2.25.0     ok         -
+  org.apache.logging.log4j.core.appender.mom.jeromq  PACKAGE    UNCHANGED  2.21.0     2.21.0     ok         -
+  org.apache.logging.log4j.core.appender.mom.kafka   PACKAGE    UNCHANGED  2.20.1     2.20.1     ok         -
+  org.apache.logging.log4j.core.appender.nosql       PACKAGE    MINOR      2.27.0     2.20.1     ok         -
+  org.apache.logging.log4j.core.appender.rewrite     PACKAGE    UNCHANGED  2.20.1     2.20.1     ok         -
+  org.apache.logging.log4j.core.appender.rolling     PACKAGE    MINOR      2.27.0     2.26.0     ok         -
+  org.apache.logging.log4j.core.appender.rolling.action PACKAGE    MINOR      2.27.0     2.26.0     ok         -
+  org.apache.logging.log4j.core.appender.routing     PACKAGE    UNCHANGED  2.26.0     2.26.0     ok         -
+  org.apache.logging.log4j.core.async                PACKAGE    MINOR      2.27.0     2.26.0     ok         -
+  org.apache.logging.log4j.core.config               PACKAGE    MINOR      2.27.0     2.26.0     ok         -
+  org.apache.logging.log4j.core.config.arbiters      PACKAGE    UNCHANGED  2.21.0     2.21.0     ok         -
+  org.apache.logging.log4j.core.config.builder.api   PACKAGE    MINOR      2.27.0     2.25.0     ok         -
+  org.apache.logging.log4j.core.config.builder.impl  PACKAGE    MINOR      2.27.0     2.25.3     ok         -
+  org.apache.logging.log4j.core.config.composite     PACKAGE    MINOR      2.27.0     2.20.1     ok         -
+  org.apache.logging.log4j.core.config.json          PACKAGE    MINOR      2.27.0     2.26.0     ok         -
+  org.apache.logging.log4j.core.config.plugins       PACKAGE    UNCHANGED  2.20.1     2.20.1     ok         -
+  org.apache.logging.log4j.core.config.plugins.convert PACKAGE    UNCHANGED  2.25.3     2.25.3     ok         -
+  org.apache.logging.log4j.core.config.plugins.processor PACKAGE    CHANGED    2.25.0     2.25.0     ok         -
+  org.apache.logging.log4j.core.config.plugins.util  PACKAGE    UNCHANGED  2.25.3     2.25.3     ok         -
+  org.apache.logging.log4j.core.config.plugins.validation PACKAGE    UNCHANGED  2.20.1     2.20.1     ok         -
+  org.apache.logging.log4j.core.config.plugins.validation.constraints PACKAGE    UNCHANGED  2.20.1     2.20.1     ok         -
+  org.apache.logging.log4j.core.config.plugins.validation.validators PACKAGE    UNCHANGED  2.20.1     2.20.1     ok         -
+  org.apache.logging.log4j.core.config.plugins.visitors PACKAGE    UNCHANGED  2.20.1     2.20.1     ok         -
+  org.apache.logging.log4j.core.config.properties    PACKAGE    MINOR      2.27.0     2.26.0     ok         -
+  org.apache.logging.log4j.core.config.status        PACKAGE    UNCHANGED  2.25.3     2.25.3     ok         -
+  org.apache.logging.log4j.core.config.xml           PACKAGE    MINOR      2.27.0     2.26.0     ok         -
+  org.apache.logging.log4j.core.config.yaml          PACKAGE    MINOR      2.27.0     2.26.0     ok         -
+  org.apache.logging.log4j.core.filter               PACKAGE    MINOR      2.27.0     2.25.3     ok         -
+  org.apache.logging.log4j.core.filter.mutable       PACKAGE    UNCHANGED  2.20.1     2.20.1     ok         -
+  org.apache.logging.log4j.core.impl                 PACKAGE    MINOR      2.25.0     2.24.1     ok         -
+  org.apache.logging.log4j.core.jackson              PACKAGE    UNCHANGED  2.24.1     2.24.1     ok         -
+  org.apache.logging.log4j.core.jmx                  PACKAGE    UNCHANGED  2.25.3     2.25.3     ok         -
+  org.apache.logging.log4j.core.layout               PACKAGE    UNCHANGED  2.26.0     2.26.0     ok         -
+  org.apache.logging.log4j.core.lookup               PACKAGE    UNCHANGED  2.26.0     2.26.0     ok         -
+  org.apache.logging.log4j.core.net                  PACKAGE    UNCHANGED  2.25.3     2.25.3     ok         -
+  org.apache.logging.log4j.core.net.ssl              PACKAGE    UNCHANGED  2.25.3     2.25.3     ok         -
+  org.apache.logging.log4j.core.osgi                 PACKAGE    UNCHANGED  2.20.1     2.20.1     ok         -
+  org.apache.logging.log4j.core.parser               PACKAGE    UNCHANGED  2.20.1     2.20.1     ok         -
+  org.apache.logging.log4j.core.pattern              PACKAGE    MINOR      2.27.0     2.26.0     ok         -
+  org.apache.logging.log4j.core.script               PACKAGE    UNCHANGED  2.26.0     2.26.0     ok         -
+  org.apache.logging.log4j.core.selector             PACKAGE    UNCHANGED  2.20.1     2.20.1     ok         -
+  org.apache.logging.log4j.core.time                 PACKAGE    UNCHANGED  2.20.1     2.20.1     ok         -
+  org.apache.logging.log4j.core.tools                PACKAGE    UNCHANGED  2.25.3     2.25.3     ok         -
+  org.apache.logging.log4j.core.util                 PACKAGE    MINOR      2.26.0     2.25.3     ok         -
+  org.apache.logging.log4j.core.util.datetime        PACKAGE    UNCHANGED  2.21.2     2.21.2     ok         -
+  org.apache.logging.log4j.core.util.internal.instant PACKAGE    UNCHANGED  2.25.0     2.25.0     ok         -

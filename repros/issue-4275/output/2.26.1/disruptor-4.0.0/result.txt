@@ -1,0 +1,47 @@
+version=2.26.1 disruptor=4.0.0
+jars=log4j-api-2.26.1.jar log4j-core-2.26.1.jar disruptor-4.0.0.jar 
+--- reporter: AsyncThreadNameExample and log4j2.xml from the issue, unchanged
+  [first-job] Executing first-job
+  [first-job] Executing second-job
+--- all-uncached-threadlocals: log4j2-all.xml -Dlog4j2.contextSelector=org.apache.logging.log4j.core.async.AsyncLoggerContextSelector -Dlog4j2.asyncLoggerThreadNameStrategy=UNCACHED -Dlog4j2.enableThreadlocals=true
+  logger=org.apache.logging.log4j.core.async.AsyncLogger context=AsyncLoggerContext
+  same worker thread for all three events: true
+  PASS event 1 %t: expected task-A, observed task-A; %tp expected 5, observed 5
+  FAIL event 2 %t: expected task-B, observed task-A; %tp expected 10, observed 5 (stale)
+  FAIL event 3 %t: expected pool-2-thread-1, observed task-A; %tp expected 5, observed 5
+--- all-default-strategy: log4j2-all.xml -Dlog4j2.contextSelector=org.apache.logging.log4j.core.async.AsyncLoggerContextSelector
+  logger=org.apache.logging.log4j.core.async.AsyncLogger context=AsyncLoggerContext
+  same worker thread for all three events: true
+  PASS event 1 %t: expected task-A, observed task-A; %tp expected 5, observed 5
+  FAIL event 2 %t: expected task-B, observed task-A; %tp expected 10, observed 5 (stale)
+  FAIL event 3 %t: expected pool-2-thread-1, observed task-A; %tp expected 5, observed 5
+--- all-uncached-no-threadlocals: log4j2-all.xml -Dlog4j2.contextSelector=org.apache.logging.log4j.core.async.AsyncLoggerContextSelector -Dlog4j2.asyncLoggerThreadNameStrategy=UNCACHED -Dlog4j2.enableThreadlocals=false
+  logger=org.apache.logging.log4j.core.async.AsyncLogger context=AsyncLoggerContext
+  same worker thread for all three events: true
+  PASS event 1 %t: expected task-A, observed task-A; %tp expected 5, observed 5
+  FAIL event 2 %t: expected task-B, observed task-A; %tp expected 10, observed 5 (stale)
+  FAIL event 3 %t: expected pool-2-thread-1, observed task-A; %tp expected 5, observed 5
+--- all-uncached-vararg-translator: log4j2-all.xml -Dlog4j2.contextSelector=org.apache.logging.log4j.core.async.AsyncLoggerContextSelector -Dlog4j2.asyncLoggerThreadNameStrategy=UNCACHED -Dscenario.vararg=true
+  logger=org.apache.logging.log4j.core.async.AsyncLogger context=AsyncLoggerContext
+  same worker thread for all three events: true
+  PASS event 1 %t: expected task-A, observed task-A; %tp expected 5, observed 5
+  PASS event 2 %t: expected task-B, observed task-B; %tp expected 10, observed 10
+  PASS event 3 %t: expected pool-2-thread-1, observed pool-2-thread-1; %tp expected 5, observed 5
+--- all-cached-threadlocals: log4j2-all.xml -Dlog4j2.contextSelector=org.apache.logging.log4j.core.async.AsyncLoggerContextSelector -Dlog4j2.asyncLoggerThreadNameStrategy=CACHED -Dlog4j2.enableThreadlocals=true
+  logger=org.apache.logging.log4j.core.async.AsyncLogger context=AsyncLoggerContext
+  same worker thread for all three events: true
+  PASS event 1 %t: expected task-A (CACHED keeps the first name), observed task-A; %tp expected 5, observed 5
+  PASS event 2 %t: expected task-A (CACHED keeps the first name), observed task-A; %tp expected 10, observed 5 (stale)
+  PASS event 3 %t: expected task-A (CACHED keeps the first name), observed task-A; %tp expected 5, observed 5
+--- mixed-uncached-threadlocals: log4j2-mixed.xml -Dlog4j2.asyncLoggerThreadNameStrategy=UNCACHED -Dlog4j2.enableThreadlocals=true
+  logger=org.apache.logging.log4j.core.Logger context=LoggerContext
+  same worker thread for all three events: true
+  PASS event 1 %t: expected task-A, observed task-A; %tp expected 5, observed 5
+  PASS event 2 %t: expected task-B, observed task-B; %tp expected 10, observed 10
+  PASS event 3 %t: expected pool-2-thread-1, observed pool-2-thread-1; %tp expected 5, observed 5
+--- mixed-uncached-no-threadlocals: log4j2-mixed.xml -Dlog4j2.asyncLoggerThreadNameStrategy=UNCACHED -Dlog4j2.enableThreadlocals=false
+  logger=org.apache.logging.log4j.core.Logger context=LoggerContext
+  same worker thread for all three events: true
+  PASS event 1 %t: expected task-A, observed task-A; %tp expected 5, observed 5
+  PASS event 2 %t: expected task-B, observed task-B; %tp expected 10, observed 10
+  PASS event 3 %t: expected pool-2-thread-1, observed pool-2-thread-1; %tp expected 5, observed 5

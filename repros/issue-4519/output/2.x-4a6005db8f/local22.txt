@@ -1,0 +1,21 @@
+ref: origin/2.x (4a6005db8f)  mode: local22  CI=<unset>
+maven runs on: openjdk version "17.0.14" 2025-01-21, test JVMs forked with -Djvm=$HOME/Library/Java/JavaVirtualMachines/temurin-22.0.2/Contents/Home/bin/java
+java 8 toolchain: openjdk version "1.8.0_504" (/Library/Java/JavaVirtualMachines/zulu-8.jdk/Contents/Home)
+build: BUILD SUCCESS
+
+| Execution | Fork JDK (report `java.version`) | Classes | Tests run | Failures | Errors | Skipped |
+|---|---|---:|---:|---:|---:|---:|
+| `surefire:default-test` | 22.0.2 ($HOME/Library/Java/JavaVirtualMachines/temurin-22.0.2/Contents/Home) | 73 | 956 | 0 | 0 | 3 |
+| `failsafe:java9-variant-tests` | 22.0.2 ($HOME/Library/Java/JavaVirtualMachines/temurin-22.0.2/Contents/Home) | 1 | 6 | 0 | 0 | 0 |
+
+`default-test`: toolchain line: none (the JDK that runs Maven)
+  - 73 classes; with skips, failures or errors:
+    - org.apache.logging.log4j.util.StackLocatorUtilTest: run 9, failures 0, errors 0, skipped 1
+    - org.apache.logging.log4j.util.Unbox2ConfigurableTest: run 2, failures 0, errors 0, skipped 2
+`java9-variant-tests`: toolchain line: none (the JDK that runs Maven)
+  - org.apache.logging.log4j.util.java9.StackLocatorJava9IT: run 6, failures 0, errors 0, skipped 0
+
+Skipped, failed or errored test methods:
+  - [default-test, JDK 22.0.2] org.apache.logging.log4j.util.StackLocatorUtilTest#testStackTraceEquivalence: skipped
+  - [default-test, JDK 22.0.2] org.apache.logging.log4j.util.Unbox2ConfigurableTest#testBoxSuccessfullyConfiguredTo128Slots: skipped
+  - [default-test, JDK 22.0.2] org.apache.logging.log4j.util.Unbox2ConfigurableTest#testBoxConfiguredTo128Slots: skipped

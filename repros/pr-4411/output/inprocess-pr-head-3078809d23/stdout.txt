@@ -1,0 +1,3 @@
+PASS both-events-stored expected=2 observed=2 users=[u1, u2]
+PASS reserved-_id-not-copied expected=no _id key observed=[{_rev=r1, user=u1}, {_rev=r2, user=u2}]
+PASS non-reserved-_rev-kept-control expected=r1 present observed=[r1, r2]

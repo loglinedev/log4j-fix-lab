@@ -1,0 +1,4 @@
+FILE app-2026-12-04-12-49-48.log linesA=0 linesB=24 name-minus-period-of-first-line=0s
+FILE app-2026-12-04-12-49-52.log linesA=0 linesB=37 name-minus-period-of-first-line=0s
+FILE app.log linesA=0 linesB=20
+SIG written=89 found=81 lost=8 | run A's lines are in: no file

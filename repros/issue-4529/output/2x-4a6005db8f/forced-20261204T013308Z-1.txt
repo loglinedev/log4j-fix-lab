@@ -1,0 +1,9 @@
+first fire scheduled for 07:03:09.000, run 50 ms late, before scheduleWithCron() returned
+first rollover: wall=07:03:09.060 prevFileTime=07:03:09.000 currentFileTime=07:03:09.060
+second rollover: the call the policy makes on a normal fire, manager.rollover(07:03:09.000, 07:03:10.000)
+  | rollover | content | expected name | actual |
+  |---|---|---|---|
+  | first fire | A | app-070308.log | none: the line is in no file |
+  | second fire | B | app-070309.log | app-070309.log |
+  files: {app-070309.log=B: written after the first fire, app.log=C: written after the second fire}
+SIG FORCED firstArchiveNamedAfter=NEW-PERIOD lineA=LOST files=[app-070309.log, app.log]

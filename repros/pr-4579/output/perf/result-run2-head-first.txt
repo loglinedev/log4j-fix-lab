@@ -1,0 +1,16 @@
+#### perf · 2026-12-25 13:56:28 IST · Darwin 27.0.0 arm64 · openjdk version "17.0.14" 2025-01-21
+#### RollingFile, PatternLayout %m%n, immediateFlush=true (default), bufferedIO=true (default), 1 thread, 60-byte lines, 200000 warm-up + 1000000 measured events per JVM
+round 1 head RESULT ns/event=2215.3 bytes/event=24.00 events=1000000 file=72000000
+round 1 base RESULT ns/event=2213.2 bytes/event=0.00 events=1000000 file=72000000
+round 2 head RESULT ns/event=2176.0 bytes/event=24.00 events=1000000 file=72000000
+round 2 base RESULT ns/event=2229.8 bytes/event=0.00 events=1000000 file=72000000
+round 3 head RESULT ns/event=2268.0 bytes/event=24.00 events=1000000 file=72000000
+round 3 base RESULT ns/event=2307.3 bytes/event=0.00 events=1000000 file=72000000
+round 4 head RESULT ns/event=2288.9 bytes/event=0.00 events=1000000 file=72000000
+round 4 base RESULT ns/event=2405.1 bytes/event=0.00 events=1000000 file=72000000
+round 5 head RESULT ns/event=2428.2 bytes/event=0.00 events=1000000 file=72000000
+round 5 base RESULT ns/event=2415.5 bytes/event=24.00 events=1000000 file=72000000
+round 6 head RESULT ns/event=2440.6 bytes/event=0.00 events=1000000 file=72000000
+round 6 base RESULT ns/event=2396.5 bytes/event=24.00 events=1000000 file=72000000
+round 7 head RESULT ns/event=2461.7 bytes/event=24.00 events=1000000 file=72000000
+round 7 base RESULT ns/event=2448.4 bytes/event=0.00 events=1000000 file=72000000

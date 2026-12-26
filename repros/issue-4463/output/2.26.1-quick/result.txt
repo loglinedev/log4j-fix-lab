@@ -1,0 +1,10 @@
+java 17.0.14 aarch64, log4j-layout-template-json 2.26.1, mode quick
+reader   arrays  depth 128 -> parsed, top-level LinkedList
+reader   objects depth 128 -> parsed, top-level LinkedHashMap
+reader   arrays  depth 129 -> parsed, top-level LinkedList
+reader   objects depth 129 -> parsed, top-level LinkedHashMap
+template total   depth 128 -> layout built: true
+template total   depth 129 -> layout built: true
+PLAIN appender printed: hello at depth 129
+{"message":"hello at depth 129","deep":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[null]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}
+config   total   depth 129 -> context started, DEEP appender present: true, status errors: 0

@@ -1,0 +1,121 @@
+diff --git a/log4j-api-test/src/test/java/org/apache/logging/log4j/spi/DefaultThreadContextMapTest.java b/log4j-api-test/src/test/java/org/apache/logging/log4j/spi/DefaultThreadContextMapTest.java
+index 7a2c2931ee..bec48b4a28 100644
+--- a/log4j-api-test/src/test/java/org/apache/logging/log4j/spi/DefaultThreadContextMapTest.java
++++ b/log4j-api-test/src/test/java/org/apache/logging/log4j/spi/DefaultThreadContextMapTest.java
+@@ -17,6 +17,7 @@
+ package org.apache.logging.log4j.spi;
+ 
+ import static org.assertj.core.api.Assertions.assertThat;
++import static org.assertj.core.api.Assertions.entry;
+ import static org.junit.jupiter.api.Assertions.assertEquals;
+ import static org.junit.jupiter.api.Assertions.assertFalse;
+ import static org.junit.jupiter.api.Assertions.assertNotSame;
+@@ -116,6 +117,59 @@ class DefaultThreadContextMapTest extends ThreadContextMapSuite {
+         assertThat(map.getImmutableMapOrNull()).isNull();
+     }
+ 
++    @Test
++    void putAfterLastKeyRemovedWorks() {
++        final DefaultThreadContextMap map = new DefaultThreadContextMap();
++        map.put("key", "value");
++        map.remove("key");
++        assertThat(map.getImmutableMapOrNull()).isNull();
++
++        map.put("key", "again");
++
++        assertEquals("again", map.get("key"));
++        assertThat(map.getImmutableMapOrNull()).containsExactly(entry("key", "again"));
++    }
++
++    @Test
++    void inheritableMapClearedByRemoveIsEmptyInChild() throws Exception {
++        final ThreadContextMap map = createInheritableThreadContextMap();
++        map.put("key", "value");
++        map.remove("key");
++        assertThat(map.getImmutableMapOrNull()).isNull();
++        final java.util.concurrent.atomic.AtomicReference<Map<String, String>> seen =
++                new java.util.concurrent.atomic.AtomicReference<>();
++        final Thread child = new Thread(() -> seen.set(map.getCopy()));
++        child.start();
++        child.join();
++        assertThat(seen.get()).isEmpty();
++
++        map.put("key", "again");
++        final Thread second = new Thread(() -> seen.set(map.getCopy()));
++        second.start();
++        second.join();
++        assertThat(seen.get()).containsExactly(entry("key", "again"));
++        map.clear();
++    }
++
++    @Test
++    void removeAllDropsOnlyTheGivenKeys() {
++        final DefaultThreadContextMap map = createMap();
++
++        map.removeAll(Arrays.asList("key"));
++
++        assertFalse(map.containsKey("key"));
++        assertEquals("value2", map.get("key2"));
++    }
++
++    @Test
++    void putAllOfEmptyMapLeavesNoState() {
++        final DefaultThreadContextMap map = new DefaultThreadContextMap();
++
++        map.putAll(new HashMap<>());
++
++        assertThat(map.getImmutableMapOrNull()).isNull();
++    }
++
+     @Test
+     void testPutAll() {
+         final DefaultThreadContextMap map = new DefaultThreadContextMap();
+diff --git a/log4j-api-test/src/test/java/org/apache/logging/log4j/spi/DefaultThreadContextStackTest.java b/log4j-api-test/src/test/java/org/apache/logging/log4j/spi/DefaultThreadContextStackTest.java
+index 08f1755042..5887e818aa 100644
+--- a/log4j-api-test/src/test/java/org/apache/logging/log4j/spi/DefaultThreadContextStackTest.java
++++ b/log4j-api-test/src/test/java/org/apache/logging/log4j/spi/DefaultThreadContextStackTest.java
+@@ -35,6 +35,44 @@ import org.junit.jupiter.api.Test;
+ @UsingAnyThreadContext
+ class DefaultThreadContextStackTest {
+ 
++    @Test
++    void popLastElementLeavesNoStack() {
++        final DefaultThreadContextStack stack = new DefaultThreadContextStack();
++        stack.clear();
++        stack.push("msg");
++        assertEquals("msg", stack.pop());
++        org.junit.jupiter.api.Assertions.assertNull(stack.getImmutableStackOrNull());
++        stack.push("again");
++        assertEquals("again", stack.peek());
++        stack.clear();
++    }
++
++    @Test
++    void trimToZeroLeavesNoStack() {
++        final DefaultThreadContextStack stack = new DefaultThreadContextStack();
++        stack.clear();
++        stack.push("msg");
++        stack.trim(0);
++        org.junit.jupiter.api.Assertions.assertNull(stack.getImmutableStackOrNull());
++        stack.clear();
++    }
++
++    @Test
++    void removeLastElementLeavesNoStack() {
++        final DefaultThreadContextStack stack = new DefaultThreadContextStack();
++        stack.clear();
++        stack.push("msg");
++        stack.remove("msg");
++        org.junit.jupiter.api.Assertions.assertNull(stack.getImmutableStackOrNull());
++        stack.push("msg");
++        stack.removeAll(java.util.Arrays.asList("msg"));
++        org.junit.jupiter.api.Assertions.assertNull(stack.getImmutableStackOrNull());
++        stack.push("msg");
++        stack.retainAll(java.util.Arrays.asList("other"));
++        org.junit.jupiter.api.Assertions.assertNull(stack.getImmutableStackOrNull());
++        stack.clear();
++    }
++
+     @Test
+     void testEqualsVsSameKind() {
+         final DefaultThreadContextStack stack1 = createStack();

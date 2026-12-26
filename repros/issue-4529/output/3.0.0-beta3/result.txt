@@ -1,0 +1,6 @@
+#### 3.0.0-beta3 prevfire · 20261204T013203Z · jars: log4j-core-3.0.0-beta3.jar log4j-api-2.24.1.jar 
+SIG PREVFIRE late0ms=fire-1000 late1ms=fire-1000 late50ms=fire-1000 late999ms=fire-1000
+#### 3.0.0-beta3 config · one JVM, 3 starts of cron-only.xml through Configurator.initialize, lead 0..15000 us before a tick · 20261204T020559Z · jars: log4j-core-3.0.0-beta3.jar log4j-api-2.24.1.jar 
+SIG CONFIG 3.0.0-beta3 config=cron-only.xml maxLead=15000us lineA-lost=0 of 3 starts (first archive named right: 0, start passed the tick, named right for the next one: 3, other: 0)
+#### 3.0.0-beta3 config · one JVM, 60 starts of cron-only.xml through Configurator.initialize, lead 0..50000 us before a tick · 20261204T021925Z · jars: log4j-core-3.0.0-beta3.jar log4j-api-2.24.1.jar 
+SIG CONFIG 3.0.0-beta3 config=cron-only.xml maxLead=50000us lineA-lost=0 of 60 starts (first archive named right: 40, start passed the tick, named right for the next one: 20, other: 0)

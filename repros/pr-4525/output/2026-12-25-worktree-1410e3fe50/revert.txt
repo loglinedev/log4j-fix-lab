@@ -1,0 +1,17 @@
+#### revert · 1410e3fe50 · 2026-12-25 12:59:46 IST
+ M log4j-1.2-api/src/main/java/org/apache/log4j/Category.java
+?? log4j-1.2-api/src/test/java/org/apache/log4j/Issue4512RaceTest.java
+ .../src/main/java/org/apache/log4j/Category.java   | 54 +++++++---------------
+ 1 file changed, 16 insertions(+), 38 deletions(-)
+[ERROR] Tests run: 2, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.170 s <<< FAILURE! -- in org.apache.log4j.CategoryConcurrencyTest
+issue4512: 1625988 NPE in 53620144 removeAppender calls
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 5.189 s <<< FAILURE! -- in org.apache.log4j.Issue4512RaceTest
+[ERROR] Failures: 
+[ERROR]   CategoryConcurrencyTest.concurrentRemoveAllAppendersDoesNotThrowNpe:122 Concurrent appender access threw: java.lang.NullPointerException: Cannot invoke "org.apache.log4j.helpers.AppenderAttachableImpl.removeAppender(org.apache.log4j.Appender)" because "this.aai" is null ==> expected: <null
+[ERROR]   CategoryConcurrencyTest.removeAllAppendersSynchronizesOnCategory:60 expected: <false> but was: <true>
+[ERROR]   Issue4512RaceTest.removeAppenderRacesRemoveAllAppenders:73 NullPointerException from Category.removeAppender racing removeAllAppenders ==> expected: <0> but was: <1625988>
+[ERROR] Tests run: 3, Failures: 3, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+    <failure message="expected: &lt;false&gt; but was: &lt;true&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: expected: <false> but was: <true>
+    <failure message="Concurrent appender access threw: java.lang.NullPointerException: Cannot invoke &quot;org.apache.log4j.helpers.AppenderAttachableImpl.removeAppender(org.apache.log4j.Appender)&quot; because &quot;this.aai&quot; is null ==&gt; expected: &lt;null&gt; but was: &lt;java.lang.NullPo
+    <failure message="NullPointerException from Category.removeAppender racing removeAllAppenders ==&gt; expected: &lt;0&gt; but was: &lt;1625988&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: NullPointerException from Category.removeAppender racing rem

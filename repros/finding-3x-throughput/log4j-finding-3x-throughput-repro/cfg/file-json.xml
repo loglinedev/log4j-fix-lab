@@ -1,0 +1,8 @@
+<Configuration status="ERROR">
+  <Appenders>
+    <File name="F" fileName="${sys:bench.out:-target}/file-json.log" append="false" immediateFlush="false">
+      <JsonTemplateLayout eventTemplateUri="classpath:EcsLayout.json"/>
+    </File>
+  </Appenders>
+  <Loggers><Root level="info"><AppenderRef ref="F"/></Root></Loggers>
+</Configuration>

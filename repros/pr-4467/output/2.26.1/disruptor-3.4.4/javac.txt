@@ -1,0 +1,4 @@
+src/main/java/Repro.java:13: warning: [deprecation] updateThreadValues() in RingBufferLogEventTranslator has been deprecated
+        new RingBufferLogEventTranslator().updateThreadValues();
+                                          ^
+1 warning

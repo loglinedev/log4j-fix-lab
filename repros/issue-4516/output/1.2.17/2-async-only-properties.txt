@@ -1,0 +1,10 @@
+== 2-async-only.properties on 1.2.17 ==
+log4j:WARN No such property [appender-ref] in org.apache.log4j.AsyncAppender.
+log4j jar            : log4j-1.2.17.jar
+configuration        : 2-async-only.properties
+loopback connections : 0
+CountingAppender     : 0 instance(s)
+root logger appenders: [ASYNC]
+Log4j 2 Configuration: n/a (no Log4j 2 on the classpath)
+exit: 0
+

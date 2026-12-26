@@ -1,0 +1,4 @@
+mode	requests	failed	failed_full_trail	failed_partial	lines	bytes	elapsed_ms	alloc_b_per_request
+buffered-async	200000	2000	1900	100	487373	33540664	1665	4298
+buffered-async	200000	2000	1860	140	486052	33451074	1573	4312
+buffered-async	200000	2000	1889	111	488283	33598865	1678	4269

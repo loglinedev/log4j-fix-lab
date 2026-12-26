@@ -1,0 +1,6 @@
+  +0s lines=14 first=01:10:12.519 last=01:10:13.923 nameMinusPeriodOfFirstLine=0s
+  +2s lines=19 first=01:10:14.034 last=01:10:15.984 nameMinusPeriodOfFirstLine=0s
+  +4s lines=18 first=01:10:16.092 last=01:10:17.912 nameMinusPeriodOfFirstLine=0s
+  +6s lines=19 first=01:10:18.017 last=01:10:19.938 nameMinusPeriodOfFirstLine=0s
+  app.log lines=0 (active file)
+SIG S1 deltas=[0] oldFileArchive=none lost=0 | archives=4 written=70 found=70

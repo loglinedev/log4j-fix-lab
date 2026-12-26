@@ -1,0 +1,7 @@
+ref=origin/main sha=f8fe2dedd2 mode=grep run=20261225T065627Z clone=$HOME/apache/logging-log4j2
+f8fe2dedd2:log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/CronTriggeringPolicy.java:48:    private volatile Date lastRollDate;
+f8fe2dedd2:log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/CronTriggeringPolicy.java:78:            lastRollDate = lastRollForFile;
+f8fe2dedd2:log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/CronTriggeringPolicy.java:90:        lastRollDate = lastRegularRoll;
+f8fe2dedd2:log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/CronTriggeringPolicy.java:153:        manager.rollover(cronExpression.getPrevFireTime(rollTime).getTime(), lastRollDate.getTime());
+f8fe2dedd2:log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/CronTriggeringPolicy.java:155:            lastRollDate = future.getFireTime();
+grep: lines=5 reads=1

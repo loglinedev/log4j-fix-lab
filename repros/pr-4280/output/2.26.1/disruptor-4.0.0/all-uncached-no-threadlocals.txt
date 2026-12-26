@@ -1,0 +1,5 @@
+logger=org.apache.logging.log4j.core.async.AsyncLogger context=AsyncLoggerContext
+same worker thread for all three events: true
+PASS event 1 %t: expected task-A, observed task-A; %tp expected 5, observed 5
+FAIL event 2 %t: expected task-B, observed task-A; %tp expected 10, observed 5 (stale)
+FAIL event 3 %t: expected pool-2-thread-1, observed task-A; %tp expected 5, observed 5

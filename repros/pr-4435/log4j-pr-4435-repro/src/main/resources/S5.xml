@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="ERROR">
+  <Appenders>
+    <Console name="CONSOLE"><PatternLayout pattern="%level %c - %m%n"/></Console>
+  </Appenders>
+  <Loggers>
+    <Root level="INFO">
+      <ScriptFilter><Script name="F" language="groovy"><![CDATA[org.apache.logging.log4j.LogManager.getLogger("nested").info("from script, Log4j API"); true]]></Script></ScriptFilter>
+      <AppenderRef ref="CONSOLE"/>
+    </Root>
+  </Loggers>
+</Configuration>

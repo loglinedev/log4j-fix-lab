@@ -1,0 +1,16 @@
+-------------------------------------------------------------------------------
+Test set: org.apache.log4j.Issue4512RaceTest
+-------------------------------------------------------------------------------
+Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 5.158 s <<< FAILURE! -- in org.apache.log4j.Issue4512RaceTest
+org.apache.log4j.Issue4512RaceTest.removeAppenderRacesRemoveAllAppenders -- Time elapsed: 5.149 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: NullPointerException from Category.removeAppender racing removeAllAppenders ==> expected: <0> but was: <2655509>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:166)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:664)
+	at org.apache.log4j.Issue4512RaceTest.removeAppenderRacesRemoveAllAppenders(Issue4512RaceTest.java:73)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+

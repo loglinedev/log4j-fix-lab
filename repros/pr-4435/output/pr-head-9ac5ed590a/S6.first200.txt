@@ -1,0 +1,5 @@
+INFO app - from script, Log4j API
+INFO app - first
+INFO app - from script, Log4j API
+INFO app - second
+RESULT S6: completed, no error

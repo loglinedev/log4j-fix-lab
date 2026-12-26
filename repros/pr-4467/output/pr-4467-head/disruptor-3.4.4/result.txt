@@ -1,0 +1,10 @@
+version=pr-4467-head disruptor=3.4.4
+jars=log4j-api-2.27.0-SNAPSHOT.jar log4j-core-2.27.0-SNAPSHOT.jar disruptor-3.4.4.jar 
+javac -Xlint:deprecation warnings=0
+javac -Werror exit=0
+run:
+  deprecated-annotation=false
+  direct-call=ok
+  logger-class=AsyncLogger
+  thread=task-A priority=5 msg=from task-A at priority 5
+  thread=task-B priority=10 msg=from task-B at priority 10

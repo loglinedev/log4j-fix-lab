@@ -1,0 +1,13 @@
+startup: appender started=true ignoreExceptions=true manager=CassandraManager manager.isRunning=false
+status lines during startup: 
+    1 x WARN No Log4j 2 configuration file found. Using default configuration (logging only errors to the console), or user programmatically provided configurations. Set system proper…
+    1 x ERROR CassandraManager DB Could not perform database startup operations: com.datastax.driver.core.exceptions.NoHostAvailableException: All host(s) tried for query failed (tried… [NoHostAvailableException: All host(s) tried for query failed (tried: /127.0.0.1:59852 (com.datastax.driver.core.exceptions.TransportException: [/127.0.0.1:59852] Cannot connect))]
+write 1: returned normally (2 ms)
+write 2: returned normally (0 ms)
+write 3: returned normally (0 ms)
+status lines during the 3 writes: 
+    3 x ERROR Unable to write to database [DB] for appender [DB]. [NullPointerException: Cannot invoke "com.datastax.driver.core.PreparedStatement.bind(Object[])" because "this.preparedStatement" is null]
+    3 x ERROR An exception occurred processing Appender DB [AppenderLoggingException: Unable to write to database in appender: Cannot invoke "com.datastax.driver.core.PreparedStatement.bind(Object[])" because "this.preparedStatement" is null]
+stop(10 s): returned true (0 ms)
+status lines during stop: none
+non-daemon threads 3 s after stop: [globalEventExecutor-6-2]

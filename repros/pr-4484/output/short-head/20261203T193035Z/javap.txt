@@ -1,0 +1,288 @@
+Compiled from "CronTriggeringPolicy.java"
+public final class org.apache.logging.log4j.core.appender.rolling.CronTriggeringPolicy extends org.apache.logging.log4j.core.appender.rolling.AbstractTriggeringPolicy {
+  private static final java.lang.String defaultSchedule;
+
+  private org.apache.logging.log4j.core.appender.rolling.RollingFileManager manager;
+
+  private final org.apache.logging.log4j.core.util.CronExpression cronExpression;
+
+  private final org.apache.logging.log4j.core.config.Configuration configuration;
+
+  private final boolean checkOnStartup;
+
+  private org.apache.logging.log4j.core.config.CronScheduledFuture<?> future;
+
+  private org.apache.logging.log4j.core.appender.rolling.CronTriggeringPolicy(org.apache.logging.log4j.core.util.CronExpression, boolean, org.apache.logging.log4j.core.config.Configuration);
+    Code:
+       0: aload_0
+       1: invokespecial #7                  // Method org/apache/logging/log4j/core/appender/rolling/AbstractTriggeringPolicy."<init>":()V
+       4: aload_0
+       5: aload_1
+       6: ldc           #12                 // String schedule
+       8: invokestatic  #14                 // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+      11: checkcast     #20                 // class org/apache/logging/log4j/core/util/CronExpression
+      14: putfield      #22                 // Field cronExpression:Lorg/apache/logging/log4j/core/util/CronExpression;
+      17: aload_0
+      18: aload_3
+      19: ldc           #26                 // String configuration
+      21: invokestatic  #14                 // Method java/util/Objects.requireNonNull:(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+      24: checkcast     #28                 // class org/apache/logging/log4j/core/config/Configuration
+      27: putfield      #30                 // Field configuration:Lorg/apache/logging/log4j/core/config/Configuration;
+      30: aload_0
+      31: iload_2
+      32: putfield      #33                 // Field checkOnStartup:Z
+      35: return
+
+  public void initialize(org.apache.logging.log4j.core.appender.rolling.RollingFileManager);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #37                 // Field manager:Lorg/apache/logging/log4j/core/appender/rolling/RollingFileManager;
+       5: new           #41                 // class java/util/Date
+       8: dup
+       9: invokespecial #43                 // Method java/util/Date."<init>":()V
+      12: astore_2
+      13: aload_0
+      14: getfield      #37                 // Field manager:Lorg/apache/logging/log4j/core/appender/rolling/RollingFileManager;
+      17: invokevirtual #44                 // Method org/apache/logging/log4j/core/appender/rolling/RollingFileManager.getFileTime:()J
+      20: lstore_3
+      21: lload_3
+      22: lconst_0
+      23: lcmp
+      24: ifle          45
+      27: aload_0
+      28: getfield      #22                 // Field cronExpression:Lorg/apache/logging/log4j/core/util/CronExpression;
+      31: new           #41                 // class java/util/Date
+      34: dup
+      35: lload_3
+      36: invokespecial #50                 // Method java/util/Date."<init>":(J)V
+      39: invokevirtual #53                 // Method org/apache/logging/log4j/core/util/CronExpression.getPrevFireTime:(Ljava/util/Date;)Ljava/util/Date;
+      42: goto          46
+      45: aconst_null
+      46: astore        5
+      48: aload_0
+      49: getfield      #22                 // Field cronExpression:Lorg/apache/logging/log4j/core/util/CronExpression;
+      52: new           #41                 // class java/util/Date
+      55: dup
+      56: invokespecial #43                 // Method java/util/Date."<init>":()V
+      59: invokevirtual #53                 // Method org/apache/logging/log4j/core/util/CronExpression.getPrevFireTime:(Ljava/util/Date;)Ljava/util/Date;
+      62: astore        6
+      64: aload_1
+      65: invokevirtual #57                 // Method org/apache/logging/log4j/core/appender/rolling/RollingFileManager.getPatternProcessor:()Lorg/apache/logging/log4j/core/appender/rolling/PatternProcessor;
+      68: aload         6
+      70: invokevirtual #61                 // Method java/util/Date.getTime:()J
+      73: invokevirtual #64                 // Method org/apache/logging/log4j/core/appender/rolling/PatternProcessor.setCurrentFileTime:(J)V
+      76: getstatic     #69                 // Field LOGGER:Lorg/apache/logging/log4j/Logger;
+      79: ldc           #73                 // String LastRollForFile {}, LastRegularRole {}
+      81: aload         5
+      83: aload         6
+      85: invokeinterface #75,  4           // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+      90: aload_1
+      91: invokevirtual #57                 // Method org/apache/logging/log4j/core/appender/rolling/RollingFileManager.getPatternProcessor:()Lorg/apache/logging/log4j/core/appender/rolling/PatternProcessor;
+      94: aload         6
+      96: invokevirtual #61                 // Method java/util/Date.getTime:()J
+      99: invokevirtual #81                 // Method org/apache/logging/log4j/core/appender/rolling/PatternProcessor.setPrevFileTime:(J)V
+     102: aload_1
+     103: invokevirtual #57                 // Method org/apache/logging/log4j/core/appender/rolling/RollingFileManager.getPatternProcessor:()Lorg/apache/logging/log4j/core/appender/rolling/PatternProcessor;
+     106: iconst_1
+     107: invokevirtual #84                 // Method org/apache/logging/log4j/core/appender/rolling/PatternProcessor.setTimeBased:(Z)V
+     110: aload_0
+     111: getfield      #33                 // Field checkOnStartup:Z
+     114: ifeq          141
+     117: aload         5
+     119: ifnull        141
+     122: aload         6
+     124: ifnull        141
+     127: aload         5
+     129: aload         6
+     131: invokevirtual #88                 // Method java/util/Date.before:(Ljava/util/Date;)Z
+     134: ifeq          141
+     137: aload_0
+     138: invokespecial #1                  // Method rollover:()V
+     141: aload_0
+     142: getfield      #30                 // Field configuration:Lorg/apache/logging/log4j/core/config/Configuration;
+     145: invokeinterface #92,  1           // InterfaceMethod org/apache/logging/log4j/core/config/Configuration.getScheduler:()Lorg/apache/logging/log4j/core/config/ConfigurationScheduler;
+     150: astore        7
+     152: aload         7
+     154: invokevirtual #96                 // Method org/apache/logging/log4j/core/config/ConfigurationScheduler.isExecutorServiceSet:()Z
+     157: ifne          165
+     160: aload         7
+     162: invokevirtual #102                // Method org/apache/logging/log4j/core/config/ConfigurationScheduler.incrementScheduledItems:()V
+     165: aload         7
+     167: invokevirtual #105                // Method org/apache/logging/log4j/core/config/ConfigurationScheduler.isStarted:()Z
+     170: ifne          178
+     173: aload         7
+     175: invokevirtual #108                // Method org/apache/logging/log4j/core/config/ConfigurationScheduler.start:()V
+     178: aload_0
+     179: aload         7
+     181: aload_0
+     182: getfield      #22                 // Field cronExpression:Lorg/apache/logging/log4j/core/util/CronExpression;
+     185: aload_2
+     186: new           #111                // class org/apache/logging/log4j/core/appender/rolling/CronTriggeringPolicy$CronTrigger
+     189: dup
+     190: aload_0
+     191: aconst_null
+     192: invokespecial #113                // Method org/apache/logging/log4j/core/appender/rolling/CronTriggeringPolicy$CronTrigger."<init>":(Lorg/apache/logging/log4j/core/appender/rolling/CronTriggeringPolicy;Lorg/apache/logging/log4j/core/appender/rolling/CronTriggeringPolicy$1;)V
+     195: invokevirtual #116                // Method org/apache/logging/log4j/core/config/ConfigurationScheduler.scheduleWithCron:(Lorg/apache/logging/log4j/core/util/CronExpression;Ljava/util/Date;Ljava/lang/Runnable;)Lorg/apache/logging/log4j/core/config/CronScheduledFuture;
+     198: putfield      #120                // Field future:Lorg/apache/logging/log4j/core/config/CronScheduledFuture;
+     201: getstatic     #69                 // Field LOGGER:Lorg/apache/logging/log4j/Logger;
+     204: aload         7
+     206: invokevirtual #124                // Method org/apache/logging/log4j/core/config/ConfigurationScheduler.toString:()Ljava/lang/String;
+     209: invokeinterface #128,  2          // InterfaceMethod org/apache/logging/log4j/Logger.debug:(Ljava/lang/String;)V
+     214: return
+
+  public boolean isTriggeringEvent(org.apache.logging.log4j.core.LogEvent);
+    Code:
+       0: iconst_0
+       1: ireturn
+
+  public org.apache.logging.log4j.core.util.CronExpression getCronExpression();
+    Code:
+       0: aload_0
+       1: getfield      #22                 // Field cronExpression:Lorg/apache/logging/log4j/core/util/CronExpression;
+       4: areturn
+
+  public static org.apache.logging.log4j.core.appender.rolling.CronTriggeringPolicy createPolicy(org.apache.logging.log4j.core.config.Configuration, java.lang.String, java.lang.String);
+    Code:
+       0: aload_1
+       1: invokestatic  #131                // Method java/lang/Boolean.parseBoolean:(Ljava/lang/String;)Z
+       4: istore        4
+       6: aload_2
+       7: ifnonnull     29
+      10: getstatic     #69                 // Field LOGGER:Lorg/apache/logging/log4j/Logger;
+      13: ldc           #137                // String No schedule specified, defaulting to Daily
+      15: invokeinterface #139,  2          // InterfaceMethod org/apache/logging/log4j/Logger.info:(Ljava/lang/String;)V
+      20: ldc           #142                // String 0 0 0 * * ?
+      22: invokestatic  #144                // Method getSchedule:(Ljava/lang/String;)Lorg/apache/logging/log4j/core/util/CronExpression;
+      25: astore_3
+      26: goto          54
+      29: aload_2
+      30: invokestatic  #144                // Method getSchedule:(Ljava/lang/String;)Lorg/apache/logging/log4j/core/util/CronExpression;
+      33: astore_3
+      34: aload_3
+      35: ifnonnull     54
+      38: getstatic     #69                 // Field LOGGER:Lorg/apache/logging/log4j/Logger;
+      41: ldc           #148                // String Invalid expression specified. Defaulting to Daily
+      43: invokeinterface #150,  2          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;)V
+      48: ldc           #142                // String 0 0 0 * * ?
+      50: invokestatic  #144                // Method getSchedule:(Ljava/lang/String;)Lorg/apache/logging/log4j/core/util/CronExpression;
+      53: astore_3
+      54: new           #2                  // class org/apache/logging/log4j/core/appender/rolling/CronTriggeringPolicy
+      57: dup
+      58: aload_3
+      59: iload         4
+      61: aload_0
+      62: invokespecial #153                // Method "<init>":(Lorg/apache/logging/log4j/core/util/CronExpression;ZLorg/apache/logging/log4j/core/config/Configuration;)V
+      65: areturn
+
+  private static org.apache.logging.log4j.core.util.CronExpression getSchedule(java.lang.String);
+    Code:
+       0: new           #20                 // class org/apache/logging/log4j/core/util/CronExpression
+       3: dup
+       4: aload_0
+       5: invokespecial #156                // Method org/apache/logging/log4j/core/util/CronExpression."<init>":(Ljava/lang/String;)V
+       8: areturn
+       9: astore_1
+      10: getstatic     #69                 // Field LOGGER:Lorg/apache/logging/log4j/Logger;
+      13: new           #160                // class java/lang/StringBuilder
+      16: dup
+      17: invokespecial #162                // Method java/lang/StringBuilder."<init>":()V
+      20: ldc           #163                // String Invalid cron expression -
+      22: invokevirtual #165                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      25: aload_0
+      26: invokevirtual #165                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      29: invokevirtual #169                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      32: aload_1
+      33: invokeinterface #170,  3          // InterfaceMethod org/apache/logging/log4j/Logger.error:(Ljava/lang/String;Ljava/lang/Throwable;)V
+      38: aconst_null
+      39: areturn
+    Exception table:
+       from    to  target type
+           0     8     9   Class java/text/ParseException
+
+  private void rollover();
+    Code:
+       0: aload_0
+       1: getfield      #120                // Field future:Lorg/apache/logging/log4j/core/config/CronScheduledFuture;
+       4: ifnull        17
+       7: aload_0
+       8: getfield      #120                // Field future:Lorg/apache/logging/log4j/core/config/CronScheduledFuture;
+      11: invokevirtual #173                // Method org/apache/logging/log4j/core/config/CronScheduledFuture.getFireTime:()Ljava/util/Date;
+      14: goto          24
+      17: new           #41                 // class java/util/Date
+      20: dup
+      21: invokespecial #43                 // Method java/util/Date."<init>":()V
+      24: astore_1
+      25: aload_0
+      26: getfield      #37                 // Field manager:Lorg/apache/logging/log4j/core/appender/rolling/RollingFileManager;
+      29: aload_0
+      30: getfield      #22                 // Field cronExpression:Lorg/apache/logging/log4j/core/util/CronExpression;
+      33: aload_1
+      34: invokevirtual #53                 // Method org/apache/logging/log4j/core/util/CronExpression.getPrevFireTime:(Ljava/util/Date;)Ljava/util/Date;
+      37: aload_1
+      38: invokevirtual #179                // Method org/apache/logging/log4j/core/appender/rolling/RollingFileManager.rollover:(Ljava/util/Date;Ljava/util/Date;)V
+      41: return
+
+  public boolean stop(long, java.util.concurrent.TimeUnit);
+    Code:
+       0: aload_0
+       1: invokevirtual #182                // Method setStopping:()V
+       4: aload_0
+       5: aload_0
+       6: getfield      #120                // Field future:Lorg/apache/logging/log4j/core/config/CronScheduledFuture;
+       9: invokevirtual #185                // Method stop:(Ljava/util/concurrent/Future;)Z
+      12: istore        4
+      14: aload_0
+      15: invokevirtual #189                // Method setStopped:()V
+      18: iload         4
+      20: ireturn
+
+  public java.lang.String toString();
+    Code:
+       0: new           #160                // class java/lang/StringBuilder
+       3: dup
+       4: invokespecial #162                // Method java/lang/StringBuilder."<init>":()V
+       7: ldc           #192                // String CronTriggeringPolicy(schedule=
+       9: invokevirtual #165                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      12: aload_0
+      13: getfield      #22                 // Field cronExpression:Lorg/apache/logging/log4j/core/util/CronExpression;
+      16: invokevirtual #194                // Method org/apache/logging/log4j/core/util/CronExpression.getCronExpression:()Ljava/lang/String;
+      19: invokevirtual #165                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      22: ldc           #197                // String )
+      24: invokevirtual #165                // Method java/lang/StringBuilder.append:(Ljava/lang/String;)Ljava/lang/StringBuilder;
+      27: invokevirtual #169                // Method java/lang/StringBuilder.toString:()Ljava/lang/String;
+      30: areturn
+
+  static void access$100(org.apache.logging.log4j.core.appender.rolling.CronTriggeringPolicy);
+    Code:
+       0: aload_0
+       1: invokespecial #1                  // Method rollover:()V
+       4: return
+}
+Compiled from "CronTriggeringPolicy.java"
+class org.apache.logging.log4j.core.appender.rolling.CronTriggeringPolicy$CronTrigger implements java.lang.Runnable {
+  final org.apache.logging.log4j.core.appender.rolling.CronTriggeringPolicy this$0;
+
+  private org.apache.logging.log4j.core.appender.rolling.CronTriggeringPolicy$CronTrigger(org.apache.logging.log4j.core.appender.rolling.CronTriggeringPolicy);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: putfield      #7                  // Field this$0:Lorg/apache/logging/log4j/core/appender/rolling/CronTriggeringPolicy;
+       5: aload_0
+       6: invokespecial #11                 // Method java/lang/Object."<init>":()V
+       9: return
+
+  public void run();
+    Code:
+       0: aload_0
+       1: getfield      #7                  // Field this$0:Lorg/apache/logging/log4j/core/appender/rolling/CronTriggeringPolicy;
+       4: invokestatic  #16                 // Method org/apache/logging/log4j/core/appender/rolling/CronTriggeringPolicy.access$100:(Lorg/apache/logging/log4j/core/appender/rolling/CronTriggeringPolicy;)V
+       7: return
+
+  org.apache.logging.log4j.core.appender.rolling.CronTriggeringPolicy$CronTrigger(org.apache.logging.log4j.core.appender.rolling.CronTriggeringPolicy, org.apache.logging.log4j.core.appender.rolling.CronTriggeringPolicy$1);
+    Code:
+       0: aload_0
+       1: aload_1
+       2: invokespecial #1                  // Method "<init>":(Lorg/apache/logging/log4j/core/appender/rolling/CronTriggeringPolicy;)V
+       5: return
+}

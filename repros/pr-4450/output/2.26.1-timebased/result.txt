@@ -1,0 +1,22 @@
+conf=timebased.xml evaluateOnStartup=true label=2.26.1-timebased run=20261204T072322Z api=log4j-api-2.26.1.jar core=log4j-core-2.26.1.jar sha1=194135953771
+## E1
+run=A start=1796369005200 period=1796369004000 offsetInPeriod=1200
+run=A logged=8 end=1796369006274
+run=B start=1796369013200 period=1796369012000 offsetInPeriod=1200
+run=B logged=84 end=1796369022220
+FILE app-2026-12-04-12-53-27.log linesA=8 linesB=0 name-minus-period-of-first-line=3s
+FILE app-2026-12-04-12-53-35.log linesA=0 linesB=25 name-minus-period-of-first-line=3s
+FILE app-2026-12-04-12-53-39.log linesA=0 linesB=38 name-minus-period-of-first-line=3s
+FILE app.log linesA=0 linesB=21
+SIG written=92 found=92 lost=0 | run A's lines are in: [app-2026-12-04-12-53-27.log (name minus period of run A's file = 3s)]
+## E2
+run=A start=1796369025200 period=1796369024000 offsetInPeriod=1200
+run=A logged=39 end=1796369029554
+run=B start=1796369037204 period=1796369036000 offsetInPeriod=1204
+run=B logged=84 end=1796369046234
+FILE app-2026-12-04-12-53-47.log linesA=25 linesB=0 name-minus-period-of-first-line=3s
+FILE app-2026-12-04-12-53-51.log linesA=14 linesB=0 name-minus-period-of-first-line=3s
+FILE app-2026-12-04-12-53-59.log linesA=0 linesB=25 name-minus-period-of-first-line=3s
+FILE app-2026-12-04-12-54-03.log linesA=0 linesB=38 name-minus-period-of-first-line=3s
+FILE app.log linesA=0 linesB=21
+SIG written=123 found=123 lost=0 | run A's lines are in: [app-2026-12-04-12-53-47.log (name minus period of run A's file = 3s), app-2026-12-04-12-53-51.log (name minus period of run A's file = 7s)]

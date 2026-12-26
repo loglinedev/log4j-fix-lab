@@ -1,0 +1,24 @@
+label=2.26.1
+log4j jars: log4j-api-2.26.1.jar log4j-core-2.26.1.jar 
+== main class Repro
+== 1. through the configuration, pattern [%p] %m{html}%n
+[INFO] 
+[INFO] 
+== 2. layout only, one line per case
+plain | %m{html} | []
+markup | %m{html} | []
+apostrophe | %m{html} | []
+control U+0001 | %m{html} | []
+lone low surrogate | %m{html} | []
+lone high surrogate | %m{html} | []
+emoji pair | %m{html} | []
+empty | %m{html} | []
+prefix kept | <td>%m{html}</td> | [<td></td>]
+no option | %m | [<x>]
+unknown option | %m{nosuchoption} | [<x>]
+enc html | %enc{%m}{HTML} | [it&apos;s &lt;x&gt;]
+== 3. cost of a message made only of '<'
+n=20000 outputLength=0 ms=0
+n=40000 outputLength=0 ms=0
+n=80000 outputLength=0 ms=0
+n=160000 outputLength=0 ms=0

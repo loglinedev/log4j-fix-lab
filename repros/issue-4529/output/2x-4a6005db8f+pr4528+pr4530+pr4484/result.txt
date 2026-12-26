@@ -1,0 +1,8 @@
+#### 2x-4a6005db8f+pr4528+pr4530+pr4484 forced run 1 of 3 · 20261204T013319Z-1 · jars: log4j-api-2.27.0-SNAPSHOT.jar log4j-core-2.27.0-SNAPSHOT.jar 
+SIG FORCED firstArchiveNamedAfter=ended-period(expected) lineA=kept files=[app-070320.log, app-070321.log, app.log]
+#### 2x-4a6005db8f+pr4528+pr4530+pr4484 forced run 2 of 3 · 20261204T013321Z-2 · jars: log4j-api-2.27.0-SNAPSHOT.jar log4j-core-2.27.0-SNAPSHOT.jar 
+SIG FORCED firstArchiveNamedAfter=ended-period(expected) lineA=kept files=[app-070321.log, app-070322.log, app.log]
+#### 2x-4a6005db8f+pr4528+pr4530+pr4484 forced run 3 of 3 · 20261204T013322Z-3 · jars: log4j-api-2.27.0-SNAPSHOT.jar log4j-core-2.27.0-SNAPSHOT.jar 
+SIG FORCED firstArchiveNamedAfter=ended-period(expected) lineA=kept files=[app-070322.log, app-070323.log, app.log]
+#### 2x-4a6005db8f+pr4528+pr4530+pr4484 warm · one JVM, 150 starts, lead 0..3000 us before a tick, status debug, busy threads 0 · 20261204T020224Z · jars: log4j-api-2.27.0-SNAPSHOT.jar log4j-core-2.27.0-SNAPSHOT.jar 
+SIG RACE 2x-4a6005db8f+pr4528+pr4530+pr4484 statusDebug=true load=0 maxLead=3000us hits=0 of 150 starts (fired before the tick passed: 147, named right: 147, too late for this tick: 3, scheduler errors: 0, other: 0) initMedian=630us | hits/fired by lead bucket: 0us:0/8 300us:0/14 600us:0/11 900us:0/19 1200us:0/16 1500us:0/16 1800us:0/14 2100us:0/14 2400us:0/17 2700us:0/18

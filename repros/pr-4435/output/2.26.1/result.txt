@@ -1,0 +1,33 @@
+classpath
+$HOME/.m2/repository/org/apache/logging/log4j/log4j-api/2.26.1/log4j-api-2.26.1.jar
+$HOME/.m2/repository/org/apache/logging/log4j/log4j-core/2.26.1/log4j-core-2.26.1.jar
+$HOME/.m2/repository/org/apache/logging/log4j/log4j-jul/2.26.1/log4j-jul-2.26.1.jar
+$HOME/.m2/repository/org/apache/groovy/groovy-jsr223/4.0.33/groovy-jsr223-4.0.33.jar
+$HOME/.m2/repository/org/openjdk/nashorn/nashorn-core/15.7/nashorn-core-15.7.jar
+== S1
+status logger lines: 0
+lines naming StackOverflowError: 1; total lines: 1
+RESULT S1: StackOverflowError, log4j frames in the loop: [org.apache.logging.log4j.core.script.ScriptManager$MainScriptRunner.execute, org.apache.logging.log4j.core.script.ScriptManager.lambda$execute$0, org.apache.logging.log4j.core.script.ScriptManager.execute, org.apache.logging.log4j.core.filter.ScriptFilter.filter, org.apache.logging.log4j.core.Logger$PrivateConfig.filter, org.apache.logging.log4j.core.Logger.is
+== S2
+status logger lines: 0
+lines naming StackOverflowError: 1; total lines: 1
+RESULT S2: StackOverflowError, log4j frames in the loop: [org.apache.logging.log4j.util.StackLocator.getCallerClass, org.apache.logging.log4j.util.StackLocatorUtil.getCallerClass, org.apache.logging.log4j.jul.AbstractLoggerAdapter.getContext, org.apache.logging.log4j.spi.AbstractLoggerAdapter.getLogger, org.apache.logging.log4j.jul.LogManager.getLogger, org.apache.logging.log4j.core.script.ScriptManager$MainScriptRun
+== S3
+status logger lines: 0
+lines naming StackOverflowError: 1; total lines: 1
+RESULT S3: StackOverflowError, log4j frames in the loop: [org.apache.logging.log4j.util.StackLocator.lambda$getCallerClass$9, org.apache.logging.log4j.util.StackLocator.getCallerClass, org.apache.logging.log4j.util.StackLocatorUtil.getCallerClass, org.apache.logging.log4j.jul.AbstractLoggerAdapter.getContext, org.apache.logging.log4j.spi.AbstractLoggerAdapter.getLogger, org.apache.logging.log4j.jul.LogManager.getLogg
+== S4
+status logger lines: 0
+lines naming StackOverflowError: 1; total lines: 1
+RESULT S4: StackOverflowError, log4j frames in the loop: [org.apache.logging.log4j.core.script.ScriptManager$MainScriptRunner.execute, org.apache.logging.log4j.core.script.ScriptManager$ThreadLocalScriptRunner.execute, org.apache.logging.log4j.core.script.ScriptManager.lambda$execute$0, org.apache.logging.log4j.core.script.ScriptManager.execute, org.apache.logging.log4j.core.filter.ScriptFilter.filter, org.apache.log
+== S5
+console: INFO nested - from script, Log4j API  (x848)
+console: INFO app - first  (x1)
+console: INFO app - second  (x1)
+status logger lines: 1; first: 2026-12-23T12:21:01.462631Z main ERROR An exception occurred processing Appender CONSOLE
+lines naming StackOverflowError: 2; total lines: 2903
+RESULT S5: completed, no error
+== S6
+status logger lines: 0
+lines naming StackOverflowError: 1; total lines: 1
+RESULT S6: StackOverflowError, log4j frames in the loop: [org.apache.logging.log4j.core.script.ScriptManager$MainScriptRunner.execute, org.apache.logging.log4j.core.script.ScriptManager.lambda$execute$0, org.apache.logging.log4j.core.script.ScriptManager.execute, org.apache.logging.log4j.core.filter.ScriptFilter.filter, org.apache.logging.log4j.core.Logger$PrivateConfig.filter, org.apache.logging.log4j.core.Logger.is

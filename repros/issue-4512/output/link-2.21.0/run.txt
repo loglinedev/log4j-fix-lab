@@ -1,0 +1,42 @@
+#### link-2.21.0 · classpath without core: log4j-api-2.21.0.jar log4j-1.2-api-2.21.0.jar · core: log4j-core-2.21.0.jar
+#### 2026-12-04 06:15:14 IST · RUNS=5 STRESS_MS=3000 CAP=200000000
+=== 0a no log4j-core, Java 17, default JVM: which classes load (Link), then the plain calls (Probe)
+org.apache.log4j.Level: links and initializes
+org.apache.log4j.LogManager: NoClassDefFoundError: org/apache/logging/log4j/core/LogEvent
+org.apache.log4j.Hierarchy: links and initializes
+org.apache.log4j.Category: NoClassDefFoundError: org/apache/logging/log4j/core/LogEvent
+org.apache.log4j.Logger: NoClassDefFoundError: org/apache/logging/log4j/core/LogEvent
+org.apache.log4j.helpers.AppenderAttachableImpl: links and initializes
+org.apache.log4j.AppenderSkeleton: links and initializes
+org.apache.log4j.spi.LoggingEvent: links and initializes
+org.apache.log4j.BasicConfigurator: links and initializes
+org.apache.log4j.PropertyConfigurator: NoClassDefFoundError: org/apache/logging/log4j/core/config/Configuration
+Exception in thread "main" java.lang.NoClassDefFoundError: org/apache/logging/log4j/core/LogEvent
+	at Probe.main(Probe.java:6)
+Caused by: java.lang.ClassNotFoundException: org.apache.logging.log4j.core.LogEvent
+=== 0b no log4j-core, Java 8, default JVM
+org.apache.log4j.Level: links and initializes
+org.apache.log4j.LogManager: NoClassDefFoundError: org/apache/logging/log4j/core/LogEvent
+org.apache.log4j.Hierarchy: links and initializes
+org.apache.log4j.Category: NoClassDefFoundError: org/apache/logging/log4j/core/LogEvent
+org.apache.log4j.Logger: NoClassDefFoundError: org/apache/logging/log4j/core/LogEvent
+org.apache.log4j.helpers.AppenderAttachableImpl: links and initializes
+org.apache.log4j.AppenderSkeleton: links and initializes
+org.apache.log4j.spi.LoggingEvent: links and initializes
+org.apache.log4j.BasicConfigurator: links and initializes
+org.apache.log4j.PropertyConfigurator: NoClassDefFoundError: org/apache/logging/log4j/core/config/Configuration
+Exception in thread "main" java.lang.NoClassDefFoundError: org/apache/logging/log4j/core/LogEvent
+	at Probe.main(Probe.java:6)
+Caused by: java.lang.ClassNotFoundException: org.apache.logging.log4j.core.LogEvent
+=== 0c no log4j-core, Java 17, bytecode verification off (-XX:+UnlockDiagnosticVMOptions -XX:-BytecodeVerificationRemote): Probe
+ERROR StatusLogger Log4j2 could not find a logging implementation. Please add log4j-core to the classpath. Using SimpleLogger to log to the console...
+getLogger ok: org.apache.log4j.Logger repo org.apache.log4j.Hierarchy@1b9e1916
+ERROR probe hello
+error: ok
+setLevel: ok
+newEvent: ok
+addAppender: ok
+callAppenders: ok
+  has appenders: true
+getAllAppenders: ok
+removeAllAppenders: ok

@@ -1,0 +1,43 @@
+log4j-core 2.26.1, log4j-api 2.26.1, openjdk version "17.0.14" 2025-01-21, events=50000, 2026-12-03T08:47Z
+== queue-full-discard
+STDERR_STDOUT_LINES_NOT_FROM_PROBE 0
+SENT 50000
+JMX_MBEANS 0
+MICROMETER bound log4j2.events{level=info}=50000 meters=[log4j2.events]
+REFLECTION discardCount=DiscardingAsyncQueueFullPolicy 39315
+DELIVERED 10685
+LOST 39315
+STATUS_LINES_TOTAL 93 STATUS_ERROR_OR_DISCARD 7
+STATUS WARN Async queue is full, discarding event with level INFO. This message will only appear once; future events from INFO are silently discarded until queue capacity becomes available.
+STATUS TRACE AsyncLoggerConfigDisruptor: org.apache.logging.log4j.core.async.DiscardingAsyncQueueFullPolicy@434a63ab discarded 39315 events.
+== queue-full-discard-default-status
+STDERR_STDOUT_LINES_NOT_FROM_PROBE 0
+SENT 50000
+JMX_MBEANS 0
+MICROMETER bound log4j2.events{level=info}=50000 meters=[log4j2.events]
+REFLECTION discardCount=DiscardingAsyncQueueFullPolicy 39213
+DELIVERED 10787
+LOST 39213
+STATUS_LINES_TOTAL 93 STATUS_ERROR_OR_DISCARD 7
+STATUS WARN Async queue is full, discarding event with level INFO. This message will only appear once; future events from INFO are silently discarded until queue capacity becomes available.
+STATUS TRACE AsyncLoggerConfigDisruptor: org.apache.logging.log4j.core.async.DiscardingAsyncQueueFullPolicy@37d4349f discarded 39213 events.
+== queue-full-default
+STDERR_STDOUT_LINES_NOT_FROM_PROBE 0
+SENT 50000
+JMX_MBEANS 0
+MICROMETER bound log4j2.events{level=info}=50000 meters=[log4j2.events]
+REFLECTION discardCount=DefaultAsyncQueueFullPolicy 0
+DELIVERED 50000
+LOST 0
+STATUS_LINES_TOTAL 90 STATUS_ERROR_OR_DISCARD 0
+== failing-appender
+STDERR_STDOUT_LINES_NOT_FROM_PROBE 0
+SENT 1000
+JMX_MBEANS 0
+MICROMETER bound log4j2.events{level=info}=1000 meters=[log4j2.events]
+REFLECTION discardCount=unreachable (NullPointerException: Cannot invoke "Object.getClass()" because "policy" is null)
+STATUS_LINES_TOTAL 81 STATUS_ERROR_OR_DISCARD 4
+STATUS ERROR Unable to send HTTP in appender [H]
+STATUS ERROR Unable to send HTTP in appender [H]
+STATUS ERROR Unable to send HTTP in appender [H]
+STATUS ERROR Unable to send HTTP in appender [H]

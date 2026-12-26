@@ -1,0 +1,13 @@
+startup: appender started=true ignoreExceptions=false manager=StubManager manager.isRunning=false
+status lines during startup: 
+    1 x ERROR StubManager STUB Could not perform database startup operations: org.h2.jdbc.JdbcSQLNonTransientConnectionException: Database "mem:missing" not found, and IFEXISTS=true, s… [JdbcSQLNonTransientConnectionException: Database "mem:missing" not found, and IFEXISTS=true, so we cant auto-create it [90146-224]]
+write 1: returned normally (2 ms)
+write 2: returned normally (0 ms)
+write 3: returned normally (0 ms)
+status lines during the 3 writes: 
+    1 x WARN StubManager STUB is not running; skipping database write until startup succeeds
+stub: writeInternal calls=0 shutdownInternal calls=0 (before stop)
+stop(10 s): returned true (1 ms)
+status lines during stop: none
+stub: shutdownInternal calls=1 (after stop)
+non-daemon threads 3 s after stop: []

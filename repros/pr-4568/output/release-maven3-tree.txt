@@ -1,0 +1,2 @@
+workout:log4j-pr-4568-repro:jar:1
+\- org.apache.logging.log4j:log4j-api:jar:2.26.1:compile

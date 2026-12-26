@@ -1,0 +1,5 @@
+Build-Jdk-Spec: 17
+Implementation-Version: 2.26.1
+Multi-Release: true
+Bundle-SymbolicName: org.apache.logging.log4j.api
+Bundle-Version: 2.26.1

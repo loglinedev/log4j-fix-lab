@@ -1,0 +1,10 @@
+W start=06:33:17.241 size=700B max=40 periods=5 shape=one line every 25 ms
+  | # | made by | lines | bytes | first line | last line | expected name (period of the content) | actual name | actual - expected |
+  |---|---|---|---|---|---|---|---|---|
+  | 1 | size | 23 | 2300 | 06:33:17.243 | 06:33:17.993 | app-20261204-063317-<i>.log | app-20261204-063317-1.log | 0 s |
+  | 2 | size | 31 | 3100 | 06:33:18.027 | 06:33:19.000 | app-20261204-063318-<i>.log | app-20261204-063318-2.log | 0 s |
+  | 3 | size | 30 | 3000 | 06:33:19.027 | 06:33:20.008 | app-20261204-063319-<i>.log | app-20261204-063319-3.log | 0 s |
+  | 4 | size | 30 | 3000 | 06:33:20.044 | 06:33:21.002 | app-20261204-063320-<i>.log | app-20261204-063320-4.log | 0 s |
+  | 5 | size | 30 | 3000 | 06:33:21.037 | 06:33:21.987 | app-20261204-063321-<i>.log | app-20261204-063321-5.log | 0 s |
+  | 6 | size | 15 | 1500 | 06:33:22.022 | 06:33:22.488 | app-20261204-063322-<i>.log | app-20261204-063322-6.log | 0 s |
+SIG W nameMinusContentPeriod=[0] wrongNames=0/6 lost=0 maxFileBytes=3100 limit=700 | written=159 found=159

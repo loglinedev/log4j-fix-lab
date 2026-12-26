@@ -1,0 +1,43 @@
+classpath
+/tmp/work/headjars/log4j-api-2.27.0-SNAPSHOT.jar
+/tmp/work/headjars/log4j-core-2.27.0-SNAPSHOT.jar
+/tmp/work/headjars/log4j-jul-2.27.0-SNAPSHOT.jar
+$HOME/.m2/repository/org/apache/groovy/groovy-jsr223/4.0.33/groovy-jsr223-4.0.33.jar
+$HOME/.m2/repository/org/openjdk/nashorn/nashorn-core/15.7/nashorn-core-15.7.jar
+== S1
+console: INFO app - first  (x1)
+console: INFO app - second  (x1)
+status logger lines: 0
+lines naming StackOverflowError: 0; total lines: 3
+RESULT S1: completed, no error
+== S2
+console: INFO app - first  (x1)
+console: INFO app - second  (x1)
+status logger lines: 0
+lines naming StackOverflowError: 0; total lines: 3
+RESULT S2: completed, no error
+== S3
+console: INFO app - first  (x1)
+console: INFO app - second  (x1)
+status logger lines: 0
+lines naming StackOverflowError: 0; total lines: 3
+RESULT S3: completed, no error
+== S4
+console: INFO app - first  (x1)
+console: INFO app - second  (x1)
+status logger lines: 0
+lines naming StackOverflowError: 0; total lines: 3
+RESULT S4: completed, no error
+== S5
+console: INFO app - first  (x1)
+console: INFO app - second  (x1)
+status logger lines: 0
+lines naming StackOverflowError: 0; total lines: 3
+RESULT S5: completed, no error
+== S6
+console: INFO app - from script, Log4j API  (x2)
+console: INFO app - first  (x1)
+console: INFO app - second  (x1)
+status logger lines: 0
+lines naming StackOverflowError: 0; total lines: 5
+RESULT S6: completed, no error

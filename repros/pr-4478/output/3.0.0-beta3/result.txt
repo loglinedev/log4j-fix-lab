@@ -1,0 +1,15 @@
+classpath: target/classes + log4j-core 3.0.0-beta3, log4j-kit 3.0.0-beta3, log4j-plugins 3.0.0-beta3, log4j-api 2.24.1 (what core 3.0.0-beta3 resolves); property log4j.configuration.location
+== S1
+configuration class : CompositeConfiguration
+configuration filter: Filters[ThresholdFilter(TRACE) | DynamicThresholdFilter(key=loginId, default=ERROR)]
+logger 'app' filter : none
+LOGGED ERROR loginId=unknown
+== S5
+configuration class : CompositeConfiguration
+configuration filter: none
+logger 'app' filter : ThresholdFilter(TRACE)
+LOGGED DEBUG loginId=alice
+LOGGED DEBUG loginId=bob
+LOGGED INFO  loginId=bob
+LOGGED INFO  loginId=unknown
+LOGGED ERROR loginId=unknown

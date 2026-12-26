@@ -1,0 +1,2 @@
+CHECK java.desktop present=false
+CHECK Log4j Core starts=java.lang.NoClassDefFoundError: java/beans/PropertyChangeEvent

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="org.apache.log4j.Issue4512RaceTest" time="5.158" tests="1" errors="0" skipped="0" failures="1">
+  <properties>
+    <property name="java.specification.version" value="17"/>
+    <property name="sun.jnu.encoding" value="UTF-8"/>
+    <property name="java.class.path" value="$HOME/apache/log4j-wt/pr4525/log4j-1.2-api/target/test-classes:$HOME/apache/log4j-wt/pr4525/log4j-1.2-api/target/classes:$HOME/.m2/repository/javax/jms/javax.jms-api/2.0.1/javax.jms-api-2.0.1.jar:$HOME/.m2/repository/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.jar:$HOME/apache/log4j-wt/pr4525/log4j-api/target/log4j-api-2.27.0-SNAPSHOT.jar:$HOME/apache/log4j-wt/pr4525/log4j-core/target/log4j-core-2.27.0-SNAPSHOT.jar:$HOME/apache/log4j-wt/pr4525/log4j-api-test/target/log4j-api-test-2.27.0-SNAPSHOT.jar:$HOME/.m2/repository/junit/junit/4.13.2/junit-4.13.2.jar:$HOME/.m2/repository/org/hamcrest/hamcrest-core/3.0/hamcrest-core-3.0.jar:$HOME/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.14.4/junit-jupiter-api-5.14.4.jar:$HOME/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:$HOME/.m2/repository/org/junit-pioneer/junit-pioneer/1.9.1/junit-pioneer-1.9.1.jar:$HOME/.m2/repository/org/junit/platform/junit-platform-launcher/1.14.4/junit-platform-launcher-1.14.4.jar:$HOME/.m2/repository/org/junit/platform/junit-platform-commons/1.14.4/junit-platform-commons-1.14.4.jar:$HOME/.m2/repository/org/assertj/assertj-core/3.27.7/assertj-core-3.27.7.jar:$HOME/apache/log4j-wt/pr4525/log4j-core-test/target/log4j-core-test-2.27.0-SNAPSHOT.jar:$HOME/.m2/repository/com/google/code/java-allocation-instrumenter/java-allocation-instrumenter/3.3.5/java-allocation-instrumenter-3.3.5.jar:$HOME/.m2/repository/org/springframework/spring-test/5.3.39/spring-test-5.3.39.jar:$HOME/.m2/repository/org/springframework/spring-core/5.3.39/spring-core-5.3.39.jar:$HOME/.m2/repository/org/awaitility/awaitility/4.3.0/awaitility-4.3.0.jar:$HOME/.m2/repository/commons-io/commons-io/2.22.0/commons-io-2.22.0.jar:$HOME/.m2/repository/org/apache/commons/commons-lang3/3.21.0/commons-lang3-3.21.0.jar:$HOME/.m2/repository/com/fasterxml/jackson/dataformat/jackson-dataformat-xml/2.22.4/jackson-dataformat-xml-2.22.4.jar:$HOME/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.22.4/jackson-core-2.22.4.jar:$HOME/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.22/jackson-annotations-2.22.jar:$HOME/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.22.4/jackson-databind-2.22.4.jar:$HOME/.m2/repository/org/codehaus/woodstox/stax2-api/4.3.2/stax2-api-4.3.2.jar:$HOME/.m2/repository/com/fasterxml/woodstox/woodstox-core/7.2.0/woodstox-core-7.2.0.jar:$HOME/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.14.4/junit-jupiter-engine-5.14.4.jar:$HOME/.m2/repository/org/junit/platform/junit-platform-engine/1.14.4/junit-platform-engine-1.14.4.jar:$HOME/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:$HOME/.m2/repository/org/junit/jupiter/junit-jupiter-params/5.14.4/junit-jupiter-params-5.14.4.jar:$HOME/.m2/repository/org/hamcrest/hamcrest/3.0/hamcrest-3.0.jar:$HOME/.m2/repository/org/mockito/mockito-core/4.11.0/mockito-core-4.11.0.jar:$HOME/.m2/repository/net/bytebuddy/byte-buddy/1.12.19/byte-buddy-1.12.19.jar:$HOME/.m2/repository/net/bytebuddy/byte-buddy-agent/1.12.19/byte-buddy-agent-1.12.19.jar:$HOME/.m2/repository/org/objenesis/objenesis/3.3/objenesis-3.3.jar:$HOME/.m2/repository/biz/aQute/bnd/biz.aQute.bnd.annotation/7.4.0/biz.aQute.bnd.annotation-7.4.0.jar:$HOME/.m2/repository/org/osgi/org.osgi.resource/1.0.0/org.osgi.resource-1.0.0.jar:$HOME/.m2/repository/org/osgi/org.osgi.service.serviceloader/1.0.0/org.osgi.service.serviceloader-1.0.0.jar:$HOME/.m2/repository/com/google/errorprone/error_prone_annotations/2.51.0/error_prone_annotations-2.51.0.jar:$HOME/.m2/repository/org/osgi/org.osgi.annotation.bundle/2.0.0/org.osgi.annotation.bundle-2.0.0.jar:$HOME/.m2/repository/org/osgi/org.osgi.annotation.versioning/1.1.2/org.osgi.annotation.versioning-1.1.2.jar:"/>
+    <property name="issue4512.ms" value="5000"/>
+    <property name="java.vm.vendor" value="JetBrains s.r.o."/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="maven.javadoc.skip" value="true"/>
+    <property name="spotless.check.skip" value="true"/>
+    <property name="java.vendor.url" value="https://openjdk.java.net/"/>
+    <property name="user.timezone" value="Asia/Kolkata"/>
+    <property name="os.name" value="Mac OS X"/>
+    <property name="java.vm.specification.version" value="17"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="IN"/>
+    <property name="sun.boot.library.path" value="$HOME/Library/Java/JavaVirtualMachines/jbr-17.0.14/Contents/Home/lib"/>
+    <property name="sun.java.command" value="$HOME/apache/log4j-wt/pr4525/log4j-1.2-api/target/surefire/surefirebooter-20261225133131154_5.jar $HOME/apache/log4j-wt/pr4525/log4j-1.2-api/target/surefire 2026-12-25T13-30-58_404-jvmRun1 surefire-20261225133131154_1tmp surefire_1-20261225133131154_4tmp"/>
+    <property name="http.nonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="test" value="org.apache.log4j.CategoryConcurrencyTest,org.apache.log4j.Issue4512RaceTest"/>
+    <property name="surefire.test.class.path" value="$HOME/apache/log4j-wt/pr4525/log4j-1.2-api/target/test-classes:$HOME/apache/log4j-wt/pr4525/log4j-1.2-api/target/classes:$HOME/.m2/repository/javax/jms/javax.jms-api/2.0.1/javax.jms-api-2.0.1.jar:$HOME/.m2/repository/org/jspecify/jspecify/1.0.1/jspecify-1.0.1.jar:$HOME/apache/log4j-wt/pr4525/log4j-api/target/log4j-api-2.27.0-SNAPSHOT.jar:$HOME/apache/log4j-wt/pr4525/log4j-core/target/log4j-core-2.27.0-SNAPSHOT.jar:$HOME/apache/log4j-wt/pr4525/log4j-api-test/target/log4j-api-test-2.27.0-SNAPSHOT.jar:$HOME/.m2/repository/junit/junit/4.13.2/junit-4.13.2.jar:$HOME/.m2/repository/org/hamcrest/hamcrest-core/3.0/hamcrest-core-3.0.jar:$HOME/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.14.4/junit-jupiter-api-5.14.4.jar:$HOME/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:$HOME/.m2/repository/org/junit-pioneer/junit-pioneer/1.9.1/junit-pioneer-1.9.1.jar:$HOME/.m2/repository/org/junit/platform/junit-platform-launcher/1.14.4/junit-platform-launcher-1.14.4.jar:$HOME/.m2/repository/org/junit/platform/junit-platform-commons/1.14.4/junit-platform-commons-1.14.4.jar:$HOME/.m2/repository/org/assertj/assertj-core/3.27.7/assertj-core-3.27.7.jar:$HOME/apache/log4j-wt/pr4525/log4j-core-test/target/log4j-core-test-2.27.0-SNAPSHOT.jar:$HOME/.m2/repository/com/google/code/java-allocation-instrumenter/java-allocation-instrumenter/3.3.5/java-allocation-instrumenter-3.3.5.jar:$HOME/.m2/repository/org/springframework/spring-test/5.3.39/spring-test-5.3.39.jar:$HOME/.m2/repository/org/springframework/spring-core/5.3.39/spring-core-5.3.39.jar:$HOME/.m2/repository/org/awaitility/awaitility/4.3.0/awaitility-4.3.0.jar:$HOME/.m2/repository/commons-io/commons-io/2.22.0/commons-io-2.22.0.jar:$HOME/.m2/repository/org/apache/commons/commons-lang3/3.21.0/commons-lang3-3.21.0.jar:$HOME/.m2/repository/com/fasterxml/jackson/dataformat/jackson-dataformat-xml/2.22.4/jackson-dataformat-xml-2.22.4.jar:$HOME/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.22.4/jackson-core-2.22.4.jar:$HOME/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.22/jackson-annotations-2.22.jar:$HOME/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.22.4/jackson-databind-2.22.4.jar:$HOME/.m2/repository/org/codehaus/woodstox/stax2-api/4.3.2/stax2-api-4.3.2.jar:$HOME/.m2/repository/com/fasterxml/woodstox/woodstox-core/7.2.0/woodstox-core-7.2.0.jar:$HOME/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.14.4/junit-jupiter-engine-5.14.4.jar:$HOME/.m2/repository/org/junit/platform/junit-platform-engine/1.14.4/junit-platform-engine-1.14.4.jar:$HOME/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:$HOME/.m2/repository/org/junit/jupiter/junit-jupiter-params/5.14.4/junit-jupiter-params-5.14.4.jar:$HOME/.m2/repository/org/hamcrest/hamcrest/3.0/hamcrest-3.0.jar:$HOME/.m2/repository/org/mockito/mockito-core/4.11.0/mockito-core-4.11.0.jar:$HOME/.m2/repository/net/bytebuddy/byte-buddy/1.12.19/byte-buddy-1.12.19.jar:$HOME/.m2/repository/net/bytebuddy/byte-buddy-agent/1.12.19/byte-buddy-agent-1.12.19.jar:$HOME/.m2/repository/org/objenesis/objenesis/3.3/objenesis-3.3.jar:$HOME/.m2/repository/biz/aQute/bnd/biz.aQute.bnd.annotation/7.4.0/biz.aQute.bnd.annotation-7.4.0.jar:$HOME/.m2/repository/org/osgi/org.osgi.resource/1.0.0/org.osgi.resource-1.0.0.jar:$HOME/.m2/repository/org/osgi/org.osgi.service.serviceloader/1.0.0/org.osgi.service.serviceloader-1.0.0.jar:$HOME/.m2/repository/com/google/errorprone/error_prone_annotations/2.51.0/error_prone_annotations-2.51.0.jar:$HOME/.m2/repository/org/osgi/org.osgi.annotation.bundle/2.0.0/org.osgi.annotation.bundle-2.0.0.jar:$HOME/.m2/repository/org/osgi/org.osgi.annotation.versioning/1.1.2/org.osgi.annotation.versioning-1.1.2.jar:"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="$HOME"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2025-01-21"/>
+    <property name="java.home" value="$HOME/Library/Java/JavaVirtualMachines/jbr-17.0.14/Contents/Home"/>
+    <property name="file.separator" value="/"/>
+    <property name="basedir" value="$HOME/apache/log4j-wt/pr4525/log4j-1.2-api"/>
+    <property name="java.vm.compressedOopsMode" value="Non-zero disjoint base"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="intellij.os.virtualization" value="none"/>
+    <property name="java.awt.headless" value="true"/>
+    <property name="jbr.virtualization.information" value="No virtualization detected"/>
+    <property name="surefire.real.class.path" value="$HOME/apache/log4j-wt/pr4525/log4j-1.2-api/target/surefire/surefirebooter-20261225133131154_5.jar"/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="ftp.nonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
+    <property name="java.runtime.version" value="17.0.14+1-b1367.22"/>
+    <property name="user.name" value="user"/>
+    <property name="path.separator" value=":"/>
+    <property name="os.version" value="27.0.1"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="surefire.failIfNoSpecifiedTests" value="false"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="java.vendor.version" value="JBR-17.0.14+1-1367.22-nomod"/>
+    <property name="localRepository" value="$HOME/.m2/repository"/>
+    <property name="java.vendor.url.bug" value="https://bugreport.java.com/bugreport/"/>
+    <property name="java.io.tmpdir" value="/var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/"/>
+    <property name="java.version" value="17.0.14"/>
+    <property name="user.dir" value="$HOME/apache/log4j-wt/pr4525/log4j-1.2-api"/>
+    <property name="os.arch" value="aarch64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="native.encoding" value="UTF-8"/>
+    <property name="java.library.path" value="$HOME/Library/Java/Extensions:/Library/Java/Extensions:/Network/Library/Java/Extensions:/System/Library/Java/Extensions:/usr/lib/java:."/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="java.vendor" value="JetBrains s.r.o."/>
+    <property name="java.vm.version" value="17.0.14+1-b1367.22"/>
+    <property name="java.specification.maintenance.version" value="1"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeBig"/>
+    <property name="socksNonProxyHosts" value="local|*.local|169.254/16|*.169.254/16"/>
+    <property name="java.class.version" value="61.0"/>
+    <property name="maven.test.failure.ignore" value="true"/>
+  </properties>
+  <testcase name="removeAppenderRacesRemoveAllAppenders" classname="org.apache.log4j.Issue4512RaceTest" time="5.149">
+    <failure message="NullPointerException from Category.removeAppender racing removeAllAppenders ==&gt; expected: &lt;0&gt; but was: &lt;2655509&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: NullPointerException from Category.removeAppender racing removeAllAppenders ==> expected: <0> but was: <2655509>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:166)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:664)
+	at org.apache.log4j.Issue4512RaceTest.removeAppenderRacesRemoveAllAppenders(Issue4512RaceTest.java:73)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+]]></failure>
+    <system-out><![CDATA[issue4512: 2655509 NPE in 108464916 removeAppender calls
+java.lang.NullPointerException: Cannot invoke "org.apache.log4j.helpers.AppenderAttachableImpl.removeAppender(org.apache.log4j.Appender)" because "this.aai" is null
+	at org.apache.log4j.Category.removeAppender(Category.java:614)
+	at org.apache.log4j.Issue4512RaceTest.lambda$removeAppenderRacesRemoveAllAppenders$0(Issue4512RaceTest.java:44)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+]]></system-out>
+    <system-err><![CDATA[2026-12-25T08:01:31.561149Z main ERROR Found configuration file `log4j.xml` for the inactive `org.apache.log4j.xml.XmlConfigurationFactory`. This `ConfigurationFactory` implementation might be inactive due to a missing dependency or a disabled feature.
+]]></system-err>
+  </testcase>
+</testsuite>

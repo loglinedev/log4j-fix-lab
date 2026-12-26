@@ -1,0 +1,7 @@
+SENT 200000
+JMX_MBEANS 0
+MICROMETER bound log4j2.events{level=info}=200000 meters=[log4j2.events]
+REFLECTION discardCount=unreachable (NoSuchMethodException: org.apache.logging.log4j.core.config.xml.XmlConfiguration.getAsyncLoggerConfigDelegate())
+DELIVERED 200000
+LOST 0
+STATUS_LINES_TOTAL 712 STATUS_ERROR_OR_DISCARD 0

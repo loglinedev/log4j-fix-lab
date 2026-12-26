@@ -1,0 +1,21 @@
+diff --git a/sentry-log4j2/src/main/java/io/sentry/log4j2/SentryAppender.java b/sentry-log4j2/src/main/java/io/sentry/log4j2/SentryAppender.java
+index 04678eea8..d84441e71 100644
+--- a/sentry-log4j2/src/main/java/io/sentry/log4j2/SentryAppender.java
++++ b/sentry-log4j2/src/main/java/io/sentry/log4j2/SentryAppender.java
+@@ -41,6 +41,7 @@ import org.apache.logging.log4j.core.config.plugins.Plugin;
+ import org.apache.logging.log4j.core.config.plugins.PluginAttribute;
+ import org.apache.logging.log4j.core.config.plugins.PluginElement;
+ import org.apache.logging.log4j.core.config.plugins.PluginFactory;
++import org.apache.logging.log4j.core.impl.MementoMessage;
+ import org.apache.logging.log4j.message.FormattedMessage;
+ import org.apache.logging.log4j.message.MessageFormatMessage;
+ import org.apache.logging.log4j.message.ParameterizedMessage;
+@@ -324,7 +325,7 @@ public class SentryAppender extends AbstractAppender {
+         || message instanceof ReusableSimpleMessage) {
+       return message.getFormat();
+     }
+-    if (message instanceof ReusableMessage) {
++    if (message instanceof ReusableMessage || message instanceof MementoMessage) {
+       final @Nullable String messageFormat = message.getFormat();
+       // Log4j Core erases reusable message subtypes, so equal format and body with parameters is
+       // ambiguous.

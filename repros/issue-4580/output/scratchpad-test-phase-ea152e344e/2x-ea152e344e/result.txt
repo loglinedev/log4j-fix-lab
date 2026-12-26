@@ -1,0 +1,17 @@
+date: 2026-12-25 12:19:26 IST
+row: 2x
+base: ea152e344e Fix RFC5424Layout timestamp for events at -1 ms (#4495)
+java: openjdk version "17.0.14" 2025-01-21
+machine: Darwin arm64 Apple M2
+tests: Issue4580ReproTest
+== git status of the worktree
+?? log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/rolling/Issue4580ReproTest.java
+== git diff --stat
+== maven exit code: 1
+== surefire results
+Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.523 s <<< FAILURE! -- in org.apache.logging.log4j.core.appender.rolling.Issue4580ReproTest
+== failures
+Issue4580: next file = test-2.log
+Issue4580: next file exists after async Delete = false
+[ERROR]   Issue4580ReproTest.asyncDeleteRunningAfterNextFileIsOpenedKeepsIt:80 async Delete removed the file being written: test-2.log ==> expected: <true> but was: <false>
+[ERROR]   mvn <args> -rf :log4j-core-test

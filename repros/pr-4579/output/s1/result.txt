@@ -1,0 +1,110 @@
+#### s1 · 2026-12-25 13:54:54 IST · Darwin 27.0.0 arm64 · openjdk version "17.0.14" 2025-01-21
+log4j-api: $HOME/apache/log4j-fix-lab/repros/pr-4579/log4j-pr-4579-repro/target/jars-s1-head-plus-rraf-null/log4j-api-2.27.0-SNAPSHOT.jar
+log4j-core: $HOME/apache/log4j-fix-lab/repros/pr-4579/log4j-pr-4579-repro/target/jars-s1-head-plus-rraf-null/log4j-core-2.27.0-SNAPSHOT.jar
+== lock with rf.xml
+appender manager: RollingFileManager
+1 crossed threshold: size=1048666 file=1048666
+2 made app.log and its directory read-only: true
+2026-12-25T08:24:55.159247Z main ERROR Unable to copy file /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/pr4579.uwrzQV/app.log to /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/pr4579.uwrzQV/app-
+2026-12-25T08:24:55.160001Z main ERROR RollingFileManager /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T//pr4579.uwrzQV/app.log Failed to create file after rollover: java.io.FileNotFoundException: /
+java.io.FileNotFoundException: /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/pr4579.uwrzQV/app.log (Permission denied)
+
+2026-12-25T08:24:55.160584Z main ERROR Unable to write to stream /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T//pr4579.uwrzQV/app.log for appender R
+org.apache.logging.log4j.core.appender.AppenderLoggingException: Error writing to stream /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T//pr4579.uwrzQV/app.log
+Caused by: java.io.FileNotFoundException: /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/pr4579.uwrzQV/app.log (Permission denied)
+
+2026-12-25T08:24:55.160958Z main ERROR An exception occurred processing Appender R
+org.apache.logging.log4j.core.appender.AppenderLoggingException: Error writing to stream /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T//pr4579.uwrzQV/app.log
+Caused by: java.io.FileNotFoundException: /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/pr4579.uwrzQV/app.log (Permission denied)
+
+3 rollover attempted while read-only: size=0 file=1048666
+4 write access restored: file=1048666
+5 after marker + 100 events: active file=890 sizeCounter=890
+6 files after shutdown: app-1.log.gz(3609 B, marker=1, after=0) app.log(890 B, marker=0, after=100)
+RESULT RECOVERED marker=1 after-lines=100 sizeCounter=890 activeFile=890 match=true
+== lock with rraf.xml
+appender manager: RollingRandomAccessFileManager
+1 crossed threshold: size=1048666 file=1048666
+2 made app.log and its directory read-only: true
+2026-12-25T08:24:55.439393Z main ERROR Unable to copy file /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/pr4579.cECWW4/app.log to /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/pr4579.cECWW4/app-
+2026-12-25T08:24:55.440421Z main ERROR RollingRandomAccessFileManager /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T//pr4579.cECWW4/app.log Failed to create file after rollover: java.io.FileNotFound
+java.io.FileNotFoundException: /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/pr4579.cECWW4/app.log (Permission denied)
+
+2026-12-25T08:24:55.441013Z main ERROR Unable to write to stream /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T//pr4579.cECWW4/app.log for appender R
+org.apache.logging.log4j.core.appender.AppenderLoggingException: Error writing to RandomAccessFile /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T//pr4579.cECWW4/app.log
+Caused by: java.io.FileNotFoundException: /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/pr4579.cECWW4/app.log (Permission denied)
+
+2026-12-25T08:24:55.441390Z main ERROR An exception occurred processing Appender R
+org.apache.logging.log4j.core.appender.AppenderLoggingException: Error writing to RandomAccessFile /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T//pr4579.cECWW4/app.log
+Caused by: java.io.FileNotFoundException: /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/pr4579.cECWW4/app.log (Permission denied)
+
+3 rollover attempted while read-only: size=0 file=1048666
+4 write access restored: file=1048666
+5 after marker + 100 events: active file=1049563 sizeCounter=897
+6 files after shutdown: app.log(1049563 B, marker=1, after=100)
+RESULT RECOVERED marker=1 after-lines=100 sizeCounter=897 activeFile=1049563 match=false
+== lockroll with rf.xml
+appender manager: RollingFileManager
+1 crossed threshold: size=1048666 file=1048666
+2 made app.log and its directory read-only: true
+2026-12-25T08:24:55.710130Z main ERROR Unable to copy file /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/pr4579.mUzut4/app.log to /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/pr4579.mUzut4/app-
+2026-12-25T08:24:55.710915Z main ERROR RollingFileManager /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T//pr4579.mUzut4/app.log Failed to create file after rollover: java.io.FileNotFoundException: /
+java.io.FileNotFoundException: /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/pr4579.mUzut4/app.log (Permission denied)
+
+2026-12-25T08:24:55.711436Z main ERROR Unable to write to stream /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T//pr4579.mUzut4/app.log for appender R
+org.apache.logging.log4j.core.appender.AppenderLoggingException: Error writing to stream /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T//pr4579.mUzut4/app.log
+Caused by: java.io.FileNotFoundException: /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/pr4579.mUzut4/app.log (Permission denied)
+
+2026-12-25T08:24:55.711803Z main ERROR An exception occurred processing Appender R
+org.apache.logging.log4j.core.appender.AppenderLoggingException: Error writing to stream /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T//pr4579.mUzut4/app.log
+Caused by: java.io.FileNotFoundException: /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/pr4579.mUzut4/app.log (Permission denied)
+
+3 rollover attempted while read-only: size=0 file=1048666
+4 write access restored: file=1048666
+4b manager.rollover() called, as a time-based trigger would: files=app.log
+5 after marker + 100 events: active file=890 sizeCounter=890
+6 files after shutdown: app-1.log.gz(3609 B, marker=1, after=0) app.log(890 B, marker=0, after=100)
+RESULT RECOVERED marker=1 after-lines=100 sizeCounter=890 activeFile=890 match=true
+== lockroll with rraf.xml
+appender manager: RollingRandomAccessFileManager
+1 crossed threshold: size=1048666 file=1048666
+2 made app.log and its directory read-only: true
+2026-12-25T08:24:55.985789Z main ERROR Unable to copy file /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/pr4579.bz0Yt2/app.log to /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/pr4579.bz0Yt2/app-
+2026-12-25T08:24:55.986494Z main ERROR RollingRandomAccessFileManager /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T//pr4579.bz0Yt2/app.log Failed to create file after rollover: java.io.FileNotFound
+java.io.FileNotFoundException: /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/pr4579.bz0Yt2/app.log (Permission denied)
+
+2026-12-25T08:24:55.987048Z main ERROR Unable to write to stream /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T//pr4579.bz0Yt2/app.log for appender R
+org.apache.logging.log4j.core.appender.AppenderLoggingException: Error writing to RandomAccessFile /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T//pr4579.bz0Yt2/app.log
+Caused by: java.io.FileNotFoundException: /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/pr4579.bz0Yt2/app.log (Permission denied)
+
+2026-12-25T08:24:55.987425Z main ERROR An exception occurred processing Appender R
+org.apache.logging.log4j.core.appender.AppenderLoggingException: Error writing to RandomAccessFile /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T//pr4579.bz0Yt2/app.log
+Caused by: java.io.FileNotFoundException: /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/pr4579.bz0Yt2/app.log (Permission denied)
+
+3 rollover attempted while read-only: size=0 file=1048666
+4 write access restored: file=1048666
+4b manager.rollover() called, as a time-based trigger would: files=app.log
+5 after marker + 100 events: active file=1049563 sizeCounter=897
+6 files after shutdown: app.log(1049563 B, marker=1, after=100)
+RESULT RECOVERED marker=1 after-lines=100 sizeCounter=897 activeFile=1049563 match=false
+== sizefail with rf.xml
+1 two good events: size=10 file=10
+2026-12-25T08:24:56.232228Z main ERROR Unable to write to stream /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T//pr4579.nlgpMO/app.log for appender R
+org.apache.logging.log4j.core.appender.AppenderLoggingException: Error writing to stream /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T//pr4579.nlgpMO/app.log
+Caused by: java.io.IOException: simulated write failure
+
+2026-12-25T08:24:56.233914Z main ERROR An exception occurred processing Appender R
+org.apache.logging.log4j.core.appender.AppenderLoggingException: Error writing to stream /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T//pr4579.nlgpMO/app.log
+Caused by: java.io.IOException: simulated write failure
+
+2026-12-25T08:24:56.234245Z main ERROR Unable to write to stream /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T//pr4579.nlgpMO/app.log for appender R
+org.apache.logging.log4j.core.appender.AppenderLoggingException: Error writing to stream /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T//pr4579.nlgpMO/app.log
+Caused by: java.io.IOException: simulated write failure
+
+2026-12-25T08:24:56.234581Z main ERROR An exception occurred processing Appender R
+org.apache.logging.log4j.core.appender.AppenderLoggingException: Error writing to stream /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T//pr4579.nlgpMO/app.log
+Caused by: java.io.IOException: simulated write failure
+
+2 five failed writes: size=10 file=10
+3 one more good event: size=15 file=15
+RESULT sizeCounter=15 fileLength=15 match=true

@@ -1,0 +1,3 @@
+jars: log4j-api-2.26.1.jar log4j-core-2.26.1.jar 
+reconfigure-to-disabled record | name=Repro4520C class=XmlConfiguration shutdownTimeoutMillis=7000 | STOP timeout=5000 |  | EXIT_PHASE_MS=1 | jvm_wall_ms=212
+reconfigure-to-disabled slow | name=Repro4520C class=XmlConfiguration shutdownTimeoutMillis=7000 | STOP timeout=5000 | FLUSHED=true | EXIT_PHASE_MS=2011 | jvm_wall_ms=2210

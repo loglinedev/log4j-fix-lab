@@ -1,0 +1,20 @@
+#### 2.26.1 on java 22.0.2
+== A reporter's Main, no configuration, no flags, resolver delay 5000 ms
+[resolver] lookupByName localhost, sleeping 5000 ms
+5188
+== H control: Repro, no slow resolver, no configuration
+first getLogger 135 ms, second getLogger 0 ms
+${hostName} = localhost, configuration DefaultConfiguration
+== B Repro, no configuration, no flags, delay 1500 ms
+[resolver] lookupByName localhost, sleeping 1500 ms
+first getLogger 1660 ms, second getLogger 0 ms
+${hostName} = localhost, configuration DefaultConfiguration
+== C Repro, -Dlog4j2.debug=true, delay 1500 ms (lines total, then every line naming the host or the resolver)
+     168
+127:[resolver] lookupByName localhost, sleeping 1500 ms
+152:first getLogger 1697 ms, second getLogger 0 ms
+153:${hostName} = localhost, configuration DefaultConfiguration
+== F Repro, configuration with <Property name="hostName">, delay 1500 ms
+[resolver] lookupByName localhost, sleeping 1500 ms
+first getLogger 1738 ms, second getLogger 0 ms
+${hostName} = fixed-by-config, configuration XmlConfiguration

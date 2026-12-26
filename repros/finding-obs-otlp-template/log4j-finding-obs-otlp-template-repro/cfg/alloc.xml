@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+  <Appenders>
+    <File name="F" fileName="/dev/null" append="true" immediateFlush="false">
+      <JsonTemplateLayout eventTemplateUri="classpath:${sys:probe.template}.json"/>
+    </File>
+  </Appenders>
+  <Loggers><Root level="INFO"><AppenderRef ref="F"/></Root></Loggers>
+</Configuration>

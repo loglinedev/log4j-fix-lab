@@ -1,0 +1,6 @@
+label=2.26.1
+log4j jars: log4j-api-2.26.1.jar log4j-core-2.26.1.jar 
+== main class Repro
+FAIL point 1: the appender attached to the logger is the one the configuration holds under that name observed=an instance the configuration does not hold
+FAIL side note 1: addLoggerFilter(null, filter) returns observed=java.lang.NullPointerException
+FAIL side note 1: setLoggerAdditive(null, false) returns observed=java.lang.NullPointerException

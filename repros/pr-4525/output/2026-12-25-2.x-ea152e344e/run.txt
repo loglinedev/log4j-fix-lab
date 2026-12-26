@@ -1,0 +1,44 @@
+#### 2026-12-25-2.x-ea152e344e · ref ea152e344e · ea152e344e · mode head · 2026-12-25 12:21:38 IST
+#### git status of the worktree:
+?? log4j-1.2-api/src/test/java/org/apache/log4j/CategoryConcurrencyTest.java
+?? log4j-1.2-api/src/test/java/org/apache/log4j/Issue4512RaceTest.java
+=== JUnit (reactor run, -pl log4j-1.2-api -am test)
+[ERROR] Tests run: 2, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.380 s <<< FAILURE! -- in org.apache.log4j.CategoryConcurrencyTest
+issue4512: 748656 NPE in 44456555 removeAppender calls
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 5.415 s <<< FAILURE! -- in org.apache.log4j.Issue4512RaceTest
+[INFO] BUILD SUCCESS
+    <failure message="expected: &lt;false&gt; but was: &lt;true&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: expected: <false> but was: <true>
+    <failure message="Concurrent appender access threw: java.lang.NullPointerException: Cannot invoke &quot;org.apache.log4j.helpers.AppenderAttachableImpl.removeAppender(org.apache.log4j.Appender)&quot; because &quot;this.aai&quot; is null ==&gt; expected: &lt;null&gt; but was: &lt;java.lang.NullPo
+    <failure message="NullPointerException from Category.removeAppender racing removeAllAppenders ==&gt; expected: &lt;0&gt; but was: &lt;748656&gt;" type="org.opentest4j.AssertionFailedError"><![CDATA[org.opentest4j.AssertionFailedError: NullPointerException from Category.removeAppender racing remo
+=== CallRace, no log4j-core, default JVM, 1 s
+Exception in thread "main" java.lang.NoClassDefFoundError: org/apache/logging/log4j/core/LogEvent
+	at CallRace.main(CallRace.java:8)
+Caused by: java.lang.ClassNotFoundException: org.apache.logging.log4j.core.LogEvent
+=== CallRace, no log4j-core, -XX:-BytecodeVerificationRemote, 5 runs of 3000 ms
+--- run 1 of 5
+2026-12-25T06:54:02.762038Z main ERROR Log4j API could not find a logging provider.
+Log4j API will use Simple Logger by default.
+See https://logging.apache.org/log4j/2.x/manual/installation.html#impl for instructions on how to configure Log4j API.
+callAppenders: 0 NPE in 23500929 calls
+--- run 2 of 5
+2026-12-25T06:54:06.115861Z main ERROR Log4j API could not find a logging provider.
+Log4j API will use Simple Logger by default.
+See https://logging.apache.org/log4j/2.x/manual/installation.html#impl for instructions on how to configure Log4j API.
+callAppenders: 0 NPE in 12840358 calls
+--- run 3 of 5
+2026-12-25T06:54:09.498993Z main ERROR Log4j API could not find a logging provider.
+Log4j API will use Simple Logger by default.
+See https://logging.apache.org/log4j/2.x/manual/installation.html#impl for instructions on how to configure Log4j API.
+callAppenders: 0 NPE in 22799161 calls
+--- run 4 of 5
+2026-12-25T06:54:12.722981Z main ERROR Log4j API could not find a logging provider.
+Log4j API will use Simple Logger by default.
+See https://logging.apache.org/log4j/2.x/manual/installation.html#impl for instructions on how to configure Log4j API.
+callAppenders: 0 NPE in 25921055 calls
+--- run 5 of 5
+2026-12-25T06:54:15.991559Z main ERROR Log4j API could not find a logging provider.
+Log4j API will use Simple Logger by default.
+See https://logging.apache.org/log4j/2.x/manual/installation.html#impl for instructions on how to configure Log4j API.
+callAppenders: 1 NPE in 26642032 calls
+top frame: org.apache.log4j.Category.callAppenders(Category.java:249)
+>>> CallRace: 1 failing runs in 5 runs

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+  <Appenders>
+    <RollingFile name="FILE" filePattern="${sys:repro.dir}/error.log-%d{yyyyMMdd}">
+      <PatternLayout pattern="%m%n"/>
+      <CronTriggeringPolicy schedule="0 0 0 ? * SUN" evaluateOnStartup="true"/>
+    </RollingFile>
+  </Appenders>
+  <Loggers>
+    <Root level="INFO">
+      <AppenderRef ref="FILE"/>
+    </Root>
+  </Loggers>
+</Configuration>

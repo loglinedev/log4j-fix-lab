@@ -1,0 +1,6 @@
+RESULT reset-then-configure | early debug enabled=false early line on disk=false late line on disk=false
+RESULT basic-reset-then-configure | early debug enabled=false early line on disk=false
+RESULT reset-key-in-properties | early debug enabled=false early line on disk=false late line on disk=false
+RESULT reset-then-appender-in-code | early debug enabled=false debug events at the appender=0 error events at the appender=1
+RESULT reset-only | early error enabled before=true after=true early debug enabled after=false
+RESULT reset-twice-then-configure | early debug enabled=false early line on disk=false

@@ -1,0 +1,5 @@
+log4j-core 2.26.1, disruptor 3.4.4, openjdk version "21.0.12.1" 2026-08-18 LTS, -Xms3g -Xmx3g, 1000000 events, 7 forks
+config | threads | runs | lost events | hand-over ms | drained ms | B/event | p50 us | p99 us | p99.9 us | max ms | heap held MB
+async-disruptor | platform 8 | 7 | 0 | 273-326 | 275-327 | 152-174 | 0.5 | 48.3-61.4 | 206.1-226.1 | 2-13 | 13
+async-disruptor | virtual 1000 | 7 | 0 | 333-476 | 336-477 | 152-176 | 0.5 | 66.9-70.7 | 202.9-341.9 | 3-6 | 18
+async-disruptor | virtual 100000 | 7 | 0 | 655-729 | 656-730 | 298-362 | 0.3-0.5 | 5.5-14.9 | 45.0-91.0 | 19-30 | 362-414

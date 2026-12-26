@@ -1,0 +1,18 @@
+== 2-async-rewrite-only.xml on 1.2.17 ==
+log4j:WARN Continuable parsing error 10 and column 71
+log4j:WARN Element type "rewritePolicy" must be declared.
+log4j:WARN Continuable parsing error 11 and column 14
+log4j:WARN The content of element type "appender" must match "(errorHandler?,param*,rollingPolicy?,triggeringPolicy?,connectionSource?,layout?,filter*,appender-ref*)".
+log4j jar            : log4j-1.2.17.jar
+configuration        : 2-async-rewrite-only.xml
+file on disk         : via-async.log (44 bytes)
+file on disk         : via-rewrite.log (44 bytes)
+loopback connections : 0
+CountingAppender     : 1 instance(s)
+  instance           : name=CUSTOM_VIA_ASYNC events=1
+root logger appenders: [ASYNC, REWRITE]
+Log4j 2 Configuration: n/a (no Log4j 2 on the classpath)
+exit: 0
+content of via-async.log: INFO repro.App - hello from the application|
+content of via-rewrite.log: INFO repro.App - hello from the application|
+
