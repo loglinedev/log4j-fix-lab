@@ -1,0 +1,29 @@
+-- jar --describe-module --file log4j-api-2.26.1.jar
+
+contains org.apache.logging.log4j.internal
+contains org.apache.logging.log4j.internal.annotation
+contains org.apache.logging.log4j.internal.map
+contains org.apache.logging.log4j.simple.internal
+contains org.apache.logging.log4j.util.internal
+exports org.apache.logging.log4j
+exports org.apache.logging.log4j.message
+exports org.apache.logging.log4j.simple
+exports org.apache.logging.log4j.spi
+exports org.apache.logging.log4j.status
+exports org.apache.logging.log4j.util
+org.apache.logging.log4j@2.26.1 jar:file://log4j-api-2.26.1.jar!/module-info.class
+provides org.apache.logging.log4j.util.PropertySource with org.apache.logging.log4j.util.EnvironmentPropertySource org.apache.logging.log4j.util.SystemPropertiesPropertySource
+requires biz.aQute.bnd.annotation static
+requires com.google.errorprone.annotations static
+requires java.base
+requires java.management static
+requires java.sql static
+requires org.jspecify static
+requires org.osgi.annotation.bundle static
+requires org.osgi.annotation.versioning static
+requires org.osgi.core static
+uses org.apache.logging.log4j.message.ThreadDumpMessage$ThreadInfoFactory
+uses org.apache.logging.log4j.spi.Provider
+uses org.apache.logging.log4j.util.PropertySource
+-- module-info.class entries
+1213 module-info.class

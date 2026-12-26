@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE log4j:configuration SYSTEM "log4j.dtd">
+<log4j:configuration xmlns:log4j="http://jakarta.apache.org/log4j/">
+  <appender name="FILE_USED" class="org.apache.log4j.FileAppender">
+    <param name="File" value="@DIR@/used-file.log"/>
+    <layout class="org.apache.log4j.PatternLayout">
+      <param name="ConversionPattern" value="%p %c - %m%n"/>
+    </layout>
+  </appender>
+  <appender name="SOCKET_UNUSED" class="org.apache.log4j.net.SocketAppender">
+    <param name="RemoteHost" value="127.0.0.1"/>
+    <param name="Port" value="@PORT@"/>
+    <param name="ReconnectionDelay" value="0"/>
+  </appender>
+  <root>
+    <priority value="info"/>
+    <appender-ref ref="FILE_USED"/>
+  </root>
+</log4j:configuration>

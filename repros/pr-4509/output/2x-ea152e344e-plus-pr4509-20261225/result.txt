@@ -1,0 +1,17 @@
+log4j-api: $HOME/apache/log4j-fix-lab/repros/issue-4508/log4j-issue-4508-repro/target/jars-2x-ea152e344e-fixed/log4j-api-2.27.0-SNAPSHOT.jar
+log4j-core: $HOME/apache/log4j-fix-lab/repros/issue-4508/log4j-issue-4508-repro/target/jars-2x-ea152e344e-fixed/log4j-core-2.27.0-SNAPSHOT.jar
+java: openjdk version "17.0.14" 2025-01-21
+== R1 reporter's steps: javac, then java with the three properties, repro classes after log4j-core
+2026-12-25T06:27:29.976871Z main WARN No Log4j 2 configuration file found. Using default configuration (logging only errors to the console), or user programmatically provided configurations. Set system property 'log4j2.debug' to show Log4j 2 internal initialization logging. See https://logging.apache.org/log4j/2.x/manual/configuration.html for instructions on how to configure Log4j 2
+2026-12-25T06:27:30.042171Z main ERROR First
+2026-12-25T06:27:30.046133Z main ERROR Second
+== R2 reporter's control: the same without the garbage-free thread context map
+2026-12-25T06:27:30.595421Z main WARN No Log4j 2 configuration file found. Using default configuration (logging only errors to the console), or user programmatically provided configurations. Set system property 'log4j2.debug' to show Log4j 2 internal initialization logging. See https://logging.apache.org/log4j/2.x/manual/configuration.html for instructions on how to configure Log4j 2
+2026-12-25T06:27:30.635057Z main ERROR First
+2026-12-25T06:27:30.640021Z main ERROR Second
+== R3 the same as R1, repro classes before log4j-core (ExtraProvider runs first)
+2026-12-25T06:27:31.239747Z main WARN No Log4j 2 configuration file found. Using default configuration (logging only errors to the console), or user programmatically provided configurations. Set system property 'log4j2.debug' to show Log4j 2 internal initialization logging. See https://logging.apache.org/log4j/2.x/manual/configuration.html for instructions on how to configure Log4j 2
+2026-12-25T06:27:31.339560Z main ERROR First
+2026-12-25T06:27:31.343737Z main ERROR Second
+== M1 minimal: SortedArrayStringMap alone, log4j-api only
+PASS size=5 {a=1, b=2, c=3, d=4, span_id=s}

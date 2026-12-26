@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="ERROR">
+  <ScriptFilter><Script name="F" language="nashorn"><![CDATA[true;]]></Script></ScriptFilter>
+  <Appenders>
+    <Console name="CONSOLE"><PatternLayout pattern="%level %c - %m%n"/></Console>
+  </Appenders>
+  <Loggers>
+    <Root level="INFO">
+      <AppenderRef ref="CONSOLE"/>
+    </Root>
+  </Loggers>
+</Configuration>

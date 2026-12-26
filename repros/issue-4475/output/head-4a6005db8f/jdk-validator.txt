@@ -1,0 +1,33 @@
+== schema published (b4f637a43faa)
+validator: javax.xml.validation, com.sun.org.apache.xerces.internal.jaxp.validation.XMLSchemaFactory, java 17.0.14
+log4j2.xml: error line 12: cvc-complex-type.3.2.2: Attribute 'additivity' is not allowed to appear in element 'Logger'.
+log4j2.xml: error line 15: cvc-complex-type.3.2.2: Attribute 'additivity' is not allowed to appear in element 'Logger'.
+log4j2.xml fails to validate
+log4j2-minimal.xml: error line 7: cvc-complex-type.3.2.2: Attribute 'additivity' is not allowed to appear in element 'Logger'.
+log4j2-minimal.xml fails to validate
+log4j2-no-additivity.xml validates
+log4j2-minimal-no-additivity.xml validates
+log4j2-root-additivity.xml validates
+log4j2-charset.xml: error line 8: cvc-complex-type.3.2.2: Attribute 'charset' is not allowed to appear in element 'PatternLayout'.
+log4j2-charset.xml fails to validate
+== schema head-4a6005db8f-docgen-0.9.0 (472261d1e627)
+validator: javax.xml.validation, com.sun.org.apache.xerces.internal.jaxp.validation.XMLSchemaFactory, java 17.0.14
+log4j2.xml: error line 12: cvc-complex-type.3.2.2: Attribute 'additivity' is not allowed to appear in element 'Logger'.
+log4j2.xml: error line 15: cvc-complex-type.3.2.2: Attribute 'additivity' is not allowed to appear in element 'Logger'.
+log4j2.xml fails to validate
+log4j2-minimal.xml: error line 7: cvc-complex-type.3.2.2: Attribute 'additivity' is not allowed to appear in element 'Logger'.
+log4j2-minimal.xml fails to validate
+log4j2-no-additivity.xml validates
+log4j2-minimal-no-additivity.xml validates
+log4j2-root-additivity.xml validates
+log4j2-charset.xml: error line 8: cvc-complex-type.3.2.2: Attribute 'charset' is not allowed to appear in element 'PatternLayout'.
+log4j2-charset.xml fails to validate
+== schema logging-site-pr23-2.26.0 (5a4b29b62e78)
+validator: javax.xml.validation, com.sun.org.apache.xerces.internal.jaxp.validation.XMLSchemaFactory, java 17.0.14
+log4j2.xml validates
+log4j2-minimal.xml validates
+log4j2-no-additivity.xml validates
+log4j2-minimal-no-additivity.xml validates
+log4j2-root-additivity.xml validates
+log4j2-charset.xml: error line 8: cvc-complex-type.3.2.2: Attribute 'charset' is not allowed to appear in element 'PatternLayout'.
+log4j2-charset.xml fails to validate

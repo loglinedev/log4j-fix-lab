@@ -1,0 +1,60 @@
+== log4j alt-two-counters, h2 2.4.240, java 17.0.14
+-- A-source-first-varchar | H2 2.4.240 | logs (id VARCHAR(255), level VARCHAR(255), msg VARCHAR(255)) | message: map
+   log call 1: returned
+   row 1: id=[7] level=[ERROR] msg=[id="7" resourceId="res-1" text="hello"]
+   rows: 1
+-- B-source-first-int | H2 2.4.240 | logs (id INTEGER, level VARCHAR(255), msg VARCHAR(255)) | message: map
+   log call 1: returned
+   row 1: id=[7] level=[ERROR] msg=[id="7" resourceId="res-1" text="hello"]
+   rows: 1
+-- C-source-middle | H2 2.4.240 | logs (level VARCHAR(255), id VARCHAR(255), msg VARCHAR(255)) | message: map
+   log call 1: returned
+   row 1: level=[ERROR] id=[7] msg=[id="7" resourceId="res-1" text="hello"]
+   rows: 1
+-- D-literal-default-type | H2 2.4.240 | logs (seq INTEGER, level VARCHAR(255), ts TIMESTAMP, msg VARCHAR(255)) | message: plain
+   log call 1: returned
+   row 1: seq=[42] level=[ERROR] ts=<timestamp> msg=[plain text]
+   rows: 1
+-- E-literal-date-type-first | H2 2.4.240 | logs (created TIMESTAMP, level VARCHAR(255), msg VARCHAR(255)) | message: plain
+   log call 1: returned
+   row 1: created=<timestamp> level=[ERROR] msg=[plain text]
+   rows: 1
+-- F-literal-date-type-last | H2 2.4.240 | logs (level VARCHAR(255), msg VARCHAR(255), created TIMESTAMP) | message: plain
+   log call 1: returned
+   row 1: level=[ERROR] msg=[plain text] created=<timestamp>
+   rows: 1
+-- G-literal-contextmap-type | H2 2.4.240 | logs (tag VARCHAR(255), level VARCHAR(255), msg VARCHAR(255)) | message: plain
+   log call 1: returned
+   row 1: tag=[fixed] level=[ERROR] msg=[plain text]
+   rows: 1
+-- H-mapping-plus-column | H2 2.4.240 | logs (id VARCHAR(255), level VARCHAR(255), ts TIMESTAMP) | message: map
+   log call 1: returned
+   row 1: id=[7] level=[ERROR] ts=<timestamp>
+   rows: 1
+-- I-manual-example | H2 2.4.240 | logs (seq INTEGER, level VARCHAR(255), msg VARCHAR(255), ts TIMESTAMP, mdc OTHER, resource VARCHAR(255)) | message: map
+   log call 1: returned
+   row 1: seq=[42] level=[ERROR] msg=[id="7" resourceId="res-1" text="hello"] ts=<timestamp> mdc=<object> resource=[res-1]
+   rows: 1
+-- J-all-source | H2 2.4.240 | logs (id VARCHAR(255), msg VARCHAR(255)) | message: map
+   log call 1: returned
+   row 1: id=[7] msg=[hello]
+   rows: 1
+-- K-source-first-plain | H2 2.4.240 | logs (id VARCHAR(255), level VARCHAR(255), msg VARCHAR(255)) | message: plain
+   log call 1: THROWS JdbcSQLDataException: Parameter "#1" is not set; SQL statement:
+   rows: 0
+-- L-buffered | H2 2.4.240 | logs (id VARCHAR(255), level VARCHAR(255), msg VARCHAR(255)) | message: map2
+   log call 1: returned
+   log call 2: returned
+   row 1: id=[7] level=[ERROR] msg=[id="7" resourceId="res-1" text="hello"]
+   row 2: id=[7] level=[ERROR] msg=[id="7" resourceId="res-1" text="hello"]
+   rows: 2
+-- M-buffered-all-source | H2 2.4.240 | logs (id VARCHAR(255), msg VARCHAR(255)) | message: map2
+   log call 1: returned
+   log call 2: returned
+   row 1: id=[7] msg=[hello]
+   row 2: id=[7] msg=[hello]
+   rows: 2
+-- N-manual-example-columnType | H2 2.4.240 | logs (seq INTEGER, level VARCHAR(255), msg VARCHAR(255), ts TIMESTAMP, mdc OTHER, resource VARCHAR(255)) | message: map
+   log call 1: returned
+   row 1: seq=[42] level=[ERROR] msg=[id="7" resourceId="res-1" text="hello"] ts=NULL mdc=NULL resource=[res-1]
+   rows: 1

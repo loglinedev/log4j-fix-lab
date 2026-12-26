@@ -1,0 +1,1 @@
+RESULT set-additivity | v1 setAdditivity(true): Log4j 2 logger repro.a additive before=false after=true

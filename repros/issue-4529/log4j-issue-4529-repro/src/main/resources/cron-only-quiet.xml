@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="off">
+  <Appenders>
+    <RollingFile name="File" fileName="${sys:repro.dir}/app.log" filePattern="${sys:repro.dir}/app-%d{HHmmss}.log">
+      <PatternLayout pattern="%m%n"/>
+      <CronTriggeringPolicy schedule="* * * * * ?"/>
+      <DefaultRolloverStrategy max="40"/>
+    </RollingFile>
+  </Appenders>
+  <Loggers>
+    <Root level="info">
+      <AppenderRef ref="File"/>
+    </Root>
+  </Loggers>
+</Configuration>

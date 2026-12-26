@@ -1,0 +1,153 @@
+#### 2.17.2-default-jvm · classpath without core: log4j-api-2.17.2.jar log4j-1.2-api-2.17.2.jar · core: log4j-core-2.17.2.jar
+#### 2026-12-04 06:15:39 IST · RUNS=5 STRESS_MS=3000 CAP=200000000
+=== 0a no log4j-core, Java 17, default JVM: which classes load (Link), then the plain calls (Probe)
+org.apache.log4j.Level: links and initializes
+ERROR StatusLogger Log4j2 could not find a logging implementation. Please add log4j-core to the classpath. Using SimpleLogger to log to the console...
+org.apache.log4j.LogManager: links and initializes
+org.apache.log4j.Hierarchy: links and initializes
+org.apache.log4j.Category: links and initializes
+org.apache.log4j.Logger: links and initializes
+org.apache.log4j.helpers.AppenderAttachableImpl: links and initializes
+org.apache.log4j.AppenderSkeleton: links and initializes
+org.apache.log4j.spi.LoggingEvent: links and initializes
+org.apache.log4j.BasicConfigurator: links and initializes
+org.apache.log4j.PropertyConfigurator: NoClassDefFoundError: org/apache/logging/log4j/core/config/Configuration
+ERROR StatusLogger Log4j2 could not find a logging implementation. Please add log4j-core to the classpath. Using SimpleLogger to log to the console...
+getLogger ok: org.apache.log4j.Logger repo org.apache.log4j.Hierarchy@6438a396
+ERROR probe hello
+error: ok
+setLevel: ok
+newEvent: ok
+addAppender: ok
+callAppenders: ok
+  has appenders: true
+getAllAppenders: ok
+removeAllAppenders: ok
+=== 0b no log4j-core, Java 8, default JVM
+org.apache.log4j.Level: links and initializes
+ERROR StatusLogger Log4j2 could not find a logging implementation. Please add log4j-core to the classpath. Using SimpleLogger to log to the console...
+org.apache.log4j.LogManager: links and initializes
+org.apache.log4j.Hierarchy: links and initializes
+org.apache.log4j.Category: links and initializes
+org.apache.log4j.Logger: links and initializes
+org.apache.log4j.helpers.AppenderAttachableImpl: links and initializes
+org.apache.log4j.AppenderSkeleton: links and initializes
+org.apache.log4j.spi.LoggingEvent: links and initializes
+org.apache.log4j.BasicConfigurator: links and initializes
+org.apache.log4j.PropertyConfigurator: NoClassDefFoundError: org/apache/logging/log4j/core/config/Configuration
+ERROR StatusLogger Log4j2 could not find a logging implementation. Please add log4j-core to the classpath. Using SimpleLogger to log to the console...
+getLogger ok: org.apache.log4j.Logger repo org.apache.log4j.Hierarchy@7ab2bfe1
+ERROR probe hello
+error: ok
+setLevel: ok
+newEvent: ok
+addAppender: ok
+callAppenders: ok
+  has appenders: true
+getAllAppenders: ok
+removeAllAppenders: ok
+=== 0c no log4j-core, Java 17, bytecode verification off (): Probe
+ERROR StatusLogger Log4j2 could not find a logging implementation. Please add log4j-core to the classpath. Using SimpleLogger to log to the console...
+getLogger ok: org.apache.log4j.Logger repo org.apache.log4j.Hierarchy@6438a396
+ERROR probe hello
+error: ok
+setLevel: ok
+newEvent: ok
+addAppender: ok
+callAppenders: ok
+  has appenders: true
+getAllAppenders: ok
+removeAllAppenders: ok
+=== 1 reporter's sketch, no log4j-core, default JVM: one thread log.info in a loop, one thread addAppender+removeAllAppenders
+--- run 1 of 1
+log4j-core on the classpath: false · Category from log4j-1.2-api-2.17.2.jar · java 17.0.14 mixed mode, sharing
+ERROR StatusLogger Log4j2 could not find a logging implementation. Please add log4j-core to the classpath. Using SimpleLogger to log to the console...
+log.info("m") calls: 97435583 · addAppender+removeAllAppenders cycles: 21328406 · events the appender received: 0 · calls that threw: 0
+>>> 1 reporter's sketch, no log4j-core, default JVM: one thread log.info in a loop, one thread addAppender+removeAllAppenders: 0 failing runs in 1 runs
+=== 2 reporter's sketch, with log4j-core (quiet.xml: root INFO to a Null appender)
+--- run 1 of 1
+log4j-core on the classpath: true · Category from log4j-1.2-api-2.17.2.jar · java 17.0.14 mixed mode, sharing
+log.info("m") calls: 24971603 · addAppender+removeAllAppenders cycles: 18193797 · events the appender received: 0 · calls that threw: 0
+>>> 2 reporter's sketch, with log4j-core (quiet.xml: root INFO to a Null appender): 0 failing runs in 1 runs
+=== 2b with log4j-core, one thread: add, look up, remove all, look up
+log4j-core on the classpath: true · Category from log4j-1.2-api-2.17.2.jar · java 17.0.14 mixed mode, sharing
+S after addAppender(A): getAppender("A") found: true · isAttached(A): true
+S after removeAllAppenders(): getAppender("A") found: false · isAttached(A): false · getAllAppenders() has elements: false
+=== 3 no log4j-core, default JVM: one thread add, look up, remove all, look up; then the deterministic cases (latches, one pass)
+log4j-core on the classpath: false · Category from log4j-1.2-api-2.17.2.jar · java 17.0.14 mixed mode, sharing
+ERROR StatusLogger Log4j2 could not find a logging implementation. Please add log4j-core to the classpath. Using SimpleLogger to log to the console...
+S after addAppender(A): getAppender("A") found: true · isAttached(A): true
+S after removeAllAppenders(): getAppender("A") found: false · isAttached(A): false · getAllAppenders() has elements: false
+log4j-core on the classpath: false · Category from log4j-1.2-api-2.17.2.jar · java 17.0.14 mixed mode, sharing
+ERROR StatusLogger Log4j2 could not find a logging implementation. Please add log4j-core to the classpath. Using SimpleLogger to log to the console...
+D1 callAppenders is inside Appender.doAppend, a second thread calls removeAllAppenders():
+   appender reached: true · removeAllAppenders() returned while callAppenders was still inside doAppend: true
+D2 removeAppender(Appender) is between its null check and its second read of aai, a second thread calls removeAllAppenders():
+   hook between the two reads fired: true · removeAllAppenders() returned inside the hook: true · result: java.lang.NullPointerException at org.apache.log4j.Category.removeAppender(Category.java:618) at Repro.removeAppenderNpe(Repro.java:264)
+D3 removeAllAppenders() is firing its remove event, a second thread calls addAppender(B):
+   remove-event hook fired: true · addAppender(B) returned inside the hook: true · B attached when both threads are done: false · removeAllAppenders: no exception
+=== 4 deterministic cases, with log4j-core
+log4j-core on the classpath: true · Category from log4j-1.2-api-2.17.2.jar · java 17.0.14 mixed mode, sharing
+D1 callAppenders is inside Appender.doAppend, a second thread calls removeAllAppenders():
+   appender reached: true · removeAllAppenders() returned while callAppenders was still inside doAppend: true
+D2 removeAppender(Appender) is between its null check and its second read of aai, a second thread calls removeAllAppenders():
+   hook between the two reads fired: true · removeAllAppenders() returned inside the hook: true · result: java.lang.NullPointerException at org.apache.log4j.Category.removeAppender(Category.java:618) at Repro.removeAppenderNpe(Repro.java:264)
+D3 removeAllAppenders() is firing its remove event, a second thread calls addAppender(B):
+   remove-event hook fired: true · addAppender(B) returned inside the hook: true · B attached when both threads are done: false · removeAllAppenders: no exception
+=== 5 stress, no log4j-core, default JVM, default JIT: one thread callAppenders(event), one thread addAppender+removeAllAppenders
+--- run 1 of 5
+log4j-core on the classpath: false · Category from log4j-1.2-api-2.17.2.jar · java 17.0.14 mixed mode, sharing
+ERROR StatusLogger Log4j2 could not find a logging implementation. Please add log4j-core to the classpath. Using SimpleLogger to log to the console...
+callAppenders(event) calls: 20184764 · addAppender+removeAllAppenders cycles: 12378578 · events the appender received: 7942722 · calls that threw: 767
+  767 x java.lang.NullPointerException at org.apache.log4j.Category.callAppenders(Category.java:241) at Repro.lambda$race$0(Repro.java:126)
+--- run 2 of 5
+log4j-core on the classpath: false · Category from log4j-1.2-api-2.17.2.jar · java 17.0.14 mixed mode, sharing
+ERROR StatusLogger Log4j2 could not find a logging implementation. Please add log4j-core to the classpath. Using SimpleLogger to log to the console...
+callAppenders(event) calls: 18930333 · addAppender+removeAllAppenders cycles: 11619424 · events the appender received: 7220842 · calls that threw: 423
+  423 x java.lang.NullPointerException at org.apache.log4j.Category.callAppenders(Category.java:241) at Repro.lambda$race$0(Repro.java:126)
+--- run 3 of 5
+log4j-core on the classpath: false · Category from log4j-1.2-api-2.17.2.jar · java 17.0.14 mixed mode, sharing
+ERROR StatusLogger Log4j2 could not find a logging implementation. Please add log4j-core to the classpath. Using SimpleLogger to log to the console...
+callAppenders(event) calls: 18397236 · addAppender+removeAllAppenders cycles: 11181607 · events the appender received: 7670783 · calls that threw: 2
+  2 x java.lang.NullPointerException at org.apache.log4j.Category.callAppenders(Category.java:241) at Repro.lambda$race$0(Repro.java:126)
+--- run 4 of 5
+log4j-core on the classpath: false · Category from log4j-1.2-api-2.17.2.jar · java 17.0.14 mixed mode, sharing
+ERROR StatusLogger Log4j2 could not find a logging implementation. Please add log4j-core to the classpath. Using SimpleLogger to log to the console...
+callAppenders(event) calls: 19853398 · addAppender+removeAllAppenders cycles: 9342666 · events the appender received: 9729983 · calls that threw: 73
+  73 x java.lang.NullPointerException at org.apache.log4j.Category.callAppenders(Category.java:241) at Repro.lambda$race$0(Repro.java:126)
+--- run 5 of 5
+log4j-core on the classpath: false · Category from log4j-1.2-api-2.17.2.jar · java 17.0.14 mixed mode, sharing
+ERROR StatusLogger Log4j2 could not find a logging implementation. Please add log4j-core to the classpath. Using SimpleLogger to log to the console...
+callAppenders(event) calls: 17911630 · addAppender+removeAllAppenders cycles: 10999998 · events the appender received: 6950989 · calls that threw: 200
+  200 x java.lang.NullPointerException at org.apache.log4j.Category.callAppenders(Category.java:241) at Repro.lambda$race$0(Repro.java:126)
+>>> 5 stress, no log4j-core, default JVM, default JIT: one thread callAppenders(event), one thread addAppender+removeAllAppenders: 5 failing runs in 5 runs
+=== 6 stress, no log4j-core, default JVM, interpreter only (-Xint)
+--- run 1 of 5
+log4j-core on the classpath: false · Category from log4j-1.2-api-2.17.2.jar · java 17.0.14 interpreted mode, sharing
+ERROR StatusLogger Log4j2 could not find a logging implementation. Please add log4j-core to the classpath. Using SimpleLogger to log to the console...
+callAppenders(event) calls: 704834 · addAppender+removeAllAppenders cycles: 285957 · events the appender received: 564359 · calls that threw: 0
+--- run 2 of 5
+log4j-core on the classpath: false · Category from log4j-1.2-api-2.17.2.jar · java 17.0.14 interpreted mode, sharing
+ERROR StatusLogger Log4j2 could not find a logging implementation. Please add log4j-core to the classpath. Using SimpleLogger to log to the console...
+callAppenders(event) calls: 732772 · addAppender+removeAllAppenders cycles: 309116 · events the appender received: 609183 · calls that threw: 0
+--- run 3 of 5
+log4j-core on the classpath: false · Category from log4j-1.2-api-2.17.2.jar · java 17.0.14 interpreted mode, sharing
+ERROR StatusLogger Log4j2 could not find a logging implementation. Please add log4j-core to the classpath. Using SimpleLogger to log to the console...
+callAppenders(event) calls: 733613 · addAppender+removeAllAppenders cycles: 311450 · events the appender received: 611433 · calls that threw: 0
+--- run 4 of 5
+log4j-core on the classpath: false · Category from log4j-1.2-api-2.17.2.jar · java 17.0.14 interpreted mode, sharing
+ERROR StatusLogger Log4j2 could not find a logging implementation. Please add log4j-core to the classpath. Using SimpleLogger to log to the console...
+callAppenders(event) calls: 732270 · addAppender+removeAllAppenders cycles: 312257 · events the appender received: 612362 · calls that threw: 1
+  1 x java.lang.NullPointerException at org.apache.log4j.Category.callAppenders(Category.java:241) at Repro.lambda$race$0(Repro.java:126)
+--- run 5 of 5
+log4j-core on the classpath: false · Category from log4j-1.2-api-2.17.2.jar · java 17.0.14 interpreted mode, sharing
+ERROR StatusLogger Log4j2 could not find a logging implementation. Please add log4j-core to the classpath. Using SimpleLogger to log to the console...
+callAppenders(event) calls: 752799 · addAppender+removeAllAppenders cycles: 313956 · events the appender received: 617300 · calls that threw: 1
+  1 x java.lang.NullPointerException at org.apache.log4j.Category.callAppenders(Category.java:241) at Repro.lambda$race$0(Repro.java:126)
+>>> 6 stress, no log4j-core, default JVM, interpreter only (-Xint): 2 failing runs in 5 runs
+=== 7 stress, with log4j-core, default JIT
+--- run 1 of 1
+log4j-core on the classpath: true · Category from log4j-1.2-api-2.17.2.jar · java 17.0.14 mixed mode, sharing
+callAppenders(event) calls: 19490266 · addAppender+removeAllAppenders cycles: 12081841 · events the appender received: 7518431 · calls that threw: 138
+  138 x java.lang.NullPointerException at org.apache.log4j.Category.callAppenders(Category.java:241) at Repro.lambda$race$0(Repro.java:126)
+>>> 7 stress, with log4j-core, default JIT: 1 failing runs in 1 runs

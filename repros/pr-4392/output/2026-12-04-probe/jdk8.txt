@@ -1,0 +1,23 @@
+java.version=1.8.0_504
+== merged: core 0, keepAlive 1000 ms, allowCoreThreadTimeOut (default keepAlive 0 ms)
+   pool size while a 3 s delayed task waits=1, worker CPU in the first 2.5 s=0 ms
+   delayed task ran=true after 3037 ms
+   worker alive 4 s after the task=false (ended after 1005 ms)
+== allowCoreThreadTimeOut line deleted (default keepAlive 0 ms)
+   pool size while a 3 s delayed task waits=1, worker CPU in the first 2.5 s=1 ms
+   delayed task ran=true after 3003 ms
+   worker alive 4 s after the task=false (ended after 1005 ms)
+== setKeepAliveTime line deleted (default keepAlive 0 ms)
+   constructor threw java.lang.IllegalArgumentException: Core threads must have nonzero keep alive times
+== both lines deleted (default keepAlive 0 ms)
+   pool size while a 3 s delayed task waits=1, worker CPU in the first 2.5 s=2495 ms
+   delayed task ran=true after 3000 ms
+   worker alive 4 s after the task=false (ended after 0 ms)
+== first commit: core 1, keepAlive 1000 ms, allowCoreThreadTimeOut (default keepAlive 0 ms)
+   pool size while a 3 s delayed task waits=1, worker CPU in the first 2.5 s=0 ms
+   delayed task ran=true after 3005 ms
+   worker alive 4 s after the task=false (ended after 1000 ms)
+== before the PR: core 1 only (default keepAlive 0 ms)
+   pool size while a 3 s delayed task waits=1, worker CPU in the first 2.5 s=0 ms
+   delayed task ran=true after 3005 ms
+   worker alive 4 s after the task=true (ended after 4005 ms)

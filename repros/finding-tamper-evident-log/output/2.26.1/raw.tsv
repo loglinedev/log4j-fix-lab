@@ -1,0 +1,15 @@
+plain	400000	25	231
+plain	400000	24	224
+plain	400000	28	224
+plain	400000	21	212
+plain	400000	54	300
+chained	400000	467	331	all	intact	240001	broken at line 240001	broken at line 240001	intact
+chained	400000	441	341	all	intact	240001	broken at line 240001	broken at line 240001	intact
+chained	400000	481	429	all	intact	240001	broken at line 240001	broken at line 240001	intact
+chained	400000	455	335	all	intact	240001	broken at line 240001	broken at line 240001	intact
+chained	400000	470	414	all	intact	240001	broken at line 240001	broken at line 240001	intact
+chained-async	400000	533	496	all	intact	240001	broken at line 240001	broken at line 240001	intact
+chained-async	400000	533	602	all	intact	240001	broken at line 240001	broken at line 240001	intact
+chained-async	400000	522	665	all	intact	240001	broken at line 240001	broken at line 240001	intact
+chained-async	400000	524	515	all	intact	240001	broken at line 240001	broken at line 240001	intact
+chained-async	400000	562	544	all	intact	240001	broken at line 240001	broken at line 240001	intact

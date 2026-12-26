@@ -1,0 +1,4 @@
+FAIL both-events-stored expected=2 observed=0 users=[]
+FAIL reserved-_id-not-copied expected=ObjectId observed=[]
+FAIL non-reserved-_rev-kept-control expected=r1 present observed=[]
+INFO gelf-lead MapMessage key id written as _id: true

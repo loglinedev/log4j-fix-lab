@@ -1,0 +1,24 @@
+classpath: target/classes:$HOME/apache/log4j-fix-lab/repros/issue-3173/log4j-issue-3173-repro/target/head-jars-586fbc0a16/log4j-api-2.27.0-SNAPSHOT.jar:$HOME/apache/log4j-fix-lab/repros/issue-3173/log4j-issue-3173-repro/target/head-jars-586fbc0a16/log4j-core-2.27.0-SNAPSHOT.jar
+== R1
+configuration class : CompositeConfiguration
+configuration filter: Filters[ThresholdFilter(TRACE) | DynamicThresholdFilter(key=loginId, default=ERROR{bob=INFOalice=DEBUG})]
+logger 'app' filter : none
+LOGGED DEBUG loginId=alice
+LOGGED INFO  loginId=bob
+LOGGED ERROR loginId=unknown
+== R2
+configuration class : CompositeConfiguration
+configuration filter: Filters[ThresholdFilter(TRACE) | MarkerFilter(blocked) | Filters[LevelRangeFilter([FATAL,TRACE]) | StringMatchFilter(never)]]
+logger 'app' filter : none
+LOGGED DEBUG loginId=alice
+LOGGED DEBUG loginId=bob
+LOGGED INFO  loginId=bob
+LOGGED INFO  loginId=unknown
+LOGGED ERROR loginId=unknown
+== M1
+configuration class : CompositeConfiguration
+configuration filter: Filters[ThresholdFilter(TRACE) | ThreadContextMapFilter(isAnd=true, {loginId=[bob]})]
+logger 'app' filter : none
+LOGGED DEBUG loginId=alice
+LOGGED INFO  loginId=unknown
+LOGGED ERROR loginId=unknown

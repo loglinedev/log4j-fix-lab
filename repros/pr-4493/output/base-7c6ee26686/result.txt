@@ -1,0 +1,72 @@
+classpath: $HOME/apache/log4j-fix-lab/repros/pr-4493/log4j-pr-4493-repro/target/classes:$HOME/apache/log4j-fix-lab/repros/pr-4493/log4j-pr-4493-repro/target/base-jars-7c6ee26686/log4j-api-2.27.0-SNAPSHOT.jar:$HOME/apache/log4j-fix-lab/repros/pr-4493/log4j-pr-4493-repro/target/base-jars-7c6ee26686/log4j-core-2.27.0-SNAPSHOT.jar
+== P1
+PASS P1 initial: children=[ReloadingMarkConfiguration, ReloadingMarkConfiguration] from.setup.trace=true programmatic=true from.xml.level=DEBUG loggers=[, from.base, from.setup, from.xml, programmatic]
+  thrown: nothing | active configuration replaced: true
+FAIL P1 after overlay.xml was edited: children=[XmlConfiguration, XmlConfiguration] from.setup.trace=false programmatic=false from.xml.level=WARN loggers=[, from.base, from.xml]
+== P2
+PASS P2 initial: children=[SetupMarkConfiguration, SetupMarkConfiguration] from.setup.trace=true programmatic=true from.xml.level=DEBUG loggers=[, from.base, from.setup, from.xml, programmatic]
+  thrown: nothing | active configuration replaced: true
+FAIL P2 after overlay.xml was edited: children=[XmlConfiguration, XmlConfiguration] from.setup.trace=false programmatic=false from.xml.level=WARN loggers=[, from.base, from.xml]
+== P3
+PASS P3 initial: children=[ReloadingMarkConfiguration, ReloadingMarkConfiguration] from.setup.trace=true programmatic=true from.xml.level=DEBUG loggers=[, from.base, from.setup, from.xml, programmatic]
+  thrown: nothing | active configuration replaced: true
+PASS P3 after overlay.xml was edited: children=[ReloadingMarkConfiguration, ReloadingMarkConfiguration] from.setup.trace=true programmatic=true from.xml.level=WARN loggers=[, from.base, from.setup, from.xml, programmatic]
+== P4
+PASS P4 initial: children=[SetupMarkConfiguration, SetupMarkConfiguration] from.setup.trace=true programmatic=true from.xml.level=DEBUG loggers=[, from.base, from.setup, from.xml, programmatic]
+  thrown: nothing | active configuration replaced: true
+PASS P4 after overlay.xml was edited: children=[SetupMarkConfiguration, SetupMarkConfiguration] from.setup.trace=true programmatic=true from.xml.level=WARN loggers=[, from.base, from.setup, from.xml, programmatic]
+== P5
+PASS P5 initial: children=[XmlConfiguration, XmlConfiguration] from.setup.trace=false programmatic=false from.xml.level=DEBUG loggers=[, from.base, from.xml]
+  thrown: nothing | active configuration replaced: true
+PASS P5 after overlay.xml was edited: children=[XmlConfiguration, XmlConfiguration] from.setup.trace=false programmatic=false from.xml.level=WARN loggers=[, from.base, from.xml]
+== P6
+PASS P6 initial: children=[XmlConfiguration, PropertiesConfiguration] from.setup.trace=false programmatic=false from.xml.level=DEBUG loggers=[, from.base, from.xml]
+  thrown: nothing | active configuration replaced: true
+PASS P6 after second.properties was edited: children=[XmlConfiguration, PropertiesConfiguration] from.setup.trace=false programmatic=false from.xml.level=WARN loggers=[, from.base, from.xml]
+== P7
+PASS P7 initial: children=[ReloadingMarkConfiguration, ReloadingMarkConfiguration] from.setup.trace=true programmatic=true from.xml.level=DEBUG loggers=[, from.base, from.setup, from.xml, programmatic]
+2026-12-03T19:49:28.890957Z main WARN No Log4j 2 configuration file found. Using default configuration (logging only errors to the console), or user programmatically provided configurations. Set system property 'log4j2.debug' to show Log4j 2 internal initialization logging. See https://logging.apache.org/log4j/2.x/manual/configuration.html for instructions on how to configure Log4j 2
+  thrown: nothing | active configuration replaced: true
+FAIL P7 after overlay.xml was deleted: children=[XmlConfiguration, DefaultConfiguration] from.setup.trace=false programmatic=false from.xml.level=INFO loggers=[, from.base]
+== P8
+PASS P8 initial: children=[ReloadingMarkConfiguration, ReloadingMarkConfiguration] from.setup.trace=true programmatic=true from.xml.level=DEBUG loggers=[, from.base, from.setup, from.xml, programmatic]
+2026-12-03T19:49:29.106110Z main WARN Unable to determine URI for configuration base, changes to it will be ignored
+2026-12-03T19:49:29.106590Z main WARN Unable to determine URI for configuration overlay, changes to it will be ignored
+2026-12-03T19:49:29.107185Z main ERROR No logging configuration
+2026-12-03T19:49:29.107289Z main ERROR No logging configuration
+2026-12-03T19:49:29.108048Z main WARN No Root logger was configured, creating default ERROR-level Root logger with Console appender
+  thrown: nothing | active configuration replaced: true
+PASS P8 after overlay.xml was edited: children=[ReloadingMarkConfiguration, ReloadingMarkConfiguration] from.setup.trace=true programmatic=true from.xml.level=DEBUG loggers=[from.setup, from.xml, programmatic]
+== P9
+PASS P9 initial: children=[ReloadingMarkConfiguration] from.setup.trace=true programmatic=false from.xml.level=INFO loggers=[, from.base, from.setup]
+  thrown: nothing | active configuration replaced: true
+PASS P9 after overlay.xml was edited: children=[ReloadingMarkConfiguration] from.setup.trace=true programmatic=false from.xml.level=INFO loggers=[, from.base, from.setup]
+== P10
+PASS P10 initial: children=[XmlConfiguration, XmlConfiguration] from.setup.trace=false programmatic=false from.xml.level=DEBUG loggers=[, from.base, from.xml]
+2026-12-03T19:49:29.540816Z main WARN No Log4j 2 configuration file found. Using default configuration (logging only errors to the console), or user programmatically provided configurations. Set system property 'log4j2.debug' to show Log4j 2 internal initialization logging. See https://logging.apache.org/log4j/2.x/manual/configuration.html for instructions on how to configure Log4j 2
+  thrown: nothing | active configuration replaced: true
+PASS P10 after overlay.xml was deleted: children=[XmlConfiguration, DefaultConfiguration] from.setup.trace=false programmatic=false from.xml.level=INFO loggers=[, from.base]
+2026-12-03T19:49:29.553496Z main WARN Unable to determine URI for configuration Default@7f010382, changes to it will be ignored
+  thrown: nothing | active configuration replaced: true
+PASS P10 after overlay.xml was put back: children=[XmlConfiguration, DefaultConfiguration] from.setup.trace=false programmatic=false from.xml.level=INFO loggers=[, from.base]
+== P11
+PASS P11 initial: children=[XmlConfiguration, XmlConfiguration] from.setup.trace=false programmatic=false from.xml.level=DEBUG loggers=[, from.base, from.xml]
+[Fatal Error] overlay.xml:1:1: Content is not allowed in prolog.
+2026-12-03T19:49:29.782835Z main ERROR Error parsing $HOME/apache/log4j-fix-lab/repros/pr-4493/log4j-pr-4493-repro/target/work-P11-puRxwT/overlay.xml
+org.xml.sax.SAXParseException; systemId: file://$HOME/apache/log4j-fix-lab/repros/pr-4493/log4j-pr-4493-repro/target/work-P11-puRxwT/overlay.xml; lineNumber: 1; columnNumber: 1; Content is not allowed in prolog.
+	at java.xml/com.sun.org.apache.xerces.internal.parsers.DOMParser.parse(DOMParser.java:262)
+	at java.xml/com.sun.org.apache.xerces.internal.jaxp.DocumentBuilderImpl.parse(DocumentBuilderImpl.java:342)
+	at org.apache.logging.log4j.core.config.xml.XmlConfiguration.<init>(XmlConfiguration.java:98)
+	at org.apache.logging.log4j.core.config.xml.XmlConfigurationFactory.getConfiguration(XmlConfigurationFactory.java:46)
+	at org.apache.logging.log4j.core.config.ConfigurationFactory.getConfiguration(ConfigurationFactory.java:302)
+	at org.apache.logging.log4j.core.config.ConfigurationFactory$Factory.getConfiguration(ConfigurationFactory.java:535)
+	at org.apache.logging.log4j.core.config.composite.CompositeConfiguration.reconfigure(CompositeConfiguration.java:166)
+	at org.apache.logging.log4j.core.LoggerContext.onChange(LoggerContext.java:858)
+	at Repro.reload(Repro.java:146)
+	at Repro.main(Repro.java:91)
+
+2026-12-03T19:49:29.784875Z main ERROR No logging configuration
+  thrown: nothing | active configuration replaced: true
+PASS P11 after overlay.xml stopped being XML: children=[XmlConfiguration, XmlConfiguration] from.setup.trace=false programmatic=false from.xml.level=INFO loggers=[, from.base]
+  thrown: nothing | active configuration replaced: true
+PASS P11 after overlay.xml was put back: children=[XmlConfiguration, XmlConfiguration] from.setup.trace=false programmatic=false from.xml.level=DEBUG loggers=[, from.base, from.xml]

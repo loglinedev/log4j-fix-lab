@@ -1,0 +1,6 @@
+#### 3.0.0-beta3 run 1 of 1 · 20261204T010711Z · jars: log4j-core-3.0.0-beta3.jar log4j-api-2.24.1.jar 
+SIG R nameMinusContentPeriod=[-1, 0] wrongNames=4/9 lost=0 maxFileBytes=1600 limit=1500 | written=157 found=157
+SIG D40 nameMinusContentPeriod=[-1, 0] wrongNames=10/15 lost=0 maxFileBytes=800 limit=700 | written=90 found=90
+SIG D3 nameMinusContentPeriod=[-1, 0] wrongNames=10/15 lost=0 maxFileBytes=800 limit=700 | written=90 found=90
+SIG W nameMinusContentPeriod=[0] wrongNames=0/6 lost=0 maxFileBytes=3100 limit=700 | written=157 found=157
+SIG WZ nameMinusContentPeriod=[0] wrongNames=0/6 lost=115 maxFileBytes=800 limit=700 | written=159 found=44

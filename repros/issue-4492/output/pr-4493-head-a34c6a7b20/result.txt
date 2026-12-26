@@ -1,0 +1,15 @@
+classpath: $HOME/apache/log4j-fix-lab/repros/issue-4492/log4j-issue-4492-repro/target/classes:$HOME/apache/log4j-fix-lab/repros/issue-4492/log4j-issue-4492-repro/target/head-jars-a34c6a7b20/log4j-api-2.27.0-SNAPSHOT.jar:$HOME/apache/log4j-fix-lab/repros/issue-4492/log4j-issue-4492-repro/target/head-jars-a34c6a7b20/log4j-core-2.27.0-SNAPSHOT.jar
+== R1
+true
+true
+== R2
+PASS R2 initial: from.setup.trace=true config=CompositeConfiguration children=[CustomXmlConfiguration, CustomXmlConfiguration] loggers=[, from.setup, from.base, from.xml] from.xml.level=DEBUG
+  watcher overlay.xml modified=true
+  watcher base.xml modified=false
+PASS R2 after overlay.xml was edited and the reload the watcher makes: from.setup.trace=true config=CompositeConfiguration children=[CustomXmlConfiguration, CustomXmlConfiguration] loggers=[, from.setup, from.base, from.xml] from.xml.level=WARN
+== R3
+PASS R3 initial: from.setup.trace=true config=CustomXmlConfiguration children=[CustomXmlConfiguration] loggers=[, from.setup, from.base] from.xml.level=INFO
+PASS R3 after onChange(config): from.setup.trace=true config=CustomXmlConfiguration children=[CustomXmlConfiguration] loggers=[, from.setup, from.base] from.xml.level=INFO
+== M1
+PASS M1 initial: from.setup.trace=true config=CompositeConfiguration children=[CustomXmlConfiguration, XmlConfiguration] loggers=[, from.setup, from.base, from.xml] from.xml.level=DEBUG
+PASS M1 after onChange(config): from.setup.trace=true config=CompositeConfiguration children=[CustomXmlConfiguration, XmlConfiguration] loggers=[, from.setup, from.base, from.xml] from.xml.level=DEBUG

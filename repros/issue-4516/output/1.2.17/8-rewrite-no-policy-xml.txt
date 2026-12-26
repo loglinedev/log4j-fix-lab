@@ -1,0 +1,11 @@
+== 8-rewrite-no-policy.xml on 1.2.17 ==
+log4j jar            : log4j-1.2.17.jar
+configuration        : 8-rewrite-no-policy.xml
+file on disk         : via-rewrite.log (44 bytes)
+loopback connections : 0
+CountingAppender     : 0 instance(s)
+root logger appenders: [REWRITE]
+Log4j 2 Configuration: n/a (no Log4j 2 on the classpath)
+exit: 0
+content of via-rewrite.log: INFO repro.App - hello from the application|
+

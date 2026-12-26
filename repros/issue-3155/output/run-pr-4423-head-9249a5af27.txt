@@ -1,0 +1,7 @@
+label=pr-4423-head-9249a5af27
+log4j jars: log4j-api-2.27.0-SNAPSHOT.jar log4j-core-2.27.0-SNAPSHOT.jar 
+== main class Repro
+2026-12-04T06:37:56.219589Z main WARN An appender named 'Dup' is already registered; attaching the registered instance to logger 'issue3155.dup' instead of the given one
+PASS point 1: the appender attached to the logger is the one the configuration holds under that name observed=same instance
+PASS side note 1: addLoggerFilter(null, filter) returns observed=returned
+PASS side note 1: setLoggerAdditive(null, false) returns observed=returned

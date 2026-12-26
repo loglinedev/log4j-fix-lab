@@ -1,0 +1,2 @@
+INFO repro.a: one
+RESULT add-appender | v1 addAppender then info: events in the v1 appender=0

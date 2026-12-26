@@ -1,0 +1,8 @@
+[${sys:java.vendor}] [d] [${sys:java.vendor}] message ${sys:java.vendor} $} ${sys:java.vendor}
+[${ctx:c}] [d] [${ctx:c}] message ${sys:java.vendor} $} ${ctx:c}
+[x$] [d] [x$] message ${sys:java.vendor} $} x$
+[$}] [d] [$}] message ${sys:java.vendor} $} $}
+[$] [d] [$] message ${sys:java.vendor} $} $
+[$${sys:java.vendor}] [d] [$${sys:java.vendor}] message ${sys:java.vendor} $} $${sys:java.vendor}
+[a$:-b] [d] [a$:-b] message ${sys:java.vendor} $} a$:-b
+[${sys:undefined:-x$}y}] [d] [${sys:undefined:-x$}y}] message ${sys:java.vendor} $} ${sys:undefined:-x$}y}

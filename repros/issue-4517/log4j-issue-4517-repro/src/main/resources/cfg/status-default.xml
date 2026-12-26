@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration>
+  <Appenders>
+    <Syslog name="UDP" host="127.0.0.1" port="${sys:udp.port}" protocol="UDP" format="RFC5424" appName="issue4517" id="App" enterpriseNumber="32473" includeMDC="true" mdcId="mdc" ignoreExceptions="true"/>
+  </Appenders>
+  <Loggers>
+    <Root level="INFO"><AppenderRef ref="UDP"/></Root>
+  </Loggers>
+</Configuration>

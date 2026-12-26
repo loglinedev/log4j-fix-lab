@@ -1,0 +1,12 @@
+CORE=3.0.0-SNAPSHOT
+BIND=ok
+APP INFO probe.MetricsMain mdc={} - one
+APP ERROR probe.MetricsMain mdc={} - two
+APP ERROR probe.MetricsMain mdc={} - three
+COUNTER error=2.0
+COUNTER info=1.0
+COUNTER trace=0.0
+COUNTER warn=0.0
+COUNTER fatal=0.0
+COUNTER debug=0.0
+METERS=6

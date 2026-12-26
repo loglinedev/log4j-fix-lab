@@ -1,0 +1,18 @@
+#### pr-4506-head-2b10ebc724 on java 17.0.14
+== A reporter's Main, no configuration, no flags, resolver delay 5000 ms
+5125
+== H control: Repro, no slow resolver, no configuration
+first getLogger 120 ms, second getLogger 0 ms
+${hostName} = localhost, configuration DefaultConfiguration
+== B Repro, no configuration, no flags, delay 1500 ms
+first getLogger 1632 ms, second getLogger 0 ms
+${hostName} = localhost, configuration DefaultConfiguration
+== C Repro, -Dlog4j2.debug=true, delay 1500 ms (lines total, then every line naming the host or the resolver)
+     168
+127:2026-12-03T21:33:25.778184Z main WARN Local hostname resolution took 1524 ms. Check your local hostname resolution settings.
+152:first getLogger 1659 ms, second getLogger 0 ms
+153:${hostName} = localhost, configuration DefaultConfiguration
+== F Repro, configuration with <Property name="hostName">, delay 1500 ms
+2026-12-03T21:33:27.506993Z main WARN Local hostname resolution took 1524 ms. Check your local hostname resolution settings.
+first getLogger 1699 ms, second getLogger 0 ms
+${hostName} = fixed-by-config, configuration XmlConfiguration

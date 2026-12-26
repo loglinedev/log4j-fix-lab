@@ -1,0 +1,14 @@
+log4j-core 3.0.0-SNAPSHOT, openjdk version "17.0.14" 2025-01-21
+start-up: JVM start to after the first log line and shutdown, 15 runs, console appender
+  median 256 ms, min 251 ms, max 277 ms
+  classes loaded: 2613
+jlink:
+  image plain: jlink FAILED: Error: Module org.jspecify not found, required by org.apache.logging.log4j.layout.template.json
+  retried with org.jspecify:jspecify:1.0.0 added to the module path by hand
+  image plain: 48 MB, JDK modules: java.base 
+  image plain, console.xml: NO LOG LINE: Exception in thread "main" java.lang.NoClassDefFoundError: org/xml/sax/SAXException
+  image plain, console.json: logs
+  image xml: 59 MB, JDK modules: java.base java.xml 
+  image xml, console.xml: logs
+  image xml-stripped: 51 MB, JDK modules: java.base java.xml 
+  image xml-stripped, console.xml: NO LOG LINE: 

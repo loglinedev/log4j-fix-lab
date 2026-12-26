@@ -1,0 +1,53 @@
+version=2.26.1
+jars=log4j-api-2.26.1.jar log4j-core-2.26.1.jar disruptor-4.0.0.jar 
+mode: property-true (-Dlog4j2.enableThreadlocals=true)
+  info context=org.apache.logging.log4j.core.async.AsyncLoggerContext setUseThreadLocals=not-called Constants.ENABLE_THREADLOCALS=true
+  info logger=org.apache.logging.log4j.core.async.AsyncLogger threadlocals=true
+  PASS case-wrapper-enqueued expected=Repro.main:95 route=background-thread observed=Repro.main:95 thread=Log4j2-TF-1-AsyncLogger[AsyncContext@67424e82]-1
+  PASS case-classic expected=Repro.main:102 route=caller-thread observed=Repro.main:102 thread=main
+  PASS case-builder expected=Repro.main:104 route=caller-thread observed=Repro.main:104 thread=main
+  FAIL case-explicit expected=com.example.Caller.explicitMethod:4242 route=caller-thread observed=Repro.main:105 thread=main
+  FAIL case-nested expected=com.example.Caller.nestedMethod:4243 route=caller-thread observed=Repro$NestingAppender.append:71 thread=main
+  PASS case-wrapper expected=Repro.main:107 route=caller-thread observed=Repro.main:107 thread=main
+  path case-builder logWithThreadLocalTranslator handleRingBufferFull=true thread=main
+  path case-classic logWithThreadLocalTranslator handleRingBufferFull=true thread=main
+  path case-explicit logWithThreadLocalTranslator handleRingBufferFull=true thread=main
+  path case-nested logWithThreadLocalTranslator handleRingBufferFull=true thread=main
+  path case-wrapper logWithThreadLocalTranslator handleRingBufferFull=true thread=main
+  path case-wrapper-enqueued no-AsyncLogger-frame handleRingBufferFull=false thread=Log4j2-TF-1-AsyncLogger[AsyncContext@67424e82]-1
+  status-logger (lines, first):
+    2 2026-12-04T05:03:31.551131Z main WARN LOG4J2-2031: Log4j2 logged an event out of order to prevent deadlock caused by domain objects logging from their toString method when the async queue is full
+mode: property-false (-Dlog4j2.enableThreadlocals=false)
+  info context=org.apache.logging.log4j.core.async.AsyncLoggerContext setUseThreadLocals=not-called Constants.ENABLE_THREADLOCALS=false
+  info logger=org.apache.logging.log4j.core.async.AsyncLogger threadlocals=false
+  PASS case-wrapper-enqueued expected=Repro.main:95 route=background-thread observed=Repro.main:95 thread=Log4j2-TF-1-AsyncLogger[AsyncContext@67424e82]-1
+  PASS case-classic expected=Repro.main:102 route=caller-thread observed=Repro.main:102 thread=main
+  PASS case-builder expected=Repro.main:104 route=caller-thread observed=Repro.main:104 thread=main
+  FAIL case-explicit expected=com.example.Caller.explicitMethod:4242 route=caller-thread observed=Repro.main:105 thread=main
+  FAIL case-nested expected=com.example.Caller.nestedMethod:4243 route=caller-thread observed=Repro$NestingAppender.append:71 thread=main
+  PASS case-wrapper expected=Repro.main:107 route=caller-thread observed=Repro.main:107 thread=main
+  path case-builder logWithThreadLocalTranslator handleRingBufferFull=true thread=main
+  path case-classic logWithThreadLocalTranslator handleRingBufferFull=true thread=main
+  path case-explicit logWithThreadLocalTranslator handleRingBufferFull=true thread=main
+  path case-nested logWithThreadLocalTranslator handleRingBufferFull=true thread=main
+  path case-wrapper logWithThreadLocalTranslator handleRingBufferFull=true thread=main
+  path case-wrapper-enqueued no-AsyncLogger-frame handleRingBufferFull=false thread=Log4j2-TF-1-AsyncLogger[AsyncContext@67424e82]-1
+  status-logger (lines, first):
+    2 2026-12-04T05:03:31.950139Z main WARN LOG4J2-2031: Log4j2 logged an event out of order to prevent deadlock caused by domain objects logging from their toString method when the async queue is full
+mode: setter-false (-Drepro.setUseThreadLocals=false)
+  info context=org.apache.logging.log4j.core.async.AsyncLoggerContext setUseThreadLocals=called(false) Constants.ENABLE_THREADLOCALS=true
+  info logger=org.apache.logging.log4j.core.async.AsyncLogger threadlocals=default
+  PASS case-wrapper-enqueued expected=Repro.main:95 route=background-thread observed=Repro.main:95 thread=Log4j2-TF-1-AsyncLogger[AsyncContext@67424e82]-1
+  PASS case-classic expected=Repro.main:102 route=caller-thread observed=Repro.main:102 thread=main
+  PASS case-builder expected=Repro.main:104 route=caller-thread observed=Repro.main:104 thread=main
+  FAIL case-explicit expected=com.example.Caller.explicitMethod:4242 route=caller-thread observed=Repro.main:105 thread=main
+  FAIL case-nested expected=com.example.Caller.nestedMethod:4243 route=caller-thread observed=Repro$NestingAppender.append:71 thread=main
+  PASS case-wrapper expected=Repro.main:107 route=caller-thread observed=Repro.main:107 thread=main
+  path case-builder logWithVarargTranslator handleRingBufferFull=true thread=main
+  path case-classic logWithVarargTranslator handleRingBufferFull=true thread=main
+  path case-explicit logWithVarargTranslator handleRingBufferFull=true thread=main
+  path case-nested logWithVarargTranslator handleRingBufferFull=true thread=main
+  path case-wrapper logWithVarargTranslator handleRingBufferFull=true thread=main
+  path case-wrapper-enqueued no-AsyncLogger-frame handleRingBufferFull=false thread=Log4j2-TF-1-AsyncLogger[AsyncContext@67424e82]-1
+  status-logger (lines, first):
+    2 2026-12-04T05:03:32.255420Z main WARN LOG4J2-2031: Log4j2 logged an event out of order to prevent deadlock caused by domain objects logging from their toString method when the async queue is full

@@ -1,0 +1,136 @@
+2026-12-04T02:10:20.381582Z main DEBUG Took 0.036321 seconds to load 231 plugins from jdk.internal.loader.ClassLoaders$AppClassLoader@67424e82
+2026-12-04T02:10:20.386391Z main DEBUG PluginManager 'Lookup' found 15 plugins
+2026-12-04T02:10:20.390828Z main DEBUG Loaded provider:
+Provider 'org.apache.logging.log4j.core.impl.Log4jProvider'
+	priority = 10
+	loggerContextFactory = org.apache.logging.log4j.core.impl.Log4jContextFactory
+2026-12-04T02:10:20.392315Z main INFO Using provider:
+Provider 'org.apache.logging.log4j.core.impl.Log4jProvider'
+	priority = 10
+	loggerContextFactory = org.apache.logging.log4j.core.impl.Log4jContextFactory
+2026-12-04T02:10:20.398702Z main DEBUG AsyncLogger.ThreadNameStrategy=UNCACHED (user specified null, default is UNCACHED)
+2026-12-04T02:10:20.399227Z main TRACE Using default SystemClock for timestamps.
+2026-12-04T02:10:20.399385Z main DEBUG org.apache.logging.log4j.core.util.SystemClock supports precise timestamps.
+2026-12-04T02:10:20.404666Z main DEBUG PluginManager 'Converter' found 48 plugins
+2026-12-04T02:10:20.418571Z main TRACE New file '../output/2x-4a6005db8f+pr4530/warm-20261204T021020Z/trials/trial-0/app.log' created = true
+2026-12-04T02:10:20.418864Z main DEBUG Returning file creation time for $HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/../output/2x-4a6005db8f+pr4530/warm-20261204T021020Z/trials/trial-0/app.log
+2026-12-04T02:10:20.418947Z main DEBUG Starting RollingFileManager ../output/2x-4a6005db8f+pr4530/warm-20261204T021020Z/trials/trial-0/app.log
+2026-12-04T02:10:20.419877Z main DEBUG PluginManager 'FileConverter' found 2 plugins
+2026-12-04T02:10:20.425493Z main DEBUG Setting prev file time to 2026-12-04T07:40:20.000+0530
+2026-12-04T02:10:20.997418Z main DEBUG Initializing triggering policy CronTriggeringPolicy(schedule=* * * * * ?)
+2026-12-04T02:10:20.998805Z main DEBUG LastRollForFile 2026-12-04T07:40:20.000+0530, LastRegularRole 2026-12-04T07:40:20.000+0530
+2026-12-04T02:10:20.998916Z main DEBUG Setting prev file time to 2026-12-04T07:40:20.000+0530
+2026-12-04T02:10:20.999820Z main DEBUG Log4j2 ConfigurationScheduler starting 1 threads
+2026-12-04T02:10:21.000646Z main DEBUG Log4j2 ConfigurationScheduler scheduled cron expression * * * * * ? to fire at 2026-12-04T07:40:21.000+0530
+2026-12-04T02:10:21.002032Z Log4j2-TF-2-Scheduled-1 DEBUG Rollover PrevFileTime: 1796350220000, PrevRollTime: 1796350221000
+2026-12-04T02:10:21.002125Z Log4j2-TF-2-Scheduled-1 DEBUG Setting prev file time to 2026-12-04T07:40:20.000+0530
+2026-12-04T02:10:21.002346Z Log4j2-TF-2-Scheduled-1 DEBUG Formatting file name. useCurrentTime=false. currentFileTime=1796350221000, prevFileTime=1796350220000
+2026-12-04T02:10:21.003644Z Log4j2-TF-2-Scheduled-1 DEBUG Eligible files: {}
+2026-12-04T02:10:21.003717Z Log4j2-TF-2-Scheduled-1 DEBUG Formatting file name. useCurrentTime=false. currentFileTime=1796350221000, prevFileTime=1796350220000
+2026-12-04T02:10:21.003819Z Log4j2-TF-2-Scheduled-1 TRACE DefaultRolloverStrategy.purge() took 1.0 milliseconds
+2026-12-04T02:10:21.004363Z Log4j2-TF-2-Scheduled-1 DEBUG OutputStream closed
+2026-12-04T02:10:21.004445Z Log4j2-TF-2-Scheduled-1 DEBUG RollingFileManager executing synchronous FileRenameAction[../output/2x-4a6005db8f+pr4530/warm-20261204T021020Z/trials/trial-0/app.log to ../output/2x-4a6005db8f+pr4530/warm-20261204T021020Z/trials/trial-0/app-074020.log, renameEmptyFiles=false]
+2026-12-04T02:10:21.005217Z Log4j2-TF-2-Scheduled-1 TRACE Renamed file $HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/../output/2x-4a6005db8f+pr4530/warm-20261204T021020Z/trials/trial-0/app.log to $HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/../output/2x-4a6005db8f+pr4530/warm-20261204T021020Z/trials/trial-0/app-074020.log with Files.move
+2026-12-04T02:10:21.005351Z Log4j2-TF-2-Scheduled-1 DEBUG Now writing to ../output/2x-4a6005db8f+pr4530/warm-20261204T021020Z/trials/trial-0/app.log at 2026-12-04T07:40:21.005+0530
+2026-12-04T02:10:21.005843Z Log4j2-TF-2-Scheduled-1 DEBUG Log4j2 ConfigurationScheduler Cron expression * * * * * ? scheduled to fire again at 2026-12-04T07:40:22.000+0530
+2026-12-04T02:10:21.006829Z main DEBUG ConfigurationScheduler [name=Log4j2 ConfigurationScheduler, [java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask@32a068d1[Not completed, task = java.util.concurrent.Executors$RunnableAdapter@517cd4b[Wrapped task = CronRunnable{* * * * * ? - Fri Dec 04 07:40:21 IST 2026}]]]
+2026-12-04T02:10:21.006921Z main DEBUG Shutting down RollingFileManager ../output/2x-4a6005db8f+pr4530/warm-20261204T021020Z/trials/trial-0/app.log
+2026-12-04T02:10:21.006974Z main DEBUG Shutting down RollingFileManager ../output/2x-4a6005db8f+pr4530/warm-20261204T021020Z/trials/trial-0/app.log
+2026-12-04T02:10:21.007041Z main DEBUG OutputStream closed
+2026-12-04T02:10:21.007109Z main DEBUG All asynchronous threads have terminated
+2026-12-04T02:10:21.007157Z main DEBUG RollingFileManager shutdown completed with status true
+2026-12-04T02:10:21.007202Z main DEBUG Shut down RollingFileManager ../output/2x-4a6005db8f+pr4530/warm-20261204T021020Z/trials/trial-0/app.log, all resources released: true
+2026-12-04T02:10:21.007277Z main DEBUG Log4j2 ConfigurationScheduler shutting down threads in java.util.concurrent.ScheduledThreadPoolExecutor@33cb5951[Running, pool size = 1, active threads = 0, queued tasks = 1, completed tasks = 1]
+2026-12-04T02:10:21.008281Z main DEBUG PluginManager 'Lookup' found 15 plugins
+2026-12-04T02:10:21.008982Z main DEBUG PluginManager 'Converter' found 48 plugins
+2026-12-04T02:10:21.009463Z main TRACE New file '../output/2x-4a6005db8f+pr4530/warm-20261204T021020Z/trials/trial-1/app.log' created = true
+2026-12-04T02:10:21.009579Z main DEBUG Returning file creation time for $HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/../output/2x-4a6005db8f+pr4530/warm-20261204T021020Z/trials/trial-1/app.log
+2026-12-04T02:10:21.009633Z main DEBUG Starting RollingFileManager ../output/2x-4a6005db8f+pr4530/warm-20261204T021020Z/trials/trial-1/app.log
+2026-12-04T02:10:21.009699Z main DEBUG PluginManager 'FileConverter' found 2 plugins
+2026-12-04T02:10:21.010052Z main DEBUG Setting prev file time to 2026-12-04T07:40:21.000+0530
+2026-12-04T02:10:21.999303Z main DEBUG Initializing triggering policy CronTriggeringPolicy(schedule=* * * * * ?)
+2026-12-04T02:10:22.000263Z main DEBUG LastRollForFile 2026-12-04T07:40:21.000+0530, LastRegularRole 2026-12-04T07:40:21.000+0530
+2026-12-04T02:10:22.000376Z main DEBUG Setting prev file time to 2026-12-04T07:40:21.000+0530
+2026-12-04T02:10:22.000614Z main DEBUG Log4j2 ConfigurationScheduler starting 1 threads
+2026-12-04T02:10:22.005441Z main DEBUG Log4j2 ConfigurationScheduler scheduled cron expression * * * * * ? to fire at 2026-12-04T07:40:22.000+0530
+2026-12-04T02:10:22.005537Z main DEBUG ConfigurationScheduler [name=Log4j2 ConfigurationScheduler, []
+2026-12-04T02:10:22.005822Z Log4j2-TF-4-Scheduled-2 DEBUG Rollover PrevFileTime: 1796350221000, PrevRollTime: 1796350222000
+2026-12-04T02:10:22.005932Z Log4j2-TF-4-Scheduled-2 DEBUG Setting prev file time to 2026-12-04T07:40:21.000+0530
+2026-12-04T02:10:22.006027Z Log4j2-TF-4-Scheduled-2 DEBUG Formatting file name. useCurrentTime=false. currentFileTime=1796350222000, prevFileTime=1796350221000
+2026-12-04T02:10:22.007136Z Log4j2-TF-4-Scheduled-2 DEBUG Eligible files: {}
+2026-12-04T02:10:22.007213Z Log4j2-TF-4-Scheduled-2 DEBUG Formatting file name. useCurrentTime=false. currentFileTime=1796350222000, prevFileTime=1796350221000
+2026-12-04T02:10:22.007330Z Log4j2-TF-4-Scheduled-2 TRACE DefaultRolloverStrategy.purge() took 1.0 milliseconds
+2026-12-04T02:10:22.007453Z Log4j2-TF-4-Scheduled-2 DEBUG OutputStream closed
+2026-12-04T02:10:22.007530Z Log4j2-TF-4-Scheduled-2 DEBUG RollingFileManager executing synchronous FileRenameAction[../output/2x-4a6005db8f+pr4530/warm-20261204T021020Z/trials/trial-1/app.log to ../output/2x-4a6005db8f+pr4530/warm-20261204T021020Z/trials/trial-1/app-074021.log, renameEmptyFiles=false]
+2026-12-04T02:10:22.007918Z Log4j2-TF-4-Scheduled-2 TRACE Renamed file $HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/../output/2x-4a6005db8f+pr4530/warm-20261204T021020Z/trials/trial-1/app.log to $HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/../output/2x-4a6005db8f+pr4530/warm-20261204T021020Z/trials/trial-1/app-074021.log with Files.move
+2026-12-04T02:10:22.008054Z Log4j2-TF-4-Scheduled-2 DEBUG Now writing to ../output/2x-4a6005db8f+pr4530/warm-20261204T021020Z/trials/trial-1/app.log at 2026-12-04T07:40:22.007+0530
+2026-12-04T02:10:22.008533Z main DEBUG Shutting down RollingFileManager ../output/2x-4a6005db8f+pr4530/warm-20261204T021020Z/trials/trial-1/app.log
+2026-12-04T02:10:22.008620Z main DEBUG Shutting down RollingFileManager ../output/2x-4a6005db8f+pr4530/warm-20261204T021020Z/trials/trial-1/app.log
+2026-12-04T02:10:22.008677Z Log4j2-TF-4-Scheduled-2 DEBUG Log4j2 ConfigurationScheduler Cron expression * * * * * ? scheduled to fire again at 2026-12-04T07:40:23.000+0530
+2026-12-04T02:10:22.008705Z main DEBUG OutputStream closed
+2026-12-04T02:10:22.008873Z main DEBUG All asynchronous threads have terminated
+2026-12-04T02:10:22.008933Z main DEBUG RollingFileManager shutdown completed with status true
+2026-12-04T02:10:22.008991Z main DEBUG Shut down RollingFileManager ../output/2x-4a6005db8f+pr4530/warm-20261204T021020Z/trials/trial-1/app.log, all resources released: true
+2026-12-04T02:10:22.009070Z main DEBUG Log4j2 ConfigurationScheduler shutting down threads in java.util.concurrent.ScheduledThreadPoolExecutor@282003e1[Running, pool size = 1, active threads = 0, queued tasks = 1, completed tasks = 1]
+2026-12-04T02:10:22.009856Z main DEBUG PluginManager 'Lookup' found 15 plugins
+2026-12-04T02:10:22.010685Z main DEBUG PluginManager 'Converter' found 48 plugins
+2026-12-04T02:10:22.011301Z main TRACE New file '../output/2x-4a6005db8f+pr4530/warm-20261204T021020Z/trials/trial-2/app.log' created = true
+2026-12-04T02:10:22.011450Z main DEBUG Returning file creation time for $HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/../output/2x-4a6005db8f+pr4530/warm-20261204T021020Z/trials/trial-2/app.log
+2026-12-04T02:10:22.011517Z main DEBUG Starting RollingFileManager ../output/2x-4a6005db8f+pr4530/warm-20261204T021020Z/trials/trial-2/app.log
+2026-12-04T02:10:22.011596Z main DEBUG PluginManager 'FileConverter' found 2 plugins
+2026-12-04T02:10:22.012012Z main DEBUG Setting prev file time to 2026-12-04T07:40:22.000+0530
+2026-12-04T02:10:22.998653Z main DEBUG Initializing triggering policy CronTriggeringPolicy(schedule=* * * * * ?)
+2026-12-04T02:10:22.999608Z main DEBUG LastRollForFile 2026-12-04T07:40:22.000+0530, LastRegularRole 2026-12-04T07:40:22.000+0530
+2026-12-04T02:10:22.999736Z main DEBUG Setting prev file time to 2026-12-04T07:40:22.000+0530
+2026-12-04T02:10:22.999951Z main DEBUG Log4j2 ConfigurationScheduler starting 1 threads
+2026-12-04T02:10:23.000241Z main DEBUG Log4j2 ConfigurationScheduler scheduled cron expression * * * * * ? to fire at 2026-12-04T07:40:23.000+0530
+2026-12-04T02:10:23.000376Z main DEBUG ConfigurationScheduler [name=Log4j2 ConfigurationScheduler, [java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask@76329302[Not completed, task = java.util.concurrent.Executors$RunnableAdapter@71a794e5[Wrapped task = CronRunnable{* * * * * ? - Fri Dec 04 07:40:23 IST 2026}]]]
+2026-12-04T02:10:23.001793Z Log4j2-TF-6-Scheduled-3 DEBUG Rollover PrevFileTime: 1796350222000, PrevRollTime: 1796350223000
+2026-12-04T02:10:23.001914Z Log4j2-TF-6-Scheduled-3 DEBUG Setting prev file time to 2026-12-04T07:40:22.000+0530
+2026-12-04T02:10:23.002006Z Log4j2-TF-6-Scheduled-3 DEBUG Formatting file name. useCurrentTime=false. currentFileTime=1796350223000, prevFileTime=1796350222000
+2026-12-04T02:10:23.002341Z Log4j2-TF-6-Scheduled-3 DEBUG Eligible files: {}
+2026-12-04T02:10:23.002415Z Log4j2-TF-6-Scheduled-3 DEBUG Formatting file name. useCurrentTime=false. currentFileTime=1796350223000, prevFileTime=1796350222000
+2026-12-04T02:10:23.002505Z Log4j2-TF-6-Scheduled-3 TRACE DefaultRolloverStrategy.purge() took 0.0 milliseconds
+2026-12-04T02:10:23.002651Z Log4j2-TF-6-Scheduled-3 DEBUG OutputStream closed
+2026-12-04T02:10:23.002738Z Log4j2-TF-6-Scheduled-3 DEBUG RollingFileManager executing synchronous FileRenameAction[../output/2x-4a6005db8f+pr4530/warm-20261204T021020Z/trials/trial-2/app.log to ../output/2x-4a6005db8f+pr4530/warm-20261204T021020Z/trials/trial-2/app-074022.log, renameEmptyFiles=false]
+2026-12-04T02:10:23.003146Z Log4j2-TF-6-Scheduled-3 TRACE Renamed file $HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/../output/2x-4a6005db8f+pr4530/warm-20261204T021020Z/trials/trial-2/app.log to $HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/../output/2x-4a6005db8f+pr4530/warm-20261204T021020Z/trials/trial-2/app-074022.log with Files.move
+2026-12-04T02:10:23.003279Z Log4j2-TF-6-Scheduled-3 DEBUG Now writing to ../output/2x-4a6005db8f+pr4530/warm-20261204T021020Z/trials/trial-2/app.log at 2026-12-04T07:40:23.003+0530
+2026-12-04T02:10:23.003737Z main DEBUG Shutting down RollingFileManager ../output/2x-4a6005db8f+pr4530/warm-20261204T021020Z/trials/trial-2/app.log
+2026-12-04T02:10:23.003808Z main DEBUG Shutting down RollingFileManager ../output/2x-4a6005db8f+pr4530/warm-20261204T021020Z/trials/trial-2/app.log
+2026-12-04T02:10:23.003882Z main DEBUG OutputStream closed
+2026-12-04T02:10:23.003899Z Log4j2-TF-6-Scheduled-3 DEBUG Log4j2 ConfigurationScheduler Cron expression * * * * * ? scheduled to fire again at 2026-12-04T07:40:24.000+0530
+2026-12-04T02:10:23.003956Z main DEBUG All asynchronous threads have terminated
+2026-12-04T02:10:23.004017Z main DEBUG RollingFileManager shutdown completed with status true
+2026-12-04T02:10:23.004072Z main DEBUG Shut down RollingFileManager ../output/2x-4a6005db8f+pr4530/warm-20261204T021020Z/trials/trial-2/app.log, all resources released: true
+2026-12-04T02:10:23.004168Z main DEBUG Log4j2 ConfigurationScheduler shutting down threads in java.util.concurrent.ScheduledThreadPoolExecutor@5e25a92e[Running, pool size = 1, active threads = 0, queued tasks = 1, completed tasks = 1]
+2026-12-04T02:10:23.005271Z main DEBUG PluginManager 'Lookup' found 15 plugins
+2026-12-04T02:10:23.006080Z main DEBUG PluginManager 'Converter' found 48 plugins
+2026-12-04T02:10:23.006680Z main TRACE New file '../output/2x-4a6005db8f+pr4530/warm-20261204T021020Z/trials/trial-3/app.log' created = true
+2026-12-04T02:10:23.006849Z main DEBUG Returning file creation time for $HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/../output/2x-4a6005db8f+pr4530/warm-20261204T021020Z/trials/trial-3/app.log
+2026-12-04T02:10:23.006925Z main DEBUG Starting RollingFileManager ../output/2x-4a6005db8f+pr4530/warm-20261204T021020Z/trials/trial-3/app.log
+2026-12-04T02:10:23.007022Z main DEBUG PluginManager 'FileConverter' found 2 plugins
+2026-12-04T02:10:23.007482Z main DEBUG Setting prev file time to 2026-12-04T07:40:23.000+0530
+2026-12-04T02:10:23.998586Z main DEBUG Initializing triggering policy CronTriggeringPolicy(schedule=* * * * * ?)
+2026-12-04T02:10:23.999420Z main DEBUG LastRollForFile 2026-12-04T07:40:23.000+0530, LastRegularRole 2026-12-04T07:40:23.000+0530
+2026-12-04T02:10:23.999511Z main DEBUG Setting prev file time to 2026-12-04T07:40:23.000+0530
+2026-12-04T02:10:23.999640Z main DEBUG Log4j2 ConfigurationScheduler starting 1 threads
+2026-12-04T02:10:23.999892Z main DEBUG Log4j2 ConfigurationScheduler scheduled cron expression * * * * * ? to fire at 2026-12-04T07:40:24.000+0530
+2026-12-04T02:10:23.999987Z main DEBUG ConfigurationScheduler [name=Log4j2 ConfigurationScheduler, [java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask@62fdb4a6[Not completed, task = java.util.concurrent.Executors$RunnableAdapter@b59d31[Wrapped task = CronRunnable{* * * * * ? - Fri Dec 04 07:40:24 IST 2026}]]]
+2026-12-04T02:10:24.001372Z Log4j2-TF-8-Scheduled-4 DEBUG Rollover PrevFileTime: 1796350223000, PrevRollTime: 1796350224000
+2026-12-04T02:10:24.001465Z Log4j2-TF-8-Scheduled-4 DEBUG Setting prev file time to 2026-12-04T07:40:23.000+0530
+2026-12-04T02:10:24.001539Z Log4j2-TF-8-Scheduled-4 DEBUG Formatting file name. useCurrentTime=false. currentFileTime=1796350224000, prevFileTime=1796350223000
+2026-12-04T02:10:24.001825Z Log4j2-TF-8-Scheduled-4 DEBUG Eligible files: {}
+2026-12-04T02:10:24.001885Z Log4j2-TF-8-Scheduled-4 DEBUG Formatting file name. useCurrentTime=false. currentFileTime=1796350224000, prevFileTime=1796350223000
+2026-12-04T02:10:24.001959Z Log4j2-TF-8-Scheduled-4 TRACE DefaultRolloverStrategy.purge() took 0.0 milliseconds
+2026-12-04T02:10:24.002063Z Log4j2-TF-8-Scheduled-4 DEBUG OutputStream closed
+2026-12-04T02:10:24.002114Z Log4j2-TF-8-Scheduled-4 DEBUG RollingFileManager executing synchronous FileRenameAction[../output/2x-4a6005db8f+pr4530/warm-20261204T021020Z/trials/trial-3/app.log to ../output/2x-4a6005db8f+pr4530/warm-20261204T021020Z/trials/trial-3/app-074023.log, renameEmptyFiles=false]
+2026-12-04T02:10:24.002466Z Log4j2-TF-8-Scheduled-4 TRACE Renamed file $HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/../output/2x-4a6005db8f+pr4530/warm-20261204T021020Z/trials/trial-3/app.log to $HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/../output/2x-4a6005db8f+pr4530/warm-20261204T021020Z/trials/trial-3/app-074023.log with Files.move
+2026-12-04T02:10:24.002577Z Log4j2-TF-8-Scheduled-4 DEBUG Now writing to ../output/2x-4a6005db8f+pr4530/warm-20261204T021020Z/trials/trial-3/app.log at 2026-12-04T07:40:24.002+0530
+2026-12-04T02:10:24.003008Z main DEBUG Shutting down RollingFileManager ../output/2x-4a6005db8f+pr4530/warm-20261204T021020Z/trials/trial-3/app.log
+2026-12-04T02:10:24.003084Z main DEBUG Shutting down RollingFileManager ../output/2x-4a6005db8f+pr4530/warm-20261204T021020Z/trials/trial-3/app.log
+2026-12-04T02:10:24.003138Z Log4j2-TF-8-Scheduled-4 DEBUG Log4j2 ConfigurationScheduler Cron expression * * * * * ? scheduled to fire again at 2026-12-04T07:40:25.000+0530
+2026-12-04T02:10:24.003156Z main DEBUG OutputStream closed
+2026-12-04T02:10:24.003239Z main DEBUG All asynchronous threads have terminated
+2026-12-04T02:10:24.003298Z main DEBUG RollingFileManager shutdown completed with status true
+2026-12-04T02:10:24.003349Z main DEBUG Shut down RollingFileManager ../output/2x-4a6005db8f+pr4530/warm-20261204T021020Z/trials/trial-3/app.log, all resources released: true
+2026-12-04T02:10:24.003418Z main DEBUG Log4j2 ConfigurationScheduler shutting down threads in java.util.concurrent.ScheduledThreadPoolExecutor@11e21d0e[Running, pool size = 1, active threads = 0, queued tasks = 1, completed tasks = 1]

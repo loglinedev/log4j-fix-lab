@@ -1,0 +1,61 @@
+#### head · 2026-12-25 13:10:59 IST · Darwin 27.0.0 arm64
+#### java: openjdk version "17.0.14" 2025-01-21
+log4j-api: $HOME/apache/log4j-fix-lab/repros/pr-4576/log4j-pr-4576-repro/target/jars-head/log4j-api-2.27.0-SNAPSHOT.jar
+log4j-core: $HOME/apache/log4j-fix-lab/repros/pr-4576/log4j-pr-4576-repro/target/jars-head/log4j-core-2.27.0-SNAPSHOT.jar
+== R1-RollingFile-control
+STEP after crossing message: active length=65636 manager size=65636 archived files=0
+STEP after trigger, access restored: active length=8 manager size=8 archived files=1
+STEP after 100 markers: active length=998 manager size=998 archived files=1
+RESULT RollingFile control: active contains marker-99=true active length=998 manager size=998 archived files=1
+== R1-RollingFile-failure
+STEP after crossing message: active length=65636 manager size=65636 archived files=0
+2026-12-25T07:41:00.328791Z main ERROR Unable to copy file /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/pr4576-R1-RollingFile-failure-6242341459552745455/app.log to /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/pr4576-R1-RollingFile-failure-6242341459552745455/archive/app-1.log: java.nio.file.AccessDeniedException /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/pr4576-R1-RollingFile-failure-6242341459552745455/archive/app-1.log
+2026-12-25T07:41:00.330374Z main ERROR RollingFileManager /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/pr4576-R1-RollingFile-failure-6242341459552745455/app.log Failed to create file after rollover: java.io.FileNotFoundException: /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/pr4576-R1-RollingFile-failure-6242341459552745455/app.log (Permission denied)
+java.io.FileNotFoundException: /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/pr4576-R1-RollingFile-failure-6242341459552745455/app.log (Permission denied)
+2026-12-25T07:41:00.330982Z main ERROR Unable to write to stream /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/pr4576-R1-RollingFile-failure-6242341459552745455/app.log for appender R
+org.apache.logging.log4j.core.appender.AppenderLoggingException: Error writing to stream /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/pr4576-R1-RollingFile-failure-6242341459552745455/app.log
+Caused by: java.io.FileNotFoundException: /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/pr4576-R1-RollingFile-failure-6242341459552745455/app.log (Permission denied)
+2026-12-25T07:41:00.331403Z main ERROR An exception occurred processing Appender R
+org.apache.logging.log4j.core.appender.AppenderLoggingException: Error writing to stream /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/pr4576-R1-RollingFile-failure-6242341459552745455/app.log
+Caused by: java.io.FileNotFoundException: /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/pr4576-R1-RollingFile-failure-6242341459552745455/app.log (Permission denied)
+STEP after trigger, access restored: active length=65636 manager size=8 archived files=0
+STEP after 100 markers: active length=66626 manager size=998 archived files=0
+RESULT RollingFile failure: active contains marker-99=true active length=66626 manager size=998 archived files=0
+== R2-RollingRandomAccessFile-control
+STEP after crossing message: active length=65636 manager size=65636 archived files=0
+STEP after trigger, access restored: active length=8 manager size=8 archived files=1
+STEP after 100 markers: active length=998 manager size=998 archived files=1
+RESULT RollingRandomAccessFile control: active contains marker-99=true active length=998 manager size=998 archived files=1
+== R2-RollingRandomAccessFile-failure
+STEP after crossing message: active length=65636 manager size=65636 archived files=0
+2026-12-25T07:41:00.817498Z main ERROR Unable to copy file /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/pr4576-R2-RollingRandomAccessFile-failure-803367115460923840/app.log to /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/pr4576-R2-RollingRandomAccessFile-failure-803367115460923840/archive/app-1.log: java.nio.file.AccessDeniedException /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/pr4576-R2-RollingRandomAccessFile-failure-803367115460923840/archive/app-1.log
+2026-12-25T07:41:00.818262Z main ERROR RollingRandomAccessFileManager /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/pr4576-R2-RollingRandomAccessFile-failure-803367115460923840/app.log Failed to create file after rollover: java.io.FileNotFoundException: /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/pr4576-R2-RollingRandomAccessFile-failure-803367115460923840/app.log (Permission denied)
+java.io.FileNotFoundException: /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/pr4576-R2-RollingRandomAccessFile-failure-803367115460923840/app.log (Permission denied)
+2026-12-25T07:41:00.818854Z main ERROR Unable to write to stream /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/pr4576-R2-RollingRandomAccessFile-failure-803367115460923840/app.log for appender R
+org.apache.logging.log4j.core.appender.AppenderLoggingException: Error writing to RandomAccessFile /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/pr4576-R2-RollingRandomAccessFile-failure-803367115460923840/app.log
+Caused by: java.io.FileNotFoundException: /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/pr4576-R2-RollingRandomAccessFile-failure-803367115460923840/app.log (Permission denied)
+2026-12-25T07:41:00.819787Z main ERROR An exception occurred processing Appender R
+org.apache.logging.log4j.core.appender.AppenderLoggingException: Error writing to RandomAccessFile /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/pr4576-R2-RollingRandomAccessFile-failure-803367115460923840/app.log
+Caused by: java.io.FileNotFoundException: /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/pr4576-R2-RollingRandomAccessFile-failure-803367115460923840/app.log (Permission denied)
+STEP after trigger, access restored: active length=65636 manager size=0 archived files=0
+STEP after 100 markers: active length=66626 manager size=990 archived files=0
+RESULT RollingRandomAccessFile failure: active contains marker-99=true active length=66626 manager size=990 archived files=0
+== S1-File
+RESULT S1-File: append after stop -> no exception
+RESULT S1-File: file exists after stop+delete+append=true content='two\n' open handles on file=1
+== S2-RollingFile
+RESULT S2-RollingFile: append after stop -> no exception
+RESULT S2-RollingFile: file exists after stop+delete+append=true content='two\n' open handles on file=1
+== S3-RollingRandomAccessFile
+RESULT S3-RollingRandomAccessFile: append after stop -> no exception
+RESULT S3-RollingRandomAccessFile: file exists after stop+delete+append=true content='two\n' open handles on file=1
+== S4-OutputStream
+RESULT S4-OutputStream: append after stop -> IllegalStateException: org.apache.logging.log4j.core.appender.OutputStreamManager must implement createOutputStream()
+RESULT S4-OutputStream: file exists after stop+delete+append=true content='one\n' open handles on file=1
+== S5-Console
+one
+RESULT S5-Console: append after stop -> IllegalStateException: org.apache.logging.log4j.core.appender.OutputStreamManager must implement createOutputStream()
+== S6-SocketTcp
+2026-12-25T07:41:02.233870Z main ERROR Unable to write to stream TCP:localhost:57137 for appender A
+org.apache.logging.log4j.core.appender.AppenderLoggingException: Error writing to TCP:localhost:57137: socket not available
+RESULT S6-SocketTcp: append after stop -> AppenderLoggingException: Error writing to TCP:localhost:57137: socket not available

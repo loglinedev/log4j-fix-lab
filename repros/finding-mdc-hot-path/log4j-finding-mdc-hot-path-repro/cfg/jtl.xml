@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="ERROR">
+  <Appenders>
+    <File name="F" fileName="${sys:probe.file}" immediateFlush="false" append="false">
+      <JsonTemplateLayout eventTemplateUri="${sys:probe.template}"/>
+    </File>
+  </Appenders>
+  <Loggers>
+    <Root level="INFO"><AppenderRef ref="F"/></Root>
+  </Loggers>
+</Configuration>

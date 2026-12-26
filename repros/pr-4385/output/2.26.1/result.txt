@@ -1,0 +1,8 @@
+FAIL | #4373 JPA message with a line break round-trips | expected line one\nline two | observed threw java.lang.StringIndexOutOfBoundsException: begin 0, end -1, length 5
+FAIL | #4401 (not in the PR) JPA message of an exception with only a no-arg constructor | expected Message from default constructor. | observed null
+FAIL | #4458 ${java:nosuchkey} resolves to null | expected null | observed threw java.lang.IllegalArgumentException: nosuchkey
+FAIL | #4400 %d 1.5 seconds before the epoch | expected 1969-12-31 23:59:58.500 | observed 1969-12-31 23:59:0/.+00
+FAIL | #4489 (open, not in the PR) %d one millisecond before the epoch | expected 1969-12-31 23:59:59.999 | observed 
+FAIL | #4419 setAllLevels(com.foo) leaves com.foobar alone | expected INFO | observed DEBUG
+PASS | #4419 control: setAllLevels(com.foo) changes com.foo.bar | expected DEBUG | observed DEBUG
+PASS | #4370 reverted: map message output is unchanged from 2.26.1 | expected path="C:\tmp" | observed path="C:\tmp"

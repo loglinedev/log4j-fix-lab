@@ -1,0 +1,234 @@
+2026-12-04T02:05:24.139028Z main DEBUG Starting LoggerContext[name=issue4529-0] from configuration at file:$HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/src/main/resources/cron-only.xml
+2026-12-04T02:05:24.139575Z main INFO Starting LoggerContext[name=issue4529-0] with configuration XmlConfiguration[location=$HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/src/main/resources/cron-only.xml, lastModified=2026-12-04T01:45:19.591Z]...
+2026-12-04T02:05:24.150399Z main DEBUG Apache Log4j Core 2.27 initializing configuration XmlConfiguration[location=$HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/src/main/resources/cron-only.xml, lastModified=2026-12-04T01:45:19.591Z]
+2026-12-04T02:05:24.150613Z main DEBUG PluginManager 'Core' found 134 plugins
+2026-12-04T02:05:24.150671Z main DEBUG PluginManager 'Level' found 0 plugins
+2026-12-04T02:05:24.152533Z main DEBUG PluginManager 'Lookup' found 15 plugins
+2026-12-04T02:05:24.153157Z main DEBUG Building Plugin[name=layout, class=org.apache.logging.log4j.core.layout.PatternLayout].
+2026-12-04T02:05:24.158875Z main DEBUG PluginManager 'TypeConverter' found 26 plugins
+2026-12-04T02:05:24.161710Z main DEBUG PatternLayout$Builder(pattern="%m%n", PatternSelector=null, Configuration($HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/src/main/resources/cron-only.xml), Replace=null, charset="null", alwaysWriteExceptions="null", disableAnsi="null", noConsoleNoAnsi="null", header="null", footer="null")
+2026-12-04T02:05:24.162208Z main DEBUG PluginManager 'Converter' found 48 plugins
+2026-12-04T02:05:24.168114Z main DEBUG Building Plugin[name=CronTriggeringPolicy, class=org.apache.logging.log4j.core.appender.rolling.CronTriggeringPolicy].
+2026-12-04T02:05:24.170463Z main DEBUG createPolicy(Configuration($HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/src/main/resources/cron-only.xml), evaluateOnStartup="null", schedule="* * * * * ?")
+2026-12-04T02:05:24.171318Z main DEBUG Building Plugin[name=DefaultRolloverStrategy, class=org.apache.logging.log4j.core.appender.rolling.DefaultRolloverStrategy].
+2026-12-04T02:05:24.172203Z main DEBUG DefaultRolloverStrategy$Builder(max="40", min="null", fileIndex="null", compressionLevel="null", ={}, stopCustomActionsOnError="null", tempCompressedFilePattern="null", Configuration($HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/src/main/resources/cron-only.xml))
+2026-12-04T02:05:24.172744Z main DEBUG Building Plugin[name=appender, class=org.apache.logging.log4j.core.appender.RollingFileAppender].
+2026-12-04T02:05:24.175525Z main DEBUG RollingFileAppender$Builder(fileName="../output/2x-4a6005db8f/config-20261204T020523Z/trials/trial-0/app.log", filePattern="../output/2x-4a6005db8f/config-20261204T020523Z/trials/trial-0/app-%d{HHmmss}.log", append="null", locking="null", CronTriggeringPolicy(CronTriggeringPolicy(schedule=* * * * * ?)), DefaultRolloverStrategy(DefaultRolloverStrategy(min=1, max=40, useMax=true)), advertise="null", advertiseUri="null", createOnDemand="null", filePermissions="null", fileOwner="null", fileGroup="null", maxRandomDelay="null", bufferedIo="null", bufferSize="null", immediateFlush="null", ignoreExceptions="null", PatternLayout(%m%n), name="File", Configuration($HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/src/main/resources/cron-only.xml), Filter=null, ={})
+2026-12-04T02:05:24.177477Z main DEBUG Returning file creation time for $HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/../output/2x-4a6005db8f/config-20261204T020523Z/trials/trial-0/app.log
+2026-12-04T02:05:24.177556Z main DEBUG Starting RollingFileManager ../output/2x-4a6005db8f/config-20261204T020523Z/trials/trial-0/app.log
+2026-12-04T02:05:24.178969Z main DEBUG PluginManager 'FileConverter' found 2 plugins
+2026-12-04T02:05:24.183586Z main DEBUG Setting prev file time to 2026-12-04T07:35:23.000+0530
+2026-12-04T02:05:24.183657Z main DEBUG Initializing triggering policy CronTriggeringPolicy(schedule=* * * * * ?)
+2026-12-04T02:05:24.184563Z main DEBUG LastRollForFile 2026-12-04T07:35:23.000+0530, LastRegularRole 2026-12-04T07:35:24.000+0530
+2026-12-04T02:05:24.184630Z main DEBUG Setting prev file time to 2026-12-04T07:35:24.000+0530
+2026-12-04T02:05:24.185072Z main DEBUG Log4j2 ConfigurationScheduler starting 2 threads
+2026-12-04T02:05:24.185584Z main DEBUG Log4j2 ConfigurationScheduler scheduled cron expression * * * * * ? to fire at 2026-12-04T07:35:25.000+0530
+2026-12-04T02:05:24.189637Z main DEBUG ConfigurationScheduler [name=Log4j2 ConfigurationScheduler, [java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask@76508ed1[Not completed, task = java.util.concurrent.Executors$RunnableAdapter@31d7b7bf[Wrapped task = CronRunnable{* * * * * ? - Fri Dec 04 07:35:25 IST 2026}]]]
+2026-12-04T02:05:24.189716Z main DEBUG Building Plugin[name=Appenders, class=org.apache.logging.log4j.core.config.AppendersPlugin].
+2026-12-04T02:05:24.189846Z main DEBUG createAppenders(={File})
+2026-12-04T02:05:24.189907Z main DEBUG Building Plugin[name=AppenderRef, class=org.apache.logging.log4j.core.config.AppenderRef].
+2026-12-04T02:05:24.190066Z main DEBUG createAppenderRef(ref="File", level="null", Filter=null)
+2026-12-04T02:05:24.190121Z main DEBUG Building Plugin[name=Root, class=org.apache.logging.log4j.core.config.LoggerConfig$RootLogger].
+2026-12-04T02:05:24.191056Z main DEBUG LoggerConfig$RootLogger$Builder(additivity="null", level="INFO", levelAndRefs="null", includeLocation="null", ={File}, ={}, Configuration($HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/src/main/resources/cron-only.xml), Filter=null)
+2026-12-04T02:05:24.191731Z main DEBUG Building Plugin[name=Loggers, class=org.apache.logging.log4j.core.config.LoggersPlugin].
+2026-12-04T02:05:24.191909Z main DEBUG createLoggers(={root})
+2026-12-04T02:05:24.192017Z main DEBUG Configuration XmlConfiguration[location=$HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/src/main/resources/cron-only.xml, lastModified=2026-12-04T01:45:19.591Z] initialized
+2026-12-04T02:05:24.192071Z main INFO Starting configuration XmlConfiguration[location=$HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/src/main/resources/cron-only.xml, lastModified=2026-12-04T01:45:19.591Z]...
+2026-12-04T02:05:24.192137Z main INFO Configuration XmlConfiguration[location=$HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/src/main/resources/cron-only.xml, lastModified=2026-12-04T01:45:19.591Z] started.
+2026-12-04T02:05:24.192896Z main INFO Stopping configuration org.apache.logging.log4j.core.config.DefaultConfiguration@1e965684...
+2026-12-04T02:05:24.192993Z main DEBUG Shutting down OutputStreamManager SYSTEM_OUT.false.false-1
+2026-12-04T02:05:24.193050Z main DEBUG OutputStream closed
+2026-12-04T02:05:24.193099Z main DEBUG Shut down OutputStreamManager SYSTEM_OUT.false.false-1, all resources released: true
+2026-12-04T02:05:24.193147Z main DEBUG Appender DefaultConsole-1 stopped with status true
+2026-12-04T02:05:24.193212Z main INFO Configuration org.apache.logging.log4j.core.config.DefaultConfiguration@1e965684 stopped.
+2026-12-04T02:05:24.193786Z main DEBUG org.apache.logging.log4j.core.util.SystemClock supports precise timestamps.
+2026-12-04T02:05:24.193894Z main DEBUG Shutdown hook enabled. Registering a new one.
+2026-12-04T02:05:24.194146Z main INFO LoggerContext[name=issue4529-0] started with configuration XmlConfiguration[location=$HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/src/main/resources/cron-only.xml, lastModified=2026-12-04T01:45:19.591Z].
+2026-12-04T02:05:25.013882Z Log4j2-TF-2-Scheduled-1 DEBUG Rollover PrevFileTime: 1796349924000, PrevRollTime: 1796349925000
+2026-12-04T02:05:25.014488Z Log4j2-TF-2-Scheduled-1 DEBUG Setting prev file time to 2026-12-04T07:35:24.000+0530
+2026-12-04T02:05:25.016049Z Log4j2-TF-2-Scheduled-1 DEBUG Formatting file name. useCurrentTime=false. currentFileTime=1796349925000, prevFileTime=1796349924000
+2026-12-04T02:05:25.019003Z Log4j2-TF-2-Scheduled-1 DEBUG Eligible files: {}
+2026-12-04T02:05:25.019251Z Log4j2-TF-2-Scheduled-1 DEBUG Formatting file name. useCurrentTime=false. currentFileTime=1796349925000, prevFileTime=1796349924000
+2026-12-04T02:05:25.021168Z Log4j2-TF-2-Scheduled-1 DEBUG OutputStream closed
+2026-12-04T02:05:25.021390Z Log4j2-TF-2-Scheduled-1 DEBUG RollingFileManager executing synchronous FileRenameAction[../output/2x-4a6005db8f/config-20261204T020523Z/trials/trial-0/app.log to ../output/2x-4a6005db8f/config-20261204T020523Z/trials/trial-0/app-073524.log, renameEmptyFiles=false]
+2026-12-04T02:05:25.024012Z Log4j2-TF-2-Scheduled-1 DEBUG Now writing to ../output/2x-4a6005db8f/config-20261204T020523Z/trials/trial-0/app.log at 2026-12-04T07:35:25.023+0530
+2026-12-04T02:05:25.025462Z Log4j2-TF-2-Scheduled-1 DEBUG Log4j2 ConfigurationScheduler Cron expression * * * * * ? scheduled to fire again at 2026-12-04T07:35:26.000+0530
+2026-12-04T02:05:26.012307Z Log4j2-TF-2-Scheduled-2 DEBUG Rollover PrevFileTime: 1796349925000, PrevRollTime: 1796349926000
+2026-12-04T02:05:26.013074Z Log4j2-TF-2-Scheduled-2 DEBUG Setting prev file time to 2026-12-04T07:35:25.000+0530
+2026-12-04T02:05:26.013464Z Log4j2-TF-2-Scheduled-2 DEBUG Formatting file name. useCurrentTime=false. currentFileTime=1796349926000, prevFileTime=1796349925000
+2026-12-04T02:05:26.015184Z Log4j2-TF-2-Scheduled-2 DEBUG Eligible files: {}
+2026-12-04T02:05:26.015407Z Log4j2-TF-2-Scheduled-2 DEBUG Formatting file name. useCurrentTime=false. currentFileTime=1796349926000, prevFileTime=1796349925000
+2026-12-04T02:05:26.015645Z Log4j2-TF-2-Scheduled-2 DEBUG OutputStream closed
+2026-12-04T02:05:26.015772Z Log4j2-TF-2-Scheduled-2 DEBUG RollingFileManager executing synchronous FileRenameAction[../output/2x-4a6005db8f/config-20261204T020523Z/trials/trial-0/app.log to ../output/2x-4a6005db8f/config-20261204T020523Z/trials/trial-0/app-073525.log, renameEmptyFiles=false]
+2026-12-04T02:05:26.016428Z Log4j2-TF-2-Scheduled-2 DEBUG Now writing to ../output/2x-4a6005db8f/config-20261204T020523Z/trials/trial-0/app.log at 2026-12-04T07:35:26.016+0530
+2026-12-04T02:05:26.018285Z Log4j2-TF-2-Scheduled-2 DEBUG Log4j2 ConfigurationScheduler Cron expression * * * * * ? scheduled to fire again at 2026-12-04T07:35:27.000+0530
+2026-12-04T02:05:26.151708Z main DEBUG Stopping LoggerContext[name=issue4529-0, org.apache.logging.log4j.core.LoggerContext@294425a7]...
+2026-12-04T02:05:26.154994Z main INFO Stopping configuration XmlConfiguration[location=$HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/src/main/resources/cron-only.xml, lastModified=2026-12-04T01:45:19.591Z]...
+2026-12-04T02:05:26.155417Z main DEBUG Shutting down RollingFileManager ../output/2x-4a6005db8f/config-20261204T020523Z/trials/trial-0/app.log
+2026-12-04T02:05:26.155573Z main DEBUG Shutting down RollingFileManager ../output/2x-4a6005db8f/config-20261204T020523Z/trials/trial-0/app.log
+2026-12-04T02:05:26.156002Z main DEBUG OutputStream closed
+2026-12-04T02:05:26.156267Z main DEBUG All asynchronous threads have terminated
+2026-12-04T02:05:26.156402Z main DEBUG RollingFileManager shutdown completed with status true
+2026-12-04T02:05:26.156522Z main DEBUG Shut down RollingFileManager ../output/2x-4a6005db8f/config-20261204T020523Z/trials/trial-0/app.log, all resources released: true
+2026-12-04T02:05:26.156652Z main DEBUG Appender File stopped with status true
+2026-12-04T02:05:26.156923Z main DEBUG Log4j2 ConfigurationScheduler shutting down threads in java.util.concurrent.ScheduledThreadPoolExecutor@12468a38[Running, pool size = 2, active threads = 0, queued tasks = 1, completed tasks = 2]
+2026-12-04T02:05:26.157222Z main INFO Configuration XmlConfiguration[location=$HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/src/main/resources/cron-only.xml, lastModified=2026-12-04T01:45:19.591Z] stopped.
+2026-12-04T02:05:26.157547Z main DEBUG Stopped LoggerContext[name=issue4529-0, org.apache.logging.log4j.core.LoggerContext@294425a7] with status true
+2026-12-04T02:05:26.997523Z main DEBUG PluginManager 'Lookup' found 15 plugins
+2026-12-04T02:05:26.998297Z main DEBUG Starting OutputStreamManager SYSTEM_OUT.false.false-2
+2026-12-04T02:05:26.998530Z main DEBUG Using configurationFactory org.apache.logging.log4j.core.config.ConfigurationFactory$Factory@5876a9af
+2026-12-04T02:05:26.998909Z main DEBUG PluginManager 'Lookup' found 15 plugins
+2026-12-04T02:05:26.999364Z main DEBUG Closing FileInputStream java.io.FileInputStream@7ec7ffd3
+2026-12-04T02:05:27.001835Z main DEBUG Starting LoggerContext[name=issue4529-1] from configuration at file:$HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/src/main/resources/cron-only.xml
+2026-12-04T02:05:27.001932Z main INFO Starting LoggerContext[name=issue4529-1] with configuration XmlConfiguration[location=$HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/src/main/resources/cron-only.xml, lastModified=2026-12-04T01:45:19.591Z]...
+2026-12-04T02:05:27.002085Z main DEBUG Apache Log4j Core 2.27 initializing configuration XmlConfiguration[location=$HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/src/main/resources/cron-only.xml, lastModified=2026-12-04T01:45:19.591Z]
+2026-12-04T02:05:27.002407Z main DEBUG PluginManager 'Core' found 134 plugins
+2026-12-04T02:05:27.002477Z main DEBUG PluginManager 'Level' found 0 plugins
+2026-12-04T02:05:27.002745Z main DEBUG PluginManager 'Lookup' found 15 plugins
+2026-12-04T02:05:27.003029Z main DEBUG Building Plugin[name=layout, class=org.apache.logging.log4j.core.layout.PatternLayout].
+2026-12-04T02:05:27.003718Z main DEBUG PatternLayout$Builder(pattern="%m%n", PatternSelector=null, Configuration($HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/src/main/resources/cron-only.xml), Replace=null, charset="null", alwaysWriteExceptions="null", disableAnsi="null", noConsoleNoAnsi="null", header="null", footer="null")
+2026-12-04T02:05:27.003933Z main DEBUG PluginManager 'Converter' found 48 plugins
+2026-12-04T02:05:27.004253Z main DEBUG Building Plugin[name=CronTriggeringPolicy, class=org.apache.logging.log4j.core.appender.rolling.CronTriggeringPolicy].
+2026-12-04T02:05:27.004491Z main DEBUG createPolicy(Configuration($HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/src/main/resources/cron-only.xml), evaluateOnStartup="null", schedule="* * * * * ?")
+2026-12-04T02:05:27.004787Z main DEBUG Building Plugin[name=DefaultRolloverStrategy, class=org.apache.logging.log4j.core.appender.rolling.DefaultRolloverStrategy].
+2026-12-04T02:05:27.005009Z main DEBUG DefaultRolloverStrategy$Builder(max="40", min="null", fileIndex="null", compressionLevel="null", ={}, stopCustomActionsOnError="null", tempCompressedFilePattern="null", Configuration($HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/src/main/resources/cron-only.xml))
+2026-12-04T02:05:27.005102Z main DEBUG Building Plugin[name=appender, class=org.apache.logging.log4j.core.appender.RollingFileAppender].
+2026-12-04T02:05:27.005556Z main DEBUG RollingFileAppender$Builder(fileName="../output/2x-4a6005db8f/config-20261204T020523Z/trials/trial-1/app.log", filePattern="../output/2x-4a6005db8f/config-20261204T020523Z/trials/trial-1/app-%d{HHmmss}.log", append="null", locking="null", CronTriggeringPolicy(CronTriggeringPolicy(schedule=* * * * * ?)), DefaultRolloverStrategy(DefaultRolloverStrategy(min=1, max=40, useMax=true)), advertise="null", advertiseUri="null", createOnDemand="null", filePermissions="null", fileOwner="null", fileGroup="null", maxRandomDelay="null", bufferedIo="null", bufferSize="null", immediateFlush="null", ignoreExceptions="null", PatternLayout(%m%n), name="File", Configuration($HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/src/main/resources/cron-only.xml), Filter=null, ={})
+2026-12-04T02:05:27.006053Z main DEBUG Returning file creation time for $HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/../output/2x-4a6005db8f/config-20261204T020523Z/trials/trial-1/app.log
+2026-12-04T02:05:27.006141Z main DEBUG Starting RollingFileManager ../output/2x-4a6005db8f/config-20261204T020523Z/trials/trial-1/app.log
+2026-12-04T02:05:27.006237Z main DEBUG PluginManager 'FileConverter' found 2 plugins
+2026-12-04T02:05:27.006680Z main DEBUG Setting prev file time to 2026-12-04T07:35:26.000+0530
+2026-12-04T02:05:27.006753Z main DEBUG Initializing triggering policy CronTriggeringPolicy(schedule=* * * * * ?)
+2026-12-04T02:05:27.007336Z main DEBUG LastRollForFile 2026-12-04T07:35:26.000+0530, LastRegularRole 2026-12-04T07:35:27.000+0530
+2026-12-04T02:05:27.007422Z main DEBUG Setting prev file time to 2026-12-04T07:35:27.000+0530
+2026-12-04T02:05:27.007590Z main DEBUG Log4j2 ConfigurationScheduler starting 2 threads
+2026-12-04T02:05:27.007767Z main DEBUG Log4j2 ConfigurationScheduler scheduled cron expression * * * * * ? to fire at 2026-12-04T07:35:28.000+0530
+2026-12-04T02:05:27.007859Z main DEBUG ConfigurationScheduler [name=Log4j2 ConfigurationScheduler, [java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask@6d763516[Not completed, task = java.util.concurrent.Executors$RunnableAdapter@2a798d51[Wrapped task = CronRunnable{* * * * * ? - Fri Dec 04 07:35:28 IST 2026}]]]
+2026-12-04T02:05:27.007934Z main DEBUG Building Plugin[name=Appenders, class=org.apache.logging.log4j.core.config.AppendersPlugin].
+2026-12-04T02:05:27.008066Z main DEBUG createAppenders(={File})
+2026-12-04T02:05:27.008134Z main DEBUG Building Plugin[name=AppenderRef, class=org.apache.logging.log4j.core.config.AppenderRef].
+2026-12-04T02:05:27.008458Z main DEBUG createAppenderRef(ref="File", level="null", Filter=null)
+2026-12-04T02:05:27.008530Z main DEBUG Building Plugin[name=Root, class=org.apache.logging.log4j.core.config.LoggerConfig$RootLogger].
+2026-12-04T02:05:27.008707Z main DEBUG LoggerConfig$RootLogger$Builder(additivity="null", level="INFO", levelAndRefs="null", includeLocation="null", ={File}, ={}, Configuration($HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/src/main/resources/cron-only.xml), Filter=null)
+2026-12-04T02:05:27.008837Z main DEBUG Building Plugin[name=Loggers, class=org.apache.logging.log4j.core.config.LoggersPlugin].
+2026-12-04T02:05:27.008929Z main DEBUG createLoggers(={root})
+2026-12-04T02:05:27.009017Z main DEBUG Configuration XmlConfiguration[location=$HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/src/main/resources/cron-only.xml, lastModified=2026-12-04T01:45:19.591Z] initialized
+2026-12-04T02:05:27.009083Z main INFO Starting configuration XmlConfiguration[location=$HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/src/main/resources/cron-only.xml, lastModified=2026-12-04T01:45:19.591Z]...
+2026-12-04T02:05:27.009175Z main INFO Configuration XmlConfiguration[location=$HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/src/main/resources/cron-only.xml, lastModified=2026-12-04T01:45:19.591Z] started.
+2026-12-04T02:05:27.009248Z main INFO Stopping configuration org.apache.logging.log4j.core.config.DefaultConfiguration@59309333...
+2026-12-04T02:05:27.009309Z main DEBUG Shutting down OutputStreamManager SYSTEM_OUT.false.false-2
+2026-12-04T02:05:27.009350Z main DEBUG OutputStream closed
+2026-12-04T02:05:27.009393Z main DEBUG Shut down OutputStreamManager SYSTEM_OUT.false.false-2, all resources released: true
+2026-12-04T02:05:27.009437Z main DEBUG Appender DefaultConsole-2 stopped with status true
+2026-12-04T02:05:27.009489Z main INFO Configuration org.apache.logging.log4j.core.config.DefaultConfiguration@59309333 stopped.
+2026-12-04T02:05:27.009591Z main DEBUG Shutdown hook enabled. Registering a new one.
+2026-12-04T02:05:27.009664Z main INFO LoggerContext[name=issue4529-1] started with configuration XmlConfiguration[location=$HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/src/main/resources/cron-only.xml, lastModified=2026-12-04T01:45:19.591Z].
+2026-12-04T02:05:28.012710Z Log4j2-TF-4-Scheduled-3 DEBUG Rollover PrevFileTime: 1796349927000, PrevRollTime: 1796349928000
+2026-12-04T02:05:28.013616Z Log4j2-TF-4-Scheduled-3 DEBUG Setting prev file time to 2026-12-04T07:35:27.000+0530
+2026-12-04T02:05:28.013971Z Log4j2-TF-4-Scheduled-3 DEBUG Formatting file name. useCurrentTime=false. currentFileTime=1796349928000, prevFileTime=1796349927000
+2026-12-04T02:05:28.014796Z Log4j2-TF-4-Scheduled-3 DEBUG Eligible files: {}
+2026-12-04T02:05:28.014959Z Log4j2-TF-4-Scheduled-3 DEBUG Formatting file name. useCurrentTime=false. currentFileTime=1796349928000, prevFileTime=1796349927000
+2026-12-04T02:05:28.015322Z Log4j2-TF-4-Scheduled-3 DEBUG OutputStream closed
+2026-12-04T02:05:28.015433Z Log4j2-TF-4-Scheduled-3 DEBUG RollingFileManager executing synchronous FileRenameAction[../output/2x-4a6005db8f/config-20261204T020523Z/trials/trial-1/app.log to ../output/2x-4a6005db8f/config-20261204T020523Z/trials/trial-1/app-073527.log, renameEmptyFiles=false]
+2026-12-04T02:05:28.016279Z Log4j2-TF-4-Scheduled-3 DEBUG Now writing to ../output/2x-4a6005db8f/config-20261204T020523Z/trials/trial-1/app.log at 2026-12-04T07:35:28.016+0530
+2026-12-04T02:05:28.017948Z Log4j2-TF-4-Scheduled-3 DEBUG Log4j2 ConfigurationScheduler Cron expression * * * * * ? scheduled to fire again at 2026-12-04T07:35:29.000+0530
+2026-12-04T02:05:29.006294Z Log4j2-TF-4-Scheduled-4 DEBUG Rollover PrevFileTime: 1796349928000, PrevRollTime: 1796349929000
+2026-12-04T02:05:29.006929Z Log4j2-TF-4-Scheduled-4 DEBUG Setting prev file time to 2026-12-04T07:35:28.000+0530
+2026-12-04T02:05:29.007146Z Log4j2-TF-4-Scheduled-4 DEBUG Formatting file name. useCurrentTime=false. currentFileTime=1796349929000, prevFileTime=1796349928000
+2026-12-04T02:05:29.007797Z Log4j2-TF-4-Scheduled-4 DEBUG Eligible files: {}
+2026-12-04T02:05:29.007927Z Log4j2-TF-4-Scheduled-4 DEBUG Formatting file name. useCurrentTime=false. currentFileTime=1796349929000, prevFileTime=1796349928000
+2026-12-04T02:05:29.008111Z Log4j2-TF-4-Scheduled-4 DEBUG OutputStream closed
+2026-12-04T02:05:29.008221Z Log4j2-TF-4-Scheduled-4 DEBUG RollingFileManager executing synchronous FileRenameAction[../output/2x-4a6005db8f/config-20261204T020523Z/trials/trial-1/app.log to ../output/2x-4a6005db8f/config-20261204T020523Z/trials/trial-1/app-073528.log, renameEmptyFiles=false]
+2026-12-04T02:05:29.008808Z Log4j2-TF-4-Scheduled-4 DEBUG Now writing to ../output/2x-4a6005db8f/config-20261204T020523Z/trials/trial-1/app.log at 2026-12-04T07:35:29.008+0530
+2026-12-04T02:05:29.010427Z Log4j2-TF-4-Scheduled-4 DEBUG Log4j2 ConfigurationScheduler Cron expression * * * * * ? scheduled to fire again at 2026-12-04T07:35:30.000+0530
+2026-12-04T02:05:29.152891Z main DEBUG Stopping LoggerContext[name=issue4529-1, org.apache.logging.log4j.core.LoggerContext@dd8ba08]...
+2026-12-04T02:05:29.154222Z main INFO Stopping configuration XmlConfiguration[location=$HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/src/main/resources/cron-only.xml, lastModified=2026-12-04T01:45:19.591Z]...
+2026-12-04T02:05:29.154546Z main DEBUG Shutting down RollingFileManager ../output/2x-4a6005db8f/config-20261204T020523Z/trials/trial-1/app.log
+2026-12-04T02:05:29.154714Z main DEBUG Shutting down RollingFileManager ../output/2x-4a6005db8f/config-20261204T020523Z/trials/trial-1/app.log
+2026-12-04T02:05:29.155070Z main DEBUG OutputStream closed
+2026-12-04T02:05:29.155278Z main DEBUG All asynchronous threads have terminated
+2026-12-04T02:05:29.155493Z main DEBUG RollingFileManager shutdown completed with status true
+2026-12-04T02:05:29.155582Z main DEBUG Shut down RollingFileManager ../output/2x-4a6005db8f/config-20261204T020523Z/trials/trial-1/app.log, all resources released: true
+2026-12-04T02:05:29.155664Z main DEBUG Appender File stopped with status true
+2026-12-04T02:05:29.155829Z main DEBUG Log4j2 ConfigurationScheduler shutting down threads in java.util.concurrent.ScheduledThreadPoolExecutor@245b4bdc[Running, pool size = 2, active threads = 0, queued tasks = 1, completed tasks = 2]
+2026-12-04T02:05:29.156132Z main INFO Configuration XmlConfiguration[location=$HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/src/main/resources/cron-only.xml, lastModified=2026-12-04T01:45:19.591Z] stopped.
+2026-12-04T02:05:29.156274Z main DEBUG Stopped LoggerContext[name=issue4529-1, org.apache.logging.log4j.core.LoggerContext@dd8ba08] with status true
+2026-12-04T02:05:29.986782Z main DEBUG PluginManager 'Lookup' found 15 plugins
+2026-12-04T02:05:29.988355Z main DEBUG Starting OutputStreamManager SYSTEM_OUT.false.false-3
+2026-12-04T02:05:29.988810Z main DEBUG Using configurationFactory org.apache.logging.log4j.core.config.ConfigurationFactory$Factory@5876a9af
+2026-12-04T02:05:29.989561Z main DEBUG PluginManager 'Lookup' found 15 plugins
+2026-12-04T02:05:29.990423Z main DEBUG Closing FileInputStream java.io.FileInputStream@6ae5aa72
+2026-12-04T02:05:30.002496Z main DEBUG Starting LoggerContext[name=issue4529-2] from configuration at file:$HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/src/main/resources/cron-only.xml
+2026-12-04T02:05:30.002653Z main INFO Starting LoggerContext[name=issue4529-2] with configuration XmlConfiguration[location=$HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/src/main/resources/cron-only.xml, lastModified=2026-12-04T01:45:19.591Z]...
+2026-12-04T02:05:30.009113Z main DEBUG Apache Log4j Core 2.27 initializing configuration XmlConfiguration[location=$HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/src/main/resources/cron-only.xml, lastModified=2026-12-04T01:45:19.591Z]
+2026-12-04T02:05:30.009350Z main DEBUG PluginManager 'Core' found 134 plugins
+2026-12-04T02:05:30.009424Z main DEBUG PluginManager 'Level' found 0 plugins
+2026-12-04T02:05:30.009768Z main DEBUG PluginManager 'Lookup' found 15 plugins
+2026-12-04T02:05:30.010113Z main DEBUG Building Plugin[name=layout, class=org.apache.logging.log4j.core.layout.PatternLayout].
+2026-12-04T02:05:30.010443Z main DEBUG PatternLayout$Builder(pattern="%m%n", PatternSelector=null, Configuration($HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/src/main/resources/cron-only.xml), Replace=null, charset="null", alwaysWriteExceptions="null", disableAnsi="null", noConsoleNoAnsi="null", header="null", footer="null")
+2026-12-04T02:05:30.010572Z main DEBUG PluginManager 'Converter' found 48 plugins
+2026-12-04T02:05:30.010904Z main DEBUG Building Plugin[name=CronTriggeringPolicy, class=org.apache.logging.log4j.core.appender.rolling.CronTriggeringPolicy].
+2026-12-04T02:05:30.011181Z main DEBUG createPolicy(Configuration($HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/src/main/resources/cron-only.xml), evaluateOnStartup="null", schedule="* * * * * ?")
+2026-12-04T02:05:30.011463Z main DEBUG Building Plugin[name=DefaultRolloverStrategy, class=org.apache.logging.log4j.core.appender.rolling.DefaultRolloverStrategy].
+2026-12-04T02:05:30.011719Z main DEBUG DefaultRolloverStrategy$Builder(max="40", min="null", fileIndex="null", compressionLevel="null", ={}, stopCustomActionsOnError="null", tempCompressedFilePattern="null", Configuration($HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/src/main/resources/cron-only.xml))
+2026-12-04T02:05:30.011813Z main DEBUG Building Plugin[name=appender, class=org.apache.logging.log4j.core.appender.RollingFileAppender].
+2026-12-04T02:05:30.012302Z main DEBUG RollingFileAppender$Builder(fileName="../output/2x-4a6005db8f/config-20261204T020523Z/trials/trial-2/app.log", filePattern="../output/2x-4a6005db8f/config-20261204T020523Z/trials/trial-2/app-%d{HHmmss}.log", append="null", locking="null", CronTriggeringPolicy(CronTriggeringPolicy(schedule=* * * * * ?)), DefaultRolloverStrategy(DefaultRolloverStrategy(min=1, max=40, useMax=true)), advertise="null", advertiseUri="null", createOnDemand="null", filePermissions="null", fileOwner="null", fileGroup="null", maxRandomDelay="null", bufferedIo="null", bufferSize="null", immediateFlush="null", ignoreExceptions="null", PatternLayout(%m%n), name="File", Configuration($HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/src/main/resources/cron-only.xml), Filter=null, ={})
+2026-12-04T02:05:30.013229Z main DEBUG Returning file creation time for $HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/../output/2x-4a6005db8f/config-20261204T020523Z/trials/trial-2/app.log
+2026-12-04T02:05:30.013332Z main DEBUG Starting RollingFileManager ../output/2x-4a6005db8f/config-20261204T020523Z/trials/trial-2/app.log
+2026-12-04T02:05:30.013449Z main DEBUG PluginManager 'FileConverter' found 2 plugins
+2026-12-04T02:05:30.014016Z main DEBUG Setting prev file time to 2026-12-04T07:35:29.000+0530
+2026-12-04T02:05:30.014099Z main DEBUG Initializing triggering policy CronTriggeringPolicy(schedule=* * * * * ?)
+2026-12-04T02:05:30.014708Z main DEBUG LastRollForFile 2026-12-04T07:35:29.000+0530, LastRegularRole 2026-12-04T07:35:30.000+0530
+2026-12-04T02:05:30.014811Z main DEBUG Setting prev file time to 2026-12-04T07:35:30.000+0530
+2026-12-04T02:05:30.014977Z main DEBUG Log4j2 ConfigurationScheduler starting 2 threads
+2026-12-04T02:05:30.015205Z main DEBUG Log4j2 ConfigurationScheduler scheduled cron expression * * * * * ? to fire at 2026-12-04T07:35:31.000+0530
+2026-12-04T02:05:30.015316Z main DEBUG ConfigurationScheduler [name=Log4j2 ConfigurationScheduler, [java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask@595b007d[Not completed, task = java.util.concurrent.Executors$RunnableAdapter@5158b42f[Wrapped task = CronRunnable{* * * * * ? - Fri Dec 04 07:35:31 IST 2026}]]]
+2026-12-04T02:05:30.015393Z main DEBUG Building Plugin[name=Appenders, class=org.apache.logging.log4j.core.config.AppendersPlugin].
+2026-12-04T02:05:30.015522Z main DEBUG createAppenders(={File})
+2026-12-04T02:05:30.015600Z main DEBUG Building Plugin[name=AppenderRef, class=org.apache.logging.log4j.core.config.AppenderRef].
+2026-12-04T02:05:30.015780Z main DEBUG createAppenderRef(ref="File", level="null", Filter=null)
+2026-12-04T02:05:30.015850Z main DEBUG Building Plugin[name=Root, class=org.apache.logging.log4j.core.config.LoggerConfig$RootLogger].
+2026-12-04T02:05:30.016096Z main DEBUG LoggerConfig$RootLogger$Builder(additivity="null", level="INFO", levelAndRefs="null", includeLocation="null", ={File}, ={}, Configuration($HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/src/main/resources/cron-only.xml), Filter=null)
+2026-12-04T02:05:30.016227Z main DEBUG Building Plugin[name=Loggers, class=org.apache.logging.log4j.core.config.LoggersPlugin].
+2026-12-04T02:05:30.016331Z main DEBUG createLoggers(={root})
+2026-12-04T02:05:30.016441Z main DEBUG Configuration XmlConfiguration[location=$HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/src/main/resources/cron-only.xml, lastModified=2026-12-04T01:45:19.591Z] initialized
+2026-12-04T02:05:30.016499Z main INFO Starting configuration XmlConfiguration[location=$HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/src/main/resources/cron-only.xml, lastModified=2026-12-04T01:45:19.591Z]...
+2026-12-04T02:05:30.016566Z main INFO Configuration XmlConfiguration[location=$HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/src/main/resources/cron-only.xml, lastModified=2026-12-04T01:45:19.591Z] started.
+2026-12-04T02:05:30.016650Z main INFO Stopping configuration org.apache.logging.log4j.core.config.DefaultConfiguration@6c64cb25...
+2026-12-04T02:05:30.016727Z main DEBUG Shutting down OutputStreamManager SYSTEM_OUT.false.false-3
+2026-12-04T02:05:30.016778Z main DEBUG OutputStream closed
+2026-12-04T02:05:30.016832Z main DEBUG Shut down OutputStreamManager SYSTEM_OUT.false.false-3, all resources released: true
+2026-12-04T02:05:30.016877Z main DEBUG Appender DefaultConsole-3 stopped with status true
+2026-12-04T02:05:30.016941Z main INFO Configuration org.apache.logging.log4j.core.config.DefaultConfiguration@6c64cb25 stopped.
+2026-12-04T02:05:30.017032Z main DEBUG Shutdown hook enabled. Registering a new one.
+2026-12-04T02:05:30.017098Z main INFO LoggerContext[name=issue4529-2] started with configuration XmlConfiguration[location=$HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/src/main/resources/cron-only.xml, lastModified=2026-12-04T01:45:19.591Z].
+2026-12-04T02:05:31.012950Z Log4j2-TF-6-Scheduled-5 DEBUG Rollover PrevFileTime: 1796349930000, PrevRollTime: 1796349931000
+2026-12-04T02:05:31.013737Z Log4j2-TF-6-Scheduled-5 DEBUG Setting prev file time to 2026-12-04T07:35:30.000+0530
+2026-12-04T02:05:31.014036Z Log4j2-TF-6-Scheduled-5 DEBUG Formatting file name. useCurrentTime=false. currentFileTime=1796349931000, prevFileTime=1796349930000
+2026-12-04T02:05:31.014730Z Log4j2-TF-6-Scheduled-5 DEBUG Eligible files: {}
+2026-12-04T02:05:31.014844Z Log4j2-TF-6-Scheduled-5 DEBUG Formatting file name. useCurrentTime=false. currentFileTime=1796349931000, prevFileTime=1796349930000
+2026-12-04T02:05:31.015209Z Log4j2-TF-6-Scheduled-5 DEBUG OutputStream closed
+2026-12-04T02:05:31.015330Z Log4j2-TF-6-Scheduled-5 DEBUG RollingFileManager executing synchronous FileRenameAction[../output/2x-4a6005db8f/config-20261204T020523Z/trials/trial-2/app.log to ../output/2x-4a6005db8f/config-20261204T020523Z/trials/trial-2/app-073530.log, renameEmptyFiles=false]
+2026-12-04T02:05:31.016459Z Log4j2-TF-6-Scheduled-5 DEBUG Now writing to ../output/2x-4a6005db8f/config-20261204T020523Z/trials/trial-2/app.log at 2026-12-04T07:35:31.016+0530
+2026-12-04T02:05:31.017956Z Log4j2-TF-6-Scheduled-5 DEBUG Log4j2 ConfigurationScheduler Cron expression * * * * * ? scheduled to fire again at 2026-12-04T07:35:32.000+0530
+2026-12-04T02:05:32.010861Z Log4j2-TF-6-Scheduled-6 DEBUG Rollover PrevFileTime: 1796349931000, PrevRollTime: 1796349932000
+2026-12-04T02:05:32.011613Z Log4j2-TF-6-Scheduled-6 DEBUG Setting prev file time to 2026-12-04T07:35:31.000+0530
+2026-12-04T02:05:32.011983Z Log4j2-TF-6-Scheduled-6 DEBUG Formatting file name. useCurrentTime=false. currentFileTime=1796349932000, prevFileTime=1796349931000
+2026-12-04T02:05:32.012835Z Log4j2-TF-6-Scheduled-6 DEBUG Eligible files: {}
+2026-12-04T02:05:32.013055Z Log4j2-TF-6-Scheduled-6 DEBUG Formatting file name. useCurrentTime=false. currentFileTime=1796349932000, prevFileTime=1796349931000
+2026-12-04T02:05:32.013283Z Log4j2-TF-6-Scheduled-6 DEBUG OutputStream closed
+2026-12-04T02:05:32.013383Z Log4j2-TF-6-Scheduled-6 DEBUG RollingFileManager executing synchronous FileRenameAction[../output/2x-4a6005db8f/config-20261204T020523Z/trials/trial-2/app.log to ../output/2x-4a6005db8f/config-20261204T020523Z/trials/trial-2/app-073531.log, renameEmptyFiles=false]
+2026-12-04T02:05:32.013974Z Log4j2-TF-6-Scheduled-6 DEBUG Now writing to ../output/2x-4a6005db8f/config-20261204T020523Z/trials/trial-2/app.log at 2026-12-04T07:35:32.013+0530
+2026-12-04T02:05:32.015445Z Log4j2-TF-6-Scheduled-6 DEBUG Log4j2 ConfigurationScheduler Cron expression * * * * * ? scheduled to fire again at 2026-12-04T07:35:33.000+0530
+2026-12-04T02:05:32.153711Z main DEBUG Stopping LoggerContext[name=issue4529-2, org.apache.logging.log4j.core.LoggerContext@2d7275fc]...
+2026-12-04T02:05:32.154848Z main INFO Stopping configuration XmlConfiguration[location=$HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/src/main/resources/cron-only.xml, lastModified=2026-12-04T01:45:19.591Z]...
+2026-12-04T02:05:32.155169Z main DEBUG Shutting down RollingFileManager ../output/2x-4a6005db8f/config-20261204T020523Z/trials/trial-2/app.log
+2026-12-04T02:05:32.155314Z main DEBUG Shutting down RollingFileManager ../output/2x-4a6005db8f/config-20261204T020523Z/trials/trial-2/app.log
+2026-12-04T02:05:32.155719Z main DEBUG OutputStream closed
+2026-12-04T02:05:32.155907Z main DEBUG All asynchronous threads have terminated
+2026-12-04T02:05:32.155989Z main DEBUG RollingFileManager shutdown completed with status true
+2026-12-04T02:05:32.156067Z main DEBUG Shut down RollingFileManager ../output/2x-4a6005db8f/config-20261204T020523Z/trials/trial-2/app.log, all resources released: true
+2026-12-04T02:05:32.156140Z main DEBUG Appender File stopped with status true
+2026-12-04T02:05:32.156269Z main DEBUG Log4j2 ConfigurationScheduler shutting down threads in java.util.concurrent.ScheduledThreadPoolExecutor@399f45b1[Running, pool size = 2, active threads = 0, queued tasks = 1, completed tasks = 2]
+2026-12-04T02:05:32.156564Z main INFO Configuration XmlConfiguration[location=$HOME/apache/log4j-fix-lab/repros/issue-4529/log4j-issue-4529-repro/src/main/resources/cron-only.xml, lastModified=2026-12-04T01:45:19.591Z] stopped.
+2026-12-04T02:05:32.156690Z main DEBUG Stopped LoggerContext[name=issue4529-2, org.apache.logging.log4j.core.LoggerContext@2d7275fc] with status true

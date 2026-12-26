@@ -1,0 +1,5 @@
+FAIL both-events-stored expected=2 observed=1 users=[u1]
+FAIL reserved-_id-not-copied expected=no _id key observed=[{_rev=r1, _id=fixed-id, user=u1}]
+PASS non-reserved-_rev-kept-control expected=r1 present observed=[r1]
+status: 2026-12-03T17:22:22.939690Z main ERROR Unable to write to database [noSqlManager{ description=fake, bufferSize=0, provider=FakeProvider }] for appender [fake].
+status: 2026-12-03T17:22:22.940595Z main ERROR An exception occurred processing Appender fake

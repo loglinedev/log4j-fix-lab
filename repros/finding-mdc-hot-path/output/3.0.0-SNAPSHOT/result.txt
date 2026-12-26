@@ -1,0 +1,68 @@
+log4j-core 3.0.0-SNAPSHOT, log4j-api 2.26.1, openjdk version "17.0.14" 2025-01-21, n=300000 warm=300000 rounds=3
+CHECK sync default provider=none injector=stock layout=x ctx=LoggerContext map=DefaultThreadContextMap line=[{key00=value-0-abcdefgh, key01=value-1-abcdefgh} hello]
+CHECK sync default provider=fresh injector=stock layout=x ctx=LoggerContext map=DefaultThreadContextMap line=[{key00=value-0-abcdefgh, key01=value-1-abcdefgh, span_id=b7ad6b7169203331, trace_flags=01, trace_id=0af7651916cd43dd8448eb211c80319c} hello]
+CHECK sync gcfree provider=none injector=stock layout=x ctx=LoggerContext map=GarbageFreeSortedArrayThreadContextMap line=[{key00=value-0-abcdefgh, key01=value-1-abcdefgh} hello]
+CHECK sync gcfree provider=fresh injector=stock layout=x ctx=LoggerContext map=GarbageFreeSortedArrayThreadContextMap line=[{key00=value-0-abcdefgh, key01=value-1-abcdefgh, span_id=b7ad6b7169203331, trace_flags=01, trace_id=0af7651916cd43dd8448eb211c80319c} hello]
+CHECK sync default provider=fresh injector=stock layout=jtl-mdc ctx=LoggerContext map=DefaultThreadContextMap line=[{"mdc":{"key00":"value-0-abcdefgh","key01":"value-1-abcdefgh","span_id":"b7ad6b7169203331","trace_flags":"01","trace_id":"0af7651916cd43dd8448eb211c80319c"},"message":"hello"}]
+RESULT sync default provider=none injector=stock layout=plain entries=0 app_B=32.0..32.0 bg_B=0.0..0.0 ctx=LoggerContext map=DefaultThreadContextMap
+RESULT sync default provider=none injector=stock layout=plain entries=5 app_B=88.0..88.0 bg_B=0.0..0.0 ctx=LoggerContext map=DefaultThreadContextMap
+RESULT sync default provider=none injector=stock layout=plain entries=20 app_B=88.0..88.0 bg_B=0.0..0.0 ctx=LoggerContext map=DefaultThreadContextMap
+RESULT sync default provider=const injector=stock layout=plain entries=0 app_B=248.0..248.0 bg_B=0.0..0.0 ctx=LoggerContext map=DefaultThreadContextMap
+RESULT sync default provider=const injector=stock layout=plain entries=5 app_B=720.0..720.0 bg_B=0.0..0.0 ctx=LoggerContext map=DefaultThreadContextMap
+RESULT sync default provider=const injector=stock layout=plain entries=20 app_B=1576.0..1576.0 bg_B=0.0..0.0 ctx=LoggerContext map=DefaultThreadContextMap
+RESULT sync default provider=fresh injector=stock layout=plain entries=0 app_B=488.0..488.0 bg_B=0.0..0.0 ctx=LoggerContext map=DefaultThreadContextMap
+RESULT sync default provider=fresh injector=stock layout=plain entries=5 app_B=960.0..960.0 bg_B=0.0..0.0 ctx=LoggerContext map=DefaultThreadContextMap
+RESULT sync default provider=fresh injector=stock layout=plain entries=20 app_B=1816.0..1816.0 bg_B=0.0..0.0 ctx=LoggerContext map=DefaultThreadContextMap
+RESULT sync gcfree provider=none injector=stock layout=plain entries=0 app_B=32.0..32.0 bg_B=0.0..0.0 ctx=LoggerContext map=GarbageFreeSortedArrayThreadContextMap
+RESULT sync gcfree provider=none injector=stock layout=plain entries=5 app_B=32.0..32.0 bg_B=0.0..0.0 ctx=LoggerContext map=GarbageFreeSortedArrayThreadContextMap
+RESULT sync gcfree provider=none injector=stock layout=plain entries=20 app_B=32.0..32.0 bg_B=0.0..0.0 ctx=LoggerContext map=GarbageFreeSortedArrayThreadContextMap
+RESULT sync gcfree provider=const injector=stock layout=plain entries=0 app_B=88.0..88.0 bg_B=0.0..0.0 ctx=LoggerContext map=GarbageFreeSortedArrayThreadContextMap
+RESULT sync gcfree provider=const injector=stock layout=plain entries=5 app_B=88.0..88.0 bg_B=0.0..0.0 ctx=LoggerContext map=GarbageFreeSortedArrayThreadContextMap
+RESULT sync gcfree provider=const injector=stock layout=plain entries=20 app_B=88.0..88.0 bg_B=0.0..0.0 ctx=LoggerContext map=GarbageFreeSortedArrayThreadContextMap
+RESULT sync gcfree provider=fresh injector=stock layout=plain entries=0 app_B=328.0..328.0 bg_B=0.0..0.0 ctx=LoggerContext map=GarbageFreeSortedArrayThreadContextMap
+RESULT sync gcfree provider=fresh injector=stock layout=plain entries=5 app_B=328.0..328.0 bg_B=0.0..0.0 ctx=LoggerContext map=GarbageFreeSortedArrayThreadContextMap
+RESULT sync gcfree provider=fresh injector=stock layout=plain entries=20 app_B=328.0..328.0 bg_B=0.0..0.0 ctx=LoggerContext map=GarbageFreeSortedArrayThreadContextMap
+RESULT sync default provider=none injector=stock layout=x entries=5 app_B=208.0..208.0 bg_B=0.0..0.0 ctx=LoggerContext map=DefaultThreadContextMap
+RESULT sync default provider=none injector=stock layout=x entries=20 app_B=264.0..264.0 bg_B=0.0..0.0 ctx=LoggerContext map=DefaultThreadContextMap
+RESULT sync default provider=none injector=stock layout=xkey entries=5 app_B=88.0..88.0 bg_B=0.0..0.0 ctx=LoggerContext map=DefaultThreadContextMap
+RESULT sync default provider=none injector=stock layout=xkey entries=20 app_B=88.0..88.0 bg_B=0.0..0.0 ctx=LoggerContext map=DefaultThreadContextMap
+RESULT sync default provider=none injector=stock layout=jtl-plain entries=5 app_B=88.0..88.0 bg_B=0.0..0.0 ctx=LoggerContext map=DefaultThreadContextMap
+RESULT sync default provider=none injector=stock layout=jtl-plain entries=20 app_B=88.0..88.0 bg_B=0.0..0.0 ctx=LoggerContext map=DefaultThreadContextMap
+RESULT sync default provider=none injector=stock layout=jtl-mdc entries=5 app_B=208.0..208.0 bg_B=0.0..0.0 ctx=LoggerContext map=DefaultThreadContextMap
+RESULT sync default provider=none injector=stock layout=jtl-mdc entries=20 app_B=264.0..264.0 bg_B=0.0..0.0 ctx=LoggerContext map=DefaultThreadContextMap
+RESULT sync gcfree provider=none injector=stock layout=x entries=5 app_B=32.0..32.0 bg_B=0.0..0.0 ctx=LoggerContext map=GarbageFreeSortedArrayThreadContextMap
+RESULT sync gcfree provider=none injector=stock layout=x entries=20 app_B=32.0..32.0 bg_B=0.0..0.0 ctx=LoggerContext map=GarbageFreeSortedArrayThreadContextMap
+RESULT sync gcfree provider=none injector=stock layout=xkey entries=5 app_B=32.0..32.0 bg_B=0.0..0.0 ctx=LoggerContext map=GarbageFreeSortedArrayThreadContextMap
+RESULT sync gcfree provider=none injector=stock layout=xkey entries=20 app_B=32.0..32.0 bg_B=0.0..0.0 ctx=LoggerContext map=GarbageFreeSortedArrayThreadContextMap
+RESULT sync gcfree provider=none injector=stock layout=jtl-plain entries=5 app_B=32.0..32.0 bg_B=0.0..0.0 ctx=LoggerContext map=GarbageFreeSortedArrayThreadContextMap
+RESULT sync gcfree provider=none injector=stock layout=jtl-plain entries=20 app_B=32.0..32.0 bg_B=0.0..0.0 ctx=LoggerContext map=GarbageFreeSortedArrayThreadContextMap
+RESULT sync gcfree provider=none injector=stock layout=jtl-mdc entries=5 app_B=32.0..32.0 bg_B=0.0..0.0 ctx=LoggerContext map=GarbageFreeSortedArrayThreadContextMap
+RESULT sync gcfree provider=none injector=stock layout=jtl-mdc entries=20 app_B=32.0..32.0 bg_B=0.0..0.0 ctx=LoggerContext map=GarbageFreeSortedArrayThreadContextMap
+RESULT sync default provider=none injector=stock layout=plain entries=5 op=empty-loop B_per_op=0.0..0.0 map=DefaultThreadContextMap
+RESULT sync default provider=none injector=stock layout=plain entries=5 op=put-existing-key B_per_op=72.0..136.0 map=DefaultThreadContextMap
+RESULT sync default provider=none injector=stock layout=plain entries=5 op=put-then-remove B_per_op=176.0..251.4 map=DefaultThreadContextMap
+RESULT sync default provider=none injector=stock layout=plain entries=5 op=closeable-put-close B_per_op=648.0..651.6 map=DefaultThreadContextMap
+RESULT sync default provider=none injector=stock layout=plain entries=5 op=getImmutableContext B_per_op=32.0..32.0 map=DefaultThreadContextMap
+RESULT sync default provider=none injector=stock layout=plain entries=5 op=getContext-copy B_per_op=288.0..288.0 map=DefaultThreadContextMap
+RESULT sync default provider=none injector=stock layout=plain entries=5 op=clear-then-putAll B_per_op=128.0..128.0 map=DefaultThreadContextMap
+RESULT sync default provider=none injector=stock layout=plain entries=20 op=empty-loop B_per_op=0.0..0.0 map=DefaultThreadContextMap
+RESULT sync default provider=none injector=stock layout=plain entries=20 op=put-existing-key B_per_op=224.0..224.0 map=DefaultThreadContextMap
+RESULT sync default provider=none injector=stock layout=plain entries=20 op=put-then-remove B_per_op=416.0..416.0 map=DefaultThreadContextMap
+RESULT sync default provider=none injector=stock layout=plain entries=20 op=closeable-put-close B_per_op=888.0..888.0 map=DefaultThreadContextMap
+RESULT sync default provider=none injector=stock layout=plain entries=20 op=getImmutableContext B_per_op=32.0..32.0 map=DefaultThreadContextMap
+RESULT sync default provider=none injector=stock layout=plain entries=20 op=getContext-copy B_per_op=864.0..864.0 map=DefaultThreadContextMap
+RESULT sync default provider=none injector=stock layout=plain entries=20 op=clear-then-putAll B_per_op=248.0..248.0 map=DefaultThreadContextMap
+RESULT sync gcfree provider=none injector=stock layout=plain entries=5 op=empty-loop B_per_op=0.0..0.0 map=GarbageFreeSortedArrayThreadContextMap
+RESULT sync gcfree provider=none injector=stock layout=plain entries=5 op=put-existing-key B_per_op=0.0..0.0 map=GarbageFreeSortedArrayThreadContextMap
+RESULT sync gcfree provider=none injector=stock layout=plain entries=5 op=put-then-remove B_per_op=0.0..0.0 map=GarbageFreeSortedArrayThreadContextMap
+RESULT sync gcfree provider=none injector=stock layout=plain entries=5 op=closeable-put-close B_per_op=248.0..248.0 map=GarbageFreeSortedArrayThreadContextMap
+RESULT sync gcfree provider=none injector=stock layout=plain entries=5 op=getImmutableContext B_per_op=288.0..288.0 map=GarbageFreeSortedArrayThreadContextMap
+RESULT sync gcfree provider=none injector=stock layout=plain entries=5 op=getContext-copy B_per_op=256.0..256.0 map=GarbageFreeSortedArrayThreadContextMap
+RESULT sync gcfree provider=none injector=stock layout=plain entries=5 op=clear-then-putAll B_per_op=0.0..0.0 map=GarbageFreeSortedArrayThreadContextMap
+RESULT sync gcfree provider=none injector=stock layout=plain entries=20 op=empty-loop B_per_op=0.0..0.0 map=GarbageFreeSortedArrayThreadContextMap
+RESULT sync gcfree provider=none injector=stock layout=plain entries=20 op=put-existing-key B_per_op=0.0..0.0 map=GarbageFreeSortedArrayThreadContextMap
+RESULT sync gcfree provider=none injector=stock layout=plain entries=20 op=put-then-remove B_per_op=0.0..0.0 map=GarbageFreeSortedArrayThreadContextMap
+RESULT sync gcfree provider=none injector=stock layout=plain entries=20 op=closeable-put-close B_per_op=248.0..248.0 map=GarbageFreeSortedArrayThreadContextMap
+RESULT sync gcfree provider=none injector=stock layout=plain entries=20 op=getImmutableContext B_per_op=864.0..864.0 map=GarbageFreeSortedArrayThreadContextMap
+RESULT sync gcfree provider=none injector=stock layout=plain entries=20 op=getContext-copy B_per_op=832.0..832.0 map=GarbageFreeSortedArrayThreadContextMap
+RESULT sync gcfree provider=none injector=stock layout=plain entries=20 op=clear-then-putAll B_per_op=0.0..0.0 map=GarbageFreeSortedArrayThreadContextMap

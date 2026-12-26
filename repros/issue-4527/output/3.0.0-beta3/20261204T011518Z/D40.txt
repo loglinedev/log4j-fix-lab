@@ -1,0 +1,50 @@
+D40 start=06:45:26.321 size=700B max=40 periods=5 shape=per period: 8 lines at +350 ms, 8 at +550 ms, 1 at +750 ms, 1 at +900 ms
+2026-12-04T01:15:26.553056Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:15:26.555781Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:15:26.752775Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:15:26.754673Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:15:27.011988Z Log4j2-TF-2-Scheduled-1 WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:15:27.012725Z Log4j2-TF-2-Scheduled-1 WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:15:27.553150Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:15:27.554940Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:15:27.750745Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:15:27.752609Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:15:28.013023Z Log4j2-TF-2-Scheduled-2 WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:15:28.014683Z Log4j2-TF-2-Scheduled-2 WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:15:28.552414Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:15:28.553338Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:15:28.750536Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:15:28.752604Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:15:29.007902Z Log4j2-TF-2-Scheduled-1 WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:15:29.009402Z Log4j2-TF-2-Scheduled-1 WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:15:29.551404Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:15:29.553594Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:15:29.751048Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:15:29.753452Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:15:30.007897Z Log4j2-TF-2-Scheduled-2 WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:15:30.009936Z Log4j2-TF-2-Scheduled-2 WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:15:30.551774Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:15:30.553802Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:15:30.752194Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:15:30.754494Z main WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:15:31.012313Z Log4j2-TF-2-Scheduled-1 WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+2026-12-04T01:15:31.014259Z Log4j2-TF-2-Scheduled-1 WARN [DatePatternConverter]: unsupported object type `java.util.Date`
+  | # | made by | lines | bytes | first line | last line | expected name (period of the content) | actual name | actual - expected |
+  |---|---|---|---|---|---|---|---|---|
+  | 1 | size | 8 | 800 | 06:45:26.352 | 06:45:26.354 | app-20261204-064526-<i>.log | app-20261204-064525-1.log | -1 s |
+  | 2 | size | 8 | 800 | 06:45:26.550 | 06:45:26.558 | app-20261204-064526-<i>.log | app-20261204-064525-2.log | -1 s |
+  | 3 | cron or stop | 2 | 200 | 06:45:26.752 | 06:45:26.902 | app-20261204-064526-<i>.log | app-20261204-064526-1.log | 0 s |
+  | 4 | size | 8 | 800 | 06:45:27.350 | 06:45:27.352 | app-20261204-064527-<i>.log | app-20261204-064526-2.log | -1 s |
+  | 5 | size | 8 | 800 | 06:45:27.552 | 06:45:27.557 | app-20261204-064527-<i>.log | app-20261204-064526-3.log | -1 s |
+  | 6 | cron or stop | 2 | 200 | 06:45:27.750 | 06:45:27.900 | app-20261204-064527-<i>.log | app-20261204-064527-1.log | 0 s |
+  | 7 | size | 8 | 800 | 06:45:28.351 | 06:45:28.353 | app-20261204-064528-<i>.log | app-20261204-064527-2.log | -1 s |
+  | 8 | size | 8 | 800 | 06:45:28.552 | 06:45:28.554 | app-20261204-064528-<i>.log | app-20261204-064527-3.log | -1 s |
+  | 9 | cron or stop | 2 | 200 | 06:45:28.750 | 06:45:28.901 | app-20261204-064528-<i>.log | app-20261204-064528-1.log | 0 s |
+  | 10 | size | 8 | 800 | 06:45:29.352 | 06:45:29.353 | app-20261204-064529-<i>.log | app-20261204-064528-2.log | -1 s |
+  | 11 | size | 8 | 800 | 06:45:29.550 | 06:45:29.555 | app-20261204-064529-<i>.log | app-20261204-064528-3.log | -1 s |
+  | 12 | cron or stop | 2 | 200 | 06:45:29.750 | 06:45:29.902 | app-20261204-064529-<i>.log | app-20261204-064529-1.log | 0 s |
+  | 13 | size | 8 | 800 | 06:45:30.350 | 06:45:30.351 | app-20261204-064530-<i>.log | app-20261204-064529-2.log | -1 s |
+  | 14 | size | 8 | 800 | 06:45:30.551 | 06:45:30.555 | app-20261204-064530-<i>.log | app-20261204-064529-3.log | -1 s |
+  | 15 | cron or stop | 2 | 200 | 06:45:30.751 | 06:45:30.901 | app-20261204-064530-<i>.log | app-20261204-064530-1.log | 0 s |
+  | - | active file | 0 | 0 | - | - | - | app.log | - |
+SIG D40 nameMinusContentPeriod=[-1, 0] wrongNames=10/15 lost=0 maxFileBytes=800 limit=700 | written=90 found=90

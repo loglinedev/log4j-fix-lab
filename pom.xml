@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>org.apache.logging.bench</groupId>
+  <artifactId>log4j-bench-parent</artifactId>
+  <version>1.0.0-SNAPSHOT</version>
+  <packaging>pom</packaging>
+  <name>Log4j Bench :: Parent</name>
+  <description>Complete Log4j feature bench — every appender, layout, filter, lookup and config format across 1.x, 2.x and 3.x</description>
+
+  <!-- Modules buildable on every Log4j line. Modules that depend on artifacts
+       with no 3.x release live in the log4j-2x-only profile below. -->
+  <modules>
+    <module>apps/core-java</module>
+    <module>apps/spring-boot-maven</module>
+    <module>apps/db</module>
+    <module>apps/java8-baseline</module>
+    <module>apps/jdbc-jndi</module>
+    <module>apps/network</module>
+    <!-- Builds on both lines: log4j-spring-cloud-config-client is the one
+         Spring module present on 3.x. log4j-spring-boot is not, which is
+         why the Spring Boot apps stay in the 2.x-only profile below. -->
+    <module>apps/spring-cloud-config</module>
+  </modules>
+
+  <properties>
+    <java.version>17</java.version>
+    <maven.compiler.source>${java.version}</maven.compiler.source>
+    <maven.compiler.target>${java.version}</maven.compiler.target>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+    <!-- ══ THE VERSION AXIS ══ override with -Dlog4j.version=X or a -P profile ══ -->
+    <log4j.version>2.27.0-SNAPSHOT</log4j.version>
+    <!-- 3.x pins its own API line; for 2.x this is ignored (BOM supplies it) -->
+    <log4j.api.version>${log4j.version}</log4j.api.version>
+
+    <!-- Log4j 1.x native (baseline comparison against the 1.2-api bridge) -->
+    <log4j1.version>1.2.17</log4j1.version>
+    <reload4j.version>1.2.27</reload4j.version>
+
+    <!-- Ecosystem -->
+    <slf4j.version>2.0.17</slf4j.version>
+    <disruptor.version>4.0.0</disruptor.version>
+    <spring-boot.version>3.4.3</spring-boot.version>
+    <ecs-layout.version>1.8.0</ecs-layout.version>
+    <jackson.version>2.23.0</jackson.version>
+    <commons-compress.version>1.27.1</commons-compress.version>
+    <kafka.version>4.4.0</kafka.version>
+    <mysql.version>8.3.0</mysql.version>
+    <postgresql.version>42.7.14</postgresql.version>
+    <h2.version>2.5.252</h2.version>
+    <junit.version>5.11.4</junit.version>
+
+    <!-- Capability flags, flipped by version profiles. Modules use these to
+         skip artifacts that do not exist on the selected Log4j line. -->
+    <log4j.has.log4j1api>true</log4j.has.log4j1api>
+    <log4j.has.web>true</log4j.has.web>
+    <log4j.has.jcl>true</log4j.has.jcl>
+    <log4j.async.artifact>log4j-core</log4j.async.artifact>
+  </properties>
+
+  <dependencyManagement>
+    <dependencies>
+      <!-- ═══ Log4j BOM FIRST — must out-rank the Spring Boot BOM below ═══ -->
+      <dependency>
+        <groupId>org.apache.logging.log4j</groupId>
+        <artifactId>log4j-bom</artifactId>
+        <version>${log4j.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+
+      <!-- ═══ Spring Boot BOM SECOND — Log4j entries above win ═══ -->
+      <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-dependencies</artifactId>
+        <version>${spring-boot.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+
+      <!-- ═══ Log4j modules the BOM does not manage ═══
+           log4j-jdbc-dbcp2 is published but absent from log4j-bom on the 2.x
+           line, so its version has to be pinned by hand. -->
+      <dependency>
+        <groupId>org.apache.logging.log4j</groupId>
+        <artifactId>log4j-jdbc-dbcp2</artifactId>
+        <version>${log4j.version}</version>
+      </dependency>
+
+      <!-- ═══ Not in either BOM ═══ -->
+      <dependency>
+        <groupId>co.elastic.logging</groupId>
+        <artifactId>log4j2-ecs-layout</artifactId>
+        <version>${ecs-layout.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.lmax</groupId>
+        <artifactId>disruptor</artifactId>
+        <version>${disruptor.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>org.apache.commons</groupId>
+        <artifactId>commons-compress</artifactId>
+        <version>${commons-compress.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>log4j</groupId>
+        <artifactId>log4j</artifactId>
+        <version>${log4j1.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>ch.qos.reload4j</groupId>
+        <artifactId>reload4j</artifactId>
+        <version>${reload4j.version}</version>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <profiles>
+    <!-- Modules that cannot build on 3.x, because the Log4j artifacts they need
+         (log4j-1.2-api, log4j-web / log4j-jakarta-web) have no 3.x release.
+         Suppressed by -Dlog4j3=true, which ./bench passes with -Plog4j-3x. -->
+    <profile>
+      <id>log4j-2x-only-modules</id>
+      <activation>
+        <property><name>!log4j3</name></property>
+      </activation>
+      <modules>
+        <module>apps/log4j1-bridge</module>
+        <module>apps/jakarta-web</module>
+        <module>apps/bridges-in</module>
+        <module>apps/bridges-out</module>
+        <module>apps/bridges-to-jul</module>
+        <module>apps/jpa</module>
+        <module>apps/smtp</module>
+        <module>apps/javax-web</module>
+        <module>apps/jms</module>
+        <!-- Plugin authoring is source-incompatible across the lines:
+             @Plugin moved from org.apache.logging.log4j.core.config.plugins
+             to org.apache.logging.log4j.plugins in 3.x, so the same sources
+             cannot compile against both. -->
+        <module>apps/custom-plugins</module>
+      </modules>
+    </profile>
+
+    <!-- ══════════ LOG4J VERSION AXIS ══════════ -->
+    <profile>
+      <id>log4j-2.24</id>
+      <properties><log4j.version>2.24.1</log4j.version></properties>
+    </profile>
+    <profile>
+      <id>log4j-2.25</id>
+      <properties><log4j.version>2.25.5</log4j.version></properties>
+    </profile>
+    <profile>
+      <id>log4j-2.25.4</id>
+      <!-- the line Apache Spark branch-4.2 ships -->
+      <properties><log4j.version>2.25.4</log4j.version></properties>
+    </profile>
+    <profile>
+      <id>log4j-2.26</id>
+      <properties><log4j.version>2.26.1</log4j.version></properties>
+    </profile>
+    <profile>
+      <id>log4j-2.27</id>
+      <properties><log4j.version>2.27.0</log4j.version></properties>
+    </profile>
+    <profile>
+      <id>log4j-2x-snapshot</id>
+      <properties><log4j.version>2.27.0-SNAPSHOT</log4j.version></properties>
+    </profile>
+
+    <!-- Log4j 3.x: separate API line, several modules absent, async/compress split out -->
+    <profile>
+      <id>log4j-3x</id>
+      <properties>
+        <log4j.version>3.0.0-SNAPSHOT</log4j.version>
+        <log4j.api.version>2.24.3</log4j.api.version>
+        <log4j.has.log4j1api>false</log4j.has.log4j1api>
+        <log4j.has.web>false</log4j.has.web>
+        <log4j.has.jcl>false</log4j.has.jcl>
+        <log4j.async.artifact>log4j-async-logger</log4j.async.artifact>
+      </properties>
+    </profile>
+
+    <!-- ══════════ JAVA AXIS ══════════ -->
+    <profile>
+      <id>java8</id>
+      <properties><java.version>8</java.version></properties>
+    </profile>
+    <profile>
+      <id>java21</id>
+      <properties><java.version>21</java.version></properties>
+    </profile>
+    <profile>
+      <id>java22</id>
+      <properties><java.version>22</java.version></properties>
+    </profile>
+  </profiles>
+
+  <build>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-compiler-plugin</artifactId>
+          <version>3.16.0</version>
+          <configuration>
+            <!-- Retain parameter names. Spring MVC needs them to bind
+                 @PathVariable/@RequestParam without an explicit name. -->
+            <parameters>true</parameters>
+          </configuration>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-surefire-plugin</artifactId>
+          <version>3.6.1</version>
+        </plugin>
+        <plugin>
+          <groupId>org.codehaus.mojo</groupId>
+          <artifactId>exec-maven-plugin</artifactId>
+          <version>3.7.0</version>
+        </plugin>
+        <plugin>
+          <groupId>org.springframework.boot</groupId>
+          <artifactId>spring-boot-maven-plugin</artifactId>
+          <version>${spring-boot.version}</version>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+  </build>
+</project>

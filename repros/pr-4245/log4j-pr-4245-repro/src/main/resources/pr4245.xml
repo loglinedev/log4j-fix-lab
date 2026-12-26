@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="error">
+  <Appenders>
+    <File name="CsvDefault" fileName="${sys:repro.dir}/default.csv" append="false">
+      <CsvParameterLayout format="Default"/>
+    </File>
+    <File name="CsvNullString" fileName="${sys:repro.dir}/nullstring.csv" append="false">
+      <CsvParameterLayout format="Default" nullString="NULL"/>
+    </File>
+  </Appenders>
+  <Loggers>
+    <Root level="info">
+      <AppenderRef ref="CsvDefault"/>
+      <AppenderRef ref="CsvNullString"/>
+    </Root>
+  </Loggers>
+</Configuration>

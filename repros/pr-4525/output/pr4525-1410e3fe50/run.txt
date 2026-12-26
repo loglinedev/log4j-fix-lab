@@ -1,0 +1,155 @@
+#### pr4525-1410e3fe50 · classpath without core: log4j-api-2.27.0-SNAPSHOT.jar log4j-1.2-api-2.27.0-SNAPSHOT.jar · core: log4j-core-2.27.0-SNAPSHOT.jar
+#### 2026-12-04 06:12:14 IST · RUNS=5 STRESS_MS=3000 CAP=200000000
+=== 0a no log4j-core, Java 17, default JVM: which classes load (Link), then the plain calls (Probe)
+org.apache.log4j.Level: links and initializes
+org.apache.log4j.LogManager: NoClassDefFoundError: org/apache/logging/log4j/core/LogEvent
+org.apache.log4j.Hierarchy: links and initializes
+org.apache.log4j.Category: NoClassDefFoundError: org/apache/logging/log4j/core/LogEvent
+org.apache.log4j.Logger: NoClassDefFoundError: org/apache/logging/log4j/core/LogEvent
+org.apache.log4j.helpers.AppenderAttachableImpl: links and initializes
+org.apache.log4j.AppenderSkeleton: links and initializes
+org.apache.log4j.spi.LoggingEvent: links and initializes
+org.apache.log4j.BasicConfigurator: links and initializes
+org.apache.log4j.PropertyConfigurator: NoClassDefFoundError: org/apache/logging/log4j/core/config/Configuration
+Exception in thread "main" java.lang.NoClassDefFoundError: org/apache/logging/log4j/core/LogEvent
+	at Probe.main(Probe.java:6)
+Caused by: java.lang.ClassNotFoundException: org.apache.logging.log4j.core.LogEvent
+=== 0b no log4j-core, Java 8, default JVM
+org.apache.log4j.Level: links and initializes
+org.apache.log4j.LogManager: NoClassDefFoundError: org/apache/logging/log4j/core/LogEvent
+org.apache.log4j.Hierarchy: links and initializes
+org.apache.log4j.Category: NoClassDefFoundError: org/apache/logging/log4j/core/LogEvent
+org.apache.log4j.Logger: NoClassDefFoundError: org/apache/logging/log4j/core/LogEvent
+org.apache.log4j.helpers.AppenderAttachableImpl: links and initializes
+org.apache.log4j.AppenderSkeleton: links and initializes
+org.apache.log4j.spi.LoggingEvent: links and initializes
+org.apache.log4j.BasicConfigurator: links and initializes
+org.apache.log4j.PropertyConfigurator: NoClassDefFoundError: org/apache/logging/log4j/core/config/Configuration
+Exception in thread "main" java.lang.NoClassDefFoundError: org/apache/logging/log4j/core/LogEvent
+	at Probe.main(Probe.java:6)
+Caused by: java.lang.ClassNotFoundException: org.apache.logging.log4j.core.LogEvent
+=== 0c no log4j-core, Java 17, bytecode verification off (-XX:+UnlockDiagnosticVMOptions -XX:-BytecodeVerificationRemote): Probe
+2026-12-04T00:42:14.314168Z main ERROR Log4j API could not find a logging provider.
+Log4j API will use Simple Logger by default.
+See https://logging.apache.org/log4j/2.x/manual/installation.html#impl for instructions on how to configure Log4j API.
+getLogger ok: org.apache.log4j.Logger repo org.apache.log4j.Hierarchy@368102c8
+ERROR probe hello
+error: ok
+setLevel: ok
+newEvent: ok
+addAppender: ok
+callAppenders: ok
+  has appenders: true
+getAllAppenders: ok
+removeAllAppenders: ok
+=== 1 reporter's sketch, no log4j-core, default JVM: one thread log.info in a loop, one thread addAppender+removeAllAppenders
+--- run 1 of 1
+log4j-core on the classpath: false · Category from log4j-1.2-api-2.27.0-SNAPSHOT.jar · java 17.0.14 mixed mode, sharing
+Exception in thread "main" java.lang.NoClassDefFoundError: org/apache/logging/log4j/core/LogEvent
+	at Repro.race(Repro.java:111)
+	at Repro.main(Repro.java:76)
+Caused by: java.lang.ClassNotFoundException: org.apache.logging.log4j.core.LogEvent
+>>> 1 reporter's sketch, no log4j-core, default JVM: one thread log.info in a loop, one thread addAppender+removeAllAppenders: 0 failing runs in 1 runs
+=== 2 reporter's sketch, with log4j-core (quiet.xml: root INFO to a Null appender)
+--- run 1 of 1
+log4j-core on the classpath: true · Category from log4j-1.2-api-2.27.0-SNAPSHOT.jar · java 17.0.14 mixed mode, sharing
+log.info("m") calls: 18558636 · addAppender+removeAllAppenders cycles: 19490532 · events the appender received: 18558636 · calls that threw: 0
+>>> 2 reporter's sketch, with log4j-core (quiet.xml: root INFO to a Null appender): 0 failing runs in 1 runs
+=== 2b with log4j-core, one thread: add, look up, remove all, look up
+log4j-core on the classpath: true · Category from log4j-1.2-api-2.27.0-SNAPSHOT.jar · java 17.0.14 mixed mode, sharing
+S after addAppender(A): getAppender("A") found: true · isAttached(A): false
+S after removeAllAppenders(): getAppender("A") found: true · isAttached(A): false · getAllAppenders() has elements: true
+=== 3 no log4j-core, verification off: one thread add, look up, remove all, look up; then the deterministic cases (latches, one pass)
+log4j-core on the classpath: false · Category from log4j-1.2-api-2.27.0-SNAPSHOT.jar · java 17.0.14 mixed mode, sharing
+2026-12-04T00:42:17.845927Z main ERROR Log4j API could not find a logging provider.
+Log4j API will use Simple Logger by default.
+See https://logging.apache.org/log4j/2.x/manual/installation.html#impl for instructions on how to configure Log4j API.
+S after addAppender(A): getAppender("A") found: true · isAttached(A): true
+S after removeAllAppenders(): getAppender("A") found: false · isAttached(A): false · getAllAppenders() has elements: false
+log4j-core on the classpath: false · Category from log4j-1.2-api-2.27.0-SNAPSHOT.jar · java 17.0.14 mixed mode, sharing
+2026-12-04T00:42:17.937783Z main ERROR Log4j API could not find a logging provider.
+Log4j API will use Simple Logger by default.
+See https://logging.apache.org/log4j/2.x/manual/installation.html#impl for instructions on how to configure Log4j API.
+D1 callAppenders is inside Appender.doAppend, a second thread calls removeAllAppenders():
+   appender reached: true · removeAllAppenders() returned while callAppenders was still inside doAppend: false
+D2 removeAppender(Appender) is between its null check and its second read of aai, a second thread calls removeAllAppenders():
+   hook between the two reads fired: true · removeAllAppenders() returned inside the hook: false · result: no exception
+D3 removeAllAppenders() is firing its remove event, a second thread calls addAppender(B):
+   remove-event hook fired: true · addAppender(B) returned inside the hook: true · B attached when both threads are done: true · removeAllAppenders: no exception
+=== 4 deterministic cases, with log4j-core
+log4j-core on the classpath: true · Category from log4j-1.2-api-2.27.0-SNAPSHOT.jar · java 17.0.14 mixed mode, sharing
+D1 callAppenders is inside Appender.doAppend, a second thread calls removeAllAppenders():
+   appender reached: true · removeAllAppenders() returned while callAppenders was still inside doAppend: true
+D2 removeAppender(Appender) is between its null check and its second read of aai, a second thread calls removeAllAppenders():
+   hook between the two reads fired: false · removeAllAppenders() returned inside the hook: false · result: no exception
+D3 removeAllAppenders() is firing its remove event, a second thread calls addAppender(B):
+   remove-event hook fired: false · addAppender(B) returned inside the hook: false · B attached when both threads are done: true · removeAllAppenders: no exception
+=== 5 stress, no log4j-core, verification off, default JIT: one thread callAppenders(event), one thread addAppender+removeAllAppenders
+--- run 1 of 5
+log4j-core on the classpath: false · Category from log4j-1.2-api-2.27.0-SNAPSHOT.jar · java 17.0.14 mixed mode, sharing
+2026-12-04T00:42:21.290402Z main ERROR Log4j API could not find a logging provider.
+Log4j API will use Simple Logger by default.
+See https://logging.apache.org/log4j/2.x/manual/installation.html#impl for instructions on how to configure Log4j API.
+callAppenders(event) calls: 2854419 · addAppender+removeAllAppenders cycles: 13635605 · events the appender received: 1653525 · calls that threw: 0
+--- run 2 of 5
+log4j-core on the classpath: false · Category from log4j-1.2-api-2.27.0-SNAPSHOT.jar · java 17.0.14 mixed mode, sharing
+2026-12-04T00:42:24.369957Z main ERROR Log4j API could not find a logging provider.
+Log4j API will use Simple Logger by default.
+See https://logging.apache.org/log4j/2.x/manual/installation.html#impl for instructions on how to configure Log4j API.
+callAppenders(event) calls: 12025621 · addAppender+removeAllAppenders cycles: 9451057 · events the appender received: 2846059 · calls that threw: 0
+--- run 3 of 5
+log4j-core on the classpath: false · Category from log4j-1.2-api-2.27.0-SNAPSHOT.jar · java 17.0.14 mixed mode, sharing
+2026-12-04T00:42:27.449553Z main ERROR Log4j API could not find a logging provider.
+Log4j API will use Simple Logger by default.
+See https://logging.apache.org/log4j/2.x/manual/installation.html#impl for instructions on how to configure Log4j API.
+callAppenders(event) calls: 15634417 · addAppender+removeAllAppenders cycles: 6878954 · events the appender received: 14769553 · calls that threw: 0
+--- run 4 of 5
+log4j-core on the classpath: false · Category from log4j-1.2-api-2.27.0-SNAPSHOT.jar · java 17.0.14 mixed mode, sharing
+2026-12-04T00:42:30.528824Z main ERROR Log4j API could not find a logging provider.
+Log4j API will use Simple Logger by default.
+See https://logging.apache.org/log4j/2.x/manual/installation.html#impl for instructions on how to configure Log4j API.
+callAppenders(event) calls: 15094546 · addAppender+removeAllAppenders cycles: 8205308 · events the appender received: 5531782 · calls that threw: 0
+--- run 5 of 5
+log4j-core on the classpath: false · Category from log4j-1.2-api-2.27.0-SNAPSHOT.jar · java 17.0.14 mixed mode, sharing
+2026-12-04T00:42:33.608877Z main ERROR Log4j API could not find a logging provider.
+Log4j API will use Simple Logger by default.
+See https://logging.apache.org/log4j/2.x/manual/installation.html#impl for instructions on how to configure Log4j API.
+callAppenders(event) calls: 20274790 · addAppender+removeAllAppenders cycles: 8372298 · events the appender received: 4199710 · calls that threw: 0
+>>> 5 stress, no log4j-core, verification off, default JIT: one thread callAppenders(event), one thread addAppender+removeAllAppenders: 0 failing runs in 5 runs
+=== 6 stress, no log4j-core, verification off, interpreter only (-Xint)
+--- run 1 of 5
+log4j-core on the classpath: false · Category from log4j-1.2-api-2.27.0-SNAPSHOT.jar · java 17.0.14 interpreted mode, sharing
+2026-12-04T00:42:36.697710Z main ERROR Log4j API could not find a logging provider.
+Log4j API will use Simple Logger by default.
+See https://logging.apache.org/log4j/2.x/manual/installation.html#impl for instructions on how to configure Log4j API.
+callAppenders(event) calls: 474936 · addAppender+removeAllAppenders cycles: 74342 · events the appender received: 456491 · calls that threw: 0
+--- run 2 of 5
+log4j-core on the classpath: false · Category from log4j-1.2-api-2.27.0-SNAPSHOT.jar · java 17.0.14 interpreted mode, sharing
+2026-12-04T00:42:39.786597Z main ERROR Log4j API could not find a logging provider.
+Log4j API will use Simple Logger by default.
+See https://logging.apache.org/log4j/2.x/manual/installation.html#impl for instructions on how to configure Log4j API.
+callAppenders(event) calls: 554672 · addAppender+removeAllAppenders cycles: 108272 · events the appender received: 427176 · calls that threw: 0
+--- run 3 of 5
+log4j-core on the classpath: false · Category from log4j-1.2-api-2.27.0-SNAPSHOT.jar · java 17.0.14 interpreted mode, sharing
+2026-12-04T00:42:42.876638Z main ERROR Log4j API could not find a logging provider.
+Log4j API will use Simple Logger by default.
+See https://logging.apache.org/log4j/2.x/manual/installation.html#impl for instructions on how to configure Log4j API.
+callAppenders(event) calls: 513306 · addAppender+removeAllAppenders cycles: 82128 · events the appender received: 455855 · calls that threw: 0
+--- run 4 of 5
+log4j-core on the classpath: false · Category from log4j-1.2-api-2.27.0-SNAPSHOT.jar · java 17.0.14 interpreted mode, sharing
+2026-12-04T00:42:45.965498Z main ERROR Log4j API could not find a logging provider.
+Log4j API will use Simple Logger by default.
+See https://logging.apache.org/log4j/2.x/manual/installation.html#impl for instructions on how to configure Log4j API.
+callAppenders(event) calls: 685469 · addAppender+removeAllAppenders cycles: 196030 · events the appender received: 330183 · calls that threw: 0
+--- run 5 of 5
+log4j-core on the classpath: false · Category from log4j-1.2-api-2.27.0-SNAPSHOT.jar · java 17.0.14 interpreted mode, sharing
+2026-12-04T00:42:49.053476Z main ERROR Log4j API could not find a logging provider.
+Log4j API will use Simple Logger by default.
+See https://logging.apache.org/log4j/2.x/manual/installation.html#impl for instructions on how to configure Log4j API.
+callAppenders(event) calls: 566047 · addAppender+removeAllAppenders cycles: 122001 · events the appender received: 406732 · calls that threw: 0
+>>> 6 stress, no log4j-core, verification off, interpreter only (-Xint): 0 failing runs in 5 runs
+=== 7 stress, with log4j-core, default JIT
+--- run 1 of 1
+log4j-core on the classpath: true · Category from log4j-1.2-api-2.27.0-SNAPSHOT.jar · java 17.0.14 mixed mode, sharing
+callAppenders(event) calls: 22856213 · addAppender+removeAllAppenders cycles: 22291600 · events the appender received: 22856213 · calls that threw: 0
+>>> 7 stress, with log4j-core, default JIT: 0 failing runs in 1 runs

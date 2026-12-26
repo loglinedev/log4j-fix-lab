@@ -1,0 +1,4 @@
+FILE logFile.log linesA=0 linesB=134
+FILE logFile.log.2026-12-04-13-05 linesA=189 linesB=0 name-minus-period-of-first-line=0s
+FILE logFile.log.2026-12-04-13-07 linesA=0 linesB=103 name-minus-period-of-first-line=0s
+SIG written=426 found=426 lost=0 | run A's lines are in: [logFile.log.2026-12-04-13-05 (name minus period of run A's file = 0s)]

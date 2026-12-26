@@ -1,0 +1,41 @@
+log4j-core 2.26.1, openjdk version "21.0.12.1" 2026-08-18 LTS, JMH -f 4 -wi 2 -w 2s -i 4 -r 2s -p config=file-pattern -e withException
+threads=1
+  gc.alloc.rate.norm:                          80.009                             
+  gc.alloc.rate.norm:                          80.010                             
+  gc.alloc.rate.norm:                          80.009                             
+  gc.alloc.rate.norm:                          80.030                             
+  gc.alloc.rate.norm:                          80.008                             
+  gc.alloc.rate.norm:                          80.009                             
+  gc.alloc.rate.norm:                          80.009                             
+  gc.alloc.rate.norm:                          80.021                             
+  gc.alloc.rate.norm:                          80.009                             
+  gc.alloc.rate.norm:                          80.009                             
+  gc.alloc.rate.norm:                          80.009                             
+  gc.alloc.rate.norm:                          80.022                             
+  gc.alloc.rate.norm:                          80.009                             
+  gc.alloc.rate.norm:                          80.009                             
+  gc.alloc.rate.norm:                          80.009                             
+  gc.alloc.rate.norm:                          80.021                             
+  Secondary                                    result                             
+  LogBench.parameterized                       file-pattern             2820.369 ± 400.763
+  LogBench.parameterized:gc.alloc.rate.norm    file-pattern               80.013 ± 0.007
+threads=8
+  gc.alloc.rate.norm:                          6.701                              
+  gc.alloc.rate.norm:                          6.786                              
+  gc.alloc.rate.norm:                          6.936                              
+  gc.alloc.rate.norm:                          6.924                              
+  gc.alloc.rate.norm:                          6.885                              
+  gc.alloc.rate.norm:                          6.905                              
+  gc.alloc.rate.norm:                          6.772                              
+  gc.alloc.rate.norm:                          6.893                              
+  gc.alloc.rate.norm:                          6.866                              
+  gc.alloc.rate.norm:                          7.077                              
+  gc.alloc.rate.norm:                          6.814                              
+  gc.alloc.rate.norm:                          6.955                              
+  gc.alloc.rate.norm:                          6.822                              
+  gc.alloc.rate.norm:                          6.883                              
+  gc.alloc.rate.norm:                          6.723                              
+  gc.alloc.rate.norm:                          6.925                              
+  Secondary                                    result                             
+  LogBench.parameterized                       file-pattern             2388.166 ± 184.831
+  LogBench.parameterized:gc.alloc.rate.norm    file-pattern                6.867 ± 0.096

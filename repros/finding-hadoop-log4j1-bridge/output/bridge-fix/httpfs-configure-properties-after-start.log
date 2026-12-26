@@ -1,0 +1,4 @@
+2026-12-13T05:36:55.802027Z main ERROR Found configuration file `log4j.properties` for the inactive `org.apache.log4j.config.PropertiesConfigurationFactory`. This `ConfigurationFactory` implementation might be inactive due to a missing dependency or a disabled feature.
+2026-12-13T05:36:55.836771Z main ERROR Found configuration file `log4j.properties` for the inactive `org.apache.log4j.config.PropertiesConfigurationFactory`. This `ConfigurationFactory` implementation might be inactive due to a missing dependency or a disabled feature.
+2026-12-13T05:36:55.847108Z main ERROR props-line-2
+RESULT httpfs-configure-properties-after-start FAIL debug before=false after=false debug line on disk=false error line on disk=false

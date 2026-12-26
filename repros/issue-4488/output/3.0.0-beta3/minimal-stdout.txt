@@ -1,0 +1,44 @@
+2026-12-04T00:23:35.455536Z main ERROR The parameter is null or empty: fileName
+2026-12-04T00:23:35.457901Z main ERROR Could not configure plugin element File: org.apache.logging.log4j.plugins.validation.ConstraintValidationException: Validation failed for fileName (source: private java.lang.String org.apache.logging.log4j.core.appender.FileAppender$Builder.fileName) and value  org.apache.logging.log4j.plugins.validation.ConstraintValidationException: Validation failed for fileName (source: private java.lang.String org.apache.logging.log4j.core.appender.FileAppender$Builder.fileName) and value 
+	at org.apache.logging.log4j.plugins.di.ConfigurableInstanceFactory.validate(ConfigurableInstanceFactory.java:176)
+	at org.apache.logging.log4j.plugins.di.DefaultInstanceFactory.injectField(DefaultInstanceFactory.java:410)
+	at org.apache.logging.log4j.plugins.di.DefaultInstanceFactory.injectMembers(DefaultInstanceFactory.java:377)
+	at org.apache.logging.log4j.plugins.di.DefaultInstanceFactory.lambda$createDefaultFactory$6(DefaultInstanceFactory.java:154)
+	at org.apache.logging.log4j.plugins.di.InstanceFactory.getInstance(InstanceFactory.java:104)
+	at org.apache.logging.log4j.core.config.ConfigurationProcessor.instantiate(ConfigurationProcessor.java:110)
+	at org.apache.logging.log4j.core.config.ConfigurationProcessor.withNode(ConfigurationProcessor.java:85)
+	at org.apache.logging.log4j.core.config.ConfigurationProcessor.processNodeTree(ConfigurationProcessor.java:74)
+	at org.apache.logging.log4j.core.config.ConfigurationProcessor.withNode(ConfigurationProcessor.java:85)
+	at org.apache.logging.log4j.core.config.ConfigurationProcessor.lambda$processNodeTree$0(ConfigurationProcessor.java:67)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.apache.logging.log4j.core.config.ConfigurationProcessor.processNodeTree(ConfigurationProcessor.java:67)
+	at org.apache.logging.log4j.core.config.AbstractConfiguration.createConfiguration(AbstractConfiguration.java:1153)
+	at org.apache.logging.log4j.core.config.AbstractConfiguration.doConfigure(AbstractConfiguration.java:721)
+	at org.apache.logging.log4j.core.config.AbstractConfiguration.initialize(AbstractConfiguration.java:300)
+	at org.apache.logging.log4j.core.config.AbstractConfiguration.start(AbstractConfiguration.java:370)
+	at org.apache.logging.log4j.core.LoggerContext.setConfiguration(LoggerContext.java:711)
+	at org.apache.logging.log4j.core.LoggerContext.start(LoggerContext.java:357)
+	at org.apache.logging.log4j.core.impl.Log4jContextFactory.startContext(Log4jContextFactory.java:365)
+	at org.apache.logging.log4j.core.impl.Log4jContextFactory.getContext(Log4jContextFactory.java:156)
+	at org.apache.logging.log4j.core.impl.Log4jContextFactory.getContext(Log4jContextFactory.java:49)
+	at org.apache.logging.log4j.LogManager.getContext(LogManager.java:138)
+	at org.apache.logging.log4j.LogManager.getLogger(LogManager.java:555)
+	at Repro.main(Repro.java:35)
+
+2026-12-04T00:23:35.458307Z main ERROR File contains invalid attributes "name", "append", "immediateFlush"
+2026-12-04T00:23:35.458446Z main ERROR appender File has no field or parameter that matches element PatternLayout
+2026-12-04T00:23:35.463015Z main ERROR Skipping null child object with name File in element Appenders
+2026-12-04T00:23:35.464635Z main ERROR Appenders has no field or parameter that matches element File
+mode: minimal
+status-lines: 6
+status: ERROR The parameter is null or empty: fileName
+status: ERROR Could not configure plugin element File: org.apache.logging.log4j.plugins.validation.ConstraintValidationException: Validation failed for fileName (source: private java.lang.String org.apache.logging.log4j.core.appender.FileAppender$Builder.fileName) and value  org.apache.logging.log4j.plugins.validation.ConstraintValidationException: Validation failed for fileName (source: private java.lang.String org.apache.logging.log4j.core.appender.FileAppender$Builder.fileName) and value 
+status: ERROR File contains invalid attributes "name", "append", "immediateFlush"
+status: ERROR appender File has no field or parameter that matches element PatternLayout
+status: ERROR Skipping null child object with name File in element Appenders
+status: ERROR Appenders has no field or parameter that matches element File
+reported-as-invalid: [File:name, File:append, File:immediateFlush, File:<PatternLayout>, Appenders:<File>]
+PASS config-loaded: 'MIN4488 hello' in minimal-app.log
+PASS validation-error-reported: a status line names 'fileName'
+FAIL no-valid-attribute-or-element-reported: falsely reported [File:name, File:append, File:immediateFlush, File:<PatternLayout>, Appenders:<File>]
+RESULT minimal FAIL

@@ -1,0 +1,36 @@
+log4j-api: $HOME/apache/log4j-fix-lab/repros/pr-4509/log4j-pr-4509-repro/target/variant-suggestion/log4j-api-2.27.0-SNAPSHOT.jar
+log4j-core: $HOME/apache/log4j-fix-lab/repros/pr-4509/log4j-pr-4509-repro/target/variant-suggestion/log4j-core-2.27.0-SNAPSHOT.jar
+java: openjdk version "17.0.14" 2025-01-21
+== unit
+U1 reused small map, putAll from a capacity-16 map with 4 entries, put a 5th (the PR's test): ok size=5
+U2 copy constructor from a non-empty map, then 20 new keys: ok size=24
+U3 copy constructor from an empty capacity-16 map, then put: ok size=1 capacity=16 threshold=16
+U4 new map, putAll from a 5-entry map, then 20 new keys: ok size=25
+U5 reused small map, putAll from a map that does not fit, then 20 new keys: ok size=25
+U6 map reused after a merge, putAll into it again, then 20 new keys: ok size=22 after merge capacity=16 threshold=2 after reuse capacity=16 threshold=16
+U7 source with a null key: ok size=5 null->nullValue
+U8 frozen target still rejects putAll: ok Frozen collection cannot be modified
+U9 reused full map: remove one, put two: ok size=5
+U10 reused full map serialized and read back on the same version, then put: ok size=5 capacity=4 threshold=4
+U11 stream written by 2.25.6.ser read on this version, then put: FAIL capacity=4 threshold=16 java.lang.ArrayIndexOutOfBoundsException: arraycopy: last destination index 5 out of bounds for object array[4]
+U11 stream written by 2.26.1.ser read on this version, then put: not readable on this version: java.io.InvalidClassException: org.apache.logging.log4j.util.SortedArrayStringMap; local class incompatible: stream classdesc serialVersionUID = -5748905872274478116, local class serialVersionUID = -3516174557123823846
+U11 stream written by 2x-base-4a6005db8f.ser read on this version, then put: FAIL capacity=4 threshold=16 java.lang.ArrayIndexOutOfBoundsException: arraycopy: last destination index 5 out of bounds for object array[4]
+U11 stream written by pr-4509-head-99fe09d335.ser read on this version, then put: ok size=5 capacity=4 threshold=4
+U11 stream written by short-pass-2.26.1.ser read on this version, then put: not readable on this version: java.io.InvalidClassException: org.apache.logging.log4j.util.SortedArrayStringMap; local class incompatible: stream classdesc serialVersionUID = -5748905872274478116, local class serialVersionUID = -3516174557123823846
+U11 stream written by variant-del-branch1.ser read on this version, then put: ok size=5 capacity=4 threshold=4
+U11 stream written by variant-del-branch2.ser read on this version, then put: ok size=5 capacity=4 threshold=4
+U11 stream written by variant-del-branch3.ser read on this version, then put: ok size=5 capacity=4 threshold=4
+U12 20000 random single-threaded sequences against a TreeMap model: ok threw 0 of 20000, wrong content 0, steps with threshold above array length 0
+UNIT FAIL 2 case(s)
+== provider
+provider: empty-context delivered 1 of 1, four-entries delivered 1000 of 1000
+last line: four-entries {a=1, b=2, c=3, d=4, span_id=v1, trace_flags=v2, trace_id=v0}
+stderr: 0 bytes, ArrayIndexOutOfBoundsException mentioned 0 times
+stderr, first 900 chars: 
+PASS
+== async-props
+async-props: empty-context delivered 256 of 256, four-entries delivered 256 of 256
+last line: four-entries {a=1, app=shop, b=2, c=3, d=4}
+stderr: 0 bytes, ArrayIndexOutOfBoundsException mentioned 0 times
+stderr, first 900 chars: 
+PASS

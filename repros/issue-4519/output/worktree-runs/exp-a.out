@@ -1,0 +1,48 @@
+== W0-head-control (CI=true) -Dtest=org.apache.logging.log4j.util.internal.SerializationUtilTest -Dsurefire.failIfNoSpecifiedTests=false 
+[INFO] --- surefire:3.5.2:test (default-test) @ log4j-api-test ---
+[INFO] Toolchain in maven-surefire-plugin: JDK[/Library/Java/JavaVirtualMachines/zulu-8.jdk/Contents/Home]
+[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.150 s -- in org.apache.logging.log4j.util.internal.SerializationUtilTest
+[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0
+[INFO] --- surefire:3.5.2:test (test-serial-filter) @ log4j-api-test ---
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.066 s -- in org.apache.logging.log4j.util.internal.SerializationUtilTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] --- failsafe:3.5.2:integration-test (java9-variant-tests) @ log4j-api-test ---
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.060 s -- in org.apache.logging.log4j.util.java9.StackLocatorJava9IT
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
+[INFO] --- failsafe:3.5.2:verify (java9-variant-tests) @ log4j-api-test ---
+[INFO] BUILD SUCCESS
+[INFO] BUILD SUCCESS
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+== W1-head-flip (CI=true) -Dtest=org.apache.logging.log4j.util.internal.SerializationUtilTest -Dsurefire.failIfNoSpecifiedTests=false 
+[INFO] --- surefire:3.5.2:test (default-test) @ log4j-api-test ---
+[INFO] Toolchain in maven-surefire-plugin: JDK[/Library/Java/JavaVirtualMachines/zulu-8.jdk/Contents/Home]
+[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.140 s -- in org.apache.logging.log4j.util.internal.SerializationUtilTest
+[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0
+[INFO] --- surefire:3.5.2:test (test-serial-filter) @ log4j-api-test ---
+[ERROR] Tests run: 2, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.067 s <<< FAILURE! -- in org.apache.logging.log4j.util.internal.SerializationUtilTest
+Expecting actual throwable to be an instance of:
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.002 s <<< FAILURE! -- in org.apache.logging.log4j.util.internal.SerializationUtilTest
+Expecting actual throwable to be an instance of:
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.002 s <<< FAILURE! -- in org.apache.logging.log4j.util.internal.SerializationUtilTest
+Expecting actual throwable to be an instance of:
+Expecting actual throwable to be an instance of:
+Expecting actual throwable to be an instance of:
+Expecting actual throwable to be an instance of:
+[ERROR] Tests run: 2, Failures: 1, Errors: 0, Skipped: 0
+[INFO] BUILD FAILURE
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.2:test (test-serial-filter) on project log4j-api-test: There are test failures.
+[INFO] BUILD FAILURE
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.2:test (test-serial-filter) on project log4j-api-test: There are test failures.
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+== W2-base-flip (CI=true) -Dtest=org.apache.logging.log4j.util.internal.SerializationUtilTest -Dsurefire.failIfNoSpecifiedTests=false 
+[INFO] --- surefire:3.5.2:test (default-test) @ log4j-api-test ---
+[INFO] Toolchain in maven-surefire-plugin: JDK[/Library/Java/JavaVirtualMachines/zulu-8.jdk/Contents/Home]
+[WARNING] Tests run: 25, Failures: 0, Errors: 0, Skipped: 2, Time elapsed: 0.141 s -- in org.apache.logging.log4j.util.internal.SerializationUtilTest
+[WARNING] Tests run: 25, Failures: 0, Errors: 0, Skipped: 2
+[INFO] --- failsafe:3.5.2:integration-test (java9-variant-tests) @ log4j-api-test ---
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.060 s -- in org.apache.logging.log4j.util.java9.StackLocatorJava9IT
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
+[INFO] --- failsafe:3.5.2:verify (java9-variant-tests) @ log4j-api-test ---
+[INFO] BUILD SUCCESS
+[INFO] BUILD SUCCESS
+ALLDONE

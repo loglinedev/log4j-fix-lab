@@ -1,0 +1,11 @@
+== 4-errorhandler-backup.xml on 2.x-4a6005db8f ==
+log4j jar            : log4j-1.2-api-2.27.0-SNAPSHOT.jar
+configuration        : 4-errorhandler-backup.xml
+loopback connections : 0
+CountingAppender     : 2 instance(s)
+  instance           : name=PRIMARY events=1
+  instance           : name=BACKUP events=0
+root logger appenders: [PRIMARY]
+Log4j 2 Configuration: XmlConfiguration ["BACKUP", "PRIMARY"]
+exit: 0
+

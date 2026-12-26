@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+  <Appenders>
+    <RollingFile name="FILE" fileName="${sys:logdir}/app.log" filePattern="${sys:logdir}/app-%d{yyyy-MM-dd-HH-mm-ss}-%i.log">
+      <PatternLayout pattern="%m%n"/>
+      <Policies>
+        <CronTriggeringPolicy schedule="0/2 * * * * ?" evaluateOnStartup="${sys:eos}"/>
+        <SizeBasedTriggeringPolicy size="700 B"/>
+      </Policies>
+      <DefaultRolloverStrategy max="40"/>
+    </RollingFile>
+  </Appenders>
+  <Loggers>
+    <Root level="info">
+      <AppenderRef ref="FILE"/>
+    </Root>
+  </Loggers>
+</Configuration>

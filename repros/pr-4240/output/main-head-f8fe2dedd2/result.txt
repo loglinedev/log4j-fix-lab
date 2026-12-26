@@ -1,0 +1,18 @@
+label=main-head-f8fe2dedd2
+jars: log4j-api-2.26.1.jar log4j-core-3.0.0-SNAPSHOT.jar log4j-kit-3.0.0-SNAPSHOT.jar log4j-plugins-3.0.0-SNAPSHOT.jar 
+java: openjdk version "17.0.14" 2025-01-21
+context: org.apache.logging.log4j.core.LoggerContext
+1 getLogger(name)            factory=ReusableMessageFactory
+2 getLogger(name, printf)    factory=StringFormatterMessageFactory sameInstanceAs1=false
+3 getLogger(name, null)      factory=ReusableMessageFactory sameInstanceAs1=true
+4 getLogger(name, printf)    factory=StringFormatterMessageFactory sameInstanceAs2=true
+hasLogger(name)=true hasLogger(name, printf)=true hasLogger("never", printf)=false
+CFG-4240|com.foo|braces FROM-1 percent %s
+CFG-4240|com.foo|braces {} percent FROM-2
+CFG-4240|com.foo|braces FROM-3 percent %s
+5 getLogger(bar, printf)     factory=StringFormatterMessageFactory
+6 getLogger(bar)             factory=ReusableMessageFactory sameInstanceAs5=false
+CFG-4240|com.bar|braces {} percent FROM-5
+CFG-4240|com.bar|braces FROM-6 percent %s
+status listener: 1 entries at WARN or above, 0 about the message factory
+  status: WARN listener self-check

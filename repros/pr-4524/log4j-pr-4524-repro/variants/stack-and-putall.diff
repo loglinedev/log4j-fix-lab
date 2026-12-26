@@ -1,0 +1,84 @@
+diff --git a/log4j-api/src/main/java/org/apache/logging/log4j/spi/DefaultThreadContextMap.java b/log4j-api/src/main/java/org/apache/logging/log4j/spi/DefaultThreadContextMap.java
+index 9b62034e6e..70fccb8eca 100644
+--- a/log4j-api/src/main/java/org/apache/logging/log4j/spi/DefaultThreadContextMap.java
++++ b/log4j-api/src/main/java/org/apache/logging/log4j/spi/DefaultThreadContextMap.java
+@@ -80,6 +80,9 @@ public class DefaultThreadContextMap implements ThreadContextMap, ReadOnlyString
+     }
+ 
+     public void putAll(final Map<String, String> m) {
++        if (m.isEmpty()) {
++            return;
++        }
+         final Object[] state = localState.get();
+         localState.set(getMap(state).copyAndPutAll(m).getBackingArray());
+     }
+diff --git a/log4j-api/src/main/java/org/apache/logging/log4j/spi/DefaultThreadContextStack.java b/log4j-api/src/main/java/org/apache/logging/log4j/spi/DefaultThreadContextStack.java
+index 5ed3fb41ea..5bb390840c 100644
+--- a/log4j-api/src/main/java/org/apache/logging/log4j/spi/DefaultThreadContextStack.java
++++ b/log4j-api/src/main/java/org/apache/logging/log4j/spi/DefaultThreadContextStack.java
+@@ -185,6 +185,15 @@ public class DefaultThreadContextStack implements ThreadContextStack, StringBuil
+         return values.peek();
+     }
+ 
++    private static void store(final MutableThreadContextStack copy) {
++        if (copy.isEmpty()) {
++            STACK.remove();
++        } else {
++            copy.freeze();
++            STACK.set(copy);
++        }
++    }
++
+     @Override
+     public String pop() {
+         if (!useStack) {
+@@ -197,8 +206,7 @@ public class DefaultThreadContextStack implements ThreadContextStack, StringBuil
+         }
+         final MutableThreadContextStack copy = (MutableThreadContextStack) values.copy();
+         final String result = copy.pop();
+-        copy.freeze();
+-        STACK.set(copy);
++        store(copy);
+         return result;
+     }
+ 
+@@ -221,8 +229,7 @@ public class DefaultThreadContextStack implements ThreadContextStack, StringBuil
+         }
+         final MutableThreadContextStack copy = (MutableThreadContextStack) values.copy();
+         final boolean result = copy.remove(o);
+-        copy.freeze();
+-        STACK.set(copy);
++        store(copy);
+         return result;
+     }
+ 
+@@ -237,8 +244,7 @@ public class DefaultThreadContextStack implements ThreadContextStack, StringBuil
+         }
+         final MutableThreadContextStack copy = (MutableThreadContextStack) values.copy();
+         final boolean result = copy.removeAll(objects);
+-        copy.freeze();
+-        STACK.set(copy);
++        store(copy);
+         return result;
+     }
+ 
+@@ -253,8 +259,7 @@ public class DefaultThreadContextStack implements ThreadContextStack, StringBuil
+         }
+         final MutableThreadContextStack copy = (MutableThreadContextStack) values.copy();
+         final boolean result = copy.retainAll(objects);
+-        copy.freeze();
+-        STACK.set(copy);
++        store(copy);
+         return result;
+     }
+ 
+@@ -312,8 +317,7 @@ public class DefaultThreadContextStack implements ThreadContextStack, StringBuil
+         }
+         final MutableThreadContextStack copy = (MutableThreadContextStack) values.copy();
+         copy.trim(depth);
+-        copy.freeze();
+-        STACK.set(copy);
++        store(copy);
+     }
+ 
+     /*

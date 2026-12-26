@@ -1,0 +1,25 @@
+java 17.0.14 aarch64, log4j-layout-template-json 2.27.0-SNAPSHOT, mode full
+reader   arrays  depth 128 -> parsed, top-level LinkedList
+reader   objects depth 128 -> parsed, top-level LinkedHashMap
+reader   arrays  depth 129 -> IllegalArgumentException: maximum JSON nesting depth of 128 exceeded
+reader   objects depth 129 -> IllegalArgumentException: maximum JSON nesting depth of 128 exceeded
+reader   arrays  depth 1000 -> IllegalArgumentException: maximum JSON nesting depth of 128 exceeded
+reader   objects depth 1000 -> IllegalArgumentException: maximum JSON nesting depth of 128 exceeded
+reader   arrays  depth 5000 -> IllegalArgumentException: maximum JSON nesting depth of 128 exceeded
+reader   objects depth 5000 -> IllegalArgumentException: maximum JSON nesting depth of 128 exceeded
+reader   arrays  depth 100000 -> IllegalArgumentException: maximum JSON nesting depth of 128 exceeded
+reader   objects depth 100000 -> IllegalArgumentException: maximum JSON nesting depth of 128 exceeded
+template total   depth 128 -> layout built: true
+template total   depth 129 -> RuntimeException: failed parsing template (template={"deep":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[...(304 chars) / root cause IllegalArgumentException: maximum JSON nesting depth of 128 exceeded
+template total   depth 1000 -> RuntimeException: failed parsing template (template={"deep":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[...(2046 chars) / root cause IllegalArgumentException: maximum JSON nesting depth of 128 exceeded
+template total   depth 5000 -> RuntimeException: failed parsing template (template={"deep":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[...(10046 chars) / root cause IllegalArgumentException: maximum JSON nesting depth of 128 exceeded
+template total   depth 100000 -> RuntimeException: failed parsing template (template={"deep":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[...(200046 chars) / root cause IllegalArgumentException: maximum JSON nesting depth of 128 exceeded
+PLAIN appender printed: hello at depth 128
+{"message":"hello at depth 128","deep":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[null]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}
+config   total   depth 128 -> context started, DEEP appender present: true, status errors: 0
+PLAIN appender printed: hello at depth 129
+hello at depth 129
+config   total   depth 129 -> context started, DEEP appender present: true, status errors: 2, first: Could not create plugin of type class org.apache.logging.log4j.layout.template.json.JsonTe...(520 chars) / RuntimeException: failed parsing template (template={"message":{"$resolver":"message","stringified":true},"d...(357 chars) / root cause IllegalArgumentException: maximum JSON nesting depth of 128 exceeded
+PLAIN appender printed: hello at depth 100000
+hello at depth 100000
+config   total   depth 100000 -> context started, DEEP appender present: true, status errors: 2, first: Could not create plugin of type class org.apache.logging.log4j.layout.template.json.JsonTe...(200262 chars) / RuntimeException: failed parsing template (template={"message":{"$resolver":"message","stringified":true},"d...(200099 chars) / root cause IllegalArgumentException: maximum JSON nesting depth of 128 exceeded

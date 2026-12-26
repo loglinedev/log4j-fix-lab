@@ -1,0 +1,11 @@
+log4j-core 2.26.1, openjdk version "17.0.14" 2025-01-21
+start-up: JVM start to after the first log line and shutdown, 15 runs, console appender
+  median 177 ms, min 169 ms, max 252 ms
+  classes loaded: 2235
+jlink:
+  image plain: 98 MB, JDK modules: java.base java.compiler java.datatransfer java.desktop java.logging java.prefs java.rmi java.scripting java.xml 
+  image plain, console.xml: logs
+  image xml: 98 MB, JDK modules: java.base java.compiler java.datatransfer java.desktop java.logging java.prefs java.rmi java.scripting java.xml 
+  image xml, console.xml: logs
+  image xml-stripped: 84 MB, JDK modules: java.base java.compiler java.datatransfer java.desktop java.logging java.prefs java.rmi java.scripting java.xml 
+  image xml-stripped, console.xml: logs

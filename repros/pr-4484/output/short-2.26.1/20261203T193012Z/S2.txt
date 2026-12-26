@@ -1,0 +1,5 @@
+S2 old file: creation=01:00:10.000 modified=01:00:10.300 wanted=01:00:10.300
+  +-2s lines=3 first=01:00:10.300 last=01:00:10.300 nameMinusPeriodOfFirstLine=8s OLD-FILE
+  +0s lines=14 first=01:00:20.529 last=01:00:21.919 nameMinusPeriodOfFirstLine=0s
+  app.log lines=11 (active file)
+SIG S2 deltas=[0] oldFileArchive=8s lost=0 | archives=2 written=28 found=28

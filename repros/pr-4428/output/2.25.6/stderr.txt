@@ -1,0 +1,5 @@
+2026-12-03T17:24:01.932090Z main ERROR Log4j API could not find a logging provider.
+2026-12-03T17:24:01.944913Z main INFO Using provider:
+Provider 'org.apache.logging.log4j.simple.internal.SimpleProvider'
+WARNING: A command line option has enabled the Security Manager
+WARNING: The Security Manager is deprecated and will be removed in a future release

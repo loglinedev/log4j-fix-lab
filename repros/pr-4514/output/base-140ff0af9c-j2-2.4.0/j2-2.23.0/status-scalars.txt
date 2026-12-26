@@ -1,0 +1,2 @@
+2026-12-03T22:55:55.579369Z main WARN Error while converting string [false] to type [class org.apache.logging.log4j.Level]. Using default value [null].
+java.lang.IllegalArgumentException: Unknown level constant [FALSE].

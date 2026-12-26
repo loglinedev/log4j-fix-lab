@@ -1,0 +1,23 @@
+classpath: $HOME/apache/log4j-fix-lab/repros/pr-4493/log4j-pr-4493-repro/target/classes:$HOME/.m2/repository/org/apache/logging/log4j/log4j-api/2.26.1/log4j-api-2.26.1.jar:$HOME/.m2/repository/org/apache/logging/log4j/log4j-core/2.26.1/log4j-core-2.26.1.jar
+== P4
+PASS P4 initial: children=[SetupMarkConfiguration, SetupMarkConfiguration] from.setup.trace=true programmatic=false from.xml.level=DEBUG loggers=[, from.base, from.setup, from.xml]
+  thrown: nothing | active configuration replaced: true
+PASS P4 after overlay.xml was edited: children=[SetupMarkConfiguration, SetupMarkConfiguration] from.setup.trace=true programmatic=false from.xml.level=WARN loggers=[, from.base, from.setup, from.xml]
+== P8
+PASS P8 initial: children=[ReloadingMarkConfiguration, ReloadingMarkConfiguration] from.setup.trace=true programmatic=false from.xml.level=DEBUG loggers=[, from.base, from.setup, from.xml]
+2026-12-11T07:59:20.750529Z main WARN Unable to determine URI for configuration base, changes to it will be ignored
+2026-12-11T07:59:20.751049Z main WARN Unable to determine URI for configuration overlay, changes to it will be ignored
+2026-12-11T07:59:20.751681Z main ERROR No logging configuration
+2026-12-11T07:59:20.751793Z main ERROR No logging configuration
+2026-12-11T07:59:20.752563Z main WARN No Root logger was configured, creating default ERROR-level Root logger with Console appender
+  thrown: nothing | active configuration replaced: true
+PASS P8 after overlay.xml was edited: children=[ReloadingMarkConfiguration, ReloadingMarkConfiguration] from.setup.trace=true programmatic=false from.xml.level=DEBUG loggers=[from.setup, from.xml]
+== P12
+PASS P12 initial: children=[SetupMarkConfiguration, SetupMarkConfiguration] from.setup.trace=true programmatic=false from.xml.level=DEBUG loggers=[, from.base, from.setup, from.xml]
+2026-12-11T07:59:20.987237Z main WARN Unable to determine URI for configuration base, changes to it will be ignored
+2026-12-11T07:59:20.987720Z main WARN Unable to determine URI for configuration overlay, changes to it will be ignored
+2026-12-11T07:59:20.988305Z main ERROR No logging configuration
+2026-12-11T07:59:20.988410Z main ERROR No logging configuration
+2026-12-11T07:59:20.989136Z main WARN No Root logger was configured, creating default ERROR-level Root logger with Console appender
+  thrown: nothing | active configuration replaced: true
+PASS P12 after overlay.xml was edited: children=[SetupMarkConfiguration, SetupMarkConfiguration] from.setup.trace=true programmatic=false from.xml.level=DEBUG loggers=[from.setup, from.xml]

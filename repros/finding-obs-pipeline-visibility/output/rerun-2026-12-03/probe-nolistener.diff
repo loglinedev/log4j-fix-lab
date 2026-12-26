@@ -1,0 +1,11 @@
+--- $HOME/apache/log4j-fix-lab/repros/finding-obs-pipeline-visibility/log4j-finding-obs-pipeline-visibility-repro/src/main/java/probe/Saturate.java	2026-12-02 22:13:02
++++ /tmp/work/doc/observability/run/src/main/java/probe/Saturate.java	2026-12-03 14:18:09
+@@ -27,7 +27,7 @@
+         int events = Integer.parseInt(args[0]);
+         String file = System.getProperty("probe.file");
+         List<String> status = new CopyOnWriteArrayList<>();
+-        StatusLogger.getLogger().registerListener(new StatusListener() {
++        if (!Boolean.getBoolean("probe.noListener")) StatusLogger.getLogger().registerListener(new StatusListener() {
+             @Override
+             public void log(StatusData data) {
+                 status.add(data.getLevel() + " " + data.getMessage().getFormattedMessage());

@@ -1,0 +1,22 @@
+classpath: target/classes:$HOME/apache/log4j-fix-lab/repros/pr-4478/log4j-pr-4478-repro/target/suggestion-jars/log4j-api-2.27.0-SNAPSHOT.jar:$HOME/apache/log4j-fix-lab/repros/pr-4478/log4j-pr-4478-repro/target/suggestion-jars/log4j-core-2.27.0-SNAPSHOT.jar
+== S1
+configuration class : CompositeConfiguration
+configuration filter: Filters[ThresholdFilter(TRACE) | DynamicThresholdFilter(key=loginId, default=ERROR{bob=INFOalice=DEBUG})]
+logger 'app' filter : none
+LOGGED DEBUG loginId=alice
+LOGGED INFO  loginId=bob
+LOGGED ERROR loginId=unknown
+== S5
+configuration class : CompositeConfiguration
+configuration filter: none
+logger 'app' filter : Filters[ThresholdFilter(TRACE) | DynamicThresholdFilter(key=loginId, default=ERROR{bob=INFOalice=DEBUG})]
+LOGGED DEBUG loginId=alice
+LOGGED INFO  loginId=bob
+LOGGED ERROR loginId=unknown
+== S6
+configuration class : CompositeConfiguration
+configuration filter: none
+logger 'app' filter : Filters[ThresholdFilter(TRACE) | MarkerFilter(blocked) | DynamicThresholdFilter(key=loginId, default=ERROR{bob=INFOalice=DEBUG})]
+LOGGED DEBUG loginId=alice
+LOGGED INFO  loginId=bob
+LOGGED ERROR loginId=unknown

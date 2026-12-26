@@ -1,0 +1,131 @@
+#### log4j-1.2.17 · classpath without core: log4j-1.2.17.jar 
+#### 2026-12-04 06:09:55 IST · RUNS=5 STRESS_MS=3000 CAP=200000000
+=== 0a no log4j-core, Java 17, default JVM: which classes load (Link), then the plain calls (Probe)
+org.apache.log4j.Level: links and initializes
+org.apache.log4j.LogManager: links and initializes
+org.apache.log4j.Hierarchy: links and initializes
+org.apache.log4j.Category: links and initializes
+org.apache.log4j.Logger: links and initializes
+org.apache.log4j.helpers.AppenderAttachableImpl: links and initializes
+org.apache.log4j.AppenderSkeleton: links and initializes
+org.apache.log4j.spi.LoggingEvent: links and initializes
+org.apache.log4j.BasicConfigurator: links and initializes
+org.apache.log4j.PropertyConfigurator: links and initializes
+getLogger ok: org.apache.log4j.Logger repo org.apache.log4j.Hierarchy@eed1f14
+log4j:WARN No appenders could be found for logger (probe).
+log4j:WARN Please initialize the log4j system properly.
+log4j:WARN See http://logging.apache.org/log4j/1.2/faq.html#noconfig for more info.
+error: ok
+setLevel: ok
+newEvent: ok
+addAppender: ok
+callAppenders: ok
+  has appenders: true
+getAllAppenders: ok
+removeAllAppenders: ok
+=== 0b no log4j-core, Java 8, default JVM
+org.apache.log4j.Level: links and initializes
+org.apache.log4j.LogManager: links and initializes
+org.apache.log4j.Hierarchy: links and initializes
+org.apache.log4j.Category: links and initializes
+org.apache.log4j.Logger: links and initializes
+org.apache.log4j.helpers.AppenderAttachableImpl: links and initializes
+org.apache.log4j.AppenderSkeleton: links and initializes
+org.apache.log4j.spi.LoggingEvent: links and initializes
+org.apache.log4j.BasicConfigurator: links and initializes
+org.apache.log4j.PropertyConfigurator: links and initializes
+getLogger ok: org.apache.log4j.Logger repo org.apache.log4j.Hierarchy@3cd1a2f1
+log4j:WARN No appenders could be found for logger (probe).
+log4j:WARN Please initialize the log4j system properly.
+log4j:WARN See http://logging.apache.org/log4j/1.2/faq.html#noconfig for more info.
+error: ok
+setLevel: ok
+newEvent: ok
+addAppender: ok
+callAppenders: ok
+  has appenders: true
+getAllAppenders: ok
+removeAllAppenders: ok
+=== 1 reporter's sketch, no log4j-core, default JVM: one thread log.info in a loop, one thread addAppender+removeAllAppenders
+--- run 1 of 1
+log4j-core on the classpath: false · Category from log4j-1.2.17.jar · java 17.0.14 mixed mode, sharing
+log4j:WARN No appenders could be found for logger (repro.sketch).
+log4j:WARN Please initialize the log4j system properly.
+log4j:WARN See http://logging.apache.org/log4j/1.2/faq.html#noconfig for more info.
+log.info("m") calls: 11061020 · addAppender+removeAllAppenders cycles: 11710880 · events the appender received: 27630 · calls that threw: 0
+>>> 1 reporter's sketch, no log4j-core, default JVM: one thread log.info in a loop, one thread addAppender+removeAllAppenders: 0 failing runs in 1 runs
+=== 3 no log4j-core: one thread add, look up, remove all, look up; then the deterministic cases (latches, one pass)
+log4j-core on the classpath: false · Category from log4j-1.2.17.jar · java 17.0.14 mixed mode, sharing
+S after addAppender(A): getAppender("A") found: true · isAttached(A): true
+S after removeAllAppenders(): getAppender("A") found: false · isAttached(A): false · getAllAppenders() has elements: false
+log4j-core on the classpath: false · Category from log4j-1.2.17.jar · java 17.0.14 mixed mode, sharing
+D1 callAppenders is inside Appender.doAppend, a second thread calls removeAllAppenders():
+   appender reached: true · removeAllAppenders() returned while callAppenders was still inside doAppend: false
+D2 removeAppender(Appender) is between its null check and its second read of aai, a second thread calls removeAllAppenders():
+   hook between the two reads fired: true · removeAllAppenders() returned inside the hook: false · result: no exception
+D3 removeAllAppenders() is firing its remove event, a second thread calls addAppender(B):
+   remove-event hook fired: true · addAppender(B) returned inside the hook: false · B attached when both threads are done: true · removeAllAppenders: no exception
+=== 5 stress, no log4j-core, default JIT: one thread callAppenders(event), one thread addAppender+removeAllAppenders
+--- run 1 of 5
+log4j-core on the classpath: false · Category from log4j-1.2.17.jar · java 17.0.14 mixed mode, sharing
+log4j:WARN No appenders could be found for logger (repro.stress).
+log4j:WARN Please initialize the log4j system properly.
+log4j:WARN See http://logging.apache.org/log4j/1.2/faq.html#noconfig for more info.
+callAppenders(event) calls: 10589194 · addAppender+removeAllAppenders cycles: 10523810 · events the appender received: 33601 · calls that threw: 0
+--- run 2 of 5
+log4j-core on the classpath: false · Category from log4j-1.2.17.jar · java 17.0.14 mixed mode, sharing
+log4j:WARN No appenders could be found for logger (repro.stress).
+log4j:WARN Please initialize the log4j system properly.
+log4j:WARN See http://logging.apache.org/log4j/1.2/faq.html#noconfig for more info.
+callAppenders(event) calls: 11601482 · addAppender+removeAllAppenders cycles: 11490736 · events the appender received: 38543 · calls that threw: 0
+--- run 3 of 5
+log4j-core on the classpath: false · Category from log4j-1.2.17.jar · java 17.0.14 mixed mode, sharing
+log4j:WARN No appenders could be found for logger (repro.stress).
+log4j:WARN Please initialize the log4j system properly.
+log4j:WARN See http://logging.apache.org/log4j/1.2/faq.html#noconfig for more info.
+callAppenders(event) calls: 10654904 · addAppender+removeAllAppenders cycles: 10602566 · events the appender received: 33413 · calls that threw: 0
+--- run 4 of 5
+log4j-core on the classpath: false · Category from log4j-1.2.17.jar · java 17.0.14 mixed mode, sharing
+log4j:WARN No appenders could be found for logger (repro.stress).
+log4j:WARN Please initialize the log4j system properly.
+log4j:WARN See http://logging.apache.org/log4j/1.2/faq.html#noconfig for more info.
+callAppenders(event) calls: 11679069 · addAppender+removeAllAppenders cycles: 10510279 · events the appender received: 38769 · calls that threw: 0
+--- run 5 of 5
+log4j-core on the classpath: false · Category from log4j-1.2.17.jar · java 17.0.14 mixed mode, sharing
+log4j:WARN No appenders could be found for logger (repro.stress).
+log4j:WARN Please initialize the log4j system properly.
+log4j:WARN See http://logging.apache.org/log4j/1.2/faq.html#noconfig for more info.
+callAppenders(event) calls: 11203838 · addAppender+removeAllAppenders cycles: 10359796 · events the appender received: 37523 · calls that threw: 0
+>>> 5 stress, no log4j-core, default JIT: one thread callAppenders(event), one thread addAppender+removeAllAppenders: 0 failing runs in 5 runs
+=== 6 stress, no log4j-core, interpreter only (-Xint)
+--- run 1 of 5
+log4j-core on the classpath: false · Category from log4j-1.2.17.jar · java 17.0.14 interpreted mode, sharing
+log4j:WARN No appenders could be found for logger (repro.stress).
+log4j:WARN Please initialize the log4j system properly.
+log4j:WARN See http://logging.apache.org/log4j/1.2/faq.html#noconfig for more info.
+callAppenders(event) calls: 2412211 · addAppender+removeAllAppenders cycles: 1205855 · events the appender received: 1206099 · calls that threw: 0
+--- run 2 of 5
+log4j-core on the classpath: false · Category from log4j-1.2.17.jar · java 17.0.14 interpreted mode, sharing
+log4j:WARN No appenders could be found for logger (repro.stress).
+log4j:WARN Please initialize the log4j system properly.
+log4j:WARN See http://logging.apache.org/log4j/1.2/faq.html#noconfig for more info.
+callAppenders(event) calls: 2421870 · addAppender+removeAllAppenders cycles: 1211973 · events the appender received: 1211501 · calls that threw: 0
+--- run 3 of 5
+log4j-core on the classpath: false · Category from log4j-1.2.17.jar · java 17.0.14 interpreted mode, sharing
+log4j:WARN No appenders could be found for logger (repro.stress).
+log4j:WARN Please initialize the log4j system properly.
+log4j:WARN See http://logging.apache.org/log4j/1.2/faq.html#noconfig for more info.
+callAppenders(event) calls: 2561789 · addAppender+removeAllAppenders cycles: 1283791 · events the appender received: 1281483 · calls that threw: 0
+--- run 4 of 5
+log4j-core on the classpath: false · Category from log4j-1.2.17.jar · java 17.0.14 interpreted mode, sharing
+log4j:WARN No appenders could be found for logger (repro.stress).
+log4j:WARN Please initialize the log4j system properly.
+log4j:WARN See http://logging.apache.org/log4j/1.2/faq.html#noconfig for more info.
+callAppenders(event) calls: 2425835 · addAppender+removeAllAppenders cycles: 1214360 · events the appender received: 1213045 · calls that threw: 0
+--- run 5 of 5
+log4j-core on the classpath: false · Category from log4j-1.2.17.jar · java 17.0.14 interpreted mode, sharing
+log4j:WARN No appenders could be found for logger (repro.stress).
+log4j:WARN Please initialize the log4j system properly.
+log4j:WARN See http://logging.apache.org/log4j/1.2/faq.html#noconfig for more info.
+callAppenders(event) calls: 2586980 · addAppender+removeAllAppenders cycles: 1295128 · events the appender received: 1293984 · calls that threw: 0
+>>> 6 stress, no log4j-core, interpreter only (-Xint): 0 failing runs in 5 runs

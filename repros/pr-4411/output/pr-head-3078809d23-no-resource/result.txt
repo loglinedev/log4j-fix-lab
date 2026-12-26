@@ -1,0 +1,8 @@
+FAIL both-events-stored expected=2 observed=0 users=[]
+FAIL reserved-_id-not-copied expected=ObjectId observed=[]
+FAIL non-reserved-_rev-kept-control expected=r1 present observed=[]
+INFO gelf-lead MapMessage key id written as _id: true
+status: WARNING: SLF4J not found on the classpath.  Logging is disabled for the 'org.mongodb.driver' component
+status: 2026-12-03T17:12:34.890479Z main WARN The MongoDb4 Appender is deprecated, use the MongoDb Appender instead.
+status: 2026-12-03T17:12:34.909872Z main ERROR An exception occurred processing Appender mongo
+status: 2026-12-03T17:12:34.910546Z main ERROR An exception occurred processing Appender mongo

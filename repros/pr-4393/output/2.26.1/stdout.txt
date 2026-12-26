@@ -1,0 +1,19 @@
+FAIL escaped-delimiter input=${sys:undefined:-a$:-b} expected=a:-b observed=a$:-b
+FAIL escaped-escape input=${sys:undefined:-a$$b} expected=a$b observed=a$$b
+PASS deferred-lookup-default-var-set input=${sys:x:-$${ctx:k}} expected=set observed=set
+PASS deferred-lookup-default-var-unset input=${sys:undefined:-$${ctx:k}} expected=${ctx:k} observed=${ctx:k}
+PASS nested-value-dollar-dollar input=${sys:undefined:-${sys:p}} expected=a$$b observed=a$$b
+PASS nested-value-dollar-brace input=${sys:undefined:-${sys:q}} expected=a$}b observed=a$}b
+PASS plain-default-control input=${sys:undefined:-plain} expected=plain observed=plain
+FAIL issue-4001-file-pattern input=${sys:undefined:-${sys:LOG_FILE}.%d{yyyy-MM-dd$}.%i.gz} expected=myapp.log.%d{yyyy-MM-dd}.%i.gz observed=myapp.log.%d{yyyy-MM-dd$.%i.gz}
+PASS unclosed-variable-after-variable input=${sys:x} ${abc expected=set ${abc observed=set ${abc
+FAIL escaped-delimiter-in-name input=${sys$:-foo:-d} expected=d observed=foo:-d
+INFO regex-default-ending-in-escape input=${sys:undefined:-^foo$} observed=^foo$
+PASS alternative-property-workaround input=${sys:undefined:-${tzPattern}} expected=%d{HH:mm:ss}{GMT+00} observed=%d{HH:mm:ss}{GMT+00}
+PASS alternative-cbrace-property input=${sys:undefined:-%d{HH:mm:ss${CBRACE}{GMT+00${CBRACE}} expected=%d{HH:mm:ss}{GMT+00} observed=%d{HH:mm:ss}{GMT+00}
+INFO allocation input=${sys:x} bytes-per-replace=563 sink=true
+INFO allocation input=${sys:undefined:-plain} bytes-per-replace=864 sink=true
+INFO allocation input=no variables in this text at all bytes-per-replace=168 sink=true
+INFO trailing-escape input=${sys:undefined:-a$} observed=a$
+FAIL rolling-file-pattern-escaped-brace expected=roll.<date>.<i>.log.gz files observed=0
+FAIL layout-escaped-braces pattern=${sys:undefined.tz:-%d{HH:mm:ss$}{GMT+00$}} expected=<HH:mm:ss> msg observed=22:52:41${AD12T+00$} msg

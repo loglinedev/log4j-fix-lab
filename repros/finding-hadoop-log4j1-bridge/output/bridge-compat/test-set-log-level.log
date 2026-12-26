@@ -1,0 +1,1 @@
+RESULT test-set-log-level PASS GenericTestUtils.setLogLevel: debug before=false after=true

@@ -1,0 +1,6 @@
+off | virtual threads false | log lines expected 0 | written 0 | lost 0
+off | virtual threads true | log lines expected 0 | written 0 | lost 0
+sync | virtual threads false | log lines expected 1400005 | written 1400005 | lost 0
+sync | virtual threads true | log lines expected 1400005 | written 1400005 | lost 0
+async-disruptor | virtual threads false | log lines expected 1400005 | written 1400005 | lost 0
+async-disruptor | virtual threads true | log lines expected 1400005 | written 1400005 | lost 0

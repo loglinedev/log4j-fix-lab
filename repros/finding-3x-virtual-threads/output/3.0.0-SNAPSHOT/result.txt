@@ -1,0 +1,12 @@
+log4j-core 3.0.0-SNAPSHOT, openjdk version "21.0.12.1" 2026-08-18 LTS, 100000 virtual threads, each logs once and stays alive
+no logging (baseline): HEAP_BEFORE_MB 3 HEAP_AFTER_MB 138 BYTES_PER_THREAD 1411
+default, run 1: HEAP_BEFORE_MB 3 HEAP_AFTER_MB 1897 BYTES_PER_THREAD 19861
+default, run 2: HEAP_BEFORE_MB 3 HEAP_AFTER_MB 1845 BYTES_PER_THREAD 19310
+-Dlog4j.recycler.factory=queue, run 1: HEAP_BEFORE_MB 3 HEAP_AFTER_MB 511 BYTES_PER_THREAD 5327
+-Dlog4j.recycler.factory=queue, run 2: HEAP_BEFORE_MB 3 HEAP_AFTER_MB 506 BYTES_PER_THREAD 5273
+structured concurrency, openjdk version "25.0.5.1" 2026-11-17 LTS:
+INFO [main] req=threadcontext-parent - A parent, ThreadContext only
+INFO [] req= - B forked subtask, ThreadContext only
+INFO [main] req=scopedvalue-parent - C parent, ScopedValue provider
+INFO [] req=scopedvalue-parent - D forked subtask, ScopedValue provider
+ScopedContext class in log4j-api or core: 0

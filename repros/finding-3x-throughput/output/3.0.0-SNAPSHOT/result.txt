@@ -1,0 +1,159 @@
+log4j-core 3.0.0-SNAPSHOT, openjdk version "17.0.14" 2025-01-21, JMH -f 2 -wi 3 -w 2s -i 5 -r 2s
+threads=1
+  gc.alloc.rate.norm:                          88.012                             
+  gc.alloc.rate.norm:                          88.012                             
+  gc.alloc.rate.norm:                          88.012                             
+  gc.alloc.rate.norm:                          88.012                             
+  gc.alloc.rate.norm:                          88.034                             
+  gc.alloc.rate.norm:                          88.012                             
+  gc.alloc.rate.norm:                          88.012                             
+  gc.alloc.rate.norm:                          88.012                             
+  gc.alloc.rate.norm:                          88.012                             
+  gc.alloc.rate.norm:                          88.032                             
+  Secondary                                    result                             
+  gc.alloc.rate.norm:                          232.031                            
+  gc.alloc.rate.norm:                          232.030                            
+  gc.alloc.rate.norm:                          232.031                            
+  gc.alloc.rate.norm:                          232.031                            
+  gc.alloc.rate.norm:                          232.082                            
+  gc.alloc.rate.norm:                          216.029                            
+  gc.alloc.rate.norm:                          216.055                            
+  gc.alloc.rate.norm:                          216.029                            
+  gc.alloc.rate.norm:                          216.028                            
+  gc.alloc.rate.norm:                          216.083                            
+  Secondary                                    result                             
+  gc.alloc.rate.norm:                          248.003                            
+  gc.alloc.rate.norm:                          247.988                            
+  gc.alloc.rate.norm:                          248.005                            
+  gc.alloc.rate.norm:                          248.001                            
+  gc.alloc.rate.norm:                          248.041                            
+  gc.alloc.rate.norm:                          248.004                            
+  gc.alloc.rate.norm:                          247.990                            
+  gc.alloc.rate.norm:                          248.001                            
+  gc.alloc.rate.norm:                          248.010                            
+  gc.alloc.rate.norm:                          248.046                            
+  Secondary                                    result                             
+  gc.alloc.rate.norm:                          10208.080                          
+  gc.alloc.rate.norm:                          10208.089                          
+  gc.alloc.rate.norm:                          10208.085                          
+  gc.alloc.rate.norm:                          10208.087                          
+  gc.alloc.rate.norm:                          10208.587                          
+  gc.alloc.rate.norm:                          10224.098                          
+  gc.alloc.rate.norm:                          10224.082                          
+  gc.alloc.rate.norm:                          10224.080                          
+  gc.alloc.rate.norm:                          10224.088                          
+  gc.alloc.rate.norm:                          10224.300                          
+  Secondary                                    result                             
+  gc.alloc.rate.norm:                          16008.354                          
+  gc.alloc.rate.norm:                          16008.360                          
+  gc.alloc.rate.norm:                          16008.358                          
+  gc.alloc.rate.norm:                          16008.362                          
+  gc.alloc.rate.norm:                          16008.965                          
+  gc.alloc.rate.norm:                          16024.366                          
+  gc.alloc.rate.norm:                          16024.373                          
+  gc.alloc.rate.norm:                          16024.369                          
+  gc.alloc.rate.norm:                          16024.367                          
+  gc.alloc.rate.norm:                          16024.981                          
+  Secondary                                    result                             
+  gc.alloc.rate.norm:                          10364.974                          
+  gc.alloc.rate.norm:                          10356.509                          
+  gc.alloc.rate.norm:                          10367.227                          
+  gc.alloc.rate.norm:                          10364.695                          
+  gc.alloc.rate.norm:                          10463.069                          
+  gc.alloc.rate.norm:                          10339.510                          
+  gc.alloc.rate.norm:                          10287.154                          
+  gc.alloc.rate.norm:                          10340.181                          
+  gc.alloc.rate.norm:                          10344.776                          
+  gc.alloc.rate.norm:                          10454.383                          
+  Secondary                                    result                             
+  LogBench.parameterized                       file-pattern             2198.036 ± 98.226
+  LogBench.parameterized:gc.alloc.rate.norm    file-pattern               88.016 ± 0.013
+  LogBench.parameterized                       file-json                 880.926 ± 56.554
+  LogBench.parameterized:gc.alloc.rate.norm    file-json                 224.043 ± 12.746
+  LogBench.parameterized                       async-file-pattern       2469.200 ± 216.968
+  LogBench.parameterized:gc.alloc.rate.norm    async-file-pattern        248.009 ± 0.029
+  LogBench.withException                       file-pattern              220.451 ± 115.202
+  LogBench.withException:gc.alloc.rate.norm    file-pattern            10216.158 ± 12.707
+  LogBench.withException                       file-json                  73.352 ± 2.344
+  LogBench.withException:gc.alloc.rate.norm    file-json               16016.486 ± 12.764
+  LogBench.withException                       async-file-pattern        237.611 ± 104.646
+  LogBench.withException:gc.alloc.rate.norm    async-file-pattern      10368.248 ± 80.180
+threads=8
+  gc.alloc.rate.norm:                          42.037                             
+  gc.alloc.rate.norm:                          41.505                             
+  gc.alloc.rate.norm:                          41.874                             
+  gc.alloc.rate.norm:                          41.836                             
+  gc.alloc.rate.norm:                          41.613                             
+  gc.alloc.rate.norm:                          41.306                             
+  gc.alloc.rate.norm:                          41.429                             
+  gc.alloc.rate.norm:                          41.232                             
+  gc.alloc.rate.norm:                          41.535                             
+  gc.alloc.rate.norm:                          41.253                             
+  Secondary                                    result                             
+  gc.alloc.rate.norm:                          52.330                             
+  gc.alloc.rate.norm:                          52.161                             
+  gc.alloc.rate.norm:                          52.713                             
+  gc.alloc.rate.norm:                          51.979                             
+  gc.alloc.rate.norm:                          52.181                             
+  gc.alloc.rate.norm:                          55.462                             
+  gc.alloc.rate.norm:                          55.353                             
+  gc.alloc.rate.norm:                          55.364                             
+  gc.alloc.rate.norm:                          55.578                             
+  gc.alloc.rate.norm:                          55.605                             
+  Secondary                                    result                             
+  gc.alloc.rate.norm:                          97.555                             
+  gc.alloc.rate.norm:                          87.401                             
+  gc.alloc.rate.norm:                          96.809                             
+  gc.alloc.rate.norm:                          92.675                             
+  gc.alloc.rate.norm:                          94.361                             
+  gc.alloc.rate.norm:                          76.357                             
+  gc.alloc.rate.norm:                          75.746                             
+  gc.alloc.rate.norm:                          59.829                             
+  gc.alloc.rate.norm:                          74.295                             
+  gc.alloc.rate.norm:                          66.887                             
+  Secondary                                    result                             
+  gc.alloc.rate.norm:                          10166.982                          
+  gc.alloc.rate.norm:                          10168.533                          
+  gc.alloc.rate.norm:                          10167.914                          
+  gc.alloc.rate.norm:                          10168.466                          
+  gc.alloc.rate.norm:                          10169.706                          
+  gc.alloc.rate.norm:                          10166.853                          
+  gc.alloc.rate.norm:                          10167.042                          
+  gc.alloc.rate.norm:                          10167.562                          
+  gc.alloc.rate.norm:                          10167.982                          
+  gc.alloc.rate.norm:                          10169.268                          
+  Secondary                                    result                             
+  gc.alloc.rate.norm:                          15424.431                          
+  gc.alloc.rate.norm:                          15424.481                          
+  gc.alloc.rate.norm:                          15424.430                          
+  gc.alloc.rate.norm:                          15425.050                          
+  gc.alloc.rate.norm:                          15424.926                          
+  gc.alloc.rate.norm:                          15424.444                          
+  gc.alloc.rate.norm:                          15424.367                          
+  gc.alloc.rate.norm:                          15424.338                          
+  gc.alloc.rate.norm:                          15424.384                          
+  gc.alloc.rate.norm:                          15424.600                          
+  Secondary                                    result                             
+  gc.alloc.rate.norm:                          184.207                            
+  gc.alloc.rate.norm:                          283.651                            
+  gc.alloc.rate.norm:                          301.232                            
+  gc.alloc.rate.norm:                          312.333                            
+  gc.alloc.rate.norm:                          293.812                            
+  gc.alloc.rate.norm:                          456.665                            
+  gc.alloc.rate.norm:                          376.274                            
+  gc.alloc.rate.norm:                          227.168                            
+  gc.alloc.rate.norm:                          287.173                            
+  gc.alloc.rate.norm:                          285.901                            
+  Secondary                                    result                             
+  LogBench.parameterized                       file-pattern             2049.582 ± 84.913
+  LogBench.parameterized:gc.alloc.rate.norm    file-pattern               41.562 ± 0.419
+  LogBench.parameterized                       file-json                1077.321 ± 44.129
+  LogBench.parameterized:gc.alloc.rate.norm    file-json                  53.873 ± 2.567
+  LogBench.parameterized                       async-file-pattern       4229.589 ± 1058.265
+  LogBench.parameterized:gc.alloc.rate.norm    async-file-pattern         82.191 ± 20.203
+  LogBench.withException                       file-pattern              219.218 ± 69.226
+  LogBench.withException:gc.alloc.rate.norm    file-pattern            10168.031 ± 1.468
+  LogBench.withException                       file-json                 166.858 ± 17.103
+  LogBench.withException:gc.alloc.rate.norm    file-json               15424.545 ± 0.372
+  LogBench.withException                       async-file-pattern       6980.893 ± 1003.823
+  LogBench.withException:gc.alloc.rate.norm    async-file-pattern        300.842 ± 112.563

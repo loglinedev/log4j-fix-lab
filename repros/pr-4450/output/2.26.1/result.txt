@@ -1,0 +1,20 @@
+conf=cron.xml evaluateOnStartup=true label=2.26.1 run=20261204T071938Z api=log4j-api-2.26.1.jar core=log4j-core-2.26.1.jar sha1=194135953771
+## E1
+run=A start=1796368781203 period=1796368780000 offsetInPeriod=1203
+run=A logged=8 end=1796368782279
+run=B start=1796368789204 period=1796368788000 offsetInPeriod=1204
+run=B logged=81 end=1796368798221
+FILE app-2026-12-04-12-49-48.log linesA=0 linesB=24 name-minus-period-of-first-line=0s
+FILE app-2026-12-04-12-49-52.log linesA=0 linesB=37 name-minus-period-of-first-line=0s
+FILE app.log linesA=0 linesB=20
+SIG written=89 found=81 lost=8 | run A's lines are in: no file
+## E2
+run=A start=1796368801205 period=1796368800000 offsetInPeriod=1205
+run=A logged=38 end=1796368805561
+run=B start=1796368813204 period=1796368812000 offsetInPeriod=1204
+run=B logged=82 end=1796368822314
+FILE app-2026-12-04-12-50-00.log linesA=24 linesB=0 name-minus-period-of-first-line=0s
+FILE app-2026-12-04-12-50-12.log linesA=0 linesB=24 name-minus-period-of-first-line=0s
+FILE app-2026-12-04-12-50-16.log linesA=0 linesB=37 name-minus-period-of-first-line=0s
+FILE app.log linesA=0 linesB=21
+SIG written=120 found=106 lost=14 | run A's lines are in: [app-2026-12-04-12-50-00.log (name minus period of run A's file = 0s)]

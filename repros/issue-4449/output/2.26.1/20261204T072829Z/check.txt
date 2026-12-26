@@ -1,0 +1,3 @@
+FILE logFile.log linesA=0 linesB=134
+FILE logFile.log.2026-12-04-13-01 linesA=0 linesB=103 name-minus-period-of-first-line=0s
+SIG written=426 found=237 lost=189 | run A's lines are in: no file

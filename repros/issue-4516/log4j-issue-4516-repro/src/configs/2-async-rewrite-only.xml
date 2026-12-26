@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE log4j:configuration SYSTEM "log4j.dtd">
+<log4j:configuration xmlns:log4j="http://jakarta.apache.org/log4j/">
+  <appender name="ASYNC" class="org.apache.log4j.AsyncAppender">
+    <appender-ref ref="FILE_VIA_ASYNC"/>
+    <appender-ref ref="CUSTOM_VIA_ASYNC"/>
+  </appender>
+  <appender name="REWRITE" class="org.apache.log4j.rewrite.RewriteAppender">
+    <appender-ref ref="FILE_VIA_REWRITE"/>
+    <rewritePolicy class="org.apache.log4j.rewrite.MapRewritePolicy"/>
+  </appender>
+  <appender name="FILE_VIA_ASYNC" class="org.apache.log4j.FileAppender">
+    <param name="File" value="@DIR@/via-async.log"/>
+    <layout class="org.apache.log4j.PatternLayout">
+      <param name="ConversionPattern" value="%p %c - %m%n"/>
+    </layout>
+  </appender>
+  <appender name="CUSTOM_VIA_ASYNC" class="repro.CountingAppender"/>
+  <appender name="FILE_VIA_REWRITE" class="org.apache.log4j.FileAppender">
+    <param name="File" value="@DIR@/via-rewrite.log"/>
+    <layout class="org.apache.log4j.PatternLayout">
+      <param name="ConversionPattern" value="%p %c - %m%n"/>
+    </layout>
+  </appender>
+  <appender name="CUSTOM_UNUSED" class="repro.CountingAppender"/>
+  <root>
+    <priority value="info"/>
+    <appender-ref ref="ASYNC"/>
+    <appender-ref ref="REWRITE"/>
+  </root>
+</log4j:configuration>

@@ -1,0 +1,26 @@
+classpath: target/classes:$HOME/.m2/repository/org/apache/logging/log4j/log4j-api/2.26.1/log4j-api-2.26.1.jar:$HOME/.m2/repository/org/apache/logging/log4j/log4j-core/2.26.1/log4j-core-2.26.1.jar
+== R1
+configuration class : CompositeConfiguration
+configuration filter: Filters[ThresholdFilter(TRACE) | DynamicThresholdFilter(key=loginId, default=ERROR)]
+logger 'app' filter : none
+LOGGED ERROR loginId=unknown
+== R2
+configuration class : CompositeConfiguration
+configuration filter: Filters[ThresholdFilter(TRACE) | MarkerFilter(blocked) | Filters[LevelRangeFilter([FATAL,TRACE]) | StringMatchFilter(never)]]
+logger 'app' filter : none
+LOGGED DEBUG loginId=alice
+LOGGED DEBUG loginId=bob
+LOGGED INFO  loginId=bob
+LOGGED INFO  loginId=unknown
+LOGGED ERROR loginId=unknown
+== M1
+2026-12-03T19:02:08.489702Z main ERROR key and value pairs must be specified for the ThreadContextMapFilter
+2026-12-03T19:02:08.495189Z main ERROR Null object returned for ThreadContextMapFilter in filters.
+configuration class : CompositeConfiguration
+configuration filter: Filters[ThresholdFilter(TRACE)]
+logger 'app' filter : none
+LOGGED DEBUG loginId=alice
+LOGGED DEBUG loginId=bob
+LOGGED INFO  loginId=bob
+LOGGED INFO  loginId=unknown
+LOGGED ERROR loginId=unknown

@@ -1,0 +1,115 @@
+classpath: target/classes:target/head-jars-d154067742/log4j-api-2.27.0-SNAPSHOT.jar:target/head-jars-d154067742/log4j-core-2.27.0-SNAPSHOT.jar
+== S1
+  started, factory set with ConfigurationFactory.setConfigurationFactory(XmlConfigurationFactory)
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=INFO second=INFO
+2026-12-03T19:19:37.766381Z main WARN Unable to reload configuration second, keeping the current composite configuration
+  reload, second file deleted
+    thrown: nothing | active configuration replaced: false
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=INFO second=INFO
+  reload, both files back (first=WARN second=TRACE)
+    thrown: nothing | active configuration replaced: true
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=WARN second=TRACE
+== S2
+  started, factory set with ConfigurationFactory.setConfigurationFactory(XmlConfigurationFactory)
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=INFO second=INFO
+2026-12-03T19:19:37.983675Z main WARN Unable to reload configuration first, keeping the current composite configuration
+  reload, first file deleted
+    thrown: nothing | active configuration replaced: false
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=INFO second=INFO
+  reload, both files back (first=WARN second=TRACE)
+    thrown: nothing | active configuration replaced: true
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=WARN second=TRACE
+== S3
+  started, factory set with ConfigurationFactory.setConfigurationFactory(XmlConfigurationFactory)
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=INFO second=INFO
+2026-12-03T19:19:38.201959Z main WARN Unable to reload configuration first, keeping the current composite configuration
+  reload, both files deleted
+    thrown: nothing | active configuration replaced: false
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=INFO second=INFO
+  reload, both files back (first=WARN second=TRACE)
+    thrown: nothing | active configuration replaced: true
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=WARN second=TRACE
+== S4
+  started, factory set with ConfigurationFactory.setConfigurationFactory(XmlConfigurationFactory)
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=INFO second=INFO
+[Fatal Error] second.xml:1:1: Content is not allowed in prolog.
+2026-12-03T19:19:38.423284Z main ERROR Error parsing $HOME/apache/log4j-fix-lab/repros/pr-4482/log4j-pr-4482-repro/target/work/S4-7869175538252402065/second.xml
+org.xml.sax.SAXParseException; systemId: file://$HOME/apache/log4j-fix-lab/repros/pr-4482/log4j-pr-4482-repro/target/work/S4-7869175538252402065/second.xml; lineNumber: 1; columnNumber: 1; Content is not allowed in prolog.
+	at java.xml/com.sun.org.apache.xerces.internal.parsers.DOMParser.parse(DOMParser.java:262)
+	at java.xml/com.sun.org.apache.xerces.internal.jaxp.DocumentBuilderImpl.parse(DocumentBuilderImpl.java:342)
+	at org.apache.logging.log4j.core.config.xml.XmlConfiguration.<init>(XmlConfiguration.java:98)
+	at org.apache.logging.log4j.core.config.xml.XmlConfigurationFactory.getConfiguration(XmlConfigurationFactory.java:46)
+	at org.apache.logging.log4j.core.config.ConfigurationFactory.getConfiguration(ConfigurationFactory.java:302)
+	at org.apache.logging.log4j.core.config.composite.CompositeConfiguration.reconfigure(CompositeConfiguration.java:166)
+	at org.apache.logging.log4j.core.LoggerContext.onChange(LoggerContext.java:858)
+	at Repro.reload(Repro.java:156)
+	at Repro.explicitFactory(Repro.java:77)
+	at Repro.main(Repro.java:43)
+
+2026-12-03T19:19:38.425233Z main ERROR No logging configuration
+  reload, second file is not XML any more
+    thrown: nothing | active configuration replaced: true
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first] first=DEBUG second=absent
+  reload, both files back (first=WARN second=TRACE)
+    thrown: nothing | active configuration replaced: true
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=WARN second=TRACE
+== S5
+  started, default factory, log4j2.configurationFile=first.xml,second.xml
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=INFO second=INFO
+2026-12-03T19:19:38.646745Z main WARN No Log4j 2 configuration file found. Using default configuration (logging only errors to the console), or user programmatically provided configurations. Set system property 'log4j2.debug' to show Log4j 2 internal initialization logging. See https://logging.apache.org/log4j/2.x/manual/configuration.html for instructions on how to configure Log4j 2
+  reload, first=DEBUG, second file deleted
+    thrown: nothing | active configuration replaced: true
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), DefaultConfiguration(no URI)] loggers=[, first] first=DEBUG second=absent
+2026-12-03T19:19:38.656131Z main WARN Unable to determine URI for configuration Default@30b7c004, changes to it will be ignored
+  reload, both files back (first=WARN second=TRACE)
+    thrown: nothing | active configuration replaced: true
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), DefaultConfiguration(no URI)] loggers=[, first] first=WARN second=absent
+== S6
+  started, default factory, log4j2.configurationFile=first.xml,second.xml
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=INFO second=INFO
+[Fatal Error] second.xml:1:1: Content is not allowed in prolog.
+2026-12-03T19:19:38.872072Z main ERROR Error parsing $HOME/apache/log4j-fix-lab/repros/pr-4482/log4j-pr-4482-repro/target/work/S6-16404633311276771406/second.xml
+org.xml.sax.SAXParseException; systemId: file://$HOME/apache/log4j-fix-lab/repros/pr-4482/log4j-pr-4482-repro/target/work/S6-16404633311276771406/second.xml; lineNumber: 1; columnNumber: 1; Content is not allowed in prolog.
+	at java.xml/com.sun.org.apache.xerces.internal.parsers.DOMParser.parse(DOMParser.java:262)
+	at java.xml/com.sun.org.apache.xerces.internal.jaxp.DocumentBuilderImpl.parse(DocumentBuilderImpl.java:342)
+	at org.apache.logging.log4j.core.config.xml.XmlConfiguration.<init>(XmlConfiguration.java:98)
+	at org.apache.logging.log4j.core.config.xml.XmlConfigurationFactory.getConfiguration(XmlConfigurationFactory.java:46)
+	at org.apache.logging.log4j.core.config.ConfigurationFactory.getConfiguration(ConfigurationFactory.java:302)
+	at org.apache.logging.log4j.core.config.ConfigurationFactory$Factory.getConfiguration(ConfigurationFactory.java:535)
+	at org.apache.logging.log4j.core.config.composite.CompositeConfiguration.reconfigure(CompositeConfiguration.java:166)
+	at org.apache.logging.log4j.core.LoggerContext.onChange(LoggerContext.java:858)
+	at Repro.reload(Repro.java:156)
+	at Repro.defaultFactory(Repro.java:96)
+	at Repro.main(Repro.java:49)
+
+2026-12-03T19:19:38.873882Z main ERROR No logging configuration
+  reload, first=DEBUG, second file is not XML any more
+    thrown: nothing | active configuration replaced: true
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first] first=DEBUG second=absent
+  reload, both files back (first=WARN second=TRACE)
+    thrown: nothing | active configuration replaced: true
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=WARN second=TRACE
+== S7
+  started, monitorInterval=1 in both files
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=INFO second=INFO
+  watchers modified? [first.xml=false, second.xml=false]
+  second.xml deleted; watchers modified? [first.xml=false, second.xml=true]
+2026-12-03T19:19:39.097035Z main WARN Unable to reload configuration second, keeping the current composite configuration
+  reload as the watcher would call it, second file deleted
+    thrown: nothing | active configuration replaced: false
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=INFO second=INFO
+  after the failed reload; watchers modified? [first.xml=false, second.xml=true]
+  second.xml written again; watchers modified? [first.xml=false, second.xml=true]
+  reload as the watcher would call it, second file back (second=TRACE)
+    thrown: nothing | active configuration replaced: true
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=INFO second=TRACE
+  after the good reload; watchers modified? [first.xml=false, second.xml=false]
+== S8
+  started, factory set with ConfigurationFactory.setConfigurationFactory(XmlConfigurationFactory)
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=INFO second=INFO
+  reload, nothing lost, both files changed
+    thrown: nothing | active configuration replaced: true
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=DEBUG second=DEBUG
+  reload, both files back (first=WARN second=TRACE)
+    thrown: nothing | active configuration replaced: true
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=WARN second=TRACE

@@ -1,0 +1,42 @@
+label=2x-head-4a6005db8f
+log4j-api: $HOME/apache/log4j-fix-lab/repros/pr-4260/target/head-jars-4a6005db8f/log4j-api-2.27.0-SNAPSHOT.jar
+log4j-core: $HOME/apache/log4j-fix-lab/repros/pr-4260/target/head-jars-4a6005db8f/log4j-core-2.27.0-SNAPSHOT.jar
+java: openjdk version "17.0.14" 2025-01-21
+== log4j-api
+jar: log4j-api-2.27.0-SNAPSHOT.jar  bytes: 351300  entries: 253
+versions/9 classes: 3
+Multi-Release: true
+org.apache.logging.log4j@2.27.0.SNAPSHOT jar:file://log4j-api-2.27.0-SNAPSHOT.jar!/module-info.class
+-- module-info.class entries
+1265 module-info.class
+== log4j-core
+jar: log4j-core-2.27.0-SNAPSHOT.jar  bytes: 2055842  entries: 1385
+versions/9 classes: 6
+Multi-Release: true
+org.apache.logging.log4j.core@2.27.0.SNAPSHOT jar:file://log4j-core-2.27.0-SNAPSHOT.jar!/module-info.class
+-- module-info.class entries
+5368 module-info.class
+== class path: java -cp api:core:work Repro
+java.specification.version=17
+org.apache.logging.log4j.util.StackLocator | module=unnamed | loaded from META-INF/versions/9/org/apache/logging/log4j/util/StackLocator.class PASS
+org.apache.logging.log4j.util.ProcessIdUtil | module=unnamed | loaded from META-INF/versions/9/org/apache/logging/log4j/util/ProcessIdUtil.class PASS
+org.apache.logging.log4j.util.Base64Util | module=unnamed | loaded from META-INF/versions/9/org/apache/logging/log4j/util/Base64Util.class PASS
+org.apache.logging.log4j.core.impl.ExtendedStackTraceElement | module=unnamed | loaded from META-INF/versions/9/org/apache/logging/log4j/core/impl/ExtendedStackTraceElement.class PASS
+org/apache/logging/log4j/core/util/internal/UnsafeUtil.class | not loaded, resource lookup only | resolves to META-INF/versions/9/org/apache/logging/log4j/core/util/internal/UnsafeUtil.class PASS
+org/apache/logging/log4j/core/jackson/Log4jStackTraceElementDeserializer.class | not loaded, resource lookup only | resolves to META-INF/versions/9/org/apache/logging/log4j/core/jackson/Log4jStackTraceElementDeserializer.class PASS
+StackLocatorUtil.getCallerClass(2) from Probe.callerClass() = Repro PASS
+StackLocatorUtil.calcLocation(Probe) from Probe.locate() = Repro.main PASS
+StackLocator has a StackWalker field = true PASS
+ProcessIdUtil.getProcessId() equals ProcessHandle pid = true PASS
+== module path: java -p api:core --add-modules org.apache.logging.log4j.core -cp work Repro
+java.specification.version=17
+org.apache.logging.log4j.util.StackLocator | module=org.apache.logging.log4j | loaded from META-INF/versions/9/org/apache/logging/log4j/util/StackLocator.class PASS
+org.apache.logging.log4j.util.ProcessIdUtil | module=org.apache.logging.log4j | loaded from META-INF/versions/9/org/apache/logging/log4j/util/ProcessIdUtil.class PASS
+org.apache.logging.log4j.util.Base64Util | module=org.apache.logging.log4j | loaded from META-INF/versions/9/org/apache/logging/log4j/util/Base64Util.class PASS
+org.apache.logging.log4j.core.impl.ExtendedStackTraceElement | module=org.apache.logging.log4j.core | loaded from META-INF/versions/9/org/apache/logging/log4j/core/impl/ExtendedStackTraceElement.class PASS
+org/apache/logging/log4j/core/util/internal/UnsafeUtil.class | not loaded, resource lookup only | resolves to META-INF/versions/9/org/apache/logging/log4j/core/util/internal/UnsafeUtil.class PASS
+org/apache/logging/log4j/core/jackson/Log4jStackTraceElementDeserializer.class | not loaded, resource lookup only | resolves to META-INF/versions/9/org/apache/logging/log4j/core/jackson/Log4jStackTraceElementDeserializer.class PASS
+StackLocatorUtil.getCallerClass(2) from Probe.callerClass() = Repro PASS
+StackLocatorUtil.calcLocation(Probe) from Probe.locate() = Repro.main PASS
+StackLocator has a StackWalker field = true PASS
+ProcessIdUtil.getProcessId() equals ProcessHandle pid = true PASS

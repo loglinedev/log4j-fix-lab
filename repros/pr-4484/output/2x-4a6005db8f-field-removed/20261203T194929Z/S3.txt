@@ -1,0 +1,13 @@
+  +0s i=1 lines=8 first=01:19:52.477 last=01:19:53.244 nameMinusPeriodOfFirstLine=0s
+  +0s i=2 lines=7 first=01:19:53.353 last=01:19:54.010 nameMinusPeriodOfFirstLine=0s
+  +0s i=3 lines=8 first=01:19:54.121 last=01:19:54.877 nameMinusPeriodOfFirstLine=-2s
+  +0s i=4 lines=8 first=01:19:54.988 last=01:19:55.725 nameMinusPeriodOfFirstLine=-2s
+  +2s i=1 lines=2 first=01:19:55.835 last=01:19:55.950 nameMinusPeriodOfFirstLine=0s
+  +2s i=2 lines=8 first=01:19:56.057 last=01:19:56.827 nameMinusPeriodOfFirstLine=-2s
+  +2s i=3 lines=8 first=01:19:56.938 last=01:19:57.701 nameMinusPeriodOfFirstLine=-2s
+  +4s i=1 lines=2 first=01:19:57.809 last=01:19:57.922 nameMinusPeriodOfFirstLine=0s
+  +4s i=2 lines=8 first=01:19:58.033 last=01:19:58.782 nameMinusPeriodOfFirstLine=-2s
+  +4s i=3 lines=8 first=01:19:58.889 last=01:19:59.656 nameMinusPeriodOfFirstLine=-2s
+  +6s i=1 lines=3 first=01:19:59.767 last=01:19:59.988 nameMinusPeriodOfFirstLine=0s
+  app.log lines=0 (active file)
+SIG S3 deltas=[-2, 0] oldFileArchive=none lost=0 | archives=11 written=70 found=70

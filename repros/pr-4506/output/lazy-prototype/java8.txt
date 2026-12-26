@@ -1,0 +1,25 @@
+#### lazy-prototype on java 1.8.0_504
+== A reporter's Main, no configuration, no flags, resolver delay 5000 ms
+175
+== B Repro, no configuration, no flags, delay 1500 ms
+first getLogger 139 ms, second getLogger 0 ms
+[name service] lookupAllHostAddr localhost, sleeping 1500 ms
+${hostName} = localhost, configuration DefaultConfiguration
+== E Repro, configuration with status="WARN", delay 1500 ms
+first getLogger 189 ms, second getLogger 0 ms
+[name service] lookupAllHostAddr localhost, sleeping 1500 ms
+2026-12-03T21:29:37.226Z main WARN Local hostname resolution took 1525 ms. Check your local hostname resolution settings.
+${hostName} = localhost, configuration XmlConfiguration
+== G Repro reconfigure, status="WARN", Syslog + Rfc5424 + GELF layouts, delay 1500 ms
+[name service] lookupAllHostAddr localhost, sleeping 1500 ms
+2026-12-03T21:29:39.002Z main WARN Local hostname resolution took 1524 ms. Check your local hostname resolution settings.
+[name service] getHostByAddr, sleeping 1500 ms
+[name service] lookupAllHostAddr repro-host.example, sleeping 1500 ms
+2026-12-03T21:29:42.040Z main WARN Local hostname resolution took 3019 ms. Check your local hostname resolution settings.
+first getLogger 4782 ms, second getLogger 0 ms
+${hostName} = localhost, configuration XmlConfiguration
+[name service] lookupAllHostAddr localhost, sleeping 1500 ms
+2026-12-03T21:29:49.110Z main WARN Local hostname resolution took 1510 ms. Check your local hostname resolution settings.
+[name service] getHostByAddr, sleeping 1500 ms
+2026-12-03T21:29:50.625Z main WARN Local hostname resolution took 1507 ms. Check your local hostname resolution settings.
+reconfigure after 5.5 s 3044 ms

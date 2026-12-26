@@ -1,0 +1,9 @@
+date: 2026-12-25 12:19:26 IST
+row: 2x
+base: ea152e344e Fix RFC5424Layout timestamp for events at -1 ms (#4495)
+java: openjdk version "17.0.14" 2025-01-21
+machine: Darwin arm64 Apple M2
+tests: Issue4580ReproTest
+== git status of the worktree
+?? log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/rolling/Issue4580ReproTest.java
+== git diff --stat

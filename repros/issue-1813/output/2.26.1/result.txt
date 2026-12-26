@@ -1,0 +1,14 @@
+== pattern.log
+INFO slf4j fluent | map= | mdc={myDocId=doc-42, myReadPageInMs=17}
+INFO slf4j fluent with argument arg-1 | map= | mdc={myDocId=doc-43}
+INFO message="log4j map message" myDocId="doc-44" myReadPageInMs="17" | map={message=log4j map message, myDocId=doc-44, myReadPageInMs=17} | mdc={}
+== json.log
+{"@timestamp":"2026-12-04T16:00:42.498Z","ecs.version":"1.2.0","log.level":"INFO","message":"slf4j fluent","process.thread.name":"main","log.logger":"PERFORMANCE","myDocId":"doc-42","myReadPageInMs":"17"}
+{"@timestamp":"2026-12-04T16:00:42.500Z","ecs.version":"1.2.0","log.level":"INFO","message":"slf4j fluent with argument arg-1","process.thread.name":"main","log.logger":"PERFORMANCE","myDocId":"doc-43"}
+{"@timestamp":"2026-12-04T16:00:42.502Z","ecs.version":"1.2.0","log.level":"INFO","message":"message=\"log4j map message\" myDocId=\"doc-44\" myReadPageInMs=\"17\"","process.thread.name":"main","log.logger":"PERFORMANCE"}
+== json-message-object.log
+{"message":"slf4j fluent"}
+{"message":"slf4j fluent with argument arg-1"}
+{"message":{"message":"log4j map message","myDocId":"doc-44","myReadPageInMs":"17"},"message":"log4j map message","myDocId":"doc-44","myReadPageInMs":"17"}
+JSON (ECS): PASS, key/value pairs present
+PATTERN %K: FAIL, pairs not in a map

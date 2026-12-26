@@ -1,0 +1,22 @@
+date: 2026-12-25T06:52:09Z
+machine: Darwin arm64 Apple M2 cpus=8
+log4j-api: $HOME/.m2/repository/org/apache/logging/log4j/log4j-api/2.25.3/log4j-api-2.25.3.jar
+log4j-core: $HOME/.m2/repository/org/apache/logging/log4j/log4j-core/2.25.3/log4j-core-2.25.3.jar
+disruptor: $HOME/.m2/repository/com/lmax/disruptor/3.4.4/disruptor-3.4.4.jar
+java: openjdk version "1.8.0_504"
+params: seconds_per_part=90 threads=64
+== log4j2.component.properties
+Log4jContextSelector=org.apache.logging.log4j.core.async.BasicAsyncLoggerContextSelector
+log4j2.AsyncQueueFullPolicy=Discard
+log4j2.DiscardThreshold=ERROR
+AsyncLogger.WaitStrategy=TIMEOUT
+AsyncLogger.Timeout=100
+AsyncLogger.RingBufferSize=128
+log4j2.configurationFile=log4j2-repro.xml
+== P1 TimeoutBlockingWaitStrategy alone, P2 real AsyncLogger with the reporter's properties; deadlock check every 1 s, stall = 5 s without progress
+direct: no deadlock, progress=206045186
+direct: published=206048257 consumed=206045186 timeouts=1
+2026-12-25T06:53:42.447Z app-33 WARN Async queue is full, discarding event with level INFO. This message will only appear once; future events from ERROR are silently discarded until queue capacity becomes available.
+asyncLoggers org.apache.logging.log4j.core.async.AsyncLogger: no deadlock, progress=249638395
+asyncLoggers: logged=249638395
+exit: 0 (0 = no deadlock, 2 = deadlock, 3 = stall)

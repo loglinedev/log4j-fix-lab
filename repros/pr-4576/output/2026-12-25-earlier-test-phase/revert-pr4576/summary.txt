@@ -1,0 +1,10 @@
+#### revert-pr4576 · base ea152e344e · patch patches/pr4576-e1a25b66fc.diff (only log4j-core-test/*) · tests RollingFileManagerTest
+#### 2026-12-25 12:23:55 IST · openjdk version "17.0.14" 2025-01-21 · Darwin arm64
+ M log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/rolling/RollingFileManagerTest.java
+?? log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/rolling/Issue4574ReproTest.java
+mvn exit 1
+[ERROR]   mvn <args> -rf :log4j-core-test
+[ERROR]   RollingFileManagerTest.testWriteRecoversAfterTransientRolloverReopenFailure:350 » AppenderLogging Error writing to stream /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/junit-6749987975047029727/app.log
+[ERROR] Tests run: 50, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 2.130 s <<< FAILURE! -- in org.apache.logging.log4j.core.appender.rolling.RollingFileManagerTest
+[INFO] BUILD FAILURE
+12:24:55.017 main ERROR RollingFileManager /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/junit-6749987975047029727/app.log Failed to create file after rollover: java.io.FileNotFoundException: /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/junit-6749987975047029727/app.log (Is a directory)

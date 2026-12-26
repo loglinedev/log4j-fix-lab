@@ -1,0 +1,19 @@
+<Configuration status="WARN">
+
+  <Appenders>
+    <Console name="OUT">
+      <PatternLayout pattern="LOGGED %-5p loginId=%X{loginId}%n"/>
+    </Console>
+  </Appenders>
+  <Loggers>
+    <Logger name="app" level="ALL">
+      <Filters>
+        <ThresholdFilter level="TRACE" onMatch="NEUTRAL" onMismatch="DENY"/>
+        <MarkerFilter marker="blocked" onMatch="DENY" onMismatch="NEUTRAL"/>
+      </Filters>
+    </Logger>
+    <Root level="ALL">
+      <AppenderRef ref="OUT"/>
+    </Root>
+  </Loggers>
+</Configuration>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE log4j:configuration SYSTEM "log4j.dtd">
+<log4j:configuration xmlns:log4j="http://jakarta.apache.org/log4j/">
+  <appender name="FILE_VIA_ASYNC" class="org.apache.log4j.FileAppender">
+    <param name="File" value="@DIR@/via-async.log"/>
+    <layout class="org.apache.log4j.PatternLayout">
+      <param name="ConversionPattern" value="%p %c - %m%n"/>
+    </layout>
+  </appender>
+  <appender name="CUSTOM_VIA_ASYNC" class="repro.CountingAppender"/>
+  <appender name="ASYNC" class="org.apache.log4j.AsyncAppender">
+    <appender-ref ref="FILE_VIA_ASYNC"/>
+    <appender-ref ref="CUSTOM_VIA_ASYNC"/>
+  </appender>
+  <root>
+    <priority value="info"/>
+    <appender-ref ref="ASYNC"/>
+  </root>
+</log4j:configuration>

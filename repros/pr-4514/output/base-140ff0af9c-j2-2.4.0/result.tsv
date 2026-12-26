@@ -1,0 +1,723 @@
+j2-2.4.0	scalars · config	YamlConfiguration:ScalarProbe
+j2-2.4.0	scalars · monitorInterval: 30	30
+j2-2.4.0	scalars · additivity: y	true
+j2-2.4.0	scalars · additivity: "y"	false
+j2-2.4.0	scalars · additivity: 'y'	false
+j2-2.4.0	scalars · additivity: Y	true
+j2-2.4.0	scalars · additivity: "Y"	false
+j2-2.4.0	scalars · additivity: 'Y'	false
+j2-2.4.0	scalars · additivity: yes	true
+j2-2.4.0	scalars · additivity: "yes"	false
+j2-2.4.0	scalars · additivity: 'yes'	false
+j2-2.4.0	scalars · additivity: Yes	true
+j2-2.4.0	scalars · additivity: "Yes"	false
+j2-2.4.0	scalars · additivity: 'Yes'	false
+j2-2.4.0	scalars · additivity: YES	true
+j2-2.4.0	scalars · additivity: "YES"	false
+j2-2.4.0	scalars · additivity: 'YES'	false
+j2-2.4.0	scalars · additivity: n	false
+j2-2.4.0	scalars · additivity: "n"	false
+j2-2.4.0	scalars · additivity: 'n'	false
+j2-2.4.0	scalars · additivity: N	false
+j2-2.4.0	scalars · additivity: "N"	false
+j2-2.4.0	scalars · additivity: 'N'	false
+j2-2.4.0	scalars · additivity: no	false
+j2-2.4.0	scalars · additivity: "no"	false
+j2-2.4.0	scalars · additivity: 'no'	false
+j2-2.4.0	scalars · additivity: No	false
+j2-2.4.0	scalars · additivity: "No"	false
+j2-2.4.0	scalars · additivity: 'No'	false
+j2-2.4.0	scalars · additivity: NO	false
+j2-2.4.0	scalars · additivity: "NO"	false
+j2-2.4.0	scalars · additivity: 'NO'	false
+j2-2.4.0	scalars · additivity: true	true
+j2-2.4.0	scalars · additivity: "true"	true
+j2-2.4.0	scalars · additivity: 'true'	true
+j2-2.4.0	scalars · additivity: True	true
+j2-2.4.0	scalars · additivity: "True"	true
+j2-2.4.0	scalars · additivity: 'True'	true
+j2-2.4.0	scalars · additivity: TRUE	true
+j2-2.4.0	scalars · additivity: "TRUE"	true
+j2-2.4.0	scalars · additivity: 'TRUE'	true
+j2-2.4.0	scalars · additivity: false	false
+j2-2.4.0	scalars · additivity: "false"	false
+j2-2.4.0	scalars · additivity: 'false'	false
+j2-2.4.0	scalars · additivity: False	false
+j2-2.4.0	scalars · additivity: "False"	false
+j2-2.4.0	scalars · additivity: 'False'	false
+j2-2.4.0	scalars · additivity: FALSE	false
+j2-2.4.0	scalars · additivity: "FALSE"	false
+j2-2.4.0	scalars · additivity: 'FALSE'	false
+j2-2.4.0	scalars · additivity: on	true
+j2-2.4.0	scalars · additivity: "on"	false
+j2-2.4.0	scalars · additivity: 'on'	false
+j2-2.4.0	scalars · additivity: On	true
+j2-2.4.0	scalars · additivity: "On"	false
+j2-2.4.0	scalars · additivity: 'On'	false
+j2-2.4.0	scalars · additivity: ON	true
+j2-2.4.0	scalars · additivity: "ON"	false
+j2-2.4.0	scalars · additivity: 'ON'	false
+j2-2.4.0	scalars · additivity: off	false
+j2-2.4.0	scalars · additivity: "off"	false
+j2-2.4.0	scalars · additivity: 'off'	false
+j2-2.4.0	scalars · additivity: Off	false
+j2-2.4.0	scalars · additivity: "Off"	false
+j2-2.4.0	scalars · additivity: 'Off'	false
+j2-2.4.0	scalars · additivity: OFF	false
+j2-2.4.0	scalars · additivity: "OFF"	false
+j2-2.4.0	scalars · additivity: 'OFF'	false
+j2-2.4.0	scalars · additivity: ${sys:probe.yes} (=yes)	false
+j2-2.4.0	scalars · Property country (String value)	false
+j2-2.4.0	scalars · Property answer (String value)	false
+j2-2.4.0	scalars · Property switch (String value)	true
+j2-2.4.0	scalars · Property flag (String value)	true
+j2-2.4.0	scalars · Property letter (String value)	true
+j2-2.4.0	scalars · Property quoted (String value)	yes
+j2-2.4.0	scalars · additivity: yEs	true
+j2-2.4.0	scalars · additivity: " yes "	false
+j2-2.4.0	scalars · appender names (one is `name: yes`)	[F1, FO, N2, RW, true]
+j2-2.4.0	scalars · Root AppenderRef ref: yes	true
+j2-2.4.0	scalars · Root appenders attached	[true]
+j2-2.4.0	scalars · Logger `name: on` stored as	true
+j2-2.4.0	scalars · Logger includeLocation: yes	true
+j2-2.4.0	scalars · Logger includeLocation: no	false
+j2-2.4.0	scalars · Logger level: off	ERROR
+j2-2.4.0	scalars · RegexFilter useRawMsg: yes	useRawMessage=true, pattern=.*
+j2-2.4.0	scalars · Failover ignoreExceptions: no (String attribute)	false
+j2-2.4.0	scalars · Rewrite ignoreExceptions: no (String attribute)	false
+j2-2.4.0	scalars · File append: yes	true
+j2-2.4.0	scalars · File immediateFlush: off	false
+j2-2.4.0	scalars · File createOnDemand: Yes	true
+j2-2.4.0	scalars · File ignoreExceptions: No	false
+j2-2.4.0	scalars · PatternLayout header: yes (String attribute)	true
+j2-2.4.0	reporter · config	YamlConfiguration:$HOME/apache/log4j-fix-lab/repros/pr-4514/output/base-140ff0af9c-j2-2.4.0/j2-2.4.0/log4j2.yaml
+j2-2.4.0	reporter · app.log (additivity: yes; 2 lines = true)	[org.example.Service m, org.example.Service m]
+j2-2.4.0	reporter · seed.log (append: yes; [seed, appended] = true)	[seed, appended]
+j2-2.4.0	composite · config	CompositeConfiguration:CompositeProbe
+j2-2.4.0	composite · composite additivity: yes	true
+j2-2.4.0	composite · composite additivity: true	true
+j2-2.4.0	composite · composite includeLocation: yes	true
+j2-2.4.0	composite · composite File append: yes	true
+j2-2.4.0	formats · xml config	XmlConfiguration:XmlProbe
+j2-2.4.0	formats · xml additivity yes	false
+j2-2.4.0	formats · xml additivity on	false
+j2-2.4.0	formats · xml additivity true	true
+j2-2.4.0	formats · xml includeLocation yes	false
+j2-2.4.0	formats · json config	JsonConfiguration:JsonProbe
+j2-2.4.0	formats · json additivity yes	false
+j2-2.4.0	formats · json additivity on	false
+j2-2.4.0	formats · json additivity true	true
+j2-2.4.0	formats · json additivity bool	true
+j2-2.4.0	formats · json includeLocation yes	false
+j2-2.4.0	formats · properties config	PropertiesConfiguration:PropsProbe
+j2-2.4.0	formats · properties additivity yes	false
+j2-2.4.0	formats · properties additivity on	false
+j2-2.4.0	formats · properties additivity true	true
+j2-2.4.0	formats · properties includeLocation yes	false
+j3-3.0.0	scalars · config	Jackson3YamlConfiguration:ScalarProbe
+j3-3.0.0	scalars · monitorInterval: 30	30
+j3-3.0.0	scalars · additivity: y	false
+j3-3.0.0	scalars · additivity: "y"	false
+j3-3.0.0	scalars · additivity: 'y'	false
+j3-3.0.0	scalars · additivity: Y	false
+j3-3.0.0	scalars · additivity: "Y"	false
+j3-3.0.0	scalars · additivity: 'Y'	false
+j3-3.0.0	scalars · additivity: yes	false
+j3-3.0.0	scalars · additivity: "yes"	false
+j3-3.0.0	scalars · additivity: 'yes'	false
+j3-3.0.0	scalars · additivity: Yes	false
+j3-3.0.0	scalars · additivity: "Yes"	false
+j3-3.0.0	scalars · additivity: 'Yes'	false
+j3-3.0.0	scalars · additivity: YES	false
+j3-3.0.0	scalars · additivity: "YES"	false
+j3-3.0.0	scalars · additivity: 'YES'	false
+j3-3.0.0	scalars · additivity: n	false
+j3-3.0.0	scalars · additivity: "n"	false
+j3-3.0.0	scalars · additivity: 'n'	false
+j3-3.0.0	scalars · additivity: N	false
+j3-3.0.0	scalars · additivity: "N"	false
+j3-3.0.0	scalars · additivity: 'N'	false
+j3-3.0.0	scalars · additivity: no	false
+j3-3.0.0	scalars · additivity: "no"	false
+j3-3.0.0	scalars · additivity: 'no'	false
+j3-3.0.0	scalars · additivity: No	false
+j3-3.0.0	scalars · additivity: "No"	false
+j3-3.0.0	scalars · additivity: 'No'	false
+j3-3.0.0	scalars · additivity: NO	false
+j3-3.0.0	scalars · additivity: "NO"	false
+j3-3.0.0	scalars · additivity: 'NO'	false
+j3-3.0.0	scalars · additivity: true	true
+j3-3.0.0	scalars · additivity: "true"	true
+j3-3.0.0	scalars · additivity: 'true'	true
+j3-3.0.0	scalars · additivity: True	true
+j3-3.0.0	scalars · additivity: "True"	true
+j3-3.0.0	scalars · additivity: 'True'	true
+j3-3.0.0	scalars · additivity: TRUE	true
+j3-3.0.0	scalars · additivity: "TRUE"	true
+j3-3.0.0	scalars · additivity: 'TRUE'	true
+j3-3.0.0	scalars · additivity: false	false
+j3-3.0.0	scalars · additivity: "false"	false
+j3-3.0.0	scalars · additivity: 'false'	false
+j3-3.0.0	scalars · additivity: False	false
+j3-3.0.0	scalars · additivity: "False"	false
+j3-3.0.0	scalars · additivity: 'False'	false
+j3-3.0.0	scalars · additivity: FALSE	false
+j3-3.0.0	scalars · additivity: "FALSE"	false
+j3-3.0.0	scalars · additivity: 'FALSE'	false
+j3-3.0.0	scalars · additivity: on	false
+j3-3.0.0	scalars · additivity: "on"	false
+j3-3.0.0	scalars · additivity: 'on'	false
+j3-3.0.0	scalars · additivity: On	false
+j3-3.0.0	scalars · additivity: "On"	false
+j3-3.0.0	scalars · additivity: 'On'	false
+j3-3.0.0	scalars · additivity: ON	false
+j3-3.0.0	scalars · additivity: "ON"	false
+j3-3.0.0	scalars · additivity: 'ON'	false
+j3-3.0.0	scalars · additivity: off	false
+j3-3.0.0	scalars · additivity: "off"	false
+j3-3.0.0	scalars · additivity: 'off'	false
+j3-3.0.0	scalars · additivity: Off	false
+j3-3.0.0	scalars · additivity: "Off"	false
+j3-3.0.0	scalars · additivity: 'Off'	false
+j3-3.0.0	scalars · additivity: OFF	false
+j3-3.0.0	scalars · additivity: "OFF"	false
+j3-3.0.0	scalars · additivity: 'OFF'	false
+j3-3.0.0	scalars · additivity: ${sys:probe.yes} (=yes)	false
+j3-3.0.0	scalars · Property country (String value)	NO
+j3-3.0.0	scalars · Property answer (String value)	no
+j3-3.0.0	scalars · Property switch (String value)	on
+j3-3.0.0	scalars · Property flag (String value)	yes
+j3-3.0.0	scalars · Property letter (String value)	y
+j3-3.0.0	scalars · Property quoted (String value)	yes
+j3-3.0.0	scalars · additivity: yEs	false
+j3-3.0.0	scalars · additivity: " yes "	false
+j3-3.0.0	scalars · appender names (one is `name: yes`)	[F1, FO, N2, RW, yes]
+j3-3.0.0	scalars · Root AppenderRef ref: yes	yes
+j3-3.0.0	scalars · Root appenders attached	[yes]
+j3-3.0.0	scalars · Logger `name: on` stored as	on
+j3-3.0.0	scalars · Logger includeLocation: yes	false
+j3-3.0.0	scalars · Logger includeLocation: no	false
+j3-3.0.0	scalars · Logger level: off	OFF
+j3-3.0.0	scalars · RegexFilter useRawMsg: yes	useRawMessage=false, pattern=.*
+j3-3.0.0	scalars · Failover ignoreExceptions: no (String attribute)	true
+j3-3.0.0	scalars · Rewrite ignoreExceptions: no (String attribute)	true
+j3-3.0.0	scalars · File append: yes	false
+j3-3.0.0	scalars · File immediateFlush: off	false
+j3-3.0.0	scalars · File createOnDemand: Yes	false
+j3-3.0.0	scalars · File ignoreExceptions: No	false
+j3-3.0.0	scalars · PatternLayout header: yes (String attribute)	yes
+j3-3.0.0	reporter · config	Jackson3YamlConfiguration:$HOME/apache/log4j-fix-lab/repros/pr-4514/output/base-140ff0af9c-j2-2.4.0/j3-3.0.0/log4j2.yaml
+j3-3.0.0	reporter · app.log (additivity: yes; 2 lines = true)	[org.example.Service m]
+j3-3.0.0	reporter · seed.log (append: yes; [seed, appended] = true)	[appended]
+j3-3.0.0	composite · config	CompositeConfiguration:CompositeProbe
+j3-3.0.0	composite · composite additivity: yes	false
+j3-3.0.0	composite · composite additivity: true	true
+j3-3.0.0	composite · composite includeLocation: yes	false
+j3-3.0.0	composite · composite File append: yes	false
+j3-3.0.0	formats · xml config	XmlConfiguration:XmlProbe
+j3-3.0.0	formats · xml additivity yes	false
+j3-3.0.0	formats · xml additivity on	false
+j3-3.0.0	formats · xml additivity true	true
+j3-3.0.0	formats · xml includeLocation yes	false
+j3-3.0.0	formats · json config	XmlConfiguration:$HOME/apache/log4j-fix-lab/repros/pr-4514/output/base-140ff0af9c-j2-2.4.0/j3-3.0.0/f.json
+j3-3.0.0	formats · json additivity yes	MISSING
+j3-3.0.0	formats · json additivity on	MISSING
+j3-3.0.0	formats · json additivity true	MISSING
+j3-3.0.0	formats · json additivity bool	MISSING
+j3-3.0.0	formats · json includeLocation yes	MISSING
+j3-3.0.0	formats · properties config	PropertiesConfiguration:PropsProbe
+j3-3.0.0	formats · properties additivity yes	false
+j3-3.0.0	formats · properties additivity on	false
+j3-3.0.0	formats · properties additivity true	true
+j3-3.0.0	formats · properties includeLocation yes	false
+j2-2.4.0+j3-3.0.0	scalars	JVM-EXIT-NONZERO
+j2-2.4.0+j3-3.0.0	reporter	JVM-EXIT-NONZERO
+j2-2.4.0+j3-3.0.0	composite	JVM-EXIT-NONZERO
+j2-2.4.0+j3-3.0.0	formats · xml config	XmlConfiguration:XmlProbe
+j2-2.4.0+j3-3.0.0	formats · xml additivity yes	false
+j2-2.4.0+j3-3.0.0	formats · xml additivity on	false
+j2-2.4.0+j3-3.0.0	formats · xml additivity true	true
+j2-2.4.0+j3-3.0.0	formats · xml includeLocation yes	false
+j2-2.4.0+j3-3.0.0	formats · json config	JsonConfiguration:JsonProbe
+j2-2.4.0+j3-3.0.0	formats · json additivity yes	false
+j2-2.4.0+j3-3.0.0	formats · json additivity on	false
+j2-2.4.0+j3-3.0.0	formats · json additivity true	true
+j2-2.4.0+j3-3.0.0	formats · json additivity bool	true
+j2-2.4.0+j3-3.0.0	formats · json includeLocation yes	false
+j2-2.4.0+j3-3.0.0	formats · properties config	PropertiesConfiguration:PropsProbe
+j2-2.4.0+j3-3.0.0	formats · properties additivity yes	false
+j2-2.4.0+j3-3.0.0	formats · properties additivity on	false
+j2-2.4.0+j3-3.0.0	formats · properties additivity true	true
+j2-2.4.0+j3-3.0.0	formats · properties includeLocation yes	false
+j2-2.23.0	scalars · config	YamlConfiguration:ScalarProbe
+j2-2.23.0	scalars · monitorInterval: 30	30
+j2-2.23.0	scalars · additivity: y	false
+j2-2.23.0	scalars · additivity: "y"	false
+j2-2.23.0	scalars · additivity: 'y'	false
+j2-2.23.0	scalars · additivity: Y	false
+j2-2.23.0	scalars · additivity: "Y"	false
+j2-2.23.0	scalars · additivity: 'Y'	false
+j2-2.23.0	scalars · additivity: yes	true
+j2-2.23.0	scalars · additivity: "yes"	false
+j2-2.23.0	scalars · additivity: 'yes'	false
+j2-2.23.0	scalars · additivity: Yes	true
+j2-2.23.0	scalars · additivity: "Yes"	false
+j2-2.23.0	scalars · additivity: 'Yes'	false
+j2-2.23.0	scalars · additivity: YES	true
+j2-2.23.0	scalars · additivity: "YES"	false
+j2-2.23.0	scalars · additivity: 'YES'	false
+j2-2.23.0	scalars · additivity: n	false
+j2-2.23.0	scalars · additivity: "n"	false
+j2-2.23.0	scalars · additivity: 'n'	false
+j2-2.23.0	scalars · additivity: N	false
+j2-2.23.0	scalars · additivity: "N"	false
+j2-2.23.0	scalars · additivity: 'N'	false
+j2-2.23.0	scalars · additivity: no	false
+j2-2.23.0	scalars · additivity: "no"	false
+j2-2.23.0	scalars · additivity: 'no'	false
+j2-2.23.0	scalars · additivity: No	false
+j2-2.23.0	scalars · additivity: "No"	false
+j2-2.23.0	scalars · additivity: 'No'	false
+j2-2.23.0	scalars · additivity: NO	false
+j2-2.23.0	scalars · additivity: "NO"	false
+j2-2.23.0	scalars · additivity: 'NO'	false
+j2-2.23.0	scalars · additivity: true	true
+j2-2.23.0	scalars · additivity: "true"	true
+j2-2.23.0	scalars · additivity: 'true'	true
+j2-2.23.0	scalars · additivity: True	true
+j2-2.23.0	scalars · additivity: "True"	true
+j2-2.23.0	scalars · additivity: 'True'	true
+j2-2.23.0	scalars · additivity: TRUE	true
+j2-2.23.0	scalars · additivity: "TRUE"	true
+j2-2.23.0	scalars · additivity: 'TRUE'	true
+j2-2.23.0	scalars · additivity: false	false
+j2-2.23.0	scalars · additivity: "false"	false
+j2-2.23.0	scalars · additivity: 'false'	false
+j2-2.23.0	scalars · additivity: False	false
+j2-2.23.0	scalars · additivity: "False"	false
+j2-2.23.0	scalars · additivity: 'False'	false
+j2-2.23.0	scalars · additivity: FALSE	false
+j2-2.23.0	scalars · additivity: "FALSE"	false
+j2-2.23.0	scalars · additivity: 'FALSE'	false
+j2-2.23.0	scalars · additivity: on	true
+j2-2.23.0	scalars · additivity: "on"	false
+j2-2.23.0	scalars · additivity: 'on'	false
+j2-2.23.0	scalars · additivity: On	true
+j2-2.23.0	scalars · additivity: "On"	false
+j2-2.23.0	scalars · additivity: 'On'	false
+j2-2.23.0	scalars · additivity: ON	true
+j2-2.23.0	scalars · additivity: "ON"	false
+j2-2.23.0	scalars · additivity: 'ON'	false
+j2-2.23.0	scalars · additivity: off	false
+j2-2.23.0	scalars · additivity: "off"	false
+j2-2.23.0	scalars · additivity: 'off'	false
+j2-2.23.0	scalars · additivity: Off	false
+j2-2.23.0	scalars · additivity: "Off"	false
+j2-2.23.0	scalars · additivity: 'Off'	false
+j2-2.23.0	scalars · additivity: OFF	false
+j2-2.23.0	scalars · additivity: "OFF"	false
+j2-2.23.0	scalars · additivity: 'OFF'	false
+j2-2.23.0	scalars · additivity: ${sys:probe.yes} (=yes)	false
+j2-2.23.0	scalars · Property country (String value)	false
+j2-2.23.0	scalars · Property answer (String value)	false
+j2-2.23.0	scalars · Property switch (String value)	true
+j2-2.23.0	scalars · Property flag (String value)	true
+j2-2.23.0	scalars · Property letter (String value)	y
+j2-2.23.0	scalars · Property quoted (String value)	yes
+j2-2.23.0	scalars · additivity: yEs	false
+j2-2.23.0	scalars · additivity: " yes "	false
+j2-2.23.0	scalars · appender names (one is `name: yes`)	[F1, FO, N2, RW, true]
+j2-2.23.0	scalars · Root AppenderRef ref: yes	true
+j2-2.23.0	scalars · Root appenders attached	[true]
+j2-2.23.0	scalars · Logger `name: on` stored as	true
+j2-2.23.0	scalars · Logger includeLocation: yes	true
+j2-2.23.0	scalars · Logger includeLocation: no	false
+j2-2.23.0	scalars · Logger level: off	ERROR
+j2-2.23.0	scalars · RegexFilter useRawMsg: yes	useRawMessage=true, pattern=.*
+j2-2.23.0	scalars · Failover ignoreExceptions: no (String attribute)	false
+j2-2.23.0	scalars · Rewrite ignoreExceptions: no (String attribute)	false
+j2-2.23.0	scalars · File append: yes	true
+j2-2.23.0	scalars · File immediateFlush: off	false
+j2-2.23.0	scalars · File createOnDemand: Yes	true
+j2-2.23.0	scalars · File ignoreExceptions: No	false
+j2-2.23.0	scalars · PatternLayout header: yes (String attribute)	true
+j2-2.23.0	reporter · config	YamlConfiguration:$HOME/apache/log4j-fix-lab/repros/pr-4514/output/base-140ff0af9c-j2-2.4.0/j2-2.23.0/log4j2.yaml
+j2-2.23.0	reporter · app.log (additivity: yes; 2 lines = true)	[org.example.Service m, org.example.Service m]
+j2-2.23.0	reporter · seed.log (append: yes; [seed, appended] = true)	[seed, appended]
+j2-2.23.0	composite · config	CompositeConfiguration:CompositeProbe
+j2-2.23.0	composite · composite additivity: yes	true
+j2-2.23.0	composite · composite additivity: true	true
+j2-2.23.0	composite · composite includeLocation: yes	true
+j2-2.23.0	composite · composite File append: yes	true
+j2-2.23.0	formats · xml config	XmlConfiguration:XmlProbe
+j2-2.23.0	formats · xml additivity yes	false
+j2-2.23.0	formats · xml additivity on	false
+j2-2.23.0	formats · xml additivity true	true
+j2-2.23.0	formats · xml includeLocation yes	false
+j2-2.23.0	formats · json config	JsonConfiguration:JsonProbe
+j2-2.23.0	formats · json additivity yes	false
+j2-2.23.0	formats · json additivity on	false
+j2-2.23.0	formats · json additivity true	true
+j2-2.23.0	formats · json additivity bool	true
+j2-2.23.0	formats · json includeLocation yes	false
+j2-2.23.0	formats · properties config	PropertiesConfiguration:PropsProbe
+j2-2.23.0	formats · properties additivity yes	false
+j2-2.23.0	formats · properties additivity on	false
+j2-2.23.0	formats · properties additivity true	true
+j2-2.23.0	formats · properties includeLocation yes	false
+j3-3.3.0	scalars · config	Jackson3YamlConfiguration:ScalarProbe
+j3-3.3.0	scalars · monitorInterval: 30	30
+j3-3.3.0	scalars · additivity: y	false
+j3-3.3.0	scalars · additivity: "y"	false
+j3-3.3.0	scalars · additivity: 'y'	false
+j3-3.3.0	scalars · additivity: Y	false
+j3-3.3.0	scalars · additivity: "Y"	false
+j3-3.3.0	scalars · additivity: 'Y'	false
+j3-3.3.0	scalars · additivity: yes	false
+j3-3.3.0	scalars · additivity: "yes"	false
+j3-3.3.0	scalars · additivity: 'yes'	false
+j3-3.3.0	scalars · additivity: Yes	false
+j3-3.3.0	scalars · additivity: "Yes"	false
+j3-3.3.0	scalars · additivity: 'Yes'	false
+j3-3.3.0	scalars · additivity: YES	false
+j3-3.3.0	scalars · additivity: "YES"	false
+j3-3.3.0	scalars · additivity: 'YES'	false
+j3-3.3.0	scalars · additivity: n	false
+j3-3.3.0	scalars · additivity: "n"	false
+j3-3.3.0	scalars · additivity: 'n'	false
+j3-3.3.0	scalars · additivity: N	false
+j3-3.3.0	scalars · additivity: "N"	false
+j3-3.3.0	scalars · additivity: 'N'	false
+j3-3.3.0	scalars · additivity: no	false
+j3-3.3.0	scalars · additivity: "no"	false
+j3-3.3.0	scalars · additivity: 'no'	false
+j3-3.3.0	scalars · additivity: No	false
+j3-3.3.0	scalars · additivity: "No"	false
+j3-3.3.0	scalars · additivity: 'No'	false
+j3-3.3.0	scalars · additivity: NO	false
+j3-3.3.0	scalars · additivity: "NO"	false
+j3-3.3.0	scalars · additivity: 'NO'	false
+j3-3.3.0	scalars · additivity: true	true
+j3-3.3.0	scalars · additivity: "true"	true
+j3-3.3.0	scalars · additivity: 'true'	true
+j3-3.3.0	scalars · additivity: True	true
+j3-3.3.0	scalars · additivity: "True"	true
+j3-3.3.0	scalars · additivity: 'True'	true
+j3-3.3.0	scalars · additivity: TRUE	true
+j3-3.3.0	scalars · additivity: "TRUE"	true
+j3-3.3.0	scalars · additivity: 'TRUE'	true
+j3-3.3.0	scalars · additivity: false	false
+j3-3.3.0	scalars · additivity: "false"	false
+j3-3.3.0	scalars · additivity: 'false'	false
+j3-3.3.0	scalars · additivity: False	false
+j3-3.3.0	scalars · additivity: "False"	false
+j3-3.3.0	scalars · additivity: 'False'	false
+j3-3.3.0	scalars · additivity: FALSE	false
+j3-3.3.0	scalars · additivity: "FALSE"	false
+j3-3.3.0	scalars · additivity: 'FALSE'	false
+j3-3.3.0	scalars · additivity: on	false
+j3-3.3.0	scalars · additivity: "on"	false
+j3-3.3.0	scalars · additivity: 'on'	false
+j3-3.3.0	scalars · additivity: On	false
+j3-3.3.0	scalars · additivity: "On"	false
+j3-3.3.0	scalars · additivity: 'On'	false
+j3-3.3.0	scalars · additivity: ON	false
+j3-3.3.0	scalars · additivity: "ON"	false
+j3-3.3.0	scalars · additivity: 'ON'	false
+j3-3.3.0	scalars · additivity: off	false
+j3-3.3.0	scalars · additivity: "off"	false
+j3-3.3.0	scalars · additivity: 'off'	false
+j3-3.3.0	scalars · additivity: Off	false
+j3-3.3.0	scalars · additivity: "Off"	false
+j3-3.3.0	scalars · additivity: 'Off'	false
+j3-3.3.0	scalars · additivity: OFF	false
+j3-3.3.0	scalars · additivity: "OFF"	false
+j3-3.3.0	scalars · additivity: 'OFF'	false
+j3-3.3.0	scalars · additivity: ${sys:probe.yes} (=yes)	false
+j3-3.3.0	scalars · Property country (String value)	NO
+j3-3.3.0	scalars · Property answer (String value)	no
+j3-3.3.0	scalars · Property switch (String value)	on
+j3-3.3.0	scalars · Property flag (String value)	yes
+j3-3.3.0	scalars · Property letter (String value)	y
+j3-3.3.0	scalars · Property quoted (String value)	yes
+j3-3.3.0	scalars · additivity: yEs	false
+j3-3.3.0	scalars · additivity: " yes "	false
+j3-3.3.0	scalars · appender names (one is `name: yes`)	[F1, FO, N2, RW, yes]
+j3-3.3.0	scalars · Root AppenderRef ref: yes	yes
+j3-3.3.0	scalars · Root appenders attached	[yes]
+j3-3.3.0	scalars · Logger `name: on` stored as	on
+j3-3.3.0	scalars · Logger includeLocation: yes	false
+j3-3.3.0	scalars · Logger includeLocation: no	false
+j3-3.3.0	scalars · Logger level: off	OFF
+j3-3.3.0	scalars · RegexFilter useRawMsg: yes	useRawMessage=false, pattern=.*
+j3-3.3.0	scalars · Failover ignoreExceptions: no (String attribute)	true
+j3-3.3.0	scalars · Rewrite ignoreExceptions: no (String attribute)	true
+j3-3.3.0	scalars · File append: yes	false
+j3-3.3.0	scalars · File immediateFlush: off	false
+j3-3.3.0	scalars · File createOnDemand: Yes	false
+j3-3.3.0	scalars · File ignoreExceptions: No	false
+j3-3.3.0	scalars · PatternLayout header: yes (String attribute)	yes
+j3-3.3.0	reporter · config	Jackson3YamlConfiguration:$HOME/apache/log4j-fix-lab/repros/pr-4514/output/base-140ff0af9c-j2-2.4.0/j3-3.3.0/log4j2.yaml
+j3-3.3.0	reporter · app.log (additivity: yes; 2 lines = true)	[org.example.Service m]
+j3-3.3.0	reporter · seed.log (append: yes; [seed, appended] = true)	[appended]
+j3-3.3.0	composite · config	CompositeConfiguration:CompositeProbe
+j3-3.3.0	composite · composite additivity: yes	false
+j3-3.3.0	composite · composite additivity: true	true
+j3-3.3.0	composite · composite includeLocation: yes	false
+j3-3.3.0	composite · composite File append: yes	false
+j3-3.3.0	formats · xml config	XmlConfiguration:XmlProbe
+j3-3.3.0	formats · xml additivity yes	false
+j3-3.3.0	formats · xml additivity on	false
+j3-3.3.0	formats · xml additivity true	true
+j3-3.3.0	formats · xml includeLocation yes	false
+j3-3.3.0	formats · json config	XmlConfiguration:$HOME/apache/log4j-fix-lab/repros/pr-4514/output/base-140ff0af9c-j2-2.4.0/j3-3.3.0/f.json
+j3-3.3.0	formats · json additivity yes	MISSING
+j3-3.3.0	formats · json additivity on	MISSING
+j3-3.3.0	formats · json additivity true	MISSING
+j3-3.3.0	formats · json additivity bool	MISSING
+j3-3.3.0	formats · json includeLocation yes	MISSING
+j3-3.3.0	formats · properties config	PropertiesConfiguration:PropsProbe
+j3-3.3.0	formats · properties additivity yes	false
+j3-3.3.0	formats · properties additivity on	false
+j3-3.3.0	formats · properties additivity true	true
+j3-3.3.0	formats · properties includeLocation yes	false
+j2-2.23.0+j3-3.3.0	scalars · config	Jackson3YamlConfiguration:ScalarProbe
+j2-2.23.0+j3-3.3.0	scalars · monitorInterval: 30	30
+j2-2.23.0+j3-3.3.0	scalars · additivity: y	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: "y"	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: 'y'	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: Y	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: "Y"	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: 'Y'	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: yes	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: "yes"	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: 'yes'	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: Yes	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: "Yes"	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: 'Yes'	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: YES	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: "YES"	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: 'YES'	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: n	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: "n"	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: 'n'	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: N	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: "N"	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: 'N'	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: no	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: "no"	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: 'no'	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: No	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: "No"	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: 'No'	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: NO	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: "NO"	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: 'NO'	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: true	true
+j2-2.23.0+j3-3.3.0	scalars · additivity: "true"	true
+j2-2.23.0+j3-3.3.0	scalars · additivity: 'true'	true
+j2-2.23.0+j3-3.3.0	scalars · additivity: True	true
+j2-2.23.0+j3-3.3.0	scalars · additivity: "True"	true
+j2-2.23.0+j3-3.3.0	scalars · additivity: 'True'	true
+j2-2.23.0+j3-3.3.0	scalars · additivity: TRUE	true
+j2-2.23.0+j3-3.3.0	scalars · additivity: "TRUE"	true
+j2-2.23.0+j3-3.3.0	scalars · additivity: 'TRUE'	true
+j2-2.23.0+j3-3.3.0	scalars · additivity: false	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: "false"	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: 'false'	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: False	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: "False"	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: 'False'	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: FALSE	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: "FALSE"	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: 'FALSE'	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: on	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: "on"	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: 'on'	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: On	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: "On"	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: 'On'	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: ON	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: "ON"	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: 'ON'	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: off	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: "off"	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: 'off'	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: Off	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: "Off"	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: 'Off'	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: OFF	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: "OFF"	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: 'OFF'	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: ${sys:probe.yes} (=yes)	false
+j2-2.23.0+j3-3.3.0	scalars · Property country (String value)	NO
+j2-2.23.0+j3-3.3.0	scalars · Property answer (String value)	no
+j2-2.23.0+j3-3.3.0	scalars · Property switch (String value)	on
+j2-2.23.0+j3-3.3.0	scalars · Property flag (String value)	yes
+j2-2.23.0+j3-3.3.0	scalars · Property letter (String value)	y
+j2-2.23.0+j3-3.3.0	scalars · Property quoted (String value)	yes
+j2-2.23.0+j3-3.3.0	scalars · additivity: yEs	false
+j2-2.23.0+j3-3.3.0	scalars · additivity: " yes "	false
+j2-2.23.0+j3-3.3.0	scalars · appender names (one is `name: yes`)	[F1, FO, N2, RW, yes]
+j2-2.23.0+j3-3.3.0	scalars · Root AppenderRef ref: yes	yes
+j2-2.23.0+j3-3.3.0	scalars · Root appenders attached	[yes]
+j2-2.23.0+j3-3.3.0	scalars · Logger `name: on` stored as	on
+j2-2.23.0+j3-3.3.0	scalars · Logger includeLocation: yes	false
+j2-2.23.0+j3-3.3.0	scalars · Logger includeLocation: no	false
+j2-2.23.0+j3-3.3.0	scalars · Logger level: off	OFF
+j2-2.23.0+j3-3.3.0	scalars · RegexFilter useRawMsg: yes	useRawMessage=false, pattern=.*
+j2-2.23.0+j3-3.3.0	scalars · Failover ignoreExceptions: no (String attribute)	true
+j2-2.23.0+j3-3.3.0	scalars · Rewrite ignoreExceptions: no (String attribute)	true
+j2-2.23.0+j3-3.3.0	scalars · File append: yes	false
+j2-2.23.0+j3-3.3.0	scalars · File immediateFlush: off	false
+j2-2.23.0+j3-3.3.0	scalars · File createOnDemand: Yes	false
+j2-2.23.0+j3-3.3.0	scalars · File ignoreExceptions: No	false
+j2-2.23.0+j3-3.3.0	scalars · PatternLayout header: yes (String attribute)	yes
+j2-2.23.0+j3-3.3.0	reporter · config	Jackson3YamlConfiguration:$HOME/apache/log4j-fix-lab/repros/pr-4514/output/base-140ff0af9c-j2-2.4.0/j2-2.23.0+j3-3.3.0/log4j2.yaml
+j2-2.23.0+j3-3.3.0	reporter · app.log (additivity: yes; 2 lines = true)	[org.example.Service m]
+j2-2.23.0+j3-3.3.0	reporter · seed.log (append: yes; [seed, appended] = true)	[appended]
+j2-2.23.0+j3-3.3.0	composite · config	CompositeConfiguration:CompositeProbe
+j2-2.23.0+j3-3.3.0	composite · composite additivity: yes	false
+j2-2.23.0+j3-3.3.0	composite · composite additivity: true	true
+j2-2.23.0+j3-3.3.0	composite · composite includeLocation: yes	false
+j2-2.23.0+j3-3.3.0	composite · composite File append: yes	false
+j2-2.23.0+j3-3.3.0	formats · xml config	XmlConfiguration:XmlProbe
+j2-2.23.0+j3-3.3.0	formats · xml additivity yes	false
+j2-2.23.0+j3-3.3.0	formats · xml additivity on	false
+j2-2.23.0+j3-3.3.0	formats · xml additivity true	true
+j2-2.23.0+j3-3.3.0	formats · xml includeLocation yes	false
+j2-2.23.0+j3-3.3.0	formats · json config	JsonConfiguration:JsonProbe
+j2-2.23.0+j3-3.3.0	formats · json additivity yes	false
+j2-2.23.0+j3-3.3.0	formats · json additivity on	false
+j2-2.23.0+j3-3.3.0	formats · json additivity true	true
+j2-2.23.0+j3-3.3.0	formats · json additivity bool	true
+j2-2.23.0+j3-3.3.0	formats · json includeLocation yes	false
+j2-2.23.0+j3-3.3.0	formats · properties config	PropertiesConfiguration:PropsProbe
+j2-2.23.0+j3-3.3.0	formats · properties additivity yes	false
+j2-2.23.0+j3-3.3.0	formats · properties additivity on	false
+j2-2.23.0+j3-3.3.0	formats · properties additivity true	true
+j2-2.23.0+j3-3.3.0	formats · properties includeLocation yes	false
+no-jackson	formats · xml config	XmlConfiguration:XmlProbe
+no-jackson	formats · xml additivity yes	false
+no-jackson	formats · xml additivity on	false
+no-jackson	formats · xml additivity true	true
+no-jackson	formats · xml includeLocation yes	false
+no-jackson	formats · json config	XmlConfiguration:$HOME/apache/log4j-fix-lab/repros/pr-4514/output/base-140ff0af9c-j2-2.4.0/no-jackson/f.json
+no-jackson	formats · json additivity yes	MISSING
+no-jackson	formats · json additivity on	MISSING
+no-jackson	formats · json additivity true	MISSING
+no-jackson	formats · json additivity bool	MISSING
+no-jackson	formats · json includeLocation yes	MISSING
+no-jackson	formats · properties config	PropertiesConfiguration:PropsProbe
+no-jackson	formats · properties additivity yes	false
+no-jackson	formats · properties additivity on	false
+no-jackson	formats · properties additivity true	true
+no-jackson	formats · properties includeLocation yes	false
+no-jackson-java8	formats · xml config	XmlConfiguration:XmlProbe
+no-jackson-java8	formats · xml additivity yes	false
+no-jackson-java8	formats · xml additivity on	false
+no-jackson-java8	formats · xml additivity true	true
+no-jackson-java8	formats · xml includeLocation yes	false
+no-jackson-java8	formats · json config	XmlConfiguration:$HOME/apache/log4j-fix-lab/repros/pr-4514/output/base-140ff0af9c-j2-2.4.0/no-jackson-java8/f.json
+no-jackson-java8	formats · json additivity yes	MISSING
+no-jackson-java8	formats · json additivity on	MISSING
+no-jackson-java8	formats · json additivity true	MISSING
+no-jackson-java8	formats · json additivity bool	MISSING
+no-jackson-java8	formats · json includeLocation yes	MISSING
+no-jackson-java8	formats · properties config	PropertiesConfiguration:PropsProbe
+no-jackson-java8	formats · properties additivity yes	false
+no-jackson-java8	formats · properties additivity on	false
+no-jackson-java8	formats · properties additivity true	true
+no-jackson-java8	formats · properties includeLocation yes	false
+j2-2.23.0-java8	scalars · config	YamlConfiguration:ScalarProbe
+j2-2.23.0-java8	scalars · monitorInterval: 30	30
+j2-2.23.0-java8	scalars · additivity: y	false
+j2-2.23.0-java8	scalars · additivity: "y"	false
+j2-2.23.0-java8	scalars · additivity: 'y'	false
+j2-2.23.0-java8	scalars · additivity: Y	false
+j2-2.23.0-java8	scalars · additivity: "Y"	false
+j2-2.23.0-java8	scalars · additivity: 'Y'	false
+j2-2.23.0-java8	scalars · additivity: yes	true
+j2-2.23.0-java8	scalars · additivity: "yes"	false
+j2-2.23.0-java8	scalars · additivity: 'yes'	false
+j2-2.23.0-java8	scalars · additivity: Yes	true
+j2-2.23.0-java8	scalars · additivity: "Yes"	false
+j2-2.23.0-java8	scalars · additivity: 'Yes'	false
+j2-2.23.0-java8	scalars · additivity: YES	true
+j2-2.23.0-java8	scalars · additivity: "YES"	false
+j2-2.23.0-java8	scalars · additivity: 'YES'	false
+j2-2.23.0-java8	scalars · additivity: n	false
+j2-2.23.0-java8	scalars · additivity: "n"	false
+j2-2.23.0-java8	scalars · additivity: 'n'	false
+j2-2.23.0-java8	scalars · additivity: N	false
+j2-2.23.0-java8	scalars · additivity: "N"	false
+j2-2.23.0-java8	scalars · additivity: 'N'	false
+j2-2.23.0-java8	scalars · additivity: no	false
+j2-2.23.0-java8	scalars · additivity: "no"	false
+j2-2.23.0-java8	scalars · additivity: 'no'	false
+j2-2.23.0-java8	scalars · additivity: No	false
+j2-2.23.0-java8	scalars · additivity: "No"	false
+j2-2.23.0-java8	scalars · additivity: 'No'	false
+j2-2.23.0-java8	scalars · additivity: NO	false
+j2-2.23.0-java8	scalars · additivity: "NO"	false
+j2-2.23.0-java8	scalars · additivity: 'NO'	false
+j2-2.23.0-java8	scalars · additivity: true	true
+j2-2.23.0-java8	scalars · additivity: "true"	true
+j2-2.23.0-java8	scalars · additivity: 'true'	true
+j2-2.23.0-java8	scalars · additivity: True	true
+j2-2.23.0-java8	scalars · additivity: "True"	true
+j2-2.23.0-java8	scalars · additivity: 'True'	true
+j2-2.23.0-java8	scalars · additivity: TRUE	true
+j2-2.23.0-java8	scalars · additivity: "TRUE"	true
+j2-2.23.0-java8	scalars · additivity: 'TRUE'	true
+j2-2.23.0-java8	scalars · additivity: false	false
+j2-2.23.0-java8	scalars · additivity: "false"	false
+j2-2.23.0-java8	scalars · additivity: 'false'	false
+j2-2.23.0-java8	scalars · additivity: False	false
+j2-2.23.0-java8	scalars · additivity: "False"	false
+j2-2.23.0-java8	scalars · additivity: 'False'	false
+j2-2.23.0-java8	scalars · additivity: FALSE	false
+j2-2.23.0-java8	scalars · additivity: "FALSE"	false
+j2-2.23.0-java8	scalars · additivity: 'FALSE'	false
+j2-2.23.0-java8	scalars · additivity: on	true
+j2-2.23.0-java8	scalars · additivity: "on"	false
+j2-2.23.0-java8	scalars · additivity: 'on'	false
+j2-2.23.0-java8	scalars · additivity: On	true
+j2-2.23.0-java8	scalars · additivity: "On"	false
+j2-2.23.0-java8	scalars · additivity: 'On'	false
+j2-2.23.0-java8	scalars · additivity: ON	true
+j2-2.23.0-java8	scalars · additivity: "ON"	false
+j2-2.23.0-java8	scalars · additivity: 'ON'	false
+j2-2.23.0-java8	scalars · additivity: off	false
+j2-2.23.0-java8	scalars · additivity: "off"	false
+j2-2.23.0-java8	scalars · additivity: 'off'	false
+j2-2.23.0-java8	scalars · additivity: Off	false
+j2-2.23.0-java8	scalars · additivity: "Off"	false
+j2-2.23.0-java8	scalars · additivity: 'Off'	false
+j2-2.23.0-java8	scalars · additivity: OFF	false
+j2-2.23.0-java8	scalars · additivity: "OFF"	false
+j2-2.23.0-java8	scalars · additivity: 'OFF'	false
+j2-2.23.0-java8	scalars · additivity: ${sys:probe.yes} (=yes)	false
+j2-2.23.0-java8	scalars · Property country (String value)	false
+j2-2.23.0-java8	scalars · Property answer (String value)	false
+j2-2.23.0-java8	scalars · Property switch (String value)	true
+j2-2.23.0-java8	scalars · Property flag (String value)	true
+j2-2.23.0-java8	scalars · Property letter (String value)	y
+j2-2.23.0-java8	scalars · Property quoted (String value)	yes
+j2-2.23.0-java8	scalars · additivity: yEs	false
+j2-2.23.0-java8	scalars · additivity: " yes "	false
+j2-2.23.0-java8	scalars · appender names (one is `name: yes`)	[F1, FO, N2, RW, true]
+j2-2.23.0-java8	scalars · Root AppenderRef ref: yes	true
+j2-2.23.0-java8	scalars · Root appenders attached	[true]
+j2-2.23.0-java8	scalars · Logger `name: on` stored as	true
+j2-2.23.0-java8	scalars · Logger includeLocation: yes	true
+j2-2.23.0-java8	scalars · Logger includeLocation: no	false
+j2-2.23.0-java8	scalars · Logger level: off	ERROR
+j2-2.23.0-java8	scalars · RegexFilter useRawMsg: yes	useRawMessage=true, pattern=.*
+j2-2.23.0-java8	scalars · Failover ignoreExceptions: no (String attribute)	false
+j2-2.23.0-java8	scalars · Rewrite ignoreExceptions: no (String attribute)	false
+j2-2.23.0-java8	scalars · File append: yes	true
+j2-2.23.0-java8	scalars · File immediateFlush: off	false
+j2-2.23.0-java8	scalars · File createOnDemand: Yes	true
+j2-2.23.0-java8	scalars · File ignoreExceptions: No	false
+j2-2.23.0-java8	scalars · PatternLayout header: yes (String attribute)	true

@@ -1,0 +1,80 @@
+log4j-api: $HOME/.m2/repository/org/apache/logging/log4j/log4j-api/2.26.1/log4j-api-2.26.1.jar
+log4j-core: $HOME/.m2/repository/org/apache/logging/log4j/log4j-core/2.26.1/log4j-core-2.26.1.jar
+java: openjdk version "17.0.14" 2025-01-21
+== unit
+U1 reused small map, putAll from a capacity-16 map with 4 entries, put a 5th (the PR's test): FAIL java.lang.ArrayIndexOutOfBoundsException: arraycopy: last destination index 5 out of bounds for object array[4]
+U2 copy constructor from a non-empty map, then 20 new keys: ok size=24
+U3 copy constructor from an empty capacity-16 map, then put: ok size=1 capacity=16 threshold=16
+U4 new map, putAll from a 5-entry map, then 20 new keys: ok size=25
+U5 reused small map, putAll from a map that does not fit, then 20 new keys: ok size=25
+U6 map reused after a merge, putAll into it again, then 20 new keys: ok size=22 after merge capacity=16 threshold=2 after reuse capacity=16 threshold=16
+U7 source with a null key: FAIL java.lang.ArrayIndexOutOfBoundsException: arraycopy: last destination index 5 out of bounds for object array[4]
+U8 frozen target still rejects putAll: ok Frozen collection cannot be modified
+U9 reused full map: remove one, put two: FAIL java.lang.ArrayIndexOutOfBoundsException: arraycopy: last destination index 5 out of bounds for object array[4]
+U10 reused full map serialized and read back on the same version, then put: ok size=5 capacity=4 threshold=4
+U11 stream written by 2.25.6.ser read on this version, then put: not readable on this version: java.io.InvalidClassException: org.apache.logging.log4j.util.SortedArrayStringMap; local class incompatible: stream classdesc serialVersionUID = -3516174557123823846, local class serialVersionUID = -5748905872274478116
+U11 stream written by short-pass-2.26.1.ser read on this version, then put: ok size=5 capacity=4 threshold=4
+U12 20000 random single-threaded sequences against a TreeMap model: FAIL threw 122 of 20000, wrong content 0, steps with threshold above array length 6233 first: put k14; clear; put k19; put k17; put k10; put k0; put k14; clear; clear; putAll cap 16 size 8; put k11; -> java.lang.ArrayIndexOutOfBoundsException: arraycopy: last destination index 9 out of bounds for object array[8]
+UNIT FAIL 4 case(s)
+== provider
+provider: empty-context delivered 1 of 1, four-entries delivered 999 of 1000
+last line: four-entries {a=1, b=2, c=3, d=4, span_id=v1, trace_flags=v2, trace_id=v0}
+stderr: 1919 bytes, ArrayIndexOutOfBoundsException mentioned 2 times
+stderr, first 900 chars: 2026-12-03T21:57:12.633004Z main WARN org.apache.logging.log4j.spi.AbstractLogger caught java.lang.ArrayIndexOutOfBoundsException logging ReusableSimpleMessage: four-entries
+java.lang.ArrayIndexOutOfBoundsException: arraycopy: last destination index 5 out of bounds for object array[4]
+	at java.base/java.lang.System.arraycopy(Native Method)
+	at org.apache.logging.log4j.util.SortedArrayStringMap.insertAt(SortedArrayStringMap.java:223)
+	at org.apache.logging.log4j.util.SortedArrayStringMap.putValue(SortedArrayStringMap.java:217)
+	at org.apache.logging.log4j.util.SortedArrayStringMap.lambda$static$0(SortedArrayStringMap.java:64)
+	at org.apache.logging.log4j.core.impl.JdkMapAdapterStringMap.forEach(JdkMapAdapterStringMap.java:127)
+	at org.apache.logging.log4j.util.SortedArrayStringMap.putAll(SortedArrayStringMap.java:248)
+	at org.apache.logging.log4j.core.impl.ThreadContextDataInjector$ForGar
+FAIL
+== provider-control
+provider: empty-context delivered 1 of 1, four-entries delivered 1000 of 1000
+last line: four-entries {a=1, b=2, c=3, d=4, span_id=v1, trace_flags=v2, trace_id=v0}
+stderr: 0 bytes, ArrayIndexOutOfBoundsException mentioned 0 times
+stderr, first 900 chars: 
+PASS
+== sync-props
+sync-props: empty-context delivered 256 of 256, four-entries delivered 256 of 256
+last line: four-entries {a=1, app=shop, b=2, c=3, d=4}
+stderr: 0 bytes, ArrayIndexOutOfBoundsException mentioned 0 times
+stderr, first 900 chars: 
+PASS
+== async-props
+async-props: empty-context delivered 256 of 256, four-entries delivered 0 of 256
+last line: empty-context {app=shop}
+stderr: 361196 bytes, ArrayIndexOutOfBoundsException mentioned 512 times
+stderr, first 900 chars: AsyncLogger error handling event seq=256, value='org.apache.logging.log4j.core.async.RingBufferLogEvent@798e4254': java.lang.ArrayIndexOutOfBoundsException: arraycopy: last destination index 5 out of bounds for object array[4]
+java.lang.ArrayIndexOutOfBoundsException: arraycopy: last destination index 5 out of bounds for object array[4]
+	at java.base/java.lang.System.arraycopy(Native Method)
+	at org.apache.logging.log4j.util.SortedArrayStringMap.insertAt(SortedArrayStringMap.java:223)
+	at org.apache.logging.log4j.util.SortedArrayStringMap.putValue(SortedArrayStringMap.java:217)
+	at org.apache.logging.log4j.core.async.AsyncLogger.onPropertiesPresent(AsyncLogger.java:580)
+	at org.apache.logging.log4j.core.async.AsyncLogger.actualAsyncLog(AsyncLogger.java:565)
+	at org.apache.logging.log4j.core.async.RingBufferLogEvent.execute(RingBufferLogEvent.java:172)
+	at org.apache.logging.log4j.core.as
+FAIL
+== alloc
+alloc tc-first extra=0: 48.0 B/event over 100000 events, delivered 130000 of 130000, AIOOBE mentions 0
+alloc tc-first extra=0: 48.0 B/event over 100000 events, delivered 130000 of 130000, AIOOBE mentions 0
+alloc tc-first extra=0: 48.0 B/event over 100000 events, delivered 130000 of 130000, AIOOBE mentions 0
+alloc tc-first extra=0: 48.0 B/event over 100000 events, delivered 130000 of 130000, AIOOBE mentions 0
+alloc tc-first extra=0: 48.0 B/event over 100000 events, delivered 130000 of 130000, AIOOBE mentions 0
+alloc tc-first extra=0: 48.0 B/event over 100000 events, delivered 130000 of 130000, AIOOBE mentions 0
+alloc tc-first extra=0: 48.0 B/event over 100000 events, delivered 130000 of 130000, AIOOBE mentions 0
+alloc tc-first extra=3: 80.1 B/event over 100000 events, delivered 130000 of 130000, AIOOBE mentions 0
+alloc tc-first extra=3: 80.0 B/event over 100000 events, delivered 130000 of 130000, AIOOBE mentions 0
+alloc tc-first extra=3: 80.0 B/event over 100000 events, delivered 130000 of 130000, AIOOBE mentions 0
+alloc tc-first extra=3: 80.1 B/event over 100000 events, delivered 130000 of 130000, AIOOBE mentions 0
+alloc tc-first extra=3: 76.4 B/event over 100000 events, delivered 130000 of 130000, AIOOBE mentions 0
+alloc tc-first extra=3: 80.1 B/event over 100000 events, delivered 130000 of 130000, AIOOBE mentions 0
+alloc tc-first extra=3: 80.1 B/event over 100000 events, delivered 130000 of 130000, AIOOBE mentions 0
+alloc empty-first extra=3: 616.1 B/event over 100000 events, delivered 130000 of 130001, AIOOBE mentions 2
+alloc empty-first extra=3: 595.0 B/event over 100000 events, delivered 130000 of 130001, AIOOBE mentions 2
+alloc empty-first extra=3: 604.0 B/event over 100000 events, delivered 130000 of 130001, AIOOBE mentions 2
+alloc empty-first extra=3: 616.0 B/event over 100000 events, delivered 130000 of 130001, AIOOBE mentions 2
+alloc empty-first extra=3: 616.1 B/event over 100000 events, delivered 130000 of 130001, AIOOBE mentions 2
+alloc empty-first extra=3: 616.1 B/event over 100000 events, delivered 130000 of 130001, AIOOBE mentions 2
+alloc empty-first extra=3: 616.1 B/event over 100000 events, delivered 130000 of 130001, AIOOBE mentions 2

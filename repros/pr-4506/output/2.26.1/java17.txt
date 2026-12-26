@@ -1,0 +1,27 @@
+#### 2.26.1 on java 17.0.14
+== A reporter's Main, no configuration, no flags, resolver delay 5000 ms
+5143
+== B Repro, no configuration, no flags, delay 1500 ms
+first getLogger 1642 ms, second getLogger 0 ms
+${hostName} = localhost, configuration DefaultConfiguration
+== C Repro, -Dlog4j2.debug=true, delay 1500 ms (lines total, then every line naming the host or the resolver)
+     167
+151:first getLogger 1650 ms, second getLogger 0 ms
+152:${hostName} = localhost, configuration DefaultConfiguration
+== D Repro, -Dlog4j2.statusLoggerLevel=WARN, no configuration, delay 1500 ms
+2026-12-03T21:28:14.981840Z main WARN No Log4j 2 configuration file found. Using default configuration (logging only errors to the console), or user programmatically provided configurations. Set system property 'log4j2.debug' to s
+first getLogger 1640 ms, second getLogger 0 ms
+${hostName} = localhost, configuration DefaultConfiguration
+== E Repro, configuration with status="WARN", delay 1500 ms
+first getLogger 1697 ms, second getLogger 0 ms
+${hostName} = localhost, configuration XmlConfiguration
+== F Repro, configuration with <Property name="hostName">, delay 1500 ms
+first getLogger 1699 ms, second getLogger 0 ms
+${hostName} = fixed-by-config, configuration XmlConfiguration
+== G Repro reconfigure, status="WARN", Syslog + Rfc5424 + GELF layouts, delay 1500 ms
+first getLogger 3510 ms, second getLogger 0 ms
+${hostName} = localhost, configuration XmlConfiguration
+reconfigure after 5.5 s 3365 ms
+== H control: Repro, no slow resolver, no configuration
+first getLogger 120 ms, second getLogger 0 ms
+${hostName} = localhost, configuration DefaultConfiguration

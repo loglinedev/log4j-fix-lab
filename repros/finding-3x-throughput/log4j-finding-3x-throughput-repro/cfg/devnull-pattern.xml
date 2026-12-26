@@ -1,0 +1,8 @@
+<Configuration status="ERROR">
+  <Appenders>
+    <File name="F" fileName="/dev/null" append="false" immediateFlush="false">
+      <PatternLayout pattern="%d %p [%t] %c %X{requestId} - %m%n"/>
+    </File>
+  </Appenders>
+  <Loggers><Root level="info"><AppenderRef ref="F"/></Root></Loggers>
+</Configuration>

@@ -1,0 +1,4 @@
+getCookies() on a request without cookies: null
+control ${web:request.uri} = /no-cookies
+CASE 1 ${web:cookie.foo} = null
+CASE 2 ${web:request.uri} before, inside and after a nested log4j.requestExecutor call = [/outer, /inner, /outer]

@@ -1,0 +1,25 @@
+== Spring Boot 4.0.10, Java 17, log4j 2.26.1, log4j-spring-boot: module-first ==
+-- A. log4j2-spring.xml on the class path, no profile
+RESULT boot=4.0.10 log4j=2.26.1 java=17.0.14 log4j-spring-boot on class path=true
+RESULT startup=FAILED cause[0] java.lang.IllegalAccessError: class org.apache.logging.log4j.spring.boot.Log4j2SpringBootLoggingSystem tried to access method 'void org.springframework.boot.logging.log4j2.Log4J2LoggingSystem.<init>(java.lang.ClassLoader)' (org.apache.logging.log4j.spring.boot.Log4j2SpringBootLoggingSystem and org.
+RESULT   thrown at org.apache.logging.log4j.spring.boot.Log4j2SpringBootLoggingSystem.<init>(Log4j2SpringBootLoggingSystem.java:77)
+RESULT   thrown at org.apache.logging.log4j.spring.boot.Log4j2SpringBootLoggingSystem$Factory.getLoggingSystem(Log4j2SpringBootLoggingSystem.java:266)
+RESULT   thrown at org.springframework.boot.logging.DelegatingLoggingSystemFactory.getLoggingSystem(DelegatingLoggingSystemFactory.java:34)
+RESULT   thrown at org.springframework.boot.logging.LoggingSystem.get(LoggingSystem.java:158)
+exit: 1
+
+== Spring Boot 4.0.10, Java 17, log4j 2.26.1, log4j-spring-boot: module-last ==
+-- A. log4j2-spring.xml on the class path, no profile
+RESULT boot=4.0.10 log4j=2.26.1 java=17.0.14 log4j-spring-boot on class path=true
+RESULT log line: app=repro-app profile=none Starting App using Java 17.0.14 with PID <pid> (<repro>/target/classes-2.26.1-boot4.0.10-java17 started by user in <repro>)
+RESULT log line: app=repro-app profile=none No active profile set, falling back to 1 default profile: "default"
+RESULT log line: app=repro-app profile=none Started App in <t> seconds
+RESULT startup=OK loggingSystem=org.springframework.boot.logging.log4j2.Log4J2LoggingSystem
+RESULT log line: app=repro-app profile=none probe
+RESULT configuration=XmlConfiguration appenders=[Plain]
+RESULT lookup spring -> org.springframework.boot.logging.log4j2.SpringEnvironmentLookup
+RESULT ${spring:spring.application.name} resolves to -> repro-app
+RESULT arbiter SpringProfile -> org.springframework.boot.logging.log4j2.SpringProfileArbiter
+RESULT property log4j2.reproProbe from application.properties -> fromSpring
+exit: 0
+

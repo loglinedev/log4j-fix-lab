@@ -1,0 +1,537 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] Apache Log4j BOM                                                   [pom]
+[INFO] Apache Log4j Parent                                                [pom]
+[INFO] Apache Log4j API                                                   [jar]
+[INFO] Apache Log4j Core                                                  [jar]
+[INFO] 
+[INFO] -----------------< org.apache.logging.log4j:log4j-bom >-----------------
+[INFO] Building Apache Log4j BOM 2.27.0-SNAPSHOT                          [1/4]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-maven-version) @ log4j-bom ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireMavenVersion passed
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-java-version) @ log4j-bom ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-upper-bound-deps) @ log4j-bom ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.RequireUpperBoundDeps passed
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (ban-wildcard-imports) @ log4j-bom ---
+[INFO] Rule 0: org.apache.maven.plugins.enforcer.RestrictImports passed
+[INFO] 
+[INFO] --- build-helper:3.6.1:parse-version (parse-version) @ log4j-bom ---
+[INFO] 
+[INFO] --- xml:1.1.0:validate (validate-changelog) @ log4j-bom ---
+[INFO] 
+[INFO] --- remote-resources:3.3.0:process (process-resource-bundles) @ log4j-bom ---
+[INFO] Preparing remote bundle org.apache.apache.resources:apache-jar-resource-bundle:1.7
+[INFO] Copying 3 resources from 1 bundle.
+[INFO] 
+[INFO] --- flatten:1.7.0:flatten (flatten-revision) @ log4j-bom ---
+[INFO] Generating flattened POM of project org.apache.logging.log4j:log4j-bom:pom:2.27.0-SNAPSHOT...
+[INFO] 
+[INFO] --- flatten:1.7.0:flatten (flatten-bom) @ log4j-bom ---
+[INFO] Generating flattened POM of project org.apache.logging.log4j:log4j-bom:pom:2.27.0-SNAPSHOT...
+[INFO] 
+[INFO] --- clean:3.4.1:clean (delete-module-descriptor) @ log4j-bom ---
+[INFO] 
+[INFO] --- bnd:7.1.0:bnd-process (generate-module-descriptors) @ log4j-bom ---
+[INFO] 
+[INFO] --- cyclonedx:2.9.1:makeAggregateBom (generate-sbom) @ log4j-bom ---
+[INFO] CycloneDX: Resolving Aggregated Dependencies
+[INFO] CycloneDX: Creating BOM version 1.6 with 43 component(s)
+[INFO] CycloneDX: Writing and validating BOM (XML): $HOME/apache/log4j-wt/pr4581/target/bom.xml
+[INFO]            attaching as log4j-bom-2.27.0-SNAPSHOT-cyclonedx.xml
+[INFO] 
+[INFO] >>> spotbugs:4.9.3.0:check (default-spotbugs) > :spotbugs @ log4j-bom >>>
+[INFO] 
+[INFO] --- spotbugs:4.9.3.0:spotbugs (spotbugs) @ log4j-bom ---
+[INFO] Skipping com.github.spotbugs:spotbugs-maven-plugin:4.9.3.0:spotbugs report goal
+[INFO] 
+[INFO] <<< spotbugs:4.9.3.0:check (default-spotbugs) < :spotbugs @ log4j-bom <<<
+[INFO] 
+[INFO] 
+[INFO] --- spotbugs:4.9.3.0:check (default-spotbugs) @ log4j-bom ---
+[INFO] 
+[INFO] --- apache-rat:0.16.1:check (default) @ log4j-bom ---
+[INFO] Rat check: Summary over all files. Unapproved: 0, unknown: 0, generated: 1, approved: 406 licenses.
+[INFO] 
+[INFO] --- spotless:2.44.5:check (default-spotless) @ log4j-bom ---
+[INFO] Index file does not exist. Fallback to an empty index
+[INFO] Spotless.Format is keeping 79 files clean - 0 needs changes to be clean, 79 were already clean, 0 were skipped because caching determined they were already clean
+[INFO] Spotless.Format is keeping 67 files clean - 0 needs changes to be clean, 67 were already clean, 0 were skipped because caching determined they were already clean
+[INFO] Spotless.Java is keeping 15 files clean - 0 needs changes to be clean, 15 were already clean, 0 were skipped because caching determined they were already clean
+[INFO] Sorting file /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/pom5821662388635215736.xml
+[INFO] Pom file is already sorted, exiting
+[INFO] Spotless.Pom is keeping 1 files clean - 0 needs changes to be clean, 1 were already clean, 0 were skipped because caching determined they were already clean
+[INFO] Spotless.Yaml is keeping 82 files clean - 0 needs changes to be clean, 82 were already clean, 0 were skipped because caching determined they were already clean
+[INFO] 
+[INFO] --- bnd-baseline:7.1.0:baseline (check-api-compat) @ log4j-bom ---
+[INFO] skip project with packaging=pom
+[INFO] 
+[INFO] -------------------< org.apache.logging.log4j:log4j >-------------------
+[INFO] Building Apache Log4j Parent 2.27.0-SNAPSHOT                       [2/4]
+[INFO]   from log4j-parent/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-maven-version) @ log4j ---
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-java-version) @ log4j ---
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-upper-bound-deps) @ log4j ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.RequireUpperBoundDeps passed
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (ban-wildcard-imports) @ log4j ---
+[INFO] Rule 0: org.apache.maven.plugins.enforcer.RestrictImports passed
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (ban-logging-dependencies) @ log4j ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- build-helper:3.6.1:parse-version (parse-version) @ log4j ---
+[INFO] 
+[INFO] --- clean:3.4.1:clean (delete-module-descriptors) @ log4j ---
+[INFO] 
+[INFO] --- remote-resources:3.3.0:process (process-resource-bundles) @ log4j ---
+[INFO] Preparing remote bundle org.apache.apache.resources:apache-jar-resource-bundle:1.7
+[INFO] Copying 3 resources from 1 bundle.
+[INFO] 
+[INFO] --- flatten:1.7.0:flatten (flatten-revision) @ log4j ---
+[INFO] Generating flattened POM of project org.apache.logging.log4j:log4j:pom:2.27.0-SNAPSHOT...
+[INFO] 
+[INFO] --- clean:3.4.1:clean (delete-module-descriptor) @ log4j ---
+[INFO] 
+[INFO] --- bnd:7.1.0:bnd-process (generate-module-descriptors) @ log4j ---
+[INFO] 
+[INFO] --- cyclonedx:2.9.1:makeAggregateBom (generate-sbom) @ log4j ---
+[INFO] CycloneDX: Resolving Dependencies
+[INFO] CycloneDX: Creating BOM version 1.6 with 6 component(s)
+[INFO] CycloneDX: Writing and validating BOM (XML): $HOME/apache/log4j-wt/pr4581/log4j-parent/target/bom.xml
+[INFO]            attaching as log4j-2.27.0-SNAPSHOT-cyclonedx.xml
+[INFO] 
+[INFO] --- gradle-module-metadata:1.2:gmm (default) @ log4j ---
+[INFO] 
+[INFO] >>> spotbugs:4.9.3.0:check (default-spotbugs) > :spotbugs @ log4j >>>
+[INFO] 
+[INFO] --- spotbugs:4.9.3.0:spotbugs (spotbugs) @ log4j ---
+[INFO] Skipping com.github.spotbugs:spotbugs-maven-plugin:4.9.3.0:spotbugs report goal
+[INFO] 
+[INFO] <<< spotbugs:4.9.3.0:check (default-spotbugs) < :spotbugs @ log4j <<<
+[INFO] 
+[INFO] 
+[INFO] --- spotbugs:4.9.3.0:check (default-spotbugs) @ log4j ---
+[INFO] 
+[INFO] --- apache-rat:0.16.1:check (default) @ log4j ---
+[INFO] Rat check: Summary over all files. Unapproved: 0, unknown: 0, generated: 0, approved: 3 licenses.
+[INFO] 
+[INFO] --- spotless:2.44.5:check (default-spotless) @ log4j ---
+[INFO] Index file does not exist. Fallback to an empty index
+[INFO] Sorting file /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/pom862112924693744531.xml
+[INFO] Pom file is already sorted, exiting
+[INFO] Spotless.Pom is keeping 1 files clean - 0 needs changes to be clean, 1 were already clean, 0 were skipped because caching determined they were already clean
+[INFO] 
+[INFO] --- bnd-baseline:7.1.0:baseline (check-api-compat) @ log4j ---
+[INFO] skip project with packaging=pom
+[INFO] 
+[INFO] --- gplus:4.2.0:execute (ban-static-transitive) @ log4j ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 4.0.33 to perform execute.
+[INFO] Skipping module descriptor check, since the project type is not `jar`.
+[INFO] 
+[INFO] -----------------< org.apache.logging.log4j:log4j-api >-----------------
+[INFO] Building Apache Log4j API 2.27.0-SNAPSHOT                          [3/4]
+[INFO]   from log4j-api/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-maven-version) @ log4j-api ---
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-java-version) @ log4j-api ---
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-upper-bound-deps) @ log4j-api ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.RequireUpperBoundDeps passed
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (ban-wildcard-imports) @ log4j-api ---
+[INFO] Rule 0: org.apache.maven.plugins.enforcer.RestrictImports passed
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (ban-logging-dependencies) @ log4j-api ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- build-helper:3.6.1:parse-version (parse-version) @ log4j-api ---
+[INFO] 
+[INFO] --- clean:3.4.1:clean (delete-module-descriptors) @ log4j-api ---
+[INFO] Deleting $HOME/apache/log4j-wt/pr4581/log4j-api/target/classes (includes = [module-info.class, META-INF/versions/**], excludes = [])
+[INFO] 
+[INFO] --- remote-resources:3.3.0:process (process-resource-bundles) @ log4j-api ---
+[INFO] Preparing remote bundle org.apache.apache.resources:apache-jar-resource-bundle:1.7
+[INFO] Copying 3 resources from 1 bundle.
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ log4j-api ---
+[WARNING] 2 problems were encountered while building the effective model for org.apache.yetus:audience-annotations:jar:0.5.0 during dependency collection step for plugin (use -X to see details)
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] Copying 3 resources from target/maven-shared-archive-resources to target/classes
+[INFO] 
+[INFO] --- flatten:1.7.0:flatten (flatten-revision) @ log4j-api ---
+[INFO] Generating flattened POM of project org.apache.logging.log4j:log4j-api:jar:2.27.0-SNAPSHOT...
+[INFO] 
+[INFO] --- clean:3.4.1:clean (delete-module-descriptor) @ log4j-api ---
+[INFO] Deleting $HOME/apache/log4j-wt/pr4581/log4j-api/target/classes (includes = [module-info.class], excludes = [])
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ log4j-api ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- bnd:7.1.0:bnd-process (generate-module-descriptors) @ log4j-api ---
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-api/.flattened-pom.xml [0:0]: jpms.jarname calculated module names from file name: [org.osgi.core-6.0.0, org.osgi.resource-1.0.0, org.osgi.service.serviceloader-1.0.0]
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ log4j-api ---
+[INFO] skip non existing resourceDirectory $HOME/apache/log4j-wt/pr4581/log4j-api/src/test/resources
+[INFO] Copying 3 resources from target/maven-shared-archive-resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ log4j-api ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ log4j-api ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (compile-java9) @ log4j-api ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 3 source files with javac [debug parameters release 9] to target/classes/META-INF/versions/9
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ log4j-api ---
+[INFO] Building jar: $HOME/apache/log4j-wt/pr4581/log4j-api/target/log4j-api-2.27.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- cyclonedx:2.9.1:makeAggregateBom (generate-sbom) @ log4j-api ---
+[INFO] CycloneDX: Resolving Dependencies
+[INFO] CycloneDX: Creating BOM version 1.6 with 8 component(s)
+[INFO] CycloneDX: Writing and validating BOM (XML): $HOME/apache/log4j-wt/pr4581/log4j-api/target/bom.xml
+[INFO]            attaching as log4j-api-2.27.0-SNAPSHOT-cyclonedx.xml
+[INFO] 
+[INFO] --- gradle-module-metadata:1.2:gmm (default) @ log4j-api ---
+[INFO] 
+[INFO] >>> spotbugs:4.9.3.0:check (default-spotbugs) > :spotbugs @ log4j-api >>>
+[INFO] 
+[INFO] --- spotbugs:4.9.3.0:spotbugs (spotbugs) @ log4j-api ---
+[INFO] Fork Value is true
+[INFO] Done SpotBugs Analysis....
+Downloading from central: https://repo.maven.apache.org/maven2/org/apache/logging/logging-parent/12.1.1/logging-parent-12.1.1-site.xml
+Downloading from central: https://repo.maven.apache.org/maven2/org/apache/apache/34/apache-34-site.xml
+[INFO] Rendering content with org.apache.maven.skins:maven-fluido-skin:jar:2.0.0-M9 skin
+[INFO] 
+[INFO] <<< spotbugs:4.9.3.0:check (default-spotbugs) < :spotbugs @ log4j-api <<<
+[INFO] 
+[INFO] 
+[INFO] --- spotbugs:4.9.3.0:check (default-spotbugs) @ log4j-api ---
+[INFO] BugInstance size is 0
+[INFO] Error size is 0
+[INFO] No errors/warnings found
+[INFO] 
+[INFO] --- apache-rat:0.16.1:check (default) @ log4j-api ---
+[INFO] Rat check: Summary over all files. Unapproved: 0, unknown: 0, generated: 0, approved: 158 licenses.
+[INFO] 
+[INFO] --- spotless:2.44.5:check (default-spotless) @ log4j-api ---
+[INFO] Index file does not exist. Fallback to an empty index
+[INFO] Spotless.Format is keeping 1 files clean - 0 needs changes to be clean, 1 were already clean, 0 were skipped because caching determined they were already clean
+[INFO] Spotless.Java is keeping 152 files clean - 0 needs changes to be clean, 152 were already clean, 0 were skipped because caching determined they were already clean
+[INFO] Sorting file /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/pom8103446886916448009.xml
+[INFO] Pom file is already sorted, exiting
+[INFO] Spotless.Pom is keeping 1 files clean - 0 needs changes to be clean, 1 were already clean, 0 were skipped because caching determined they were already clean
+[INFO] 
+[INFO] --- bnd-baseline:7.1.0:baseline (check-api-compat) @ log4j-api ---
+[INFO] Determining the baseline version for org.apache.logging.log4j:log4j-api:jar:(,2.27.0-SNAPSHOT) using repositories [central (https://repo.maven.apache.org/maven2, default, releases)]
+Downloading from central: https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-api/maven-metadata.xml
+Progress (1): 2.8 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-api/maven-metadata.xml (2.8 kB at 91 kB/s)
+[INFO] The baseline version was found to be 2.26.1
+[INFO] Baseline bundle $HOME/apache/log4j-wt/pr4581/log4j-api/target/log4j-api-2.27.0-SNAPSHOT.jar against baseline $HOME/.m2/repository/org/apache/logging/log4j/log4j-api/2.26.1/log4j-api-2.26.1.jar
+[INFO] Baseline check succeeded. See the report in $HOME/apache/log4j-wt/pr4581/log4j-api/target/baseline/log4j-api-2.27.0-SNAPSHOT.txt.
+[INFO] 
+[INFO] --- gplus:4.2.0:execute (ban-static-transitive) @ log4j-api ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 4.0.33 to perform execute.
+[INFO] Successfully verified module descriptor in `$HOME/apache/log4j-wt/pr4581/log4j-api/target/log4j-api-2.27.0-SNAPSHOT.jar`.
+[INFO] 
+[INFO] ----------------< org.apache.logging.log4j:log4j-core >-----------------
+[INFO] Building Apache Log4j Core 2.27.0-SNAPSHOT                         [4/4]
+[INFO]   from log4j-core/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-maven-version) @ log4j-core ---
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-java-version) @ log4j-core ---
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-upper-bound-deps) @ log4j-core ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.RequireUpperBoundDeps passed
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (ban-wildcard-imports) @ log4j-core ---
+[INFO] Rule 0: org.apache.maven.plugins.enforcer.RestrictImports passed
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (ban-logging-dependencies) @ log4j-core ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- build-helper:3.6.1:parse-version (parse-version) @ log4j-core ---
+[INFO] 
+[INFO] --- clean:3.4.1:clean (delete-module-descriptors) @ log4j-core ---
+[INFO] Deleting $HOME/apache/log4j-wt/pr4581/log4j-core/target/classes (includes = [module-info.class, META-INF/versions/**], excludes = [])
+[INFO] 
+[INFO] --- remote-resources:3.3.0:process (process-resource-bundles) @ log4j-core ---
+[INFO] Preparing remote bundle org.apache.apache.resources:apache-jar-resource-bundle:1.7
+[INFO] Copying 3 resources from 1 bundle.
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ log4j-core ---
+[INFO] Copying 5 resources from src/main/resources to target/classes
+[INFO] Copying 3 resources from target/maven-shared-archive-resources to target/classes
+[INFO] 
+[INFO] --- flatten:1.7.0:flatten (flatten-revision) @ log4j-core ---
+[INFO] Generating flattened POM of project org.apache.logging.log4j:log4j-core:jar:2.27.0-SNAPSHOT...
+[INFO] 
+[INFO] --- clean:3.4.1:clean (delete-module-descriptor) @ log4j-core ---
+[INFO] Deleting $HOME/apache/log4j-wt/pr4581/log4j-core/target/classes (includes = [module-info.class], excludes = [])
+[INFO] 
+[INFO] --- build-helper:3.6.1:bsh-property (define-log4jDocgenDescriptorFilepath) @ log4j-core ---
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ log4j-core ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 753 source files with javac [debug parameters release 8] to target/classes
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/async/RingBufferLogEvent.java:[32,42] org.apache.logging.log4j.core.impl.ThrowableProxy in org.apache.logging.log4j.core.impl has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/JmsAppender.java:[29,50] org.apache.logging.log4j.core.appender.mom.JmsManager in org.apache.logging.log4j.core.appender.mom has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/JmsAppender.java:[29,50] org.apache.logging.log4j.core.appender.mom.JmsManager in org.apache.logging.log4j.core.appender.mom has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/kafka/KafkaAppender.java:[37,44] org.apache.logging.log4j.core.layout.SerializedLayout in org.apache.logging.log4j.core.layout has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/impl/ContextDataInjectorFactory.java:[22,36] org.apache.logging.log4j.spi.CopyOnWrite in org.apache.logging.log4j.spi has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/jackson/ExtendedStackTraceElementMixIn.java:[25,42] org.apache.logging.log4j.core.impl.ExtendedClassInfo in org.apache.logging.log4j.core.impl has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/jackson/ExtendedStackTraceElementMixIn.java:[26,42] org.apache.logging.log4j.core.impl.ExtendedStackTraceElement in org.apache.logging.log4j.core.impl has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/jackson/Initializers.java:[30,42] org.apache.logging.log4j.core.impl.ExtendedStackTraceElement in org.apache.logging.log4j.core.impl has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/jackson/Initializers.java:[31,42] org.apache.logging.log4j.core.impl.ThrowableProxy in org.apache.logging.log4j.core.impl has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/jackson/LogEventMixIn.java:[47,42] org.apache.logging.log4j.core.impl.ThrowableProxy in org.apache.logging.log4j.core.impl has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/jackson/ThrowableProxyMixIn.java:[23,42] org.apache.logging.log4j.core.impl.ExtendedStackTraceElement in org.apache.logging.log4j.core.impl has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/jackson/ThrowableProxyMixIn.java:[24,42] org.apache.logging.log4j.core.impl.ThrowableProxy in org.apache.logging.log4j.core.impl has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/jackson/ThrowableProxyWithStacktraceAsStringMixIn.java:[23,42] org.apache.logging.log4j.core.impl.ExtendedStackTraceElement in org.apache.logging.log4j.core.impl has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/jackson/ThrowableProxyWithStacktraceAsStringMixIn.java:[24,42] org.apache.logging.log4j.core.impl.ThrowableProxy in org.apache.logging.log4j.core.impl has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/jackson/ThrowableProxyWithoutStacktraceMixIn.java:[23,42] org.apache.logging.log4j.core.impl.ExtendedStackTraceElement in org.apache.logging.log4j.core.impl has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/jackson/ThrowableProxyWithoutStacktraceMixIn.java:[24,42] org.apache.logging.log4j.core.impl.ThrowableProxy in org.apache.logging.log4j.core.impl has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/layout/AbstractJacksonLayout.java:[39,42] org.apache.logging.log4j.core.impl.ThrowableProxy in org.apache.logging.log4j.core.impl has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/pattern/DatePatternConverter.java:[32,51] org.apache.logging.log4j.core.util.datetime.FixedDateFormat in org.apache.logging.log4j.core.util.datetime has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/util/internal/instant/InstantPatternLegacyFormatter.java:[28,51] org.apache.logging.log4j.core.util.datetime.FastDateFormat in org.apache.logging.log4j.core.util.datetime has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/util/internal/instant/InstantPatternLegacyFormatter.java:[29,51] org.apache.logging.log4j.core.util.datetime.FixedDateFormat in org.apache.logging.log4j.core.util.datetime has been deprecated
+[WARNING] unknown enum constant java.lang.annotation.ElementType.MODULE
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/util/internal/InternalLoggerRegistry.java: unknown enum constant java.lang.annotation.ElementType.MODULE
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/util/datetime/package-info.java:[26,43] @Deprecated annotation has no effect on this package declaration
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/AbstractLogEvent.java:[117,27] getThrownProxy() in org.apache.logging.log4j.core.LogEvent has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/AbstractLogEvent.java:[57,32] getContextMap() in org.apache.logging.log4j.core.LogEvent has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/AbstractLogEvent.java:[117,12] org.apache.logging.log4j.core.impl.ThrowableProxy in org.apache.logging.log4j.core.impl has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/time/MutableInstant.java:[199,24] unchecked cast
+  required: R
+  found:    java.time.temporal.ChronoUnit
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/time/MutableInstant.java:[47,8] serializable class org.apache.logging.log4j.core.time.MutableInstant has no definition of serialVersionUID
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/async/AsyncLogger.java:[295,23] updateThreadValues() in org.apache.logging.log4j.core.async.RingBufferLogEventTranslator has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/async/AsyncLogger.java:[69,8] serializable class org.apache.logging.log4j.core.async.AsyncLogger has no definition of serialVersionUID
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/async/RingBufferLogEvent.java:[388,27] getThrownProxy() in org.apache.logging.log4j.core.LogEvent has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/async/RingBufferLogEvent.java:[402,32] getContextMap() in org.apache.logging.log4j.core.LogEvent has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/async/RingBufferLogEvent.java:[299,19] getFormat() in org.apache.logging.log4j.message.Message has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/async/RingBufferLogEvent.java:[194,37] getFormat() in org.apache.logging.log4j.message.Message has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/async/RingBufferLogEvent.java:[388,12] org.apache.logging.log4j.core.impl.ThrowableProxy in org.apache.logging.log4j.core.impl has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/async/RingBufferLogEvent.java:[389,37] org.apache.logging.log4j.core.impl.ThrowableProxy in org.apache.logging.log4j.core.impl has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/AsyncAppender.java:[299,19] found raw type: org.apache.logging.log4j.core.appender.AsyncAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.AsyncAppender.Builder<B>
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/AsyncAppender.java:[300,20] found raw type: org.apache.logging.log4j.core.appender.AsyncAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.AsyncAppender.Builder<B>
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/AsyncAppender.java:[339,16] found raw type: org.apache.logging.log4j.core.appender.AsyncAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.AsyncAppender.Builder<B>
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/AsyncAppender.java:[344,16] found raw type: org.apache.logging.log4j.core.appender.AsyncAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.AsyncAppender.Builder<B>
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/AsyncAppender.java:[349,16] found raw type: org.apache.logging.log4j.core.appender.AsyncAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.AsyncAppender.Builder<B>
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/AsyncAppender.java:[354,16] found raw type: org.apache.logging.log4j.core.appender.AsyncAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.AsyncAppender.Builder<B>
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/AsyncAppender.java:[359,16] found raw type: org.apache.logging.log4j.core.appender.AsyncAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.AsyncAppender.Builder<B>
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/AsyncAppender.java:[364,16] found raw type: org.apache.logging.log4j.core.appender.AsyncAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.AsyncAppender.Builder<B>
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/AsyncAppender.java:[369,16] found raw type: org.apache.logging.log4j.core.appender.AsyncAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.AsyncAppender.Builder<B>
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/AsyncAppender.java:[374,16] found raw type: org.apache.logging.log4j.core.appender.AsyncAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.AsyncAppender.Builder<B>
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/AsyncAppender.java:[379,16] found raw type: org.apache.logging.log4j.core.appender.AsyncAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.AsyncAppender.Builder<B>
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/AsyncAppender.java:[384,16] found raw type: org.apache.logging.log4j.core.appender.AsyncAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.AsyncAppender.Builder<B>
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/async/AsyncLoggerDisruptor.java:[60,45] unchecked cast
+  required: com.lmax.disruptor.EventHandler<org.apache.logging.log4j.core.async.RingBufferLogEvent>
+  found:    capture#1 of ?
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/impl/Log4jLogEvent.java:[915,27] getThrownProxy() in org.apache.logging.log4j.core.LogEvent has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/impl/Log4jLogEvent.java:[952,32] getContextMap() in org.apache.logging.log4j.core.LogEvent has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/impl/Log4jLogEvent.java:[95,13] org.apache.logging.log4j.core.impl.ThrowableProxy in org.apache.logging.log4j.core.impl has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/impl/Log4jLogEvent.java:[915,12] org.apache.logging.log4j.core.impl.ThrowableProxy in org.apache.logging.log4j.core.impl has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/impl/Log4jLogEvent.java:[917,73] org.apache.logging.log4j.core.impl.ThrowableProxy in org.apache.logging.log4j.core.impl has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/impl/Log4jLogEvent.java:[1250,23] org.apache.logging.log4j.core.impl.ThrowableProxy in org.apache.logging.log4j.core.impl has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/impl/Log4jLogEvent.java:[1308,37] getThrownProxy() in org.apache.logging.log4j.core.LogEvent has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/AbstractManager.java:[199,24] unchecked cast
+  required: M
+  found:    org.apache.logging.log4j.core.appender.AbstractManager
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/MemoryMappedFileManager.java:[99,9] OutputStreamManager(java.io.OutputStream,java.lang.String,org.apache.logging.log4j.core.Layout<?>,boolean,java.nio.ByteBuffer) in org.apache.logging.log4j.core.appender.OutputStreamManager has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/MemoryMappedFileManager.java:[136,9] OutputStreamManager(java.io.OutputStream,java.lang.String,org.apache.logging.log4j.core.Layout<?>,boolean,java.nio.ByteBuffer) in org.apache.logging.log4j.core.appender.OutputStreamManager has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/SyslogAppender.java:[265,18] deprecated item is not annotated with @Deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/db/AbstractDatabaseManager.java:[49,19] deprecated item is not annotated with @Deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/db/jdbc/JdbcDatabaseManager.java:[90,13] AbstractFactoryData(int,org.apache.logging.log4j.core.Layout<? extends java.io.Serializable>) in org.apache.logging.log4j.core.appender.db.AbstractDatabaseManager.AbstractFactoryData has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/db/jdbc/JdbcDatabaseManager.java:[598,9] AbstractDatabaseManager(java.lang.String,int) in org.apache.logging.log4j.core.appender.db.AbstractDatabaseManager has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/JmsAppender.java:[132,16] found raw type: org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder<B>
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/JmsAppender.java:[137,16] found raw type: org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder<B>
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/JmsAppender.java:[142,16] found raw type: org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder<B>
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/JmsAppender.java:[147,16] found raw type: org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder<B>
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/JmsAppender.java:[152,16] found raw type: org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder<B>
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/JmsAppender.java:[157,16] found raw type: org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder<B>
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/JmsAppender.java:[166,16] found raw type: org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder<B>
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/JmsAppender.java:[171,16] found raw type: org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder<B>
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/JmsAppender.java:[176,16] found raw type: org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder<B>
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/JmsAppender.java:[181,16] found raw type: org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder<B>
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/JmsAppender.java:[186,16] found raw type: org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder<B>
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/JmsAppender.java:[191,16] found raw type: org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder<B>
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/JmsAppender.java:[200,16] found raw type: org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder<B>
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/JmsAppender.java:[205,16] found raw type: org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder<B>
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/JmsAppender.java:[225,19] found raw type: org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder<B>
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/JmsAppender.java:[226,20] found raw type: org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.mom.JmsAppender.Builder<B>
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/jeromq/JeroMqManager.java:[87,18] setBacklog(long) in org.zeromq.ZMQ.Socket has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/jeromq/JeroMqManager.java:[88,18] setDelayAttachOnConnect(boolean) in org.zeromq.ZMQ.Socket has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/jeromq/JeroMqManager.java:[92,18] setIPv4Only(boolean) in org.zeromq.ZMQ.Socket has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/jeromq/JeroMqManager.java:[93,18] setLinger(long) in org.zeromq.ZMQ.Socket has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/jeromq/JeroMqManager.java:[95,18] setRcvHWM(long) in org.zeromq.ZMQ.Socket has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/jeromq/JeroMqManager.java:[96,18] setReceiveBufferSize(long) in org.zeromq.ZMQ.Socket has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/jeromq/JeroMqManager.java:[98,18] setReconnectIVL(long) in org.zeromq.ZMQ.Socket has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/jeromq/JeroMqManager.java:[99,18] setReconnectIVLMax(long) in org.zeromq.ZMQ.Socket has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/jeromq/JeroMqManager.java:[100,18] setSendBufferSize(long) in org.zeromq.ZMQ.Socket has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/jeromq/JeroMqManager.java:[102,18] setSndHWM(long) in org.zeromq.ZMQ.Socket has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/mom/kafka/KafkaAppender.java:[258,31] org.apache.logging.log4j.core.layout.SerializedLayout in org.apache.logging.log4j.core.layout has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/nosql/NoSqlDatabaseManager.java:[71,24] found raw type: org.apache.logging.log4j.core.appender.nosql.NoSqlDatabaseManager
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.nosql.NoSqlDatabaseManager<W>
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/nosql/NoSqlDatabaseManager.java:[139,57] found raw type: org.apache.logging.log4j.core.appender.nosql.NoSqlObject
+  missing type arguments for generic class org.apache.logging.log4j.core.appender.nosql.NoSqlObject<W>
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/action/IfLastModified.java:[120,70] org.apache.logging.log4j.core.appender.rolling.action.Duration in org.apache.logging.log4j.core.appender.rolling.action has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/action/IfLastModified.java:[126,77] org.apache.logging.log4j.core.appender.rolling.action.Duration in org.apache.logging.log4j.core.appender.rolling.action has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/routing/RoutingAppender.java:[204,72] unchecked cast
+  required: java.util.Map<java.lang.String,org.apache.logging.log4j.core.config.AppenderControl>
+  found:    java.util.Map<java.lang.String,capture#2 of ?>
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/impl/MutableLogEvent.java:[396,27] getThrownProxy() in org.apache.logging.log4j.core.LogEvent has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/impl/MutableLogEvent.java:[428,32] getContextMap() in org.apache.logging.log4j.core.LogEvent has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/impl/MutableLogEvent.java:[290,19] getFormat() in org.apache.logging.log4j.message.Message has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/impl/MutableLogEvent.java:[261,37] getFormat() in org.apache.logging.log4j.message.Message has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/impl/MutableLogEvent.java:[396,12] org.apache.logging.log4j.core.impl.ThrowableProxy in org.apache.logging.log4j.core.impl has been deprecated
+[INFO] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/impl/MutableLogEvent.java: Some input files additionally use or override a deprecated API.
+[INFO] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/async/DisruptorUtil.java: Some input files additionally use unchecked or unsafe operations.
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (generate-plugin-descriptors) @ log4j-core ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 753 source files with javac [debug release 8] to target/classes
+[WARNING] unknown enum constant java.lang.annotation.ElementType.MODULE
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/util/internal/InternalLoggerRegistry.java: unknown enum constant java.lang.annotation.ElementType.MODULE
+[INFO] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/async/RingBufferLogEvent.java: Some input files use or override a deprecated API.
+[INFO] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java/org/apache/logging/log4j/core/async/RingBufferLogEvent.java: Recompile with -Xlint:deprecation for details.
+[INFO] 
+[INFO] --- bnd:7.1.0:bnd-process (generate-module-descriptors) @ log4j-core ---
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/.flattened-pom.xml [0:0]: jpms.jarname calculated module names from file name: [disruptor-1.2.15, javax.jms-api-2.0.1, javax.mail-api-1.6.2, jnacl-1.0.0, kafka-clients-3.9.2, org.osgi.core-6.0.0, org.osgi.resource-1.0.0, org.osgi.service.serviceloader-1.0.0, slf4j-api-1.7.13]
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ log4j-core ---
+[INFO] Not copying test resources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ log4j-core ---
+[INFO] Not compiling test sources
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (generate-plugin-descriptors) @ log4j-core ---
+[INFO] Not compiling test sources
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ log4j-core ---
+[INFO] Tests are skipped.
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (compile-java9) @ log4j-core ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 5 source files with javac [debug parameters release 9] to target/classes/META-INF/versions/9
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java9/org/apache/logging/log4j/core/util/internal/UnsafeUtil.java:[26,16] sun.misc.Unsafe is internal proprietary API and may be removed in a future release
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java9/org/apache/logging/log4j/core/impl/ExtendedStackTraceElement.java:[43,19] org.apache.logging.log4j.core.impl.ExtendedClassInfo in org.apache.logging.log4j.core.impl has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java9/org/apache/logging/log4j/core/impl/ExtendedStackTraceElement.java:[48,62] org.apache.logging.log4j.core.impl.ExtendedClassInfo in org.apache.logging.log4j.core.impl has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java9/org/apache/logging/log4j/core/impl/ExtendedStackTraceElement.java:[70,21] org.apache.logging.log4j.core.impl.ExtendedClassInfo in org.apache.logging.log4j.core.impl has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java9/org/apache/logging/log4j/core/impl/ExtendedStackTraceElement.java:[114,12] org.apache.logging.log4j.core.impl.ExtendedClassInfo in org.apache.logging.log4j.core.impl has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java9/org/apache/logging/log4j/core/jackson/ExtendedStackTraceElementMixIn.java:[98,21] org.apache.logging.log4j.core.impl.ExtendedClassInfo in org.apache.logging.log4j.core.impl has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java9/org/apache/logging/log4j/core/jackson/Log4jStackTraceElementDeserializer.java:[59,43] getCurrentName() in com.fasterxml.jackson.core.JsonParser has been deprecated
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java9/org/apache/logging/log4j/core/util/internal/UnsafeUtil.java:[34,26] sun.misc.Unsafe is internal proprietary API and may be removed in a future release
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java9/org/apache/logging/log4j/core/util/internal/UnsafeUtil.java:[36,20] sun.misc.Unsafe is internal proprietary API and may be removed in a future release
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java9/org/apache/logging/log4j/core/util/internal/UnsafeUtil.java:[38,80] sun.misc.Unsafe is internal proprietary API and may be removed in a future release
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java9/org/apache/logging/log4j/core/util/internal/UnsafeUtil.java:[41,24] sun.misc.Unsafe is internal proprietary API and may be removed in a future release
+[WARNING] $HOME/apache/log4j-wt/pr4581/log4j-core/src/main/java9/org/apache/logging/log4j/core/util/internal/UnsafeUtil.java:[44,29] sun.misc.Unsafe is internal proprietary API and may be removed in a future release
+[INFO] 
+[INFO] --- jar:3.4.2:jar (default-jar) @ log4j-core ---
+[INFO] Building jar: $HOME/apache/log4j-wt/pr4581/log4j-core/target/log4j-core-2.27.0-SNAPSHOT.jar
+[INFO] 
+[INFO] --- cyclonedx:2.9.1:makeAggregateBom (generate-sbom) @ log4j-core ---
+[INFO] CycloneDX: Resolving Dependencies
+[INFO] CycloneDX: Creating BOM version 1.6 with 41 component(s)
+[INFO] CycloneDX: Writing and validating BOM (XML): $HOME/apache/log4j-wt/pr4581/log4j-core/target/bom.xml
+[INFO]            attaching as log4j-core-2.27.0-SNAPSHOT-cyclonedx.xml
+[INFO] 
+[INFO] --- gradle-module-metadata:1.2:gmm (default) @ log4j-core ---
+[INFO] 
+[INFO] >>> spotbugs:4.9.3.0:check (default-spotbugs) > :spotbugs @ log4j-core >>>
+[INFO] 
+[INFO] --- spotbugs:4.9.3.0:spotbugs (spotbugs) @ log4j-core ---
+[INFO] Fork Value is true
+[INFO] Done SpotBugs Analysis....
+[INFO] Rendering content with org.apache.maven.skins:maven-fluido-skin:jar:2.0.0-M9 skin
+[INFO] 
+[INFO] <<< spotbugs:4.9.3.0:check (default-spotbugs) < :spotbugs @ log4j-core <<<
+[INFO] 
+[INFO] 
+[INFO] --- spotbugs:4.9.3.0:check (default-spotbugs) @ log4j-core ---
+[INFO] BugInstance size is 0
+[INFO] Error size is 0
+[INFO] No errors/warnings found
+[INFO] 
+[INFO] --- apache-rat:0.16.1:check (default) @ log4j-core ---
+[INFO] Rat check: Summary over all files. Unapproved: 0, unknown: 0, generated: 0, approved: 763 licenses.
+[INFO] 
+[INFO] --- spotless:2.44.5:check (default-spotless) @ log4j-core ---
+[INFO] Index file does not exist. Fallback to an empty index
+[INFO] Spotless.Java is keeping 753 files clean - 0 needs changes to be clean, 753 were already clean, 0 were skipped because caching determined they were already clean
+[INFO] Sorting file /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/pom12438728162841265333.xml
+[INFO] Pom file is already sorted, exiting
+[INFO] Spotless.Pom is keeping 1 files clean - 0 needs changes to be clean, 1 were already clean, 0 were skipped because caching determined they were already clean
+[INFO] 
+[INFO] --- gplus:4.2.0:execute (ban-static-transitive) @ log4j-core ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 4.0.33 to perform execute.
+[INFO] Successfully verified module descriptor in `$HOME/apache/log4j-wt/pr4581/log4j-core/target/log4j-core-2.27.0-SNAPSHOT.jar`.
+[INFO] 
+[INFO] --- bnd-baseline:7.1.0:baseline (check-api-compat) @ log4j-core ---
+[INFO] Determining the baseline version for org.apache.logging.log4j:log4j-core:jar:(,2.27.0-SNAPSHOT) using repositories [central (https://repo.maven.apache.org/maven2, default, releases)]
+Downloading from central: https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-core/maven-metadata.xml
+Progress (1): 2.9 kB                    Downloaded from central: https://repo.maven.apache.org/maven2/org/apache/logging/log4j/log4j-core/maven-metadata.xml (2.9 kB at 21 kB/s)
+[INFO] The baseline version was found to be 2.26.1
+[INFO] Baseline bundle $HOME/apache/log4j-wt/pr4581/log4j-core/target/log4j-core-2.27.0-SNAPSHOT.jar against baseline $HOME/.m2/repository/org/apache/logging/log4j/log4j-core/2.26.1/log4j-core-2.26.1.jar
+[INFO] Baseline check succeeded. See the report in $HOME/apache/log4j-wt/pr4581/log4j-core/target/baseline/log4j-core-2.27.0-SNAPSHOT.txt.
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for Apache Log4j BOM 2.27.0-SNAPSHOT:
+[INFO] 
+[INFO] Apache Log4j BOM ................................... SUCCESS [  6.093 s]
+[INFO] Apache Log4j Parent ................................ SUCCESS [  0.639 s]
+[INFO] Apache Log4j API ................................... SUCCESS [  9.774 s]
+[INFO] Apache Log4j Core .................................. SUCCESS [ 33.310 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  50.104 s
+[INFO] Finished at: 2026-12-25T13:33:02+05:30
+[INFO] ------------------------------------------------------------------------

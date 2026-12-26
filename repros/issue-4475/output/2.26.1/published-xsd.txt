@@ -1,0 +1,7 @@
+url=https://logging.apache.org/xml/ns/log4j-config-2.xsd
+fetched=2026-12-04T02:30:14Z
+sha256=b4f637a43faac42bb1f23018985010261b0c59e08daec8e4e4e1ec3cec8ae4f2
+bytes=305189
+last-modified: Mon, 12 Jan 2026 13:13:21 GMT
+etag: "4a825-64830a3adfe24"
+schema version attribute= version="2.24.0-SNAPSHOT"

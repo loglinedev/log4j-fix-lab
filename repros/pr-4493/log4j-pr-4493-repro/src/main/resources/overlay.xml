@@ -1,0 +1,5 @@
+<Configuration status="WARN" name="overlay" monitorInterval="1">
+  <Loggers>
+    <Logger name="from.xml" level="debug"/>
+  </Loggers>
+</Configuration>

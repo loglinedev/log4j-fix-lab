@@ -1,0 +1,22 @@
+== log4j 2.26.1, bridge declared as testRuntimeOnly
+== runtimeClasspath
+Root project 'log4j-pr-4390-gradle-check'
++--- org.apache.logging.log4j:log4j-bom:2.26.1
+|    \--- org.apache.logging.log4j:log4j-api:2.26.1 (c)
++--- org.apache.logging.log4j:log4j-api -> 2.26.1
+\--- org.slf4j:slf4j-api:2.0.17
+== testRuntimeClasspath
+Root project 'log4j-pr-4390-gradle-check'
++--- org.apache.logging.log4j:log4j-bom:2.26.1
+|    +--- org.apache.logging.log4j:log4j-api:2.26.1 (c)
+|    +--- org.apache.logging.log4j:log4j-core:2.26.1 (c)
+|    \--- org.apache.logging.log4j:log4j-slf4j2-impl:2.26.1 (c)
++--- org.apache.logging.log4j:log4j-api -> 2.26.1
++--- org.slf4j:slf4j-api:2.0.17
++--- org.apache.logging.log4j:log4j-core -> 2.26.1
+|    \--- org.apache.logging.log4j:log4j-api:2.26.1
+\--- org.apache.logging.log4j:log4j-slf4j2-impl -> 2.26.1
+     +--- org.apache.logging.log4j:log4j-api:2.26.1
+     +--- org.slf4j:slf4j-api:2.0.17
+     \--- org.apache.logging.log4j:log4j-core:2.26.1 (*)
+== published pom

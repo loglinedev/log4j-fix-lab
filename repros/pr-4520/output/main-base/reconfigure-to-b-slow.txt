@@ -1,0 +1,5 @@
+CONFIG path=reconfigure-to-b name=Repro4520B class=XmlConfiguration shutdownTimeoutMillis=7000 hookEnabled=true state=STARTED
+EVENTS seen by the probe=1
+STOP timeout=0 thread=pool-1-thread-1
+FLUSHED=false (background work needs 2000 ms)
+EXIT_PHASE_MS=2

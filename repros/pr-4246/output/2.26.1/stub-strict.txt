@@ -1,0 +1,14 @@
+startup: appender started=true ignoreExceptions=false manager=StubManager manager.isRunning=false
+status lines during startup: 
+    1 x ERROR StubManager STUB Could not perform database startup operations: org.h2.jdbc.JdbcSQLNonTransientConnectionException: Database "mem:missing" not found, and IFEXISTS=true, s… [JdbcSQLNonTransientConnectionException: Database "mem:missing" not found, and IFEXISTS=true, so we cant auto-create it [90146-224]]
+write 1: threw org.apache.logging.log4j.core.appender.AppenderLoggingException: Cannot write logging event; stub manager not connected to the database. (1 ms)
+write 2: threw org.apache.logging.log4j.core.appender.AppenderLoggingException: Cannot write logging event; stub manager not connected to the database. (0 ms)
+write 3: threw org.apache.logging.log4j.core.appender.AppenderLoggingException: Cannot write logging event; stub manager not connected to the database. (0 ms)
+status lines during the 3 writes: 
+    3 x ERROR Unable to write to database [STUB] for appender [STUB]. [AppenderLoggingException: Cannot write logging event; stub manager not connected to the database.]
+    3 x ERROR An exception occurred processing Appender STUB [AppenderLoggingException: Cannot write logging event; stub manager not connected to the database.]
+stub: writeInternal calls=3 shutdownInternal calls=0 (before stop)
+stop(10 s): returned true (1 ms)
+status lines during stop: none
+stub: shutdownInternal calls=0 (after stop)
+non-daemon threads 3 s after stop: []

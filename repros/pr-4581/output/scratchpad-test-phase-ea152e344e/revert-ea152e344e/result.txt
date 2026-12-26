@@ -1,0 +1,20 @@
+date: 2026-12-25 12:26:05 IST
+row: revert
+base: ea152e344e Fix RFC5424Layout timestamp for events at -1 ms (#4495)
+java: openjdk version "17.0.14" 2025-01-21
+machine: Darwin arm64 Apple M2
+tests: DirectWriteDeleteNextFileTest
+== git status of the worktree
+ M log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/action/DeleteAction.java
+?? log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/rolling/DirectWriteDeleteNextFileTest.java
+?? log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/rolling/Issue4580ReproTest.java
+?? src/changelog/.2.x.x/4580_fix_DirectWrite_Delete_next_file.xml
+== git diff --stat
+ .../core/appender/rolling/action/DeleteAction.java | 61 +++++++++++++++++++++-
+ 1 file changed, 60 insertions(+), 1 deletion(-)
+== maven exit code: 1
+== surefire results
+Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.210 s <<< FAILURE! -- in org.apache.logging.log4j.core.appender.rolling.DirectWriteDeleteNextFileTest
+== failures
+[ERROR]   DirectWriteDeleteNextFileTest.deleteActionKeepsTheFileBeingWritten:89 the file being written is kept ==> expected: <true> but was: <false>
+[ERROR]   mvn <args> -rf :log4j-core-test

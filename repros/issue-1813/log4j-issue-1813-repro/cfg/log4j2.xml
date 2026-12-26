@@ -1,0 +1,16 @@
+<Configuration status="WARN">
+  <Appenders>
+    <File name="PATTERN" fileName="${sys:out}/pattern.log" append="false">
+      <PatternLayout pattern="%p %m | map=%K | mdc=%X%n"/>
+    </File>
+    <File name="JSON" fileName="${sys:out}/json.log" append="false">
+      <JsonTemplateLayout eventTemplateUri="classpath:EcsLayout.json"/>
+    </File>
+    <File name="JSONMSG" fileName="${sys:out}/json-message-object.log" append="false">
+      <JsonTemplateLayout eventTemplate='{"message":{"$resolver":"message"},"map":{"$resolver":"map","flatten":true}}'/>
+    </File>
+  </Appenders>
+  <Loggers>
+    <Root level="info"><AppenderRef ref="PATTERN"/><AppenderRef ref="JSON"/><AppenderRef ref="JSONMSG"/></Root>
+  </Loggers>
+</Configuration>

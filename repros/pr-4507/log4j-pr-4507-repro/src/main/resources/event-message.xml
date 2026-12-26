@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="OFF">
+  <Appenders>
+    <Console name="Console">
+      <PatternLayout pattern="%X{step} | event:Message=[$${event:Message}] event:Logger=[$${event:Logger}] event:Level=[$${event:Level}] %%m=[%m]%n"/>
+    </Console>
+  </Appenders>
+  <Loggers>
+    <Root level="INFO">
+      <AppenderRef ref="Console"/>
+    </Root>
+  </Loggers>
+</Configuration>

@@ -1,0 +1,141 @@
+log4j-core: 3.0.0-SNAPSHOT
+java: 17.0.14
+events per case: 100, 100 bytes each with pattern %m%n, 10000 bytes per case
+before stop = counters read while the context is running, after the last event; after stop = after Configurator.shutdown(context)
+direct=true writes to the file descriptor and not to System.out/System.err: writes and flushes cannot be counted there, bytes are the growth of the file fd 1 or fd 2 points to
+
+## A. immediateFlush (bufferedIo and bufferSize absent)
+| # | target | follow | direct | immediateFlush | bufferedIo | bufferSize | appender.getImmediateFlush() | buffer capacity | manager | events | writes before stop | flushes before stop | bytes before stop | write sizes | bytes unwritten before stop | writes after stop | flushes after stop | bytes after stop |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | SYSTEM_OUT | false | false | absent | absent | absent | true | 8192 | SYSTEM_OUT.false.false.8192 | 100 | 100 | 100 | 10000 | 100 | 0 | 100 | 101 | 10000 |
+| 2 | SYSTEM_OUT | false | false | true | absent | absent | true | 8192 | SYSTEM_OUT.false.false.8192 | 100 | 100 | 100 | 10000 | 100 | 0 | 100 | 101 | 10000 |
+| 3 | SYSTEM_OUT | false | false | false | absent | absent | false | 8192 | SYSTEM_OUT.false.false.8192 | 100 | 1 | 0 | 8192 | 8192 | 1808 | 2 | 1 | 10000 |
+| 4 | SYSTEM_OUT | false | true | absent | absent | absent | true | 8192 | SYSTEM_OUT.false.true.8192 | 100 | fd | fd | 10000 | fd | 0 | fd | fd | 10000 |
+| 5 | SYSTEM_OUT | false | true | true | absent | absent | true | 8192 | SYSTEM_OUT.false.true.8192 | 100 | fd | fd | 10000 | fd | 0 | fd | fd | 10000 |
+| 6 | SYSTEM_OUT | false | true | false | absent | absent | false | 8192 | SYSTEM_OUT.false.true.8192 | 100 | fd | fd | 8192 | fd | 1808 | fd | fd | 10000 |
+| 7 | SYSTEM_OUT | true | false | absent | absent | absent | true | 8192 | SYSTEM_OUT.true.false.8192 | 100 | 100 | 100 | 10000 | 100 | 0 | 100 | 101 | 10000 |
+| 8 | SYSTEM_OUT | true | false | true | absent | absent | true | 8192 | SYSTEM_OUT.true.false.8192 | 100 | 100 | 100 | 10000 | 100 | 0 | 100 | 101 | 10000 |
+| 9 | SYSTEM_OUT | true | false | false | absent | absent | false | 8192 | SYSTEM_OUT.true.false.8192 | 100 | 1 | 0 | 8192 | 8192 | 1808 | 2 | 1 | 10000 |
+| 10 | SYSTEM_OUT | true | true | absent | absent | absent | no appender built:  |
+| 11 | SYSTEM_OUT | true | true | true | absent | absent | no appender built:  |
+| 12 | SYSTEM_OUT | true | true | false | absent | absent | no appender built:  |
+| 13 | SYSTEM_ERR | false | false | absent | absent | absent | true | 8192 | SYSTEM_ERR.false.false.8192 | 100 | 100 | 100 | 10000 | 100 | 0 | 100 | 101 | 10000 |
+| 14 | SYSTEM_ERR | false | false | true | absent | absent | true | 8192 | SYSTEM_ERR.false.false.8192 | 100 | 100 | 100 | 10000 | 100 | 0 | 100 | 101 | 10000 |
+| 15 | SYSTEM_ERR | false | false | false | absent | absent | false | 8192 | SYSTEM_ERR.false.false.8192 | 100 | 1 | 0 | 8192 | 8192 | 1808 | 2 | 1 | 10000 |
+| 16 | SYSTEM_ERR | false | true | absent | absent | absent | true | 8192 | SYSTEM_ERR.false.true.8192 | 100 | fd | fd | 10000 | fd | 0 | fd | fd | 10000 |
+| 17 | SYSTEM_ERR | false | true | true | absent | absent | true | 8192 | SYSTEM_ERR.false.true.8192 | 100 | fd | fd | 10000 | fd | 0 | fd | fd | 10000 |
+| 18 | SYSTEM_ERR | false | true | false | absent | absent | false | 8192 | SYSTEM_ERR.false.true.8192 | 100 | fd | fd | 8192 | fd | 1808 | fd | fd | 10000 |
+| 19 | SYSTEM_ERR | true | false | absent | absent | absent | true | 8192 | SYSTEM_ERR.true.false.8192 | 100 | 100 | 100 | 10000 | 100 | 0 | 100 | 101 | 10000 |
+| 20 | SYSTEM_ERR | true | false | true | absent | absent | true | 8192 | SYSTEM_ERR.true.false.8192 | 100 | 100 | 100 | 10000 | 100 | 0 | 100 | 101 | 10000 |
+| 21 | SYSTEM_ERR | true | false | false | absent | absent | false | 8192 | SYSTEM_ERR.true.false.8192 | 100 | 1 | 0 | 8192 | 8192 | 1808 | 2 | 1 | 10000 |
+| 22 | SYSTEM_ERR | true | true | absent | absent | absent | no appender built:  |
+| 23 | SYSTEM_ERR | true | true | true | absent | absent | no appender built:  |
+| 24 | SYSTEM_ERR | true | true | false | absent | absent | no appender built:  |
+
+## B. bufferedIo and bufferSize
+| # | target | follow | direct | immediateFlush | bufferedIo | bufferSize | appender.getImmediateFlush() | buffer capacity | manager | events | writes before stop | flushes before stop | bytes before stop | write sizes | bytes unwritten before stop | writes after stop | flushes after stop | bytes after stop |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 25 | SYSTEM_OUT | false | false | true | true | 256 | true | 256 | SYSTEM_OUT.false.false.256 | 100 | 100 | 100 | 10000 | 100 | 0 | 100 | 101 | 10000 |
+| 26 | SYSTEM_OUT | false | false | true | true | absent | true | 8192 | SYSTEM_OUT.false.false.8192 | 100 | 100 | 100 | 10000 | 100 | 0 | 100 | 101 | 10000 |
+| 27 | SYSTEM_OUT | false | false | true | true | 16384 | true | 16384 | SYSTEM_OUT.false.false.16384 | 100 | 100 | 100 | 10000 | 100 | 0 | 100 | 101 | 10000 |
+| 28 | SYSTEM_OUT | false | false | true | false | 256 | true | 256 | SYSTEM_OUT.false.false.256 | 100 | 100 | 100 | 10000 | 100 | 0 | 100 | 101 | 10000 |
+| 29 | SYSTEM_OUT | false | false | true | false | absent | true | 8192 | SYSTEM_OUT.false.false.8192 | 100 | 100 | 100 | 10000 | 100 | 0 | 100 | 101 | 10000 |
+| 30 | SYSTEM_OUT | false | false | true | false | 16384 | true | 16384 | SYSTEM_OUT.false.false.16384 | 100 | 100 | 100 | 10000 | 100 | 0 | 100 | 101 | 10000 |
+| 31 | SYSTEM_OUT | false | false | false | true | 256 | false | 256 | SYSTEM_OUT.false.false.256 | 100 | 39 | 0 | 9984 | 256 | 16 | 40 | 1 | 10000 |
+| 32 | SYSTEM_OUT | false | false | false | true | absent | false | 8192 | SYSTEM_OUT.false.false.8192 | 100 | 1 | 0 | 8192 | 8192 | 1808 | 2 | 1 | 10000 |
+| 33 | SYSTEM_OUT | false | false | false | true | 16384 | false | 16384 | SYSTEM_OUT.false.false.16384 | 100 | 0 | 0 | 0 | none | 10000 | 1 | 1 | 10000 |
+| 34 | SYSTEM_OUT | false | false | false | false | 256 | true | 256 | SYSTEM_OUT.false.false.256 | 100 | 100 | 100 | 10000 | 100 | 0 | 100 | 101 | 10000 |
+| 35 | SYSTEM_OUT | false | false | false | false | absent | true | 8192 | SYSTEM_OUT.false.false.8192 | 100 | 100 | 100 | 10000 | 100 | 0 | 100 | 101 | 10000 |
+| 36 | SYSTEM_OUT | false | false | false | false | 16384 | true | 16384 | SYSTEM_OUT.false.false.16384 | 100 | 100 | 100 | 10000 | 100 | 0 | 100 | 101 | 10000 |
+| 37 | SYSTEM_OUT | true | false | true | true | 256 | true | 256 | SYSTEM_OUT.true.false.256 | 100 | 100 | 100 | 10000 | 100 | 0 | 100 | 101 | 10000 |
+| 38 | SYSTEM_OUT | true | false | true | true | absent | true | 8192 | SYSTEM_OUT.true.false.8192 | 100 | 100 | 100 | 10000 | 100 | 0 | 100 | 101 | 10000 |
+| 39 | SYSTEM_OUT | true | false | true | true | 16384 | true | 16384 | SYSTEM_OUT.true.false.16384 | 100 | 100 | 100 | 10000 | 100 | 0 | 100 | 101 | 10000 |
+| 40 | SYSTEM_OUT | true | false | true | false | 256 | true | 256 | SYSTEM_OUT.true.false.256 | 100 | 100 | 100 | 10000 | 100 | 0 | 100 | 101 | 10000 |
+| 41 | SYSTEM_OUT | true | false | true | false | absent | true | 8192 | SYSTEM_OUT.true.false.8192 | 100 | 100 | 100 | 10000 | 100 | 0 | 100 | 101 | 10000 |
+| 42 | SYSTEM_OUT | true | false | true | false | 16384 | true | 16384 | SYSTEM_OUT.true.false.16384 | 100 | 100 | 100 | 10000 | 100 | 0 | 100 | 101 | 10000 |
+| 43 | SYSTEM_OUT | true | false | false | true | 256 | false | 256 | SYSTEM_OUT.true.false.256 | 100 | 39 | 0 | 9984 | 256 | 16 | 40 | 1 | 10000 |
+| 44 | SYSTEM_OUT | true | false | false | true | absent | false | 8192 | SYSTEM_OUT.true.false.8192 | 100 | 1 | 0 | 8192 | 8192 | 1808 | 2 | 1 | 10000 |
+| 45 | SYSTEM_OUT | true | false | false | true | 16384 | false | 16384 | SYSTEM_OUT.true.false.16384 | 100 | 0 | 0 | 0 | none | 10000 | 1 | 1 | 10000 |
+| 46 | SYSTEM_OUT | true | false | false | false | 256 | true | 256 | SYSTEM_OUT.true.false.256 | 100 | 100 | 100 | 10000 | 100 | 0 | 100 | 101 | 10000 |
+| 47 | SYSTEM_OUT | true | false | false | false | absent | true | 8192 | SYSTEM_OUT.true.false.8192 | 100 | 100 | 100 | 10000 | 100 | 0 | 100 | 101 | 10000 |
+| 48 | SYSTEM_OUT | true | false | false | false | 16384 | true | 16384 | SYSTEM_OUT.true.false.16384 | 100 | 100 | 100 | 10000 | 100 | 0 | 100 | 101 | 10000 |
+| 49 | SYSTEM_OUT | false | true | true | true | 256 | true | 256 | SYSTEM_OUT.false.true.256 | 100 | fd | fd | 10000 | fd | 0 | fd | fd | 10000 |
+| 50 | SYSTEM_OUT | false | true | true | true | absent | true | 8192 | SYSTEM_OUT.false.true.8192 | 100 | fd | fd | 10000 | fd | 0 | fd | fd | 10000 |
+| 51 | SYSTEM_OUT | false | true | true | true | 16384 | true | 16384 | SYSTEM_OUT.false.true.16384 | 100 | fd | fd | 10000 | fd | 0 | fd | fd | 10000 |
+| 52 | SYSTEM_OUT | false | true | true | false | 256 | true | 256 | SYSTEM_OUT.false.true.256 | 100 | fd | fd | 10000 | fd | 0 | fd | fd | 10000 |
+| 53 | SYSTEM_OUT | false | true | true | false | absent | true | 8192 | SYSTEM_OUT.false.true.8192 | 100 | fd | fd | 10000 | fd | 0 | fd | fd | 10000 |
+| 54 | SYSTEM_OUT | false | true | true | false | 16384 | true | 16384 | SYSTEM_OUT.false.true.16384 | 100 | fd | fd | 10000 | fd | 0 | fd | fd | 10000 |
+| 55 | SYSTEM_OUT | false | true | false | true | 256 | false | 256 | SYSTEM_OUT.false.true.256 | 100 | fd | fd | 9984 | fd | 16 | fd | fd | 10000 |
+| 56 | SYSTEM_OUT | false | true | false | true | absent | false | 8192 | SYSTEM_OUT.false.true.8192 | 100 | fd | fd | 8192 | fd | 1808 | fd | fd | 10000 |
+| 57 | SYSTEM_OUT | false | true | false | true | 16384 | false | 16384 | SYSTEM_OUT.false.true.16384 | 100 | fd | fd | 0 | fd | 10000 | fd | fd | 10000 |
+| 58 | SYSTEM_OUT | false | true | false | false | 256 | true | 256 | SYSTEM_OUT.false.true.256 | 100 | fd | fd | 10000 | fd | 0 | fd | fd | 10000 |
+| 59 | SYSTEM_OUT | false | true | false | false | absent | true | 8192 | SYSTEM_OUT.false.true.8192 | 100 | fd | fd | 10000 | fd | 0 | fd | fd | 10000 |
+| 60 | SYSTEM_OUT | false | true | false | false | 16384 | true | 16384 | SYSTEM_OUT.false.true.16384 | 100 | fd | fd | 10000 | fd | 0 | fd | fd | 10000 |
+| 61 | SYSTEM_ERR | false | false | true | true | 256 | true | 256 | SYSTEM_ERR.false.false.256 | 100 | 100 | 100 | 10000 | 100 | 0 | 100 | 101 | 10000 |
+| 62 | SYSTEM_ERR | false | false | true | true | absent | true | 8192 | SYSTEM_ERR.false.false.8192 | 100 | 100 | 100 | 10000 | 100 | 0 | 100 | 101 | 10000 |
+| 63 | SYSTEM_ERR | false | false | true | true | 16384 | true | 16384 | SYSTEM_ERR.false.false.16384 | 100 | 100 | 100 | 10000 | 100 | 0 | 100 | 101 | 10000 |
+| 64 | SYSTEM_ERR | false | false | true | false | 256 | true | 256 | SYSTEM_ERR.false.false.256 | 100 | 100 | 100 | 10000 | 100 | 0 | 100 | 101 | 10000 |
+| 65 | SYSTEM_ERR | false | false | true | false | absent | true | 8192 | SYSTEM_ERR.false.false.8192 | 100 | 100 | 100 | 10000 | 100 | 0 | 100 | 101 | 10000 |
+| 66 | SYSTEM_ERR | false | false | true | false | 16384 | true | 16384 | SYSTEM_ERR.false.false.16384 | 100 | 100 | 100 | 10000 | 100 | 0 | 100 | 101 | 10000 |
+| 67 | SYSTEM_ERR | false | false | false | true | 256 | false | 256 | SYSTEM_ERR.false.false.256 | 100 | 39 | 0 | 9984 | 256 | 16 | 40 | 1 | 10000 |
+| 68 | SYSTEM_ERR | false | false | false | true | absent | false | 8192 | SYSTEM_ERR.false.false.8192 | 100 | 1 | 0 | 8192 | 8192 | 1808 | 2 | 1 | 10000 |
+| 69 | SYSTEM_ERR | false | false | false | true | 16384 | false | 16384 | SYSTEM_ERR.false.false.16384 | 100 | 0 | 0 | 0 | none | 10000 | 1 | 1 | 10000 |
+| 70 | SYSTEM_ERR | false | false | false | false | 256 | true | 256 | SYSTEM_ERR.false.false.256 | 100 | 100 | 100 | 10000 | 100 | 0 | 100 | 101 | 10000 |
+| 71 | SYSTEM_ERR | false | false | false | false | absent | true | 8192 | SYSTEM_ERR.false.false.8192 | 100 | 100 | 100 | 10000 | 100 | 0 | 100 | 101 | 10000 |
+| 72 | SYSTEM_ERR | false | false | false | false | 16384 | true | 16384 | SYSTEM_ERR.false.false.16384 | 100 | 100 | 100 | 10000 | 100 | 0 | 100 | 101 | 10000 |
+| 73 | SYSTEM_ERR | true | false | true | true | 256 | true | 256 | SYSTEM_ERR.true.false.256 | 100 | 100 | 100 | 10000 | 100 | 0 | 100 | 101 | 10000 |
+| 74 | SYSTEM_ERR | true | false | true | true | absent | true | 8192 | SYSTEM_ERR.true.false.8192 | 100 | 100 | 100 | 10000 | 100 | 0 | 100 | 101 | 10000 |
+| 75 | SYSTEM_ERR | true | false | true | true | 16384 | true | 16384 | SYSTEM_ERR.true.false.16384 | 100 | 100 | 100 | 10000 | 100 | 0 | 100 | 101 | 10000 |
+| 76 | SYSTEM_ERR | true | false | true | false | 256 | true | 256 | SYSTEM_ERR.true.false.256 | 100 | 100 | 100 | 10000 | 100 | 0 | 100 | 101 | 10000 |
+| 77 | SYSTEM_ERR | true | false | true | false | absent | true | 8192 | SYSTEM_ERR.true.false.8192 | 100 | 100 | 100 | 10000 | 100 | 0 | 100 | 101 | 10000 |
+| 78 | SYSTEM_ERR | true | false | true | false | 16384 | true | 16384 | SYSTEM_ERR.true.false.16384 | 100 | 100 | 100 | 10000 | 100 | 0 | 100 | 101 | 10000 |
+| 79 | SYSTEM_ERR | true | false | false | true | 256 | false | 256 | SYSTEM_ERR.true.false.256 | 100 | 39 | 0 | 9984 | 256 | 16 | 40 | 1 | 10000 |
+| 80 | SYSTEM_ERR | true | false | false | true | absent | false | 8192 | SYSTEM_ERR.true.false.8192 | 100 | 1 | 0 | 8192 | 8192 | 1808 | 2 | 1 | 10000 |
+| 81 | SYSTEM_ERR | true | false | false | true | 16384 | false | 16384 | SYSTEM_ERR.true.false.16384 | 100 | 0 | 0 | 0 | none | 10000 | 1 | 1 | 10000 |
+| 82 | SYSTEM_ERR | true | false | false | false | 256 | true | 256 | SYSTEM_ERR.true.false.256 | 100 | 100 | 100 | 10000 | 100 | 0 | 100 | 101 | 10000 |
+| 83 | SYSTEM_ERR | true | false | false | false | absent | true | 8192 | SYSTEM_ERR.true.false.8192 | 100 | 100 | 100 | 10000 | 100 | 0 | 100 | 101 | 10000 |
+| 84 | SYSTEM_ERR | true | false | false | false | 16384 | true | 16384 | SYSTEM_ERR.true.false.16384 | 100 | 100 | 100 | 10000 | 100 | 0 | 100 | 101 | 10000 |
+| 85 | SYSTEM_ERR | false | true | true | true | 256 | true | 256 | SYSTEM_ERR.false.true.256 | 100 | fd | fd | 10000 | fd | 0 | fd | fd | 10000 |
+| 86 | SYSTEM_ERR | false | true | true | true | absent | true | 8192 | SYSTEM_ERR.false.true.8192 | 100 | fd | fd | 10000 | fd | 0 | fd | fd | 10000 |
+| 87 | SYSTEM_ERR | false | true | true | true | 16384 | true | 16384 | SYSTEM_ERR.false.true.16384 | 100 | fd | fd | 10000 | fd | 0 | fd | fd | 10000 |
+| 88 | SYSTEM_ERR | false | true | true | false | 256 | true | 256 | SYSTEM_ERR.false.true.256 | 100 | fd | fd | 10000 | fd | 0 | fd | fd | 10000 |
+| 89 | SYSTEM_ERR | false | true | true | false | absent | true | 8192 | SYSTEM_ERR.false.true.8192 | 100 | fd | fd | 10000 | fd | 0 | fd | fd | 10000 |
+| 90 | SYSTEM_ERR | false | true | true | false | 16384 | true | 16384 | SYSTEM_ERR.false.true.16384 | 100 | fd | fd | 10000 | fd | 0 | fd | fd | 10000 |
+| 91 | SYSTEM_ERR | false | true | false | true | 256 | false | 256 | SYSTEM_ERR.false.true.256 | 100 | fd | fd | 9984 | fd | 16 | fd | fd | 10000 |
+| 92 | SYSTEM_ERR | false | true | false | true | absent | false | 8192 | SYSTEM_ERR.false.true.8192 | 100 | fd | fd | 8192 | fd | 1808 | fd | fd | 10000 |
+| 93 | SYSTEM_ERR | false | true | false | true | 16384 | false | 16384 | SYSTEM_ERR.false.true.16384 | 100 | fd | fd | 0 | fd | 10000 | fd | fd | 10000 |
+| 94 | SYSTEM_ERR | false | true | false | false | 256 | true | 256 | SYSTEM_ERR.false.true.256 | 100 | fd | fd | 10000 | fd | 0 | fd | fd | 10000 |
+| 95 | SYSTEM_ERR | false | true | false | false | absent | true | 8192 | SYSTEM_ERR.false.true.8192 | 100 | fd | fd | 10000 | fd | 0 | fd | fd | 10000 |
+| 96 | SYSTEM_ERR | false | true | false | false | 16384 | true | 16384 | SYSTEM_ERR.false.true.16384 | 100 | fd | fd | 10000 | fd | 0 | fd | fd | 10000 |
+
+## C. two Console appenders on SYSTEM_OUT in one configuration, bufferSize 8192 and 16384
+SMALL: manager SYSTEM_OUT.false.false.8192, buffer capacity 8192
+LARGE: manager SYSTEM_OUT.false.false.16384, buffer capacity 16384
+same manager instance: false
+100 events to both appenders, 20000 bytes: before stop 1 writes (8192 bytes), 0 flushes, 8192 bytes; after stop 3 writes, 2 flushes, 20000 bytes
+
+## D. sibling appenders: what the built appender reports for the configured immediateFlush
+| appender | immediateFlush configured | appender.getImmediateFlush() | honoured |
+|---|---|---|---|
+| Console | true | true | true |
+| Console | false | false | true |
+| File | true | true | true |
+| File | false | false | true |
+| RollingFile | true | true | true |
+| RollingFile | false | false | true |
+| RandomAccessFile | true | true | true |
+| RandomAccessFile | false | false | true |
+| RollingRandomAccessFile | true | true | true |
+| RollingRandomAccessFile | false | false | true |
+| MemoryMappedFile | true | false | false |
+| MemoryMappedFile | false | false | true |
+| Socket (TCP, loopback listener in this JVM, nothing sent) | true | true | true |
+| Socket (TCP, loopback listener in this JVM, nothing sent) | false | false | true |
+| Socket (UDP, loopback, nothing sent) | true | true | true |
+| Socket (UDP, loopback, nothing sent) | false | true | false |
+| Syslog (UDP, loopback, nothing sent) | true | true | true |
+| Syslog (UDP, loopback, nothing sent) | false | false | true |
+| OutputStream (builder, programmatic; 100 events: flush() calls on the target stream) | true | true (100 flushes, 100 writes, 10000 bytes before stop) | true |
+| OutputStream (builder, programmatic; 100 events: flush() calls on the target stream) | false | true (100 flushes, 100 writes, 10000 bytes before stop) | false |
+
+done

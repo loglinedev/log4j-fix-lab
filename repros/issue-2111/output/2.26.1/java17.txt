@@ -1,0 +1,16 @@
+#### 2.26.1 on java 17.0.14
+== A reporter's Main, no configuration, no flags, resolver delay 5000 ms
+5139
+== H control: Repro, no slow resolver, no configuration
+first getLogger 121 ms, second getLogger 0 ms
+${hostName} = localhost, configuration DefaultConfiguration
+== B Repro, no configuration, no flags, delay 1500 ms
+first getLogger 1640 ms, second getLogger 0 ms
+${hostName} = localhost, configuration DefaultConfiguration
+== C Repro, -Dlog4j2.debug=true, delay 1500 ms (lines total, then every line naming the host or the resolver)
+     167
+151:first getLogger 1659 ms, second getLogger 0 ms
+152:${hostName} = localhost, configuration DefaultConfiguration
+== F Repro, configuration with <Property name="hostName">, delay 1500 ms
+first getLogger 1682 ms, second getLogger 0 ms
+${hostName} = fixed-by-config, configuration XmlConfiguration

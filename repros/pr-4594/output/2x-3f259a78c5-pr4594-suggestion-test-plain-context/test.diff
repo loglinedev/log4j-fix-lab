@@ -1,0 +1,20 @@
+diff --git a/log4j-api-test/src/test/java/org/apache/logging/log4j/spi/LoggerAdapterTest.java b/log4j-api-test/src/test/java/org/apache/logging/log4j/spi/LoggerAdapterTest.java
+index fd2fad7e2d..bafc01c178 100644
+--- a/log4j-api-test/src/test/java/org/apache/logging/log4j/spi/LoggerAdapterTest.java
++++ b/log4j-api-test/src/test/java/org/apache/logging/log4j/spi/LoggerAdapterTest.java
+@@ -180,6 +180,15 @@ class LoggerAdapterTest {
+         assertEquals(Collections.emptyList(), context.getListeners());
+     }
+ 
++    @Test
++    void closeWithContextWithoutShutdownListeners() {
++        final TestLoggerContext context = new TestLoggerContext();
++        final TestLoggerAdapter adapter = new TestLoggerAdapter();
++        adapter.getLoggersInContext(context);
++        adapter.close();
++        assertEquals(Collections.emptySet(), adapter.getLoggerContexts());
++    }
++
+     @Test
+     void testCleanup() {
+         final LoggerContextFactory factory = new TestLoggerContextFactory();

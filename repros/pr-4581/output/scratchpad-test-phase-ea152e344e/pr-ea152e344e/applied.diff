@@ -1,0 +1,160 @@
+diff --git a/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/DirectWriteRolloverStrategy.java b/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/DirectWriteRolloverStrategy.java
+index 5dbc524471..0136c628dc 100644
+--- a/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/DirectWriteRolloverStrategy.java
++++ b/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/DirectWriteRolloverStrategy.java
+@@ -20,14 +20,17 @@ import java.io.File;
+ import java.io.IOException;
+ import java.nio.file.Files;
+ import java.nio.file.Path;
++import java.nio.file.Paths;
+ import java.util.Arrays;
+ import java.util.Collections;
+ import java.util.List;
+ import java.util.SortedMap;
+ import java.util.concurrent.TimeUnit;
++import java.util.stream.Collectors;
+ import org.apache.logging.log4j.core.Core;
+ import org.apache.logging.log4j.core.appender.rolling.action.Action;
+ import org.apache.logging.log4j.core.appender.rolling.action.CompositeAction;
++import org.apache.logging.log4j.core.appender.rolling.action.DeleteAction;
+ import org.apache.logging.log4j.core.appender.rolling.action.FileRenameAction;
+ import org.apache.logging.log4j.core.appender.rolling.action.PathCondition;
+ import org.apache.logging.log4j.core.appender.rolling.action.PosixViewAttributeAction;
+@@ -484,10 +487,26 @@ public class DirectWriteRolloverStrategy extends AbstractRolloverStrategy implem
+             compressAction = new CompositeAction(Arrays.asList(compressAction, posixAttributeViewAction), false);
+         }
+ 
+-        final Action asyncAction = merge(compressAction, customActions, stopCustomActionsOnError);
++        final Action asyncAction =
++                merge(compressAction, preserveNextFile(manager, customActions), stopCustomActionsOnError);
+         return new RolloverDescriptionImpl(sourceName, false, null, asyncAction);
+     }
+ 
++    /**
++     * Keeps the delete actions away from the file that follows this rollover: they run asynchronously, while that file is
++     * being written.
++     */
++    private List<Action> preserveNextFile(final RollingFileManager manager, final List<Action> actions) {
++        if (actions.stream().noneMatch(DeleteAction.class::isInstance)) {
++            return actions;
++        }
++        // Fixes the name of the next file before any asynchronous action can change the content of its directory.
++        final Path nextFile = Paths.get(getCurrentFileName(manager));
++        return actions.stream()
++                .map(action -> action instanceof DeleteAction ? ((DeleteAction) action).preserving(nextFile) : action)
++                .collect(Collectors.toList());
++    }
++
+     @Override
+     public String toString() {
+         return "DirectWriteRolloverStrategy(maxFiles=" + maxFiles + ')';
+diff --git a/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/action/DeleteAction.java b/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/action/DeleteAction.java
+index 13d40b4681..557cc4500b 100644
+--- a/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/action/DeleteAction.java
++++ b/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/action/DeleteAction.java
+@@ -17,6 +17,7 @@
+ package org.apache.logging.log4j.core.appender.rolling.action;
+ 
+ import java.io.IOException;
++import java.nio.file.FileVisitOption;
+ import java.nio.file.FileVisitor;
+ import java.nio.file.Files;
+ import java.nio.file.Path;
+@@ -40,6 +41,7 @@ public class DeleteAction extends AbstractPathAction {
+     private final PathSorter pathSorter;
+     private final boolean testMode;
+     private final ScriptCondition scriptCondition;
++    private final Path preservedFile;
+ 
+     /**
+      * Creates a new DeleteAction that starts scanning for files to delete from the specified base path.
+@@ -66,16 +68,63 @@ public class DeleteAction extends AbstractPathAction {
+             final PathCondition[] pathConditions,
+             final ScriptCondition scriptCondition,
+             final StrSubstitutor subst) {
++        this(basePath, followSymbolicLinks, maxDepth, testMode, sorter, pathConditions, scriptCondition, subst, null);
++    }
++
++    private DeleteAction(
++            final String basePath,
++            final boolean followSymbolicLinks,
++            final int maxDepth,
++            final boolean testMode,
++            final PathSorter sorter,
++            final PathCondition[] pathConditions,
++            final ScriptCondition scriptCondition,
++            final StrSubstitutor subst,
++            final Path preservedFile) {
+         super(basePath, followSymbolicLinks, maxDepth, pathConditions, subst);
+         this.testMode = testMode;
+         this.pathSorter = Objects.requireNonNull(sorter, "sorter");
+         this.scriptCondition = scriptCondition;
++        this.preservedFile = preservedFile;
+         if (scriptCondition == null && (pathConditions == null || pathConditions.length == 0)) {
+             LOGGER.error("Missing Delete conditions: unconditional Delete not supported");
+             throw new IllegalArgumentException("Unconditional Delete not supported");
+         }
+     }
+ 
++    /**
++     * Returns a copy of this action which never deletes the given file, even if the conditions accept it. This protects
++     * the file that an appender is writing to while this action runs.
++     *
++     * @param file the file to preserve
++     * @return a copy of this action which preserves the file
++     * @since 2.27.0
++     */
++    public DeleteAction preserving(final Path file) {
++        final List<PathCondition> conditions = getPathConditions();
++        return new DeleteAction(
++                getBasePathString(),
++                getOptions().contains(FileVisitOption.FOLLOW_LINKS),
++                getMaxDepth(),
++                testMode,
++                pathSorter,
++                conditions.toArray(PathCondition.EMPTY_ARRAY),
++                scriptCondition,
++                getStrSubstitutor(),
++                Objects.requireNonNull(file, "file"));
++    }
++
++    private boolean isPreserved(final Path path) throws IOException {
++        if (preservedFile == null || !Files.exists(path) || !Files.exists(preservedFile)) {
++            return false;
++        }
++        final boolean preserved = Files.isSameFile(path, preservedFile);
++        if (preserved) {
++            LOGGER.debug("Not deleting {}: it is being written to", path);
++        }
++        return preserved;
++    }
++
+     /*
+      * (non-Javadoc)
+      *
+@@ -122,6 +171,9 @@ public class DeleteAction extends AbstractPathAction {
+      * @throws IOException if a problem occurred deleting the file
+      */
+     protected void delete(final Path path) throws IOException {
++        if (isPreserved(path)) {
++            return;
++        }
+         LOGGER.trace("Deleting {}", path);
+         Files.deleteIfExists(path);
+     }
+@@ -179,7 +231,14 @@ public class DeleteAction extends AbstractPathAction {
+ 
+     @Override
+     protected FileVisitor<Path> createFileVisitor(final Path visitorBaseDir, final List<PathCondition> conditions) {
+-        return new DeletingVisitor(visitorBaseDir, conditions, testMode);
++        return new DeletingVisitor(visitorBaseDir, conditions, testMode) {
++            @Override
++            protected void delete(final Path file) throws IOException {
++                if (!isPreserved(file)) {
++                    super.delete(file);
++                }
++            }
++        };
+     }
+ 
+     /**

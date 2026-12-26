@@ -1,0 +1,7 @@
+PASS both-events-stored expected=2 observed=2 users=[u1, u2]
+PASS reserved-_id-not-copied expected=ObjectId observed=[ObjectId:6b11a300f1cb1ded7db90018, ObjectId:6b11a300f1cb1ded7db90019]
+PASS non-reserved-_rev-kept-control expected=r1 present observed=[r1, r2]
+INFO gelf-lead MapMessage key id written as _id: true
+status: WARNING: SLF4J not found on the classpath.  Logging is disabled for the 'org.mongodb.driver' component
+status: 2026-12-03T17:12:32.604257Z main WARN The MongoDb4 Appender is deprecated, use the MongoDb Appender instead.
+status: 2026-12-03T17:12:32.626162Z main WARN NoSQL manager noSqlManager{ description=mongo, bufferSize=0, provider=MongoDb4Provider [connectionString=`mongodb://127.0.0.1:27017/log4j.pr4411_pr_head_3078809d23_driver_5_13_0`, collectionSize=536870912, isCapped=false, 

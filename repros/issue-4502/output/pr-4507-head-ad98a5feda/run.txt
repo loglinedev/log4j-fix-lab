@@ -1,0 +1,95 @@
+#### pr-4507-head-ad98a5feda · api log4j-api-2.27.0-SNAPSHOT.jar · core log4j-core-2.27.0-SNAPSHOT.jar
+=== 1 IssueRepro on Java 17: the two statements of issue #4502, no configuration
+== 1. issue, first paragraph: EventLookup.lookup on a Log4jLogEvent built without a message
+event.getMessage() = null
+no message   | ${event:Message} -> null
+no message   | ${event:Marker} -> null
+no message   | ${event:ThreadName} -> "main"
+no message   | ${event:Level} -> "INFO"
+no message   | ${event:ThreadId} -> "1"
+no message   | ${event:Timestamp} -> "1796335647259"
+no message   | ${event:Exception} -> null
+no message   | ${event:Logger} -> "repro.Issue4502"
+no message   | ${event:NoSuchKey} -> null
+== 1b. the same keys on an event that has a message, a marker and an exception
+with message | ${event:Message} -> "Hello, world!"
+with message | ${event:Marker} -> "M"
+with message | ${event:ThreadName} -> "main"
+with message | ${event:Level} -> "INFO"
+with message | ${event:ThreadId} -> "1"
+with message | ${event:Timestamp} -> "1796335647259"
+with message | ${event:Exception} -> "IllegalStateException"
+with message | ${event:Logger} -> "repro.Issue4502"
+with message | ${event:NoSuchKey} -> null
+== 1c. a custom LogEvent that keeps the defaults of AbstractLogEvent (every getter null or 0)
+custom event | ${event:Message} -> null
+custom event | ${event:Marker} -> null
+custom event | ${event:ThreadName} -> null
+custom event | ${event:Level} -> THROWS java.lang.NullPointerException at org.apache.logging.log4j.core.lookup.EventLookup.lookup(EventLookup.java:48)
+custom event | ${event:ThreadId} -> "0"
+custom event | ${event:Timestamp} -> "0"
+custom event | ${event:Exception} -> null
+custom event | ${event:Logger} -> null
+custom event | ${event:NoSuchKey} -> null
+== 2. issue, second paragraph: through StrSubstitutor, three evaluations
+replace #1 -> msg=[${event:Message}] logger=[repro.Issue4502] level=[INFO]
+replace #2 -> msg=[${event:Message}] logger=[repro.Issue4502] level=[INFO]
+replace #3 -> msg=[${event:Message}] logger=[repro.Issue4502] level=[INFO]
+'Resolver failed to lookup event:Message' logged 0 time(s) for 3 evaluations
+status after 3 evaluations: 0 StatusLogger line(s) at WARN or above
+replace, event with a message -> msg=[Hello, world!] logger=[repro.Issue4502] level=[INFO]
+status after the event with a message: 0 StatusLogger line(s) at WARN or above
+=== 2 IssueRepro on Java 8
+== 1. issue, first paragraph: EventLookup.lookup on a Log4jLogEvent built without a message
+event.getMessage() = null
+no message   | ${event:Message} -> null
+no message   | ${event:Marker} -> null
+no message   | ${event:ThreadName} -> "main"
+no message   | ${event:Level} -> "INFO"
+no message   | ${event:ThreadId} -> "1"
+no message   | ${event:Timestamp} -> "1796335647418"
+no message   | ${event:Exception} -> null
+no message   | ${event:Logger} -> "repro.Issue4502"
+no message   | ${event:NoSuchKey} -> null
+== 1b. the same keys on an event that has a message, a marker and an exception
+with message | ${event:Message} -> "Hello, world!"
+with message | ${event:Marker} -> "M"
+with message | ${event:ThreadName} -> "main"
+with message | ${event:Level} -> "INFO"
+with message | ${event:ThreadId} -> "1"
+with message | ${event:Timestamp} -> "1796335647419"
+with message | ${event:Exception} -> "IllegalStateException"
+with message | ${event:Logger} -> "repro.Issue4502"
+with message | ${event:NoSuchKey} -> null
+== 1c. a custom LogEvent that keeps the defaults of AbstractLogEvent (every getter null or 0)
+custom event | ${event:Message} -> null
+custom event | ${event:Marker} -> null
+custom event | ${event:ThreadName} -> null
+custom event | ${event:Level} -> THROWS java.lang.NullPointerException at org.apache.logging.log4j.core.lookup.EventLookup.lookup(EventLookup.java:48)
+custom event | ${event:ThreadId} -> "0"
+custom event | ${event:Timestamp} -> "0"
+custom event | ${event:Exception} -> null
+custom event | ${event:Logger} -> null
+custom event | ${event:NoSuchKey} -> null
+== 2. issue, second paragraph: through StrSubstitutor, three evaluations
+replace #1 -> msg=[${event:Message}] logger=[repro.Issue4502] level=[INFO]
+replace #2 -> msg=[${event:Message}] logger=[repro.Issue4502] level=[INFO]
+replace #3 -> msg=[${event:Message}] logger=[repro.Issue4502] level=[INFO]
+'Resolver failed to lookup event:Message' logged 0 time(s) for 3 evaluations
+status after 3 evaluations: 0 StatusLogger line(s) at WARN or above
+replace, event with a message -> msg=[Hello, world!] logger=[repro.Issue4502] level=[INFO]
+status after the event with a message: 0 StatusLogger line(s) at WARN or above
+=== 3 minimal case with a configuration: ConfigRepro, event-message.xml, -Dlog4j2.enableThreadlocals=false
+enableThreadlocals=false logEventFactory=DefaultLogEventFactory
+1 info("hello") | event:Message=[hello] event:Logger=[repro.Config] event:Level=[INFO] %m=[hello]
+2 info((String) null) | event:Message=[null] event:Logger=[repro.Config] event:Level=[INFO] %m=[null]
+3 info((Message) null) | event:Message=[${event:Message}] event:Logger=[repro.Config] event:Level=[INFO] %m=[]
+4 info(Supplier returning null) | event:Message=[null] event:Logger=[repro.Config] event:Level=[INFO] %m=[null]
+5 atInfo().log((Message) null) | event:Message=[${event:Message}] event:Logger=[repro.Config] event:Level=[INFO] %m=[]
+6 atInfo().withLocation().log((Message) null) | event:Message=[${event:Message}] event:Logger=[repro.Config] event:Level=[INFO] %m=[]
+7 LoggerConfig.log(event built without a message) | event:Message=[${event:Message}] event:Logger=[repro.Config] event:Level=[INFO] %m=[]
+8 info("previous-message-text") | event:Message=[previous-message-text] event:Logger=[repro.Config] event:Level=[INFO] %m=[previous-message-text]
+9 info((Message) null) right after step 8 | event:Message=[${event:Message}] event:Logger=[repro.Config] event:Level=[INFO] %m=[]
+10 info(text that looks like lookups) | event:Message=[${java:version} ${event:Logger} ${Message}] event:Logger=[repro.Config] event:Level=[INFO] %m=[${java:version} ${event:Logger} ${Message}]
+'Resolver failed to lookup event:Message' logged 0 time(s)
+status: 0 StatusLogger line(s) at WARN or above

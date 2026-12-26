@@ -1,0 +1,12 @@
+label=2.26.1
+log4j jars: log4j-api-2.26.1.jar log4j-core-2.26.1.jar 
+== main class Repro
+[INFO] 
+== main class Minimal
+FAIL pattern=%m{html} message=[Hello] expected=[Hello] observed=[]
+FAIL pattern=%msg{html} message=[Hello] expected=[Hello] observed=[]
+FAIL pattern=%message{html} message=[Hello] expected=[Hello] observed=[]
+FAIL pattern=%m{HTML} message=[Hello] expected=[Hello] observed=[]
+PASS pattern=%m message=[Hello] expected=[Hello] observed=[Hello]
+FAIL pattern=%m{html} message=[<b>a & b</b>] expected=[&lt;b&gt;a &amp; b&lt;/b&gt;] observed=[]
+RESULT 5 case(s) fail

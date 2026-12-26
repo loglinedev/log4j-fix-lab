@@ -1,0 +1,47 @@
+== CsvParameterLayout on 2.x-4a6005db8f -Dlog4j2.enableThreadlocals=false ==
+log4j-core jar : log4j-core-2.27.0-SNAPSHOT.jar
+message factory: ParameterizedMessageFactory
+
+01 logger.info("plain text")
+   default format   : [\r\n]
+   nullString=NULL  : [\r\n]
+02 new SimpleMessage("plain text")
+   default format   : [\r\n]
+   nullString=NULL  : [\r\n]
+03 logger.info("{} {} {}", 1, 2, "Bob")
+   default format   : [1,2,Bob\r\n]
+   nullString=NULL  : [1,2,Bob\r\n]
+04 logger.info("{} {} {}", 1, null, "Bob")
+   default format   : [1,,Bob\r\n]
+   nullString=NULL  : [1,NULL,Bob\r\n]
+05 logger.info("{}", (Object) null)
+   default format   : [\r\n]
+   nullString=NULL  : [NULL\r\n]
+06 new ParameterizedMessage("{} {} {}", 1, null, "Bob")
+   default format   : [1,,Bob\r\n]
+   nullString=NULL  : [1,NULL,Bob\r\n]
+07 new ParameterizedMessage("text", (Object[]) null)
+   default format   : [\r\n]
+   nullString=NULL  : [\r\n]
+08 new ParameterizedMessage("text", new Object[0])
+   default format   : [\r\n]
+   nullString=NULL  : [\r\n]
+09 new ObjectArrayMessage(1, 2, "Bob")
+   default format   : [1,2,Bob\r\n]
+   nullString=NULL  : [1,2,Bob\r\n]
+10 new ObjectArrayMessage(1, null, "Bob")
+   default format   : [1,,Bob\r\n]
+   nullString=NULL  : [1,NULL,Bob\r\n]
+11 new ObjectArrayMessage((Object[]) null)
+   default format   : [\r\n]
+   nullString=NULL  : [\r\n]
+12 new ObjectArrayMessage()
+   default format   : [\r\n]
+   nullString=NULL  : [\r\n]
+13 custom Message, getParameters() == null
+   default format   : [\r\n]
+   nullString=NULL  : [\r\n]
+14 logger.info("{} {} {}", 4, 5, "after")
+   default format   : [4,5,after\r\n]
+   nullString=NULL  : [4,5,after\r\n]
+exit: 0

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="OFF">
+  <Appenders>
+    <Console name="PatternLayout %m"><PatternLayout pattern="[%m]"/></Console>
+    <Console name="PatternLayout %m{nolookups}"><PatternLayout pattern="[%m{nolookups}]"/></Console>
+    <Console name="PatternLayout %m{ansi}"><PatternLayout pattern="[%m{ansi}]"/></Console>
+    <Console name="PatternLayout %K (MapPatternConverter)"><PatternLayout pattern="[%K]"/></Console>
+    <Console name="PatternLayout %enc{%m}"><PatternLayout pattern="[%enc{%m}]"/></Console>
+    <Console name="PatternLayout $${event:Message}"><PatternLayout pattern="[$${event:Message}]"/></Console>
+    <Console name="PatternLayout $${map:key} (MapLookup)"><PatternLayout pattern="[$${map:key}]"/></Console>
+    <Console name="PatternLayout $${sd:id} (StructuredDataLookup)"><PatternLayout pattern="[$${sd:id}]"/></Console>
+    <Console name="HtmlLayout"><HtmlLayout/></Console>
+    <Console name="SyslogLayout"><SyslogLayout/></Console>
+    <Console name="Rfc5424Layout"><Rfc5424Layout appName="app"/></Console>
+    <Console name="GelfLayout"><GelfLayout host="h"/></Console>
+    <Console name="CsvLogEventLayout"><CsvLogEventLayout/></Console>
+    <Console name="CsvParameterLayout"><CsvParameterLayout/></Console>
+    <Console name="MessageLayout"><MessageLayout/></Console>
+    <Console name="JsonTemplateLayout (EcsLayout.json)"><JsonTemplateLayout/></Console>
+    <Console name="JsonTemplateLayout (messageParameter)"><JsonTemplateLayout eventTemplate='{"p": {"$resolver": "messageParameter"}}'/></Console>
+    <Console name="JsonTemplateLayout (map)"><JsonTemplateLayout eventTemplate='{"m": {"$resolver": "map", "key": "k"}}'/></Console>
+    <Console name="Log4j1XmlLayout (log4j-1.2-api)"><Log4j1XmlLayout/></Console>
+    <Console name="Log4j1SyslogLayout (log4j-1.2-api)"><Log4j1SyslogLayout/></Console>
+    <Console name="RegexFilter"><PatternLayout pattern="%m"/><RegexFilter regex=".*x.*"/></Console>
+    <Console name="StringMatchFilter"><PatternLayout pattern="%m"/><StringMatchFilter text="x"/></Console>
+    <Console name="MapFilter"><PatternLayout pattern="%m"/><MapFilter><KeyValuePair key="k" value="v"/></MapFilter></Console>
+    <Console name="StructuredDataFilter"><PatternLayout pattern="%m"/><StructuredDataFilter><KeyValuePair key="id" value="v"/></StructuredDataFilter></Console>
+    <Console name="Sink"><PatternLayout pattern="sink [%m]%n"/></Console>
+    <Async name="AsyncAppender"><AppenderRef ref="Sink"/></Async>
+    <Rewrite name="RewriteAppender + MapRewritePolicy">
+      <AppenderRef ref="Sink"/>
+      <MapRewritePolicy mode="Add"><KeyValuePair key="k" value="v"/></MapRewritePolicy>
+    </Rewrite>
+  </Appenders>
+  <Loggers>
+    <Root level="OFF"/>
+  </Loggers>
+</Configuration>

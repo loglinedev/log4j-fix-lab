@@ -1,0 +1,23 @@
+version=origin-2.x-4a6005db8f run=20261203T195146Z api=log4j-api-2.27.0-SNAPSHOT.jar core=log4j-core-2.27.0-SNAPSHOT.jar sha1=4cfa2b45ed9d
+1 bytecode of the jar: declared=1 putfield=3 getfield=0
+2 source with only the declaration removed:
+declaration removed: 1, mode declaration-only, uses left: 3
+  WRITE line 77: lastRollDate = lastRollForFile;
+  WRITE line 89: lastRollDate = lastRegularRoll;
+  WRITE line 155: lastRollDate = future.getFireTime();
+  javac exit=1 errors=3
+3 source with the declaration and every assignment removed:
+declaration removed: 1, mode all-writes, uses left: 0
+  javac exit=0 errors=0
+CLAIM 'only written, never read': TRUE on origin-2.x-4a6005db8f
+4 behaviour, stock jar:
+SIG S1 deltas=[0] oldFileArchive=none lost=0 | archives=4 written=70 found=70
+SIG S2 deltas=[0] oldFileArchive=0s lost=0 | archives=4 written=73 found=73
+SIG S3 deltas=[-2, 0] oldFileArchive=none lost=0 | archives=11 written=70 found=70
+SIG S4 deltas=[-10, -2, 0] oldFileArchive=0s lost=0 | archives=12 written=73 found=73
+5 behaviour, same jar with the field-removed class in front of it:
+SIG S1 deltas=[0] oldFileArchive=none lost=0 | archives=3 written=70 found=70
+SIG S2 deltas=[0] oldFileArchive=0s lost=0 | archives=5 written=73 found=73
+SIG S3 deltas=[-2, 0] oldFileArchive=none lost=0 | archives=11 written=70 found=70
+SIG S4 deltas=[-10, -2, 0] oldFileArchive=0s lost=0 | archives=12 written=73 found=73
+NAMES: identical with and without the field

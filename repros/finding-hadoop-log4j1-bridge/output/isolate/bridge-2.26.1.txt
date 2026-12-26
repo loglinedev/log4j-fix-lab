@@ -1,0 +1,6 @@
+ISOLATE configure-only slf4jDebug=true log4j1Debug=true slf4jLineOnDisk=true log4j1LineOnDisk=true
+ISOLATE slf4j-first slf4jDebug=true log4j1Debug=true slf4jLineOnDisk=true log4j1LineOnDisk=true
+ISOLATE slf4j-first-reset slf4jDebug=false log4j1Debug=true slf4jLineOnDisk=false log4j1LineOnDisk=true
+ISOLATE log4j1-first slf4jDebug=true log4j1Debug=true slf4jLineOnDisk=true log4j1LineOnDisk=true
+ISOLATE log4j1-first-reset slf4jDebug=true log4j1Debug=false slf4jLineOnDisk=true log4j1LineOnDisk=false
+ISOLATE nothing-first-reset slf4jDebug=true log4j1Debug=true slf4jLineOnDisk=true log4j1LineOnDisk=true

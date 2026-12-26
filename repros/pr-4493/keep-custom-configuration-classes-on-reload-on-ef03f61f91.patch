@@ -1,0 +1,608 @@
+diff --git a/log4j-core-test/src/test/java/org/apache/logging/log4j/core/config/CompositeConfigurationPostConfigureTest.java b/log4j-core-test/src/test/java/org/apache/logging/log4j/core/config/CompositeConfigurationPostConfigureTest.java
+index 79ff816c35..5e54a2f126 100644
+--- a/log4j-core-test/src/test/java/org/apache/logging/log4j/core/config/CompositeConfigurationPostConfigureTest.java
++++ b/log4j-core-test/src/test/java/org/apache/logging/log4j/core/config/CompositeConfigurationPostConfigureTest.java
+@@ -20,8 +20,8 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
+ import static org.junit.jupiter.api.Assertions.assertNotNull;
+ import static org.junit.jupiter.api.Assertions.assertNotSame;
+ import static org.junit.jupiter.api.Assertions.assertSame;
++import static org.junit.jupiter.api.Assertions.assertTrue;
+ import static org.mockito.Mockito.mock;
+-import static org.mockito.Mockito.verify;
+ import static org.mockito.Mockito.when;
+ 
+ import java.io.ByteArrayInputStream;
+@@ -93,6 +93,24 @@ public class CompositeConfigurationPostConfigureTest {
+         }
+     }
+ 
++    private static final class SubclassConfiguration extends XmlConfiguration {
++
++        SubclassConfiguration(final LoggerContext ctx, final ConfigurationSource source) {
++            super(ctx, source);
++        }
++
++        @Override
++        public String toString() {
++            return "SubclassConfiguration";
++        }
++    }
++
++    private static final class OtherConstructorConfiguration extends XmlConfiguration {
++        OtherConstructorConfiguration(final LoggerContext ctx, final ConfigurationSource source, final String label) {
++            super(ctx, source);
++        }
++    }
++
+     private static ConfigurationSource streamSource() throws Exception {
+         return new ConfigurationSource(new ByteArrayInputStream(XML));
+     }
+@@ -154,25 +172,33 @@ public class CompositeConfigurationPostConfigureTest {
+     }
+ 
+     @Test
+-    public void stopsUnusedFactoryConfiguration() throws Exception {
+-        final LoggerContext ctx = new LoggerContext("unusedFactory");
+-        final CompositeConfiguration composite = fileComposite(ctx);
+-        final ConfigurationFactory original = ConfigurationFactory.getInstance();
+-        final ConfigurationFactory factory = mock(ConfigurationFactory.class);
+-        final Configuration unused = mock(Configuration.class);
+-        final java.net.URI uri = tempDir.resolve("configuration.xml").toUri();
+-        when(factory.getConfiguration(
+-                        org.mockito.ArgumentMatchers.eq(ctx),
+-                        org.mockito.ArgumentMatchers.anyString(),
+-                        org.mockito.ArgumentMatchers.eq(uri)))
+-                .thenReturn(unused);
+-        ConfigurationFactory.setConfigurationFactory(factory);
+-        try {
+-            assertNotNull(composite.reconfigure());
+-            verify(unused, org.mockito.Mockito.times(2)).stop();
+-        } finally {
+-            ConfigurationFactory.setConfigurationFactory(original);
+-        }
++    public void subclassWithoutReconfigureKeepsItsClassOnFileReload() throws Exception {
++        final LoggerContext ctx = new LoggerContext("subclassFileReload");
++        final Path file = tempDir.resolve("subclass.xml");
++        Files.write(file, XML);
++        final XmlConfiguration child = new SubclassConfiguration(ctx, ConfigurationSource.fromUri(file.toUri()));
++        final CompositeConfiguration composite = new CompositeConfiguration(Arrays.asList(child));
++
++        final Configuration reconfigured = composite.reconfigure();
++        assertNotNull(reconfigured, "reconfigure() returned null");
++        assertNotSame(composite, reconfigured);
++        assertTrue(reconfigured.toString().contains("SubclassConfiguration"), reconfigured.toString());
++    }
++
++    @Test
++    public void subclassWithoutReconfigureKeepsItsClassOnStreamReload() throws Exception {
++        final LoggerContext ctx = new LoggerContext("subclassStreamReload");
++        final XmlConfiguration child = new SubclassConfiguration(ctx, streamSource());
++
++        assertSame(SubclassConfiguration.class, child.reconfigure().getClass());
++    }
++
++    @Test
++    public void subclassWithAnotherConstructorBecomesXmlConfiguration() throws Exception {
++        final LoggerContext ctx = new LoggerContext("subclassOtherConstructor");
++        final XmlConfiguration child = new OtherConstructorConfiguration(ctx, streamSource(), "other");
++
++        assertSame(XmlConfiguration.class, child.reconfigure().getClass());
+     }
+ 
+     @Test
+diff --git a/log4j-core-test/src/test/java/org/apache/logging/log4j/core/config/CompositeConfigurationReloadTest.java b/log4j-core-test/src/test/java/org/apache/logging/log4j/core/config/CompositeConfigurationReloadTest.java
+index 78248aff46..c585dc9c63 100644
+--- a/log4j-core-test/src/test/java/org/apache/logging/log4j/core/config/CompositeConfigurationReloadTest.java
++++ b/log4j-core-test/src/test/java/org/apache/logging/log4j/core/config/CompositeConfigurationReloadTest.java
+@@ -110,11 +110,11 @@ class CompositeConfigurationReloadTest {
+     }
+ 
+     @Test
+-    void prefersFactoryWhenItRecreatesTheSameConfigurationType() throws Exception {
++    void asksTheChildAndNotTheFactory() throws Exception {
+         final ExampleConfigurationFactory exampleFactory = new ExampleConfigurationFactory();
+         ConfigurationFactory.setConfigurationFactory(exampleFactory);
+         final Path source = writeConfiguration("example", Level.INFO);
+-        try (LoggerContext context = new LoggerContext("compositeReloadFactoryType")) {
++        try (LoggerContext context = new LoggerContext("compositeReloadChild")) {
+             final ExampleConfiguration child = exampleFactory.createExampleConfiguration(context, source);
+             final CompositeConfiguration original = new CompositeConfiguration(Arrays.asList(child));
+             writeConfiguration("example", Level.WARN);
+@@ -123,35 +123,8 @@ class CompositeConfigurationReloadTest {
+             try {
+                 assertNotSame(original, reconfigured);
+                 assertTrue(reconfigured.toString().contains("ExampleConfiguration"));
+-                assertEquals(2, exampleFactory.exampleConfigurationCount.get());
+-                assertEquals(0, exampleFactory.childReconfigureCount.get());
+-            } finally {
+-                if (reconfigured != null) {
+-                    reconfigured.stop();
+-                }
+-                child.stop();
+-            }
+-        }
+-    }
+-
+-    @ParameterizedTest
+-    @CsvSource({"false", "true"})
+-    void fallsBackToChildWhenFactoryReturnsNullOrAnotherType(final boolean returnNull) throws Exception {
+-        final ExampleConfigurationFactory exampleFactory = new ExampleConfigurationFactory();
+-        ConfigurationFactory.setConfigurationFactory(exampleFactory);
+-        final Path source = writeConfiguration("example", Level.INFO);
+-        try (LoggerContext context = new LoggerContext("compositeReloadChildFallback")) {
+-            final ExampleConfiguration child = exampleFactory.createExampleConfiguration(context, source);
+-            final CompositeConfiguration original = new CompositeConfiguration(Arrays.asList(child));
+-            exampleFactory.useExampleConfiguration = false;
+-            exampleFactory.returnNull = returnNull;
+-            writeConfiguration("example", Level.DEBUG);
+-
+-            final Configuration reconfigured = original.reconfigure();
+-            try {
+-                assertNotSame(original, reconfigured);
++                assertEquals(1, exampleFactory.exampleConfigurationCount.get());
+                 assertEquals(1, exampleFactory.childReconfigureCount.get());
+-                assertTrue(reconfigured.toString().contains("ExampleConfiguration"));
+             } finally {
+                 if (reconfigured != null) {
+                     reconfigured.stop();
+@@ -185,24 +158,11 @@ class CompositeConfigurationReloadTest {
+ 
+         private final AtomicInteger exampleConfigurationCount = new AtomicInteger();
+         private final AtomicInteger childReconfigureCount = new AtomicInteger();
+-        private boolean useExampleConfiguration = true;
+-        private boolean returnNull;
+ 
+         @Override
+         public Configuration getConfiguration(final LoggerContext loggerContext, final ConfigurationSource source) {
+-            if (returnNull) {
+-                try {
+-                    source.getInputStream().close();
+-                } catch (final IOException ignored) {
+-                    // This test factory declines the source; it still owns the stream opened for it.
+-                }
+-                return null;
+-            }
+-            if (useExampleConfiguration) {
+-                exampleConfigurationCount.incrementAndGet();
+-                return new ExampleConfiguration(loggerContext, source, childReconfigureCount);
+-            }
+-            return super.getConfiguration(loggerContext, source);
++            exampleConfigurationCount.incrementAndGet();
++            return new ExampleConfiguration(loggerContext, source, childReconfigureCount);
+         }
+ 
+         private ExampleConfiguration createExampleConfiguration(final LoggerContext context, final Path source)
+diff --git a/log4j-core-test/src/test/java/org/apache/logging/log4j/core/config/yaml/YamlConfigurationFactoryJackson3IT.java b/log4j-core-test/src/test/java/org/apache/logging/log4j/core/config/yaml/YamlConfigurationFactoryJackson3IT.java
+index bd301893f4..8b9f327f89 100644
+--- a/log4j-core-test/src/test/java/org/apache/logging/log4j/core/config/yaml/YamlConfigurationFactoryJackson3IT.java
++++ b/log4j-core-test/src/test/java/org/apache/logging/log4j/core/config/yaml/YamlConfigurationFactoryJackson3IT.java
+@@ -20,6 +20,7 @@ import static org.assertj.core.api.Assertions.assertThat;
+ 
+ import org.apache.logging.log4j.Level;
+ import org.apache.logging.log4j.core.Appender;
++import org.apache.logging.log4j.core.LoggerContext;
+ import org.apache.logging.log4j.core.config.AppenderRef;
+ import org.apache.logging.log4j.core.config.Configuration;
+ import org.apache.logging.log4j.core.config.ConfigurationSource;
+@@ -48,4 +49,19 @@ class YamlConfigurationFactoryJackson3IT {
+         assertThat(config.getRootLogger().getLevel()).isEqualTo(Level.ERROR);
+         assertThat(((Reconfigurable) config).reconfigure()).isInstanceOf(Jackson3YamlConfiguration.class);
+     }
++
++    @Test
++    void subclassKeepsItsClassOnReconfigure() throws Exception {
++        final ConfigurationSource source = ConfigurationSource.fromUri(
++                getClass().getResource("/log4j-jackson3.yaml").toURI());
++        final Reconfigurable child = new Jackson3Subclass(null, source);
++
++        assertThat(child.reconfigure()).isExactlyInstanceOf(Jackson3Subclass.class);
++    }
++
++    private static final class Jackson3Subclass extends Jackson3YamlConfiguration {
++        Jackson3Subclass(final LoggerContext loggerContext, final ConfigurationSource source) {
++            super(loggerContext, source);
++        }
++    }
+ }
+diff --git a/log4j-core/src/main/java/org/apache/logging/log4j/core/config/composite/CompositeConfiguration.java b/log4j-core/src/main/java/org/apache/logging/log4j/core/config/composite/CompositeConfiguration.java
+index 5353ad27e5..af7a28e913 100644
+--- a/log4j-core/src/main/java/org/apache/logging/log4j/core/config/composite/CompositeConfiguration.java
++++ b/log4j-core/src/main/java/org/apache/logging/log4j/core/config/composite/CompositeConfiguration.java
+@@ -158,24 +158,10 @@ public class CompositeConfiguration extends AbstractConfiguration implements Rec
+             final ConfigurationSource source = config.getConfigurationSource();
+             final URI sourceURI = source.getURI();
+             Configuration currentConfig = config;
+-            if (sourceURI != null) {
+-                final Configuration factoryConfig =
+-                        factory.getConfiguration(getLoggerContext(), config.getName(), sourceURI);
+-                if (factoryConfig != null && factoryConfig.getClass() == config.getClass()) {
+-                    currentConfig = factoryConfig;
+-                } else if (config instanceof Reconfigurable) {
+-                    try {
+-                        currentConfig = ((Reconfigurable) config).reconfigure();
+-                    } finally {
+-                        if (factoryConfig != null && currentConfig != factoryConfig) {
+-                            factoryConfig.stop();
+-                        }
+-                    }
+-                } else {
+-                    currentConfig = factoryConfig;
+-                }
+-            } else if (config instanceof Reconfigurable) {
++            if (config instanceof Reconfigurable) {
+                 currentConfig = ((Reconfigurable) config).reconfigure();
++            } else if (sourceURI != null) {
++                currentConfig = factory.getConfiguration(getLoggerContext(), config.getName(), sourceURI);
+             } else {
+                 LOGGER.warn(
+                         "Unable to determine URI for configuration {}, changes to it will be ignored",
+diff --git a/log4j-core/src/main/java/org/apache/logging/log4j/core/config/json/JsonConfiguration.java b/log4j-core/src/main/java/org/apache/logging/log4j/core/config/json/JsonConfiguration.java
+index b574070a43..e9110ef5fa 100644
+--- a/log4j-core/src/main/java/org/apache/logging/log4j/core/config/json/JsonConfiguration.java
++++ b/log4j-core/src/main/java/org/apache/logging/log4j/core/config/json/JsonConfiguration.java
+@@ -23,6 +23,7 @@ import java.io.ByteArrayInputStream;
+ import java.io.File;
+ import java.io.IOException;
+ import java.io.InputStream;
++import java.lang.reflect.Constructor;
+ import java.util.ArrayList;
+ import java.util.Arrays;
+ import java.util.Iterator;
+@@ -132,13 +133,30 @@ public class JsonConfiguration extends AbstractConfiguration implements Reconfig
+             if (source == null) {
+                 return null;
+             }
+-            return new JsonConfiguration(getLoggerContext(), source);
++            return newInstance(source);
+         } catch (final IOException ex) {
+             LOGGER.error("Cannot locate file {}", getConfigurationSource(), ex);
+         }
+         return null;
+     }
+ 
++    private Configuration newInstance(final ConfigurationSource source) {
++        if (getClass() != JsonConfiguration.class) {
++            try {
++                final Constructor<? extends JsonConfiguration> constructor =
++                        getClass().getDeclaredConstructor(LoggerContext.class, ConfigurationSource.class);
++                constructor.setAccessible(true);
++                return constructor.newInstance(getLoggerContext(), source);
++            } catch (final ReflectiveOperationException | RuntimeException ex) {
++                LOGGER.debug(
++                        "Unable to create a new {}, using JsonConfiguration instead",
++                        getClass().getName(),
++                        ex);
++            }
++        }
++        return new JsonConfiguration(getLoggerContext(), source);
++    }
++
+     private Node constructNode(final String name, final Node parent, final JsonNode jsonNode) {
+         final PluginType<?> type = pluginManager.getPluginType(name);
+         final Node node = new Node(parent, name, type);
+diff --git a/log4j-core/src/main/java/org/apache/logging/log4j/core/config/properties/PropertiesConfiguration.java b/log4j-core/src/main/java/org/apache/logging/log4j/core/config/properties/PropertiesConfiguration.java
+index f7cdda6705..9d5d270f36 100644
+--- a/log4j-core/src/main/java/org/apache/logging/log4j/core/config/properties/PropertiesConfiguration.java
++++ b/log4j-core/src/main/java/org/apache/logging/log4j/core/config/properties/PropertiesConfiguration.java
+@@ -44,11 +44,27 @@ public class PropertiesConfiguration extends BuiltConfiguration implements Recon
+                 return null;
+             }
+             final PropertiesConfigurationFactory factory = new PropertiesConfigurationFactory();
+-            final PropertiesConfiguration config = factory.getConfiguration(getLoggerContext(), source);
++            final PropertiesConfiguration config = factory.getConfiguration(getLoggerContext(), source, rebuiltType());
+             return config == null || config.getState() != State.INITIALIZING ? null : config;
+         } catch (final IOException ex) {
+             LOGGER.error("Cannot locate file {}: {}", getConfigurationSource(), ex);
+         }
+         return null;
+     }
++
++    private Class<? extends PropertiesConfiguration> rebuiltType() {
++        if (getClass() != PropertiesConfiguration.class) {
++            try {
++                return getClass()
++                        .getConstructor(LoggerContext.class, ConfigurationSource.class, Component.class)
++                        .getDeclaringClass();
++            } catch (final NoSuchMethodException ex) {
++                LOGGER.debug(
++                        "Unable to create a new {}, using PropertiesConfiguration instead",
++                        getClass().getName(),
++                        ex);
++            }
++        }
++        return PropertiesConfiguration.class;
++    }
+ }
+diff --git a/log4j-core/src/main/java/org/apache/logging/log4j/core/config/properties/PropertiesConfigurationBuilder.java b/log4j-core/src/main/java/org/apache/logging/log4j/core/config/properties/PropertiesConfigurationBuilder.java
+index 88d7e0cf51..9c200e434a 100644
+--- a/log4j-core/src/main/java/org/apache/logging/log4j/core/config/properties/PropertiesConfigurationBuilder.java
++++ b/log4j-core/src/main/java/org/apache/logging/log4j/core/config/properties/PropertiesConfigurationBuilder.java
+@@ -67,7 +67,12 @@ public class PropertiesConfigurationBuilder extends ConfigurationBuilderFactory
+     private Properties rootProperties;
+ 
+     public PropertiesConfigurationBuilder() {
+-        this.builder = newConfigurationBuilder(PropertiesConfiguration.class);
++        this(PropertiesConfiguration.class);
++    }
++
++    @SuppressWarnings("unchecked")
++    PropertiesConfigurationBuilder(final Class<? extends PropertiesConfiguration> type) {
++        this.builder = newConfigurationBuilder((Class<PropertiesConfiguration>) type);
+     }
+ 
+     public PropertiesConfigurationBuilder setRootProperties(final Properties rootProperties) {
+diff --git a/log4j-core/src/main/java/org/apache/logging/log4j/core/config/properties/PropertiesConfigurationFactory.java b/log4j-core/src/main/java/org/apache/logging/log4j/core/config/properties/PropertiesConfigurationFactory.java
+index 02d8f06404..83e3faaf8f 100644
+--- a/log4j-core/src/main/java/org/apache/logging/log4j/core/config/properties/PropertiesConfigurationFactory.java
++++ b/log4j-core/src/main/java/org/apache/logging/log4j/core/config/properties/PropertiesConfigurationFactory.java
+@@ -43,13 +43,20 @@ public class PropertiesConfigurationFactory extends ConfigurationFactory {
+     @Override
+     public PropertiesConfiguration getConfiguration(
+             final LoggerContext loggerContext, final ConfigurationSource source) {
++        return getConfiguration(loggerContext, source, PropertiesConfiguration.class);
++    }
++
++    PropertiesConfiguration getConfiguration(
++            final LoggerContext loggerContext,
++            final ConfigurationSource source,
++            final Class<? extends PropertiesConfiguration> type) {
+         final Properties properties = new Properties();
+         try (final InputStream configStream = source.getInputStream()) {
+             properties.load(configStream);
+         } catch (final IOException ioe) {
+             throw new ConfigurationException("Unable to load " + source.toString(), ioe);
+         }
+-        return new PropertiesConfigurationBuilder()
++        return new PropertiesConfigurationBuilder(type)
+                 .setConfigurationSource(source)
+                 .setRootProperties(properties)
+                 .setLoggerContext(loggerContext)
+diff --git a/log4j-core/src/main/java/org/apache/logging/log4j/core/config/xml/XmlConfiguration.java b/log4j-core/src/main/java/org/apache/logging/log4j/core/config/xml/XmlConfiguration.java
+index 3250c48736..cb261020e5 100644
+--- a/log4j-core/src/main/java/org/apache/logging/log4j/core/config/xml/XmlConfiguration.java
++++ b/log4j-core/src/main/java/org/apache/logging/log4j/core/config/xml/XmlConfiguration.java
+@@ -19,6 +19,7 @@ package org.apache.logging.log4j.core.config.xml;
+ import java.io.ByteArrayInputStream;
+ import java.io.IOException;
+ import java.io.InputStream;
++import java.lang.reflect.Constructor;
+ import java.time.Instant;
+ import java.util.Arrays;
+ import java.util.List;
+@@ -258,7 +259,7 @@ public class XmlConfiguration extends AbstractConfiguration implements Reconfigu
+             if (source == null) {
+                 return null;
+             }
+-            final XmlConfiguration config = new XmlConfiguration(getLoggerContext(), source);
++            final XmlConfiguration config = newInstance(source);
+             return config.rootElement == null ? null : config;
+         } catch (final IOException ex) {
+             LOGGER.error("Cannot locate file {}", getConfigurationSource(), ex);
+@@ -266,6 +267,23 @@ public class XmlConfiguration extends AbstractConfiguration implements Reconfigu
+         return null;
+     }
+ 
++    private XmlConfiguration newInstance(final ConfigurationSource source) {
++        if (getClass() != XmlConfiguration.class) {
++            try {
++                final Constructor<? extends XmlConfiguration> constructor =
++                        getClass().getDeclaredConstructor(LoggerContext.class, ConfigurationSource.class);
++                constructor.setAccessible(true);
++                return constructor.newInstance(getLoggerContext(), source);
++            } catch (final ReflectiveOperationException | RuntimeException ex) {
++                LOGGER.debug(
++                        "Unable to create a new {}, using XmlConfiguration instead",
++                        getClass().getName(),
++                        ex);
++            }
++        }
++        return new XmlConfiguration(getLoggerContext(), source);
++    }
++
+     // Package-private for testing
+     static void constructHierarchy(
+             final Node node, final Element element, final PluginManager pluginManager, final boolean strict) {
+diff --git a/log4j-core/src/main/java/org/apache/logging/log4j/core/config/yaml/Jackson3YamlConfiguration.java b/log4j-core/src/main/java/org/apache/logging/log4j/core/config/yaml/Jackson3YamlConfiguration.java
+index 4d92a2efad..057c5ee379 100644
+--- a/log4j-core/src/main/java/org/apache/logging/log4j/core/config/yaml/Jackson3YamlConfiguration.java
++++ b/log4j-core/src/main/java/org/apache/logging/log4j/core/config/yaml/Jackson3YamlConfiguration.java
+@@ -19,6 +19,7 @@ package org.apache.logging.log4j.core.config.yaml;
+ import java.io.ByteArrayInputStream;
+ import java.io.IOException;
+ import java.io.InputStream;
++import java.lang.reflect.Constructor;
+ import java.util.ArrayList;
+ import java.util.Arrays;
+ import java.util.List;
+@@ -133,13 +134,30 @@ public class Jackson3YamlConfiguration extends AbstractConfiguration implements
+             if (source == null) {
+                 return null;
+             }
+-            return new Jackson3YamlConfiguration(getLoggerContext(), source);
++            return newInstance(source);
+         } catch (final IOException ex) {
+             LOGGER.error("Cannot locate file {}", getConfigurationSource(), ex);
+         }
+         return null;
+     }
+ 
++    private Configuration newInstance(final ConfigurationSource source) {
++        if (getClass() != Jackson3YamlConfiguration.class) {
++            try {
++                final Constructor<? extends Jackson3YamlConfiguration> constructor =
++                        getClass().getDeclaredConstructor(LoggerContext.class, ConfigurationSource.class);
++                constructor.setAccessible(true);
++                return constructor.newInstance(getLoggerContext(), source);
++            } catch (final ReflectiveOperationException | RuntimeException ex) {
++                LOGGER.debug(
++                        "Unable to create a new {}, using Jackson3YamlConfiguration instead",
++                        getClass().getName(),
++                        ex);
++            }
++        }
++        return new Jackson3YamlConfiguration(getLoggerContext(), source);
++    }
++
+     private Node constructNode(final String name, final Node parent, final JsonNode jsonNode) {
+         final PluginType<?> type = pluginManager.getPluginType(name);
+         final Node node = new Node(parent, name, type);
+diff --git a/log4j-core/src/main/java/org/apache/logging/log4j/core/config/yaml/YamlConfiguration.java b/log4j-core/src/main/java/org/apache/logging/log4j/core/config/yaml/YamlConfiguration.java
+index b147eed4c5..c443ee16fc 100644
+--- a/log4j-core/src/main/java/org/apache/logging/log4j/core/config/yaml/YamlConfiguration.java
++++ b/log4j-core/src/main/java/org/apache/logging/log4j/core/config/yaml/YamlConfiguration.java
+@@ -20,6 +20,7 @@ import com.fasterxml.jackson.core.JsonParser;
+ import com.fasterxml.jackson.databind.ObjectMapper;
+ import com.fasterxml.jackson.dataformat.yaml.YAMLFactory;
+ import java.io.IOException;
++import java.lang.reflect.Constructor;
+ import org.apache.logging.log4j.core.LoggerContext;
+ import org.apache.logging.log4j.core.config.Configuration;
+ import org.apache.logging.log4j.core.config.ConfigurationSource;
+@@ -43,10 +44,27 @@ public class YamlConfiguration extends JsonConfiguration {
+             if (source == null) {
+                 return null;
+             }
+-            return new YamlConfiguration(getLoggerContext(), source);
++            return newInstance(source);
+         } catch (final IOException ex) {
+             LOGGER.error("Cannot locate file {}", getConfigurationSource(), ex);
+         }
+         return null;
+     }
++
++    private Configuration newInstance(final ConfigurationSource source) {
++        if (getClass() != YamlConfiguration.class) {
++            try {
++                final Constructor<? extends YamlConfiguration> constructor =
++                        getClass().getDeclaredConstructor(LoggerContext.class, ConfigurationSource.class);
++                constructor.setAccessible(true);
++                return constructor.newInstance(getLoggerContext(), source);
++            } catch (final ReflectiveOperationException | RuntimeException ex) {
++                LOGGER.debug(
++                        "Unable to create a new {}, using YamlConfiguration instead",
++                        getClass().getName(),
++                        ex);
++            }
++        }
++        return new YamlConfiguration(getLoggerContext(), source);
++    }
+ }
+diff --git a/log4j-core-test/src/test/java/org/apache/logging/log4j/core/config/ReconfigureKeepsSubclassTest.java b/log4j-core-test/src/test/java/org/apache/logging/log4j/core/config/ReconfigureKeepsSubclassTest.java
+new file mode 100644
+index 0000000000..6b88e482ad
+--- /dev/null
++++ b/log4j-core-test/src/test/java/org/apache/logging/log4j/core/config/ReconfigureKeepsSubclassTest.java
+@@ -0,0 +1,98 @@
++/*
++ * Licensed to the Apache Software Foundation (ASF) under one or more
++ * contributor license agreements.  See the NOTICE file distributed with
++ * this work for additional information regarding copyright ownership.
++ * The ASF licenses this file to you under the Apache License, Version 2.0
++ * (the "License"); you may not use this file except in compliance with
++ * the License.  You may obtain a copy of the License at
++ *
++ *      http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++package org.apache.logging.log4j.core.config;
++
++import static org.junit.jupiter.api.Assertions.assertSame;
++
++import org.apache.logging.log4j.core.LoggerContext;
++import org.apache.logging.log4j.core.config.builder.api.Component;
++import org.apache.logging.log4j.core.config.builder.api.ConfigurationBuilderFactory;
++import org.apache.logging.log4j.core.config.json.JsonConfiguration;
++import org.apache.logging.log4j.core.config.properties.PropertiesConfiguration;
++import org.apache.logging.log4j.core.config.yaml.YamlConfiguration;
++import org.junit.jupiter.api.Tag;
++import org.junit.jupiter.api.Test;
++
++class ReconfigureKeepsSubclassTest {
++
++    private static ConfigurationSource source(final String resource) throws Exception {
++        return ConfigurationSource.fromUri(
++                ReconfigureKeepsSubclassTest.class.getResource(resource).toURI());
++    }
++
++    @Test
++    @Tag("json")
++    void jsonSubclassKeepsItsClass() throws Exception {
++        final Reconfigurable child = new JsonSubclass(null, source("/log4j-test1.json"));
++
++        assertSame(JsonSubclass.class, child.reconfigure().getClass());
++    }
++
++    @Test
++    @Tag("yaml")
++    void yamlSubclassKeepsItsClass() throws Exception {
++        final Reconfigurable child = new YamlSubclass(null, source("/log4j-test1.yaml"));
++
++        assertSame(YamlSubclass.class, child.reconfigure().getClass());
++    }
++
++    @Test
++    void propertiesSubclassKeepsItsClass() throws Exception {
++        final Reconfigurable child = ConfigurationBuilderFactory.newConfigurationBuilder(PropertiesSubclass.class)
++                .setConfigurationSource(source("/log4j2-properties.properties"))
++                .build(false);
++
++        assertSame(PropertiesSubclass.class, child.reconfigure().getClass());
++    }
++
++    @Test
++    void propertiesSubclassWithAnotherConstructorBecomesPropertiesConfiguration() throws Exception {
++        final Reconfigurable child =
++                new OtherConstructorProperties(null, source("/log4j2-properties.properties"), new Component(), "other");
++
++        assertSame(PropertiesConfiguration.class, child.reconfigure().getClass());
++    }
++
++    private static final class JsonSubclass extends JsonConfiguration {
++        JsonSubclass(final LoggerContext loggerContext, final ConfigurationSource source) {
++            super(loggerContext, source);
++        }
++    }
++
++    private static final class YamlSubclass extends YamlConfiguration {
++        YamlSubclass(final LoggerContext loggerContext, final ConfigurationSource source) {
++            super(loggerContext, source);
++        }
++    }
++
++    public static final class PropertiesSubclass extends PropertiesConfiguration {
++        public PropertiesSubclass(
++                final LoggerContext loggerContext, final ConfigurationSource source, final Component root) {
++            super(loggerContext, source, root);
++        }
++    }
++
++    private static final class OtherConstructorProperties extends PropertiesConfiguration {
++        OtherConstructorProperties(
++                final LoggerContext loggerContext,
++                final ConfigurationSource source,
++                final Component root,
++                final String label) {
++            super(loggerContext, source, root);
++        }
++    }
++}
+diff --git a/src/changelog/.2.x.x/4601_keep_custom_configuration_classes_on_reload.xml b/src/changelog/.2.x.x/4601_keep_custom_configuration_classes_on_reload.xml
+new file mode 100644
+index 0000000000..34ca3d8a0f
+--- /dev/null
++++ b/src/changelog/.2.x.x/4601_keep_custom_configuration_classes_on_reload.xml
+@@ -0,0 +1,9 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<entry xmlns="https://logging.apache.org/xml/ns"
++       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
++       xsi:schemaLocation="https://logging.apache.org/xml/ns https://logging.apache.org/xml/ns/log4j-changelog-0.xsd"
++       type="fixed">
++    <issue id="4600" link="https://github.com/apache/logging-log4j2/issues/4600"/>
++    <issue id="4601" link="https://github.com/apache/logging-log4j2/pull/4601"/>
++    <description format="asciidoc">Keep custom configuration classes on reload.</description>
++</entry>

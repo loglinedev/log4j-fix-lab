@@ -1,0 +1,6 @@
+<Configuration>
+  <Filters>
+    <LevelRangeFilter minLevel="FATAL" maxLevel="TRACE" onMatch="NEUTRAL" onMismatch="DENY"/>
+    <StringMatchFilter text="never" onMatch="DENY" onMismatch="NEUTRAL"/>
+  </Filters>
+</Configuration>

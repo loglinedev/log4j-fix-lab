@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+  <Appenders>
+    <RollingFile name="Rolling" fileName="${sys:logdir}/app.log" filePattern="${sys:logdir}/app-%d{yyyy-MM-dd-HH-mm-ss}.log">
+      <PatternLayout pattern="%m%n"/>
+      <CronTriggeringPolicy schedule="0/4 * * * * ?" evaluateOnStartup="${sys:eval:-true}"/>
+    </RollingFile>
+  </Appenders>
+  <Loggers>
+    <Root level="info">
+      <AppenderRef ref="Rolling"/>
+    </Root>
+  </Loggers>
+</Configuration>

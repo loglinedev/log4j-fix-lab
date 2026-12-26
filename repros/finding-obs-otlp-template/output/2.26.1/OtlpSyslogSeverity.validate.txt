@@ -1,0 +1,6 @@
+line 1 PROBLEMS [severityNumber 7 but OpenTelemetry defines 1 for TRACE, 4 attributes with no value] sev=TRACE body=plain trace attrs=[thread.name, exception.type, exception.message, exception.stacktrace, log4j.context_data] trace=null
+line 2 PROBLEMS [severityNumber 6 but OpenTelemetry defines 9 for INFO, 4 attributes with no value] sev=INFO body=order 42 for customer alice attrs=[thread.name, exception.type, exception.message, exception.stacktrace, log4j.context_data] trace=null
+line 3 PROBLEMS [not parseable as OTLP LogsData: Invalid value: {"tenant.id":"t-7","user":"alice"} for expected type: STRING]
+line 4 PROBLEMS [not parseable as OTLP LogsData: Invalid value: {"span_id":"15b164830853fb43","tenant.id":"t-7","trace_flags":"03","trace_id":"1bc05d2d5c58dd99a751ec9b9b48d433","user":"alice"} for expected type: STRING]
+line 5 PROBLEMS [severityNumber 1 but OpenTelemetry defines 21 for FATAL, 4 attributes with no value] sev=FATAL body=last attrs=[thread.name, exception.type, exception.message, exception.stacktrace, log4j.context_data] trace=null
+RESULT 0 of 5 lines are complete, valid OTLP log records

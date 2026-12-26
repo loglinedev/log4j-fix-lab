@@ -1,0 +1,30 @@
+plugins {
+  id 'java-library'
+  id 'maven-publish'
+}
+
+repositories {
+  mavenCentral()
+}
+
+def log4jVersion = providers.gradleProperty('log4jVersion').getOrElse('2.26.1')
+def bridgeConfiguration = providers.gradleProperty('bridgeConfiguration').getOrElse('testRuntimeOnly')
+
+dependencies {
+  implementation platform("org.apache.logging.log4j:log4j-bom:${log4jVersion}")
+  testRuntimeOnly platform("org.apache.logging.log4j:log4j-bom:${log4jVersion}")
+  implementation 'org.apache.logging.log4j:log4j-api'
+  implementation 'org.slf4j:slf4j-api:2.0.17'
+  testRuntimeOnly 'org.apache.logging.log4j:log4j-core'
+  add(bridgeConfiguration, 'org.apache.logging.log4j:log4j-slf4j2-impl')
+}
+
+publishing {
+  publications {
+    maven(MavenPublication) {
+      groupId = 'example'
+      version = '1.0'
+      from components.java
+    }
+  }
+}

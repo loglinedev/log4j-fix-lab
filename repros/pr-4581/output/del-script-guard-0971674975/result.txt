@@ -1,0 +1,74 @@
+date: 2026-12-25 13:04:52 IST
+row: del-script-guard
+worktree: $HOME/apache/log4j-wt/pr4581
+head: 0971674975 fix: keep Delete actions away from the file a direct write rollover opens next
+origin/2.x: ea152e344e
+java: openjdk version "17.0.14" 2025-01-21
+machine: Darwin arm64 Apple M2
+== git status
+ M log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/action/DeleteAction.java
+?? log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/rolling/Issue4580ReproTest.java
+?? log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/rolling/Pr4581ScriptGuardTest.java
+== maven exit code: 0
+[INFO] BUILD SUCCESS
+== surefire results
+Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.271 s -- in org.apache.logging.log4j.core.appender.rolling.action.DeleteActionTest
+Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.131 s -- in org.apache.logging.log4j.core.appender.rolling.action.ScriptConditionTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.384 s -- in org.apache.logging.log4j.core.appender.rolling.DirectWriteDeleteNextFileTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.334 s -- in org.apache.logging.log4j.core.appender.rolling.Issue4580ReproTest
+Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 1.461 s <<< FAILURE! -- in org.apache.logging.log4j.core.appender.rolling.Pr4581ScriptGuardTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.914 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDeleteAccumulatedCount1Test
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.821 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDeleteAccumulatedCount2Test
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.940 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDeleteAccumulatedSizeTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.927 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDeleteMaxDepthTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.804 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDeleteNestedTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.236 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDeleteScriptFri13thTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.455 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDeleteScriptTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.367 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDirectCronTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.819 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDirectCustomDeleteActionTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.655 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDirectWrite1906Test
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.592 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDirectWriteStartupSizeTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0.003 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDirectWriteTempCompressedFilePatternTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.738 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDirectWriteTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.708 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDirectWriteWithFilenameTest
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.831 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDirectWriteWithHtmlLayoutTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.985 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDirectWriteWithReconfigureTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.723 s -- in org.apache.logging.log4j.core.appender.rolling.RollingDirectSize3490Test
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.910 s -- in org.apache.logging.log4j.core.appender.rolling.RollingDirectSizeTimeNewDirectoryTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.882 s -- in org.apache.logging.log4j.core.appender.rolling.RollingDirectTimeNewDirectoryTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.607 s -- in org.apache.logging.log4j.core.appender.rolling.RollingRandomAppenderDirectWriteAndSwitchDirectorTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.879 s -- in org.apache.logging.log4j.core.appender.rolling.RollingRandomAppenderDirectWriteTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.703 s -- in org.apache.logging.log4j.core.appender.rolling.RollingRandomAppenderDirectWriteWithFilenameTest
+== failures
+Issue4580: next file = test-2.log
+Issue4580: next file exists after async Delete = true
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.656 s -- in org.apache.logging.log4j.core.appender.rolling.RollingDirectTimeNewDirectoryTest
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0.003 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDirectWriteTempCompressedFilePatternTest
+Pr4581Script: next=test-2.log exists=false previous exists=false
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 1.804 s <<< FAILURE! -- in org.apache.logging.log4j.core.appender.rolling.Pr4581ScriptGuardTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.031 s -- in org.apache.logging.log4j.core.appender.rolling.RollingDirectSizeTimeNewDirectoryTest
+[ERROR]   Pr4581ScriptGuardTest.scriptDeleteKeepsTheFileBeingWritten:83 the file being written is kept by a ScriptCondition Delete ==> expected: <true> but was: <false>
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0.001 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDirectWriteTempCompressedFilePatternTest
+Pr4581Script: next=test-2.log exists=false previous exists=false
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 1.134 s <<< FAILURE! -- in org.apache.logging.log4j.core.appender.rolling.Pr4581ScriptGuardTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.241 s -- in org.apache.logging.log4j.core.appender.rolling.RollingDirectTimeNewDirectoryTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.158 s -- in org.apache.logging.log4j.core.appender.rolling.RollingDirectSizeTimeNewDirectoryTest
+Issue4580: next file = test-2.log
+Issue4580: next file exists after async Delete = true
+[ERROR]   Pr4581ScriptGuardTest.scriptDeleteKeepsTheFileBeingWritten:83 the file being written is kept by a ScriptCondition Delete ==> expected: <true> but was: <false>
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0.002 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDirectWriteTempCompressedFilePatternTest
+Pr4581Script: next=test-2.log exists=false previous exists=false
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 1.466 s <<< FAILURE! -- in org.apache.logging.log4j.core.appender.rolling.Pr4581ScriptGuardTest
+Issue4580: next file = test-2.log
+Issue4580: next file exists after async Delete = true
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.093 s -- in org.apache.logging.log4j.core.appender.rolling.RollingDirectTimeNewDirectoryTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.113 s -- in org.apache.logging.log4j.core.appender.rolling.RollingDirectSizeTimeNewDirectoryTest
+[ERROR]   Pr4581ScriptGuardTest.scriptDeleteKeepsTheFileBeingWritten:83 the file being written is kept by a ScriptCondition Delete ==> expected: <true> but was: <false>
+Issue4580: next file = test-2.log
+Issue4580: next file exists after async Delete = true
+Pr4581Script: next=test-2.log exists=false previous exists=false
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 1.461 s <<< FAILURE! -- in org.apache.logging.log4j.core.appender.rolling.Pr4581ScriptGuardTest
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0.003 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDirectWriteTempCompressedFilePatternTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.882 s -- in org.apache.logging.log4j.core.appender.rolling.RollingDirectTimeNewDirectoryTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.910 s -- in org.apache.logging.log4j.core.appender.rolling.RollingDirectSizeTimeNewDirectoryTest
+[ERROR]   Pr4581ScriptGuardTest.scriptDeleteKeepsTheFileBeingWritten:83 the file being written is kept by a ScriptCondition Delete ==> expected: <true> but was: <false>

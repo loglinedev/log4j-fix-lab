@@ -1,0 +1,4 @@
+CONFIG path=reconfigure-to-disabled name=Repro4520C class=XmlConfiguration shutdownTimeoutMillis=7000 hookEnabled=false state=STARTED
+EVENTS seen by the probe=1
+STOP timeout=0 thread=pool-1-thread-1
+EXIT_PHASE_MS=1

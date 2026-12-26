@@ -1,0 +1,28 @@
+#### 2x-3f259a78c5-pr4594-del-removeone · 2026-12-25 13:08:52 IST · Darwin 27.0.0 arm64
+#### java: openjdk version "17.0.14" 2025-01-21
+worktree $HOME/apache/log4j-wt/pr4594 at 353d0c42353e6769978b95c5fbe9ff5de2763aef on review/pr-4594; origin/2.x ea152e344e0d8b1fc22d7b675f1cda74a17b446a
+variant: removeone
+ .../main/java/org/apache/logging/log4j/spi/AbstractLoggerAdapter.java   | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+diff --git a/log4j-api/src/main/java/org/apache/logging/log4j/spi/AbstractLoggerAdapter.java b/log4j-api/src/main/java/org/apache/logging/log4j/spi/AbstractLoggerAdapter.java
+index f969afca2b..0c2097099c 100644
+--- a/log4j-api/src/main/java/org/apache/logging/log4j/spi/AbstractLoggerAdapter.java
++++ b/log4j-api/src/main/java/org/apache/logging/log4j/spi/AbstractLoggerAdapter.java
+@@ -151,7 +151,7 @@ public abstract class AbstractLoggerAdapter<L> implements LoggerAdapter<L>, Logg
+                             ((LoggerContextShutdownEnabled) context).getListeners();
+                     if (listeners != null) {
+                         // The adapter may be registered more than once if the context was reused after a shutdown
+-                        listeners.removeIf(listener -> listener == this);
++                        listeners.remove(this);
+                     }
+                 }
+             }
+== T1 org.apache.logging.log4j.spi.LoggerAdapterTest: $HOME/apache/log4j-wt/mvn1 ./mvnw -pl log4j-api-test -am package
+[ERROR] Tests run: 4, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.117 s <<< FAILURE! -- in org.apache.logging.log4j.spi.LoggerAdapterTest
+[ERROR] org.apache.logging.log4j.spi.LoggerAdapterTest.closeRemovesShutdownListenerOfReusedContext -- Time elapsed: 0.018 s <<< FAILURE!
+	at org.apache.logging.log4j.spi.LoggerAdapterTest.closeRemovesShutdownListenerOfReusedContext(LoggerAdapterTest.java:180)
+[ERROR] Failures: 
+[ERROR]   LoggerAdapterTest.closeRemovesShutdownListenerOfReusedContext:180 expected: <[]> but was: <[org.apache.logging.log4j.spi.LoggerAdapterTest$TestLoggerAdapter@49438269]>
+[ERROR] Tests run: 4, Failures: 1, Errors: 0, Skipped: 0
+[ERROR] There are test failures.
+[INFO] BUILD SUCCESS

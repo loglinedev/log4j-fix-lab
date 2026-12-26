@@ -1,0 +1,9 @@
+#### d1 · 1410e3fe50 · 2026-12-25 13:02:48 IST
+ M log4j-1.2-api/src/main/java/org/apache/log4j/Category.java
+?? log4j-1.2-api/src/test/java/org/apache/log4j/Issue4512RaceTest.java
+ log4j-1.2-api/src/main/java/org/apache/log4j/Category.java | 2 --
+ 1 file changed, 2 deletions(-)
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.299 s -- in org.apache.log4j.CategoryConcurrencyTest
+issue4512: 0 NPE in 2036198 removeAppender calls
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.173 s -- in org.apache.log4j.Issue4512RaceTest
+[INFO] BUILD SUCCESS

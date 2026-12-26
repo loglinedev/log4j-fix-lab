@@ -1,0 +1,4 @@
+CTRIAL 2x-4a6005db8f 0 lead=8084us start=202231us tick=07:35:24.000 expected=app-073523.log lineAin=app-073524.log started-after-the-tick files={app-073524.log=A: in app.log before the start|B: logged right after the start, app.log=C: logged after the second fire}
+CTRIAL 2x-4a6005db8f 1 lead=3048us start=12752us tick=07:35:27.000 expected=app-073526.log lineAin=app-073527.log started-after-the-tick files={app-073527.log=A: in app.log before the start|B: logged right after the start, app.log=C: logged after the second fire}
+CTRIAL 2x-4a6005db8f 2 lead=14074us start=31204us tick=07:35:30.000 expected=app-073529.log lineAin=app-073530.log started-after-the-tick files={app-073530.log=A: in app.log before the start|B: logged right after the start, app.log=C: logged after the second fire}
+SIG CONFIG 2x-4a6005db8f config=cron-only.xml maxLead=15000us lineA-lost=0 of 3 starts (first archive named right: 0, start passed the tick, named right for the next one: 3, other: 0)

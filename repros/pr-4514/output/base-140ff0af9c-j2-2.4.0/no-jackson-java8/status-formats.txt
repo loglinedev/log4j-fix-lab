@@ -1,0 +1,5 @@
+[Fatal Error] f.json:1:1: Content is not allowed in prolog.
+2026-12-03T22:55:59.816Z main ERROR Error parsing $HOME/apache/log4j-fix-lab/repros/pr-4514/output/base-140ff0af9c-j2-2.4.0/no-jackson-java8/f.json
+org.xml.sax.SAXParseException; systemId: file://$HOME/apache/log4j-fix-lab/repros/pr-4514/output/base-140ff0af9c-j2-2.4.0/no-jackson-java8/f.json; lineNumber: 1; columnNumber: 1; Content is not allowed in prolog.
+2026-12-03T22:55:59.822Z main ERROR No logging configuration
+2026-12-03T22:55:59.822Z main WARN No Loggers were configured, using default. Is the Loggers element missing?

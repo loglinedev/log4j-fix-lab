@@ -1,0 +1,201 @@
+TRIAL 2x-4a6005db8f 0 lead=18us init=11904us tick=07:07:34.000 late
+TRIAL 2x-4a6005db8f 1 lead=294us init=1737us tick=07:07:35.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 2 lead=841us init=1621us tick=07:07:36.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 3 lead=453us init=1071us tick=07:07:37.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 4 lead=156us init=1514us tick=07:07:38.000 late
+TRIAL 2x-4a6005db8f 5 lead=858us init=1166us tick=07:07:39.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 6 lead=960us init=1482us tick=07:07:40.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 7 lead=757us init=744us tick=07:07:41.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 8 lead=97us init=954us tick=07:07:42.000 late
+TRIAL 2x-4a6005db8f 9 lead=612us init=1092us tick=07:07:43.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 10 lead=736us init=1109us tick=07:07:44.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 11 lead=902us init=962us tick=07:07:45.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 12 lead=711us init=765us tick=07:07:46.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 13 lead=56us init=1031us tick=07:07:47.000 late
+TRIAL 2x-4a6005db8f 14 lead=378us init=844us tick=07:07:48.000 rolloverWall=+3ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 15 lead=645us init=973us tick=07:07:49.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 16 lead=343us init=720us tick=07:07:50.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 17 lead=490us init=634us tick=07:07:51.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 18 lead=663us init=792us tick=07:07:52.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 19 lead=25us init=659us tick=07:07:53.000 late
+TRIAL 2x-4a6005db8f 20 lead=725us init=553us tick=07:07:54.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 21 lead=273us init=669us tick=07:07:55.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 22 lead=338us init=582us tick=07:07:56.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 23 lead=955us init=644us tick=07:07:57.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 24 lead=899us init=642us tick=07:07:58.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 25 lead=776us init=645us tick=07:07:59.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 26 lead=175us init=420us tick=07:08:00.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 27 lead=627us init=714us tick=07:08:01.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 28 lead=444us init=616us tick=07:08:02.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 29 lead=427us init=645us tick=07:08:03.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 30 lead=763us init=426us tick=07:08:04.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 31 lead=119us init=626us tick=07:08:05.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 32 lead=931us init=530us tick=07:08:06.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 33 lead=986us init=585us tick=07:08:07.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 34 lead=655us init=934us tick=07:08:08.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 35 lead=280us init=547us tick=07:08:09.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 36 lead=317us init=677us tick=07:08:10.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 37 lead=774us init=451us tick=07:08:11.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 38 lead=318us init=718us tick=07:08:12.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 39 lead=581us init=412us tick=07:08:13.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 40 lead=5us init=692us tick=07:08:14.000 late
+TRIAL 2x-4a6005db8f 41 lead=196us init=843us tick=07:08:15.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 42 lead=48us init=420us tick=07:08:16.000 late
+TRIAL 2x-4a6005db8f 43 lead=554us init=426us tick=07:08:17.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 44 lead=631us init=810us tick=07:08:18.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 45 lead=496us init=695us tick=07:08:19.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 46 lead=342us init=708us tick=07:08:20.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 47 lead=929us init=485us tick=07:08:21.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 48 lead=406us init=556us tick=07:08:22.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 49 lead=840us init=497us tick=07:08:23.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 50 lead=112us init=811us tick=07:08:24.000 late
+TRIAL 2x-4a6005db8f 51 lead=603us init=657us tick=07:08:25.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 52 lead=338us init=729us tick=07:08:26.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 53 lead=490us init=632us tick=07:08:27.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 54 lead=167us init=335us tick=07:08:28.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 55 lead=751us init=423us tick=07:08:29.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 56 lead=954us init=662us tick=07:08:30.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 57 lead=482us init=799us tick=07:08:31.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 58 lead=181us init=511us tick=07:08:32.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 59 lead=4us init=744us tick=07:08:33.000 late
+TRIAL 2x-4a6005db8f 60 lead=211us init=597us tick=07:08:34.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 61 lead=4us init=638us tick=07:08:35.000 late
+TRIAL 2x-4a6005db8f 62 lead=835us init=513us tick=07:08:36.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 63 lead=182us init=638us tick=07:08:37.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 64 lead=900us init=357us tick=07:08:38.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 65 lead=542us init=412us tick=07:08:39.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 66 lead=733us init=759us tick=07:08:40.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 67 lead=643us init=536us tick=07:08:41.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 68 lead=914us init=486us tick=07:08:42.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 69 lead=342us init=659us tick=07:08:43.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 70 lead=26us init=474us tick=07:08:44.000 late
+TRIAL 2x-4a6005db8f 71 lead=19us init=354us tick=07:08:45.000 late
+TRIAL 2x-4a6005db8f 72 lead=781us init=334us tick=07:08:46.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 73 lead=897us init=622us tick=07:08:47.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 74 lead=686us init=644us tick=07:08:48.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 75 lead=670us init=595us tick=07:08:49.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 76 lead=851us init=493us tick=07:08:50.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 77 lead=834us init=576us tick=07:08:51.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 78 lead=471us init=487us tick=07:08:52.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 79 lead=992us init=350us tick=07:08:53.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 80 lead=137us init=391us tick=07:08:54.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 81 lead=246us init=616us tick=07:08:55.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 82 lead=113us init=655us tick=07:08:56.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 83 lead=877us init=347us tick=07:08:57.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 84 lead=322us init=268us tick=07:08:58.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 85 lead=210us init=619us tick=07:08:59.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 86 lead=294us init=691us tick=07:09:00.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 87 lead=664us init=703us tick=07:09:01.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 88 lead=337us init=549us tick=07:09:02.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 89 lead=346us init=396us tick=07:09:03.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 90 lead=911us init=661us tick=07:09:04.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 91 lead=338us init=616us tick=07:09:05.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 92 lead=995us init=531us tick=07:09:06.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 93 lead=223us init=474us tick=07:09:07.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 94 lead=358us init=382us tick=07:09:08.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 95 lead=275us init=582us tick=07:09:09.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 96 lead=210us init=558us tick=07:09:10.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 97 lead=569us init=483us tick=07:09:11.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 98 lead=397us init=617us tick=07:09:12.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 99 lead=708us init=313us tick=07:09:13.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 100 lead=630us init=368us tick=07:09:14.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 101 lead=989us init=551us tick=07:09:15.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 102 lead=318us init=587us tick=07:09:16.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 103 lead=768us init=343us tick=07:09:17.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 104 lead=17us init=299us tick=07:09:18.000 late
+TRIAL 2x-4a6005db8f 105 lead=457us init=490us tick=07:09:19.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 106 lead=250us init=581us tick=07:09:20.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 107 lead=749us init=420us tick=07:09:21.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 108 lead=313us init=434us tick=07:09:22.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 109 lead=756us init=264us tick=07:09:23.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 110 lead=44us init=3049us tick=07:09:24.000 late
+TRIAL 2x-4a6005db8f 111 lead=161us init=674us tick=07:09:25.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 112 lead=974us init=322us tick=07:09:26.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 113 lead=4us init=476us tick=07:09:27.000 late
+TRIAL 2x-4a6005db8f 114 lead=112us init=408us tick=07:09:28.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 115 lead=663us init=519us tick=07:09:29.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 116 lead=999us init=417us tick=07:09:30.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 117 lead=605us init=436us tick=07:09:31.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 118 lead=766us init=640us tick=07:09:32.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 119 lead=866us init=478us tick=07:09:33.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 120 lead=76us init=570us tick=07:09:34.000 late
+TRIAL 2x-4a6005db8f 121 lead=522us init=346us tick=07:09:35.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 122 lead=227us init=366us tick=07:09:36.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 123 lead=455us init=657us tick=07:09:37.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 124 lead=915us init=421us tick=07:09:38.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 125 lead=149us init=288us tick=07:09:39.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 126 lead=911us init=338us tick=07:09:40.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 127 lead=561us init=340us tick=07:09:41.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 128 lead=670us init=535us tick=07:09:42.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 129 lead=935us init=596us tick=07:09:43.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 130 lead=316us init=627us tick=07:09:44.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 131 lead=346us init=282us tick=07:09:45.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 132 lead=335us init=412us tick=07:09:46.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 133 lead=735us init=439us tick=07:09:47.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 134 lead=959us init=268us tick=07:09:48.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 135 lead=563us init=526us tick=07:09:49.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 136 lead=803us init=307us tick=07:09:50.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 137 lead=472us init=496us tick=07:09:51.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 138 lead=665us init=284us tick=07:09:52.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 139 lead=930us init=365us tick=07:09:53.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 140 lead=946us init=336us tick=07:09:54.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 141 lead=637us init=243us tick=07:09:55.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 142 lead=818us init=477us tick=07:09:56.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 143 lead=738us init=364us tick=07:09:57.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 144 lead=252us init=359us tick=07:09:58.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 145 lead=747us init=511us tick=07:09:59.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 146 lead=829us init=409us tick=07:10:00.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 147 lead=254us init=521us tick=07:10:01.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 148 lead=54us init=299us tick=07:10:02.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 149 lead=572us init=331us tick=07:10:03.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 150 lead=537us init=426us tick=07:10:04.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 151 lead=491us init=290us tick=07:10:05.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 152 lead=756us init=516us tick=07:10:06.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 153 lead=879us init=525us tick=07:10:07.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 154 lead=116us init=405us tick=07:10:08.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 155 lead=936us init=497us tick=07:10:09.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 156 lead=536us init=280us tick=07:10:10.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 157 lead=693us init=373us tick=07:10:11.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 158 lead=599us init=362us tick=07:10:12.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 159 lead=896us init=451us tick=07:10:13.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 160 lead=367us init=463us tick=07:10:14.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 161 lead=598us init=528us tick=07:10:15.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 162 lead=702us init=403us tick=07:10:16.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 163 lead=794us init=274us tick=07:10:17.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 164 lead=320us init=416us tick=07:10:18.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 165 lead=765us init=580us tick=07:10:19.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 166 lead=601us init=260us tick=07:10:20.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 167 lead=641us init=560us tick=07:10:21.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 168 lead=979us init=410us tick=07:10:22.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 169 lead=956us init=441us tick=07:10:23.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 170 lead=921us init=404us tick=07:10:24.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 171 lead=759us init=290us tick=07:10:25.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 172 lead=279us init=556us tick=07:10:26.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 173 lead=216us init=570us tick=07:10:27.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 174 lead=895us init=407us tick=07:10:28.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 175 lead=619us init=416us tick=07:10:29.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 176 lead=443us init=283us tick=07:10:30.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 177 lead=703us init=541us tick=07:10:31.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 178 lead=805us init=533us tick=07:10:32.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 179 lead=226us init=584us tick=07:10:33.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 180 lead=658us init=409us tick=07:10:34.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 181 lead=46us init=436us tick=07:10:35.000 late
+TRIAL 2x-4a6005db8f 182 lead=906us init=517us tick=07:10:36.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 183 lead=699us init=339us tick=07:10:37.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 184 lead=758us init=480us tick=07:10:38.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 185 lead=173us init=395us tick=07:10:39.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 186 lead=755us init=460us tick=07:10:40.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 187 lead=153us init=538us tick=07:10:41.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 188 lead=6us init=474us tick=07:10:42.000 late
+TRIAL 2x-4a6005db8f 189 lead=529us init=395us tick=07:10:43.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 190 lead=199us init=272us tick=07:10:44.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 191 lead=807us init=490us tick=07:10:45.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 192 lead=649us init=518us tick=07:10:46.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 193 lead=693us init=398us tick=07:10:47.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 194 lead=574us init=402us tick=07:10:48.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 195 lead=807us init=539us tick=07:10:49.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 196 lead=122us init=455us tick=07:10:50.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 197 lead=816us init=565us tick=07:10:51.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 198 lead=811us init=475us tick=07:10:52.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 199 lead=976us init=424us tick=07:10:53.000 rolloverWall=+0ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+SIG RACE 2x-4a6005db8f statusDebug=true maxLead=1000us hits=0 of 200 starts (fired before the tick passed: 182, named right: 182, too late for this tick: 18, scheduler errors: 0, other: 0) initMedian=516us | hits/fired by lead bucket: 0us:0/1 100us:0/16 200us:0/17 300us:0/21 400us:0/14 500us:0/14 600us:0/25 700us:0/26 800us:0/22 900us:0/26

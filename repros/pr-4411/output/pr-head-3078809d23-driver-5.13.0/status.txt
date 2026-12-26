@@ -1,0 +1,4 @@
+Dec 03, 2026 10:42:32 PM com.mongodb.internal.diagnostics.logging.Loggers shouldUseSLF4J
+WARNING: SLF4J not found on the classpath.  Logging is disabled for the 'org.mongodb.driver' component
+2026-12-03T17:12:32.604257Z main WARN The MongoDb4 Appender is deprecated, use the MongoDb Appender instead.
+2026-12-03T17:12:32.626162Z main WARN NoSQL manager noSqlManager{ description=mongo, bufferSize=0, provider=MongoDb4Provider [connectionString=`mongodb://127.0.0.1:27017/log4j.pr4411_pr_head_3078809d23_driver_5_13_0`, collectionSize=536870912, isCapped=false, databaseName=`log4j`, collectionName=`pr4411_pr_head_3078809d23_driver_5_13_0`] } ignored reserved field '_id'; further reserved field warnings will be suppressed

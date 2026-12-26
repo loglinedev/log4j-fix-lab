@@ -1,0 +1,8 @@
+jar: log4j-core-2.27.0-SNAPSHOT.jar  bytes: 2055842  entries: 1385
+-- META-INF/versions entries (size name)
+6268 META-INF/versions/9/org/apache/logging/log4j/core/impl/ExtendedStackTraceElement.class
+2766 META-INF/versions/9/org/apache/logging/log4j/core/jackson/ExtendedStackTraceElementMixIn.class
+4638 META-INF/versions/9/org/apache/logging/log4j/core/jackson/Log4jStackTraceElementDeserializer.class
+1658 META-INF/versions/9/org/apache/logging/log4j/core/jackson/StackTraceElementMixIn.class
+1805 META-INF/versions/9/org/apache/logging/log4j/core/util/internal/UnsafeUtil.class
+1366 META-INF/versions/9/org/apache/logging/log4j/core/util/internal/UnsafeUtil$1.class

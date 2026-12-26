@@ -1,0 +1,14 @@
+log4j-core 3.0.0-SNAPSHOT, openjdk version "17.0.14" 2025-01-21
+PASS  OTel appender exports 2 records with the trace id
+FAIL  OTel Java agent 2.34.0 exports the log record
+PASS  OTel Java agent puts trace_id in the MDC
+FAIL  Elastic ecs-layout 1.8.0 writes ECS JSON
+PASS  Built-in EcsLayout.json writes ECS JSON
+PASS  Micrometer Log4j2Metrics counts 2 errors
+PASS  Micrometer Tracing puts traceId in the MDC
+FAIL  Spring Boot 4.2 structured logging (ecs) writes JSON
+ecs.version from built-in template: "ecs.version":"1.2.0"
+"message" keys in one built-in template line with an MDC key named message: 2
+first error line per failing check:
+elastic-ecs-layout.txt:org.apache.logging.log4j.core.appender.AppenderLoggingException: java.lang.NoSuchMethodError: 'java.lang.StringBuilder co.elastic.logging.log4j2.EcsLayout.getStringBuilder()'
+spring-boot-structured.txt:2026-12-03T11:58:16.988043Z main ERROR Could not configure plugin element StructuredLogLayout: java.lang.NoSuchMethodError: 'void org.apache.logging.log4j.core.layout.AbstractStringLayout.<init>(java.nio.charset.Charset)'

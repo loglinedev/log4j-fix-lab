@@ -1,0 +1,15 @@
+#### 2x-ea152e344e-pr4594-tests-base-code · 2026-12-25 12:25:48 IST · Darwin 27.0.0 arm64
+#### java: openjdk version "17.0.14" 2025-01-21
+worktree /tmp/work/wo4593/wt-2x-ea152e344e-pr4594-tests-base-code at ea152e344e0d8b1fc22d7b675f1cda74a17b446a
+applied PR #4594 head 353d0c42353e6769978b95c5fbe9ff5de2763aef
+main code restored to base: log4j-api/src/main/java/org/apache/logging/log4j/spi/AbstractLoggerAdapter.java; the PR's tests stay
+ M log4j-api-test/src/test/java/org/apache/logging/log4j/spi/LoggerAdapterTest.java
+?? src/changelog/.2.x.x/4593_remove_shutdown_listener_on_adapter_close.xml
+== T1 LoggerAdapterTest (PR tests) against base main code
+[ERROR] Tests run: 4, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.157 s <<< FAILURE! -- in org.apache.logging.log4j.spi.LoggerAdapterTest
+	at org.apache.logging.log4j.spi.LoggerAdapterTest.closeRemovesShutdownListenerOfReusedContext(LoggerAdapterTest.java:180)
+	at org.apache.logging.log4j.spi.LoggerAdapterTest.closeRemovesShutdownListener(LoggerAdapterTest.java:163)
+[ERROR]   LoggerAdapterTest.closeRemovesShutdownListener:163 expected: <[org.apache.logging.log4j.spi.LoggerAdapterTest$TestLoggerAdapter@484970b0]> but was: <[org.apache.logging.log4j.spi.LoggerAdapterTest$TestLoggerAdapter@4470f8a6, org.apache.logging.log4j.spi.LoggerAdapterTest$TestLoggerAdapter@
+[ERROR]   LoggerAdapterTest.closeRemovesShutdownListenerOfReusedContext:180 expected: <[]> but was: <[org.apache.logging.log4j.spi.LoggerAdapterTest$TestLoggerAdapter@49438269, org.apache.logging.log4j.spi.LoggerAdapterTest$TestLoggerAdapter@49438269]>
+[ERROR] Tests run: 4, Failures: 2, Errors: 0, Skipped: 0
+[INFO] BUILD FAILURE

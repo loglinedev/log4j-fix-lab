@@ -1,0 +1,4 @@
+default zone UTC, started 2026-12-03T17:06:19Z
+FAIL MIN_DATE is the epoch: 61579572 ms (1970-01-01T17:06:19Z)
+PASS previous fire time before 1970-01-02T06:00:00Z: 1970-01-02T00:00:00Z
+PASS previous fire time at the epoch returns promptly: null in 0 ms

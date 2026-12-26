@@ -1,0 +1,13 @@
+diff --git a/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/action/DeleteAction.java b/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/action/DeleteAction.java
+index 557cc4500b..d414f4f620 100644
+--- a/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/action/DeleteAction.java
++++ b/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/action/DeleteAction.java
+@@ -115,7 +115,7 @@ public class DeleteAction extends AbstractPathAction {
+     }
+ 
+     private boolean isPreserved(final Path path) throws IOException {
+-        if (preservedFile == null || !Files.exists(path) || !Files.exists(preservedFile)) {
++        if (preservedFile == null) {
+             return false;
+         }
+         final boolean preserved = Files.isSameFile(path, preservedFile);

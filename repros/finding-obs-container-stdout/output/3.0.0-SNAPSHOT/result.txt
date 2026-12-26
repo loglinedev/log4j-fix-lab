@@ -1,0 +1,10 @@
+log4j-core 3.0.0-SNAPSHOT, openjdk version "17.0.14" 2025-01-21, 5 runs of 1000000 events after 300000 warm-up, standard output piped into wc -c
+  config                    events/ms med               min..max      B/event  bytes on pipe
+  console-default                     571               554..612          192      256100000
+  console-direct                      587               580..589          192      256100000
+  console-noflush                     933               914..952          216      256100000
+  console-direct-noflush              877               834..929          192      256100000
+  file-dev-stdout                     971              856..1048          232      256100000
+lines on standard output for one error event with a two-level exception:
+  console-pattern          5
+  console-default          1

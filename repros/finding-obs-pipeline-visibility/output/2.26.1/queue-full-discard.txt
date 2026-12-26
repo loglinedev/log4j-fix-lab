@@ -1,0 +1,13 @@
+SENT 200000
+JMX_MBEANS 0
+MICROMETER bound log4j2.events{level=info}=200000 meters=[log4j2.events]
+REFLECTION discardCount=DiscardingAsyncQueueFullPolicy 162973
+DELIVERED 37027
+LOST 162973
+STATUS_LINES_TOTAL 93 STATUS_ERROR_OR_DISCARD 7
+STATUS DEBUG FileAppender$Builder(fileName="target/discard.log", append="false", locking="null", advertise="null", advertiseUri="null", createOnDemand="null", filePermissions="null", fileOwner="null", fileGr
+STATUS DEBUG Starting FileManager target/discard.log
+STATUS DEBUG Creating custom DiscardingAsyncQueueFullPolicy(discardThreshold:INFO)
+STATUS WARN Async queue is full, discarding event with level INFO. This message will only appear once; future events from INFO are silently discarded until queue capacity becomes available.
+STATUS TRACE AsyncLoggerConfigDisruptor: org.apache.logging.log4j.core.async.DiscardingAsyncQueueFullPolicy@434a63ab discarded 162973 events.
+STATUS DEBUG Shutting down FileManager target/discard.log

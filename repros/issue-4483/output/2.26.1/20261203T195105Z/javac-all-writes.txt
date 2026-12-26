@@ -1,0 +1,6 @@
+target/work/2.26.1/src-b/CronTriggeringPolicy.java:150: error: cannot find symbol
+        manager.rollover(cronExpression.getPrevFireTime(rollTime), lastRollDate);
+                                                                   ^
+  symbol:   variable lastRollDate
+  location: class CronTriggeringPolicy
+1 error

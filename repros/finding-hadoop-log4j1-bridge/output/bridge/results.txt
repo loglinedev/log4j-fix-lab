@@ -1,0 +1,14 @@
+RESULT level-servlet PASS slf4j debug before=false after=true servlet reports DEBUG=true
+RESULT level-direct FAIL info before=false error after OFF=false debug after DEBUG=true effective=DEBUG
+RESULT test-set-log-level PASS GenericTestUtils.setLogLevel: debug before=false after=true
+RESULT test-log-capturer FAIL LogCapturer output length=0
+RESULT yarn-container-log-appender PASS syslog=54 chars files=[log4j.properties(445b), syslog(54b)]
+RESULT yarn-container-rolling-log-appender PASS last line in syslog=true rolled=true files=[log4j.properties(505b), syslog(216b), syslog.1(324b), syslog.2(324b)]
+RESULT yarn-warning-error-metrics-appender PASS warnings=[2] errors=[1]
+RESULT yarn-adhoc-log-dumper PASS debug before=false during=true adhoc.log=60 chars
+RESULT hdfs-async-rfa-appender FAIL threw java.lang.NoClassDefFoundError: org/apache/log4j/AsyncAppender
+RESULT mapred-tasklog-sync PASS syncLogs returned; root appenders=1 flushable=1 current loggers=4
+RESULT httpfs-configure-and-watch FAIL file written=false debug before=false debug after edit=false
+RESULT httpfs-configure-properties FAIL props.log=<missing>
+RESULT httpfs-configure-properties-after-start FAIL debug before=false after=false debug line on disk=false error line on disk=false
+RESULT distributedshell-property-helper FAIL debug before=false after=false ds.log=<missing> error line on disk=false

@@ -1,0 +1,6 @@
+line 1 VALID sev=TRACE body=plain trace attrs=[thread.name] trace=null
+line 2 VALID sev=INFO body=order 42 for customer alice attrs=[thread.name] trace=null
+line 3 VALID sev=WARN body=with "quotes"\nand a newline attrs=[thread.name, tenant.id, user] trace=null
+line 4 VALID sev=ERROR body=payment failed attrs=[thread.name, tenant.id, user, exception.type, exception.message, exception.stacktrace] trace=cf9c714c9c3353d1dd9c4ed1217f0367
+line 5 VALID sev=FATAL body=last attrs=[thread.name] trace=null
+RESULT 5 of 5 lines are complete, valid OTLP log records

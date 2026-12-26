@@ -1,0 +1,62 @@
+log4j-api: $HOME/apache/log4j-fix-lab/repros/issue-4517/log4j-issue-4517-repro/target/base/log4j-api-2.27.0-SNAPSHOT.jar
+log4j-core: $HOME/apache/log4j-fix-lab/repros/issue-4517/log4j-issue-4517-repro/target/base/log4j-core-2.27.0-SNAPSHOT.jar
+log4j-layout-template-json: $HOME/apache/log4j-fix-lab/repros/issue-4517/log4j-issue-4517-repro/target/base/log4j-layout-template-json-2.27.0-SNAPSHOT.jar
+java: openjdk version "17.0.14" 2025-01-21
+os: Darwin 27.0.0, net.inet.udp.maxdgram=9216, net.inet.udp.recvspace=786896
+case syslog-mid: receiver 127.0.0.1:63477 rcvbuf=1048576, JDK default sndbuf=65527
+  datagram 0: 20085 bytes | utf-8 valid | last bytes 49442d454e44 | RFC 5424: SD '-', MSG 20018 chars
+  datagram 1: 78 bytes | utf-8 valid | last bytes 2d6166746572 | RFC 5424: SD '-', MSG 11 chars
+  status logger (WARN and above): nothing
+case syslog-ascii: receiver 127.0.0.1:64419 rcvbuf=1048576, JDK default sndbuf=65527
+  datagram 0: 78 bytes | utf-8 valid | last bytes 2d6166746572 | RFC 5424: SD '-', MSG 11 chars
+  datagram 1: none received
+  status: WARN UDP datagram of 80085 bytes exceeds the maximum of 65507 bytes and will be dropped
+case syslog-utf8: receiver 127.0.0.1:57337 rcvbuf=1048576, JDK default sndbuf=65527
+  datagram 0: 78 bytes | utf-8 valid | last bytes 2d6166746572 | RFC 5424: SD '-', MSG 11 chars
+  datagram 1: none received
+  datagram 2: none received
+  datagram 3: none received
+  status: WARN UDP datagram of 90067 bytes exceeds the maximum of 65507 bytes and will be dropped
+  status: WARN UDP datagram of 90068 bytes exceeds the maximum of 65507 bytes and will be dropped
+  status: WARN UDP datagram of 90069 bytes exceeds the maximum of 65507 bytes and will be dropped
+case syslog-sd: receiver 127.0.0.1:57370 rcvbuf=1048576, JDK default sndbuf=65527
+  datagram 0: 78 bytes | utf-8 valid | last bytes 2d6166746572 | RFC 5424: SD '-', MSG 11 chars
+  datagram 1: none received
+  status: WARN UDP datagram of 140159 bytes exceeds the maximum of 65507 bytes and will be dropped
+case syslog-sd-escape: receiver 127.0.0.1:51573 rcvbuf=1048576, JDK default sndbuf=65527
+  datagram 0: 78 bytes | utf-8 valid | last bytes 2d6166746572 | RFC 5424: SD '-', MSG 11 chars
+  datagram 1: none received
+  status: WARN UDP datagram of 140118 bytes exceeds the maximum of 65507 bytes and will be dropped
+case gelf-off: receiver 127.0.0.1:57092 rcvbuf=1048576, JDK default sndbuf=65527
+  datagram 0: 152 bytes | utf-8 valid | last bytes 66746572227d | JSON: parses, keys [version, host, timestamp, level, _thread, _logger, _env, short_message]
+  datagram 1: none received
+  status: WARN UDP datagram of 80186 bytes exceeds the maximum of 65507 bytes and will be dropped
+case gelf-gzip: receiver 127.0.0.1:62387 rcvbuf=1048576, JDK default sndbuf=65527
+  datagram 0: 152 bytes | utf-8 valid | last bytes 66746572227d | not GZIP: JSON: parses, keys [version, host, timestamp, level, _thread, _logger, _env, short_message]
+  datagram 1: none received
+  status: WARN UDP datagram of 90403 bytes exceeds the maximum of 65507 bytes and will be dropped
+case gelf-gzip-compressible: receiver 127.0.0.1:56308 rcvbuf=1048576, JDK default sndbuf=65527
+  datagram 0: 256 bytes | utf-8 INVALID (Input length = 1) | last bytes 26511f390100 | GZIP: ok, 80159 bytes inflated, JSON: parses, keys [version, host, timestamp, level, _thread, _logger, _env, short_message]
+  datagram 1: 152 bytes | utf-8 valid | last bytes 66746572227d | not GZIP: JSON: parses, keys [version, host, timestamp, level, _thread, _logger, _env, short_message]
+  status logger (WARN and above): nothing
+case jtl-ecs: receiver 127.0.0.1:56371 rcvbuf=1048576, JDK default sndbuf=65527
+  datagram 0: 16554 bytes | utf-8 valid | last bytes 696365227d0a | JSON: parses, keys [@timestamp, ecs.version, log.level, message, process.thread.name, log.logger, user]
+  datagram 1: 161 bytes | utf-8 valid | last bytes 556470227d0a | JSON: parses, keys [@timestamp, ecs.version, log.level, message, process.thread.name, log.logger]
+  status logger (WARN and above): nothing
+case jtl-ecs-maxlen: receiver 127.0.0.1:52321 rcvbuf=1048576, JDK default sndbuf=65527
+  datagram 0: 1153 bytes | utf-8 valid | last bytes 556470227d0a | JSON: parses, keys [@timestamp, ecs.version, log.level, message, process.thread.name, log.logger]
+  datagram 1: 161 bytes | utf-8 valid | last bytes 556470227d0a | JSON: parses, keys [@timestamp, ecs.version, log.level, message, process.thread.name, log.logger]
+  status logger (WARN and above): nothing
+case jtl-ecs-unbounded: receiver 127.0.0.1:62090 rcvbuf=1048576, JDK default sndbuf=65527
+  datagram 0: 161 bytes | utf-8 valid | last bytes 556470227d0a | JSON: parses, keys [@timestamp, ecs.version, log.level, message, process.thread.name, log.logger]
+  datagram 1: none received
+  status: WARN UDP datagram of 80194 bytes exceeds the maximum of 65507 bytes and will be dropped
+case failover: receiver 127.0.0.1:63597 rcvbuf=1048576, JDK default sndbuf=65527
+  datagram 0: 78 bytes | utf-8 valid | last bytes 2d6166746572 | RFC 5424: SD '-', MSG 11 chars
+  datagram 1: none received
+  failover file: 0 event(s), lengths 
+  status: WARN UDP datagram of 80085 bytes exceeds the maximum of 65507 bytes and will be dropped
+case status-default: receiver 127.0.0.1:57871 rcvbuf=1048576, JDK default sndbuf=65527
+  datagram 0: 78 bytes | utf-8 valid | last bytes 2d6166746572 | RFC 5424: SD '-', MSG 11 chars
+  datagram 1: none received
+  no listener registered, no status attribute: any line above from the default status console is all the user sees

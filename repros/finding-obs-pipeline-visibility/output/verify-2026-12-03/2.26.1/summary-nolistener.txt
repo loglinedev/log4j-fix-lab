@@ -1,0 +1,7 @@
+== no status listener, async-file-default-status.xml, log4j-core 2.26.1, events=50000
+SENT 50000 DELIVERED 10991 LOST 39009 
+LINES_NOT_FROM_PROBE 0
+== no status listener, async-file.xml, log4j-core 2.26.1, events=50000
+SENT 50000 DELIVERED 11144 LOST 38856 
+LINES_NOT_FROM_PROBE 1
+2026-12-03T09:03:13.947979Z main WARN Async queue is full, discarding event with level INFO. This message will only appear once; future events from INFO are silently discarded until queue capacity becomes available.

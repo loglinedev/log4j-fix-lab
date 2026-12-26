@@ -1,0 +1,15 @@
+Configuration:
+  name: CompositeProbe
+  status: warn
+  Appenders:
+    File:
+      name: CF
+      fileName: cf.log
+      append: yes
+      PatternLayout:
+        pattern: "%m%n"
+  Loggers:
+    Root:
+      level: error
+      AppenderRef:
+        ref: CF

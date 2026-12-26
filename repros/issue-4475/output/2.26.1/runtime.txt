@@ -1,0 +1,11 @@
+log4j-core 2.26.1
+reporter config: XmlConfiguration from log4j2.xml
+RESULT reporter my.package.here additive=false
+[32mINFO [m [here] from my.package.here
+RESULT reporter another.package.here additive=false
+[32mINFO [m [here] from another.package.here
+RESULT runtime child.cut additive=false
+RESULT runtime child.additive additive=true
+root-appender.log:  [child.additive event, other event]
+child-appender.log: [child.cut event, child.additive event]
+RESULT additivity="false" on <Logger> HONOURED: child.cut reached the root appender = false

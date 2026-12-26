@@ -1,0 +1,11 @@
+Short re-run of 2026-12-03 . 50000 events instead of 200000.
+The repro project, README.md, VERIFY.md and output/<version>/ were not touched.
+The project was copied to a scratch folder; output was piped through head -c 20000; each JVM had a 60 s alarm.
+
+rerun.sh <version> 50000 <copy of the repro project> <out dir>
+rerun-nolistener.sh <version> 50000 <copy of the repro project with probe-nolistener.diff applied> <out dir>
+
+async-file-default-status.xml is cfg/async-file.xml without the status="WARN" attribute.
+probe-nolistener.diff makes the probe's own status listener optional (-Dprobe.noListener=true), so that
+what Log4j itself prints to the console can be counted.
+Versions: 2.26.1 (log4j-api 2.26.1) and 3.0.0-SNAPSHOT (log4j-api 2.26.1, local install of 2026-12-02).

@@ -1,0 +1,5 @@
+log4j-core 2.26.1, openjdk version "21.0.12.1" 2026-08-18 LTS, 400000 events on 8 threads, HMAC-SHA256 chain, 5 JVM runs
+config | runs | B/event | elapsed ms | lines written | untouched file | one line edited | one line deleted | last 1000 lines cut off
+plain | 5 | 21-54 | 212-300 | - | - | - | - | -
+chained | 5 | 441-481 | 331-429 | all | intact | detected | detected | intact
+chained-async | 5 | 522-562 | 496-665 | all | intact | detected | detected | intact

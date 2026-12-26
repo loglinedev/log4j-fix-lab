@@ -1,0 +1,1 @@
+RESULT first-touch-config | LoggerConfig named 'root' before=false after=absent

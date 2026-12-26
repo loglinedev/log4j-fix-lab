@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+  <Appenders>
+    <Console name="A"><PatternLayout pattern="%d{ISO8601} %-5p [%t] %c - %m%n"/></Console>
+  </Appenders>
+  <Loggers><Root level="INFO"><AppenderRef ref="A"/></Root></Loggers>
+</Configuration>

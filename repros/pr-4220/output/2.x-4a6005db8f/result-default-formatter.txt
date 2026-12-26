@@ -1,0 +1,133 @@
+== %d legacy n patterns on 2.x-4a6005db8f  ==
+log4j-core jar            : log4j-core-2.27.0-SNAPSHOT.jar
+log4j2.instantFormatter   : (not set)
+LEGACY_FORMATTERS_ENABLED : false
+instant                   : epoch second 1700000000 (2023-11-14T22:13:20Z) plus the nanoseconds shown
+
+pattern n
+   formatter / precision : InstantPatternDynamicFormatter / Nanos
+   nanos         0       : [0]
+   nanos         1       : [1]
+   nanos 123456789       : [123456789]
+   nanos 999999999       : [999999999]
+   one layout, 5 instants: [123456789] | [123456999] | [123457000] | [123999999] | [124000000]
+pattern nnn
+   formatter / precision : InstantPatternDynamicFormatter / Nanos
+   nanos         0       : [000]
+   nanos         1       : [001]
+   nanos 123456789       : [123456789]
+   nanos 999999999       : [999999999]
+   one layout, 5 instants: [123456789] | [123456999] | [123457000] | [123999999] | [124000000]
+pattern nnnnnn
+   formatter / precision : InstantPatternDynamicFormatter / Nanos
+   nanos         0       : [000000]
+   nanos         1       : [000001]
+   nanos 123456789       : [123456789]
+   nanos 999999999       : [999999999]
+   one layout, 5 instants: [123456789] | [123456999] | [123457000] | [123999999] | [124000000]
+pattern nnnnnnnnn
+   formatter / precision : InstantPatternDynamicFormatter / Nanos
+   nanos         0       : [000000000]
+   nanos         1       : [000000001]
+   nanos 123456789       : [123456789]
+   nanos 999999999       : [999999999]
+   one layout, 5 instants: [123456789] | [123456999] | [123457000] | [123999999] | [124000000]
+pattern HH:mm:ss,nnn
+   formatter / precision : InstantPatternDynamicFormatter / Nanos
+   nanos         0       : [22:13:20,000]
+   nanos         1       : [22:13:20,001]
+   nanos 123456789       : [22:13:20,123456789]
+   nanos 999999999       : [22:13:20,999999999]
+   one layout, 5 instants: [22:13:20,123456789] | [22:13:20,123456999] | [22:13:20,123457000] | [22:13:20,123999999] | [22:13:20,124000000]
+pattern HH:mm:ss,nnnnnn
+   formatter / precision : InstantPatternDynamicFormatter / Nanos
+   nanos         0       : [22:13:20,000000]
+   nanos         1       : [22:13:20,000001]
+   nanos 123456789       : [22:13:20,123456789]
+   nanos 999999999       : [22:13:20,999999999]
+   one layout, 5 instants: [22:13:20,123456789] | [22:13:20,123456999] | [22:13:20,123457000] | [22:13:20,123999999] | [22:13:20,124000000]
+pattern HH:mm:ss,nnnnnnnnn
+   formatter / precision : InstantPatternDynamicFormatter / Nanos
+   nanos         0       : [22:13:20,000000000]
+   nanos         1       : [22:13:20,000000001]
+   nanos 123456789       : [22:13:20,123456789]
+   nanos 999999999       : [22:13:20,999999999]
+   one layout, 5 instants: [22:13:20,123456789] | [22:13:20,123456999] | [22:13:20,123457000] | [22:13:20,123999999] | [22:13:20,124000000]
+pattern yyyy-MM-dd HH:mm:ss,nnnnnn
+   formatter / precision : InstantPatternDynamicFormatter / Nanos
+   nanos         0       : [2023-11-14 22:13:20,000000]
+   nanos         1       : [2023-11-14 22:13:20,000001]
+   nanos 123456789       : [2023-11-14 22:13:20,123456789]
+   nanos 999999999       : [2023-11-14 22:13:20,999999999]
+   one layout, 5 instants: [2023-11-14 22:13:20,123456789] | [2023-11-14 22:13:20,123456999] | [2023-11-14 22:13:20,123457000] | [2023-11-14 22:13:20,123999999] | [2023-11-14 22:13:20,124000000]
+pattern yyyy-MM-dd HH:mm:ss,nnnnnnnnn
+   formatter / precision : InstantPatternDynamicFormatter / Nanos
+   nanos         0       : [2023-11-14 22:13:20,000000000]
+   nanos         1       : [2023-11-14 22:13:20,000000001]
+   nanos 123456789       : [2023-11-14 22:13:20,123456789]
+   nanos 999999999       : [2023-11-14 22:13:20,999999999]
+   one layout, 5 instants: [2023-11-14 22:13:20,123456789] | [2023-11-14 22:13:20,123456999] | [2023-11-14 22:13:20,123457000] | [2023-11-14 22:13:20,123999999] | [2023-11-14 22:13:20,124000000]
+pattern yyyy-MM-dd'T'HH:mm:ss.nnnnnn
+   formatter / precision : InstantPatternDynamicFormatter / Nanos
+   nanos         0       : [2023-11-14T22:13:20.000000]
+   nanos         1       : [2023-11-14T22:13:20.000001]
+   nanos 123456789       : [2023-11-14T22:13:20.123456789]
+   nanos 999999999       : [2023-11-14T22:13:20.999999999]
+   one layout, 5 instants: [2023-11-14T22:13:20.123456789] | [2023-11-14T22:13:20.123456999] | [2023-11-14T22:13:20.123457000] | [2023-11-14T22:13:20.123999999] | [2023-11-14T22:13:20.124000000]
+pattern HH:mm:ss,SSSnnnnnn
+   formatter / precision : InstantPatternDynamicFormatter / Nanos
+   nanos         0       : [22:13:20,000000000]
+   nanos         1       : [22:13:20,000000001]
+   nanos 123456789       : [22:13:20,123123456789]
+   nanos 999999999       : [22:13:20,999999999999]
+   one layout, 5 instants: [22:13:20,123123456789] | [22:13:20,123123456999] | [22:13:20,123123457000] | [22:13:20,123123999999] | [22:13:20,124124000000]
+pattern HH:mm:ss 'min'
+   formatter / precision : InstantPatternThreadLocalCachedFormatter / Seconds
+   nanos         0       : [22:13:20 min]
+   nanos         1       : [22:13:20 min]
+   nanos 123456789       : [22:13:20 min]
+   nanos 999999999       : [22:13:20 min]
+   one layout, 5 instants: [22:13:20 min] | [22:13:20 min] | [22:13:20 min] | [22:13:20 min] | [22:13:20 min]
+pattern S
+   formatter / precision : InstantPatternThreadLocalCachedFormatter / Millis
+   nanos         0       : [0]
+   nanos         1       : [0]
+   nanos 123456789       : [1]
+   nanos 999999999       : [9]
+   one layout, 5 instants: [1] | [1] | [1] | [1] | [1]
+pattern SSS
+   formatter / precision : InstantPatternThreadLocalCachedFormatter / Millis
+   nanos         0       : [000]
+   nanos         1       : [000]
+   nanos 123456789       : [123]
+   nanos 999999999       : [999]
+   one layout, 5 instants: [123] | [123] | [123] | [123] | [124]
+pattern HH:mm:ss,SSS
+   formatter / precision : InstantPatternThreadLocalCachedFormatter / Millis
+   nanos         0       : [22:13:20,000]
+   nanos         1       : [22:13:20,000]
+   nanos 123456789       : [22:13:20,123]
+   nanos 999999999       : [22:13:20,999]
+   one layout, 5 instants: [22:13:20,123] | [22:13:20,123] | [22:13:20,123] | [22:13:20,123] | [22:13:20,124]
+pattern HH:mm:ss.SSSSSS
+   formatter / precision : InstantPatternDynamicFormatter / Micros
+   nanos         0       : [22:13:20.000000]
+   nanos         1       : [22:13:20.000000]
+   nanos 123456789       : [22:13:20.123456]
+   nanos 999999999       : [22:13:20.999999]
+   one layout, 5 instants: [22:13:20.123456] | [22:13:20.123456] | [22:13:20.123457] | [22:13:20.123999] | [22:13:20.124000]
+pattern HH:mm:ss.SSSSSSSSS
+   formatter / precision : InstantPatternDynamicFormatter / Nanos
+   nanos         0       : [22:13:20.000000000]
+   nanos         1       : [22:13:20.000000001]
+   nanos 123456789       : [22:13:20.123456789]
+   nanos 999999999       : [22:13:20.999999999]
+   one layout, 5 instants: [22:13:20.123456789] | [22:13:20.123456999] | [22:13:20.123457000] | [22:13:20.123999999] | [22:13:20.124000000]
+pattern HH:mm:ss
+   formatter / precision : InstantPatternThreadLocalCachedFormatter / Seconds
+   nanos         0       : [22:13:20]
+   nanos         1       : [22:13:20]
+   nanos 123456789       : [22:13:20]
+   nanos 999999999       : [22:13:20]
+   one layout, 5 instants: [22:13:20] | [22:13:20] | [22:13:20] | [22:13:20] | [22:13:20]
+exit: 0

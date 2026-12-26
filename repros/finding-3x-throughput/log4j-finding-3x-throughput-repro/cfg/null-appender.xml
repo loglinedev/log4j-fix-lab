@@ -1,0 +1,1 @@
+<Configuration status="ERROR"><Appenders><Null name="N"/></Appenders><Loggers><Root level="info"><AppenderRef ref="N"/></Root></Loggers></Configuration>

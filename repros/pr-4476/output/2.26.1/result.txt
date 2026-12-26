@@ -1,0 +1,30 @@
+java 17.0.14 aarch64, log4j-layout-template-json 2.26.1, mode full
+reader   arrays  depth 128 -> parsed, top-level LinkedList
+reader   objects depth 128 -> parsed, top-level LinkedHashMap
+reader   arrays  depth 129 -> parsed, top-level LinkedList
+reader   objects depth 129 -> parsed, top-level LinkedHashMap
+reader   arrays  depth 1000 -> parsed, top-level LinkedList
+reader   objects depth 1000 -> parsed, top-level LinkedHashMap
+reader   arrays  depth 5000 -> StackOverflowError: null
+reader   objects depth 5000 -> StackOverflowError: null
+reader   arrays  depth 100000 -> StackOverflowError: null
+reader   objects depth 100000 -> StackOverflowError: null
+template total   depth 128 -> layout built: true
+template total   depth 129 -> layout built: true
+template total   depth 1000 -> layout built: true
+template total   depth 5000 -> StackOverflowError: null
+template total   depth 100000 -> StackOverflowError: null
+PLAIN appender printed: hello at depth 128
+{"message":"hello at depth 128","deep":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[null]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}
+config   total   depth 128 -> context started, DEEP appender present: true, status errors: 0
+PLAIN appender printed: hello at depth 129
+{"message":"hello at depth 129","deep":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[null]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}
+config   total   depth 129 -> context started, DEEP appender present: true, status errors: 0
+PLAIN appender printed: hello at depth 100000
+hello at depth 100000
+config   total   depth 100000 -> context started, DEEP appender present: true, status errors: 2, first: Could not create plugin of type class org.apache.logging.log4j.layout.template.json.JsonTe...(163 chars) / StackOverflowError: null
+reader   1000 sibling containers, depth 4 -> parsed, top-level LinkedList
+writer   nested List depth 128 -> written, 262 chars
+writer   nested List depth 129 -> written, 264 chars
+writer   nested List depth 100000 -> StackOverflowError: null
+jdk      nested List depth 100000 toString -> StackOverflowError: null

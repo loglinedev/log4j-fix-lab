@@ -1,0 +1,2 @@
+2026-12-13T04:26:54.667341Z main DEBUG adhoc-debug-line
+RESULT yarn-adhoc-log-dumper PASS debug before=false during=true adhoc.log=60 chars

@@ -1,0 +1,32 @@
+@@ -96 +95,0 @@ class SerializationUtilTest {
+-    @Tag("serialization")
+== W12-head-second-tag-removed (CI=true) -Dtest=org.apache.logging.log4j.util.internal.SerializationUtilTest -Dsurefire.failIfNoSpecifiedTests=false 
+[INFO] --- surefire:3.5.2:test (default-test) @ log4j-api-test ---
+[INFO] Toolchain in maven-surefire-plugin: JDK[/Library/Java/JavaVirtualMachines/zulu-8.jdk/Contents/Home]
+[WARNING] Tests run: 24, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0.144 s -- in org.apache.logging.log4j.util.internal.SerializationUtilTest
+[WARNING] Tests run: 24, Failures: 0, Errors: 0, Skipped: 1
+[INFO] --- surefire:3.5.2:test (test-serial-filter) @ log4j-api-test ---
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.055 s -- in org.apache.logging.log4j.util.internal.SerializationUtilTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] --- failsafe:3.5.2:integration-test (java9-variant-tests) @ log4j-api-test ---
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.057 s -- in org.apache.logging.log4j.util.java9.StackLocatorJava9IT
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
+[INFO] --- failsafe:3.5.2:verify (java9-variant-tests) @ log4j-api-test ---
+[INFO] BUILD SUCCESS
+[INFO] BUILD SUCCESS
+ 1 file changed, 1 deletion(-)
+== W13-head-no-groups (CI=true) -Dtest=org.apache.logging.log4j.util.internal.SerializationUtilTest -Dsurefire.failIfNoSpecifiedTests=false 
+[INFO] --- surefire:3.5.2:test (default-test) @ log4j-api-test ---
+[INFO] Toolchain in maven-surefire-plugin: JDK[/Library/Java/JavaVirtualMachines/zulu-8.jdk/Contents/Home]
+[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.141 s -- in org.apache.logging.log4j.util.internal.SerializationUtilTest
+[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0
+[INFO] --- surefire:3.5.2:test (test-serial-filter) @ log4j-api-test ---
+[INFO] Tests run: 25, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.112 s -- in org.apache.logging.log4j.util.internal.SerializationUtilTest
+[INFO] Tests run: 25, Failures: 0, Errors: 0, Skipped: 0
+[INFO] --- failsafe:3.5.2:integration-test (java9-variant-tests) @ log4j-api-test ---
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.058 s -- in org.apache.logging.log4j.util.java9.StackLocatorJava9IT
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0
+[INFO] --- failsafe:3.5.2:verify (java9-variant-tests) @ log4j-api-test ---
+[INFO] BUILD SUCCESS
+[INFO] BUILD SUCCESS
+ALLDONE

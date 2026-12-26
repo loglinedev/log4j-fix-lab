@@ -1,0 +1,2 @@
+2026-12-02T11:39:46.631519Z main WARN JNDI lookup class is not available because this JRE does not support JNDI. JNDI string lookups will not be available, continuing configuration. Ignoring java.lang.NoClassDefFoundError: javax/naming/Context
+LOGGED INFO HelloBase - hello from the image

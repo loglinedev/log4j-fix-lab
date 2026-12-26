@@ -1,0 +1,181 @@
+log4j-api: $HOME/.m2/repository/org/apache/logging/log4j/log4j-api/2.26.1/log4j-api-2.26.1.jar
+log4j-core: $HOME/.m2/repository/org/apache/logging/log4j/log4j-core/2.26.1/log4j-core-2.26.1.jar
+java: openjdk version "17.0.14" 2025-01-21
+== reporter's steps, the map this version picks by default
+thread context map: org.apache.logging.log4j.spi.DefaultThreadContextMap
+after put, try, finally remove on a pooled thread, ThreadContext.isEmpty() not yet called: ThreadLocal entry present in threadLocals, value=Object[1]{0}
+next task on the same thread: isEmpty=true, ThreadLocal entry present in threadLocals, value=Object[1]{0}
+log file: [value|work]
+== reporter's steps, DefaultThreadContextMap asked for by name
+thread context map: org.apache.logging.log4j.spi.DefaultThreadContextMap
+after put, try, finally remove on a pooled thread, ThreadContext.isEmpty() not yet called: ThreadLocal entry present in threadLocals, value=Object[1]{0}
+next task on the same thread: isEmpty=true, ThreadLocal entry present in threadLocals, value=Object[1]{0}
+log file: [value|work]
+== reporter's steps, CopyOnWriteSortedArrayThreadContextMap asked for by name
+2026-12-04T00:17:07.369228Z main ERROR Unable to create instance of class org.apache.logging.log4j.spi.CopyOnWriteSortedArrayThreadContextMap.
+java.lang.ClassNotFoundException: org.apache.logging.log4j.spi.CopyOnWriteSortedArrayThreadContextMap
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641)
+	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:525)
+	at java.base/java.lang.Class.forName0(Native Method)
+	at java.base/java.lang.Class.forName(Class.java:467)
+	at org.apache.logging.log4j.util.LoaderUtil.loadClass(LoaderUtil.java:212)
+	at org.apache.logging.log4j.util.LoaderUtil.newCheckedInstanceOf(LoaderUtil.java:414)
+	at org.apache.logging.log4j.core.impl.Log4jProvider.createThreadContextMap(Log4jProvider.java:137)
+	at org.apache.logging.log4j.util.LazyUtil$SafeLazy.value(LazyUtil.java:113)
+	at org.apache.logging.log4j.util.Lazy.get(Lazy.java:40)
+	at org.apache.logging.log4j.core.impl.Log4jProvider.getThreadContextMapInstance(Log4jProvider.java:102)
+	at org.apache.logging.log4j.spi.ThreadContextMapFactory.init(ThreadContextMapFactory.java:53)
+	at org.apache.logging.log4j.ThreadContext.init(ThreadContext.java:227)
+	at org.apache.logging.log4j.ThreadContext.<clinit>(ThreadContext.java:208)
+	at org.apache.logging.log4j.core.impl.ContextDataInjectorFactory.createDefaultInjector(ContextDataInjectorFactory.java:82)
+	at org.apache.logging.log4j.util.LoaderUtil.newCheckedInstanceOfProperty(LoaderUtil.java:365)
+	at org.apache.logging.log4j.core.impl.ContextDataInjectorFactory.createInjector(ContextDataInjectorFactory.java:71)
+	at org.apache.logging.log4j.core.lookup.ContextMapLookup.<init>(ContextMapLookup.java:34)
+	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance0(Native Method)
+	at java.base/jdk.internal.reflect.NativeConstructorAccessorImpl.newInstance(NativeConstructorAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingConstructorAccessorImpl.newInstance(DelegatingConstructorAccessorImpl.java:45)
+	at java.base/java.lang.reflect.Constructor.newInstanceWithCaller(Constructor.java:500)
+	at java.base/java.lang.reflect.Constructor.newInstance(Constructor.java:481)
+	at org.apache.logging.log4j.core.util.ReflectionUtil.instantiate(ReflectionUtil.java:188)
+	at org.apache.logging.log4j.core.lookup.Interpolator.<init>(Interpolator.java:88)
+	at org.apache.logging.log4j.core.lookup.Interpolator.<init>(Interpolator.java:107)
+	at org.apache.logging.log4j.core.config.AbstractConfiguration.<init>(AbstractConfiguration.java:138)
+	at org.apache.logging.log4j.core.config.NullConfiguration.<init>(NullConfiguration.java:32)
+	at org.apache.logging.log4j.core.LoggerContext.<clinit>(LoggerContext.java:111)
+	at org.apache.logging.log4j.core.selector.ClassLoaderContextSelector.createContext(ClassLoaderContextSelector.java:265)
+	at org.apache.logging.log4j.core.selector.ClassLoaderContextSelector.locateContext(ClassLoaderContextSelector.java:224)
+	at org.apache.logging.log4j.core.selector.ClassLoaderContextSelector.getContext(ClassLoaderContextSelector.java:142)
+	at org.apache.logging.log4j.core.selector.ClassLoaderContextSelector.getContext(ClassLoaderContextSelector.java:125)
+	at org.apache.logging.log4j.core.selector.ClassLoaderContextSelector.getContext(ClassLoaderContextSelector.java:119)
+	at org.apache.logging.log4j.core.impl.Log4jContextFactory.getContext(Log4jContextFactory.java:155)
+	at org.apache.logging.log4j.core.impl.Log4jContextFactory.getContext(Log4jContextFactory.java:48)
+	at org.apache.logging.log4j.LogManager.getContext(LogManager.java:139)
+	at org.apache.logging.log4j.LogManager.getLogger(LogManager.java:557)
+	at Repro.<clinit>(Repro.java:12)
+
+thread context map: org.apache.logging.log4j.spi.NoOpThreadContextMap
+after put, try, finally remove on a pooled thread, ThreadContext.isEmpty() not yet called: ThreadLocal entry the map has no ThreadLocal field
+next task on the same thread: isEmpty=true, ThreadLocal entry n/a
+log file: [|work]
+== minimal: DefaultThreadContextMap alone, log4j-api only
+new map: absent
+put: present in threadLocals, value=Object[3]{1,key,value}
+remove (last key): present in threadLocals, value=Object[1]{0}
+put, put, removeAll (both keys): present in threadLocals, value=Object[5]{0,null,null,null,null}
+put, clear: absent
+isEmpty=true, then: present in threadLocals, value=null
+== web application: log4j-api, log4j-core and the app class in a child URLClassLoader, the pooled thread outlives it (3 JVMs per mode)
+classloader none: no entry of the pool thread has a child-loaded key or value
+classloader none: pool thread alive=true, child loader collected after 1 GC
+classloader none: no entry of the pool thread has a child-loaded key or value
+classloader none: pool thread alive=true, child loader collected after 1 GC
+classloader none: no entry of the pool thread has a child-loaded key or value
+classloader none: pool thread alive=true, child loader collected after 1 GC
+classloader pin-control: threadLocals: key java.lang.ThreadLocal (weak), value WebApp$Value(WebApp$Value@3b07d329) (strong, child-loaded class)
+classloader pin-control: pool thread alive=true, child loader still reachable after 30 GC
+classloader pin-control: threadLocals: key java.lang.ThreadLocal (weak), value WebApp$Value(WebApp$Value@3b07d329) (strong, child-loaded class)
+classloader pin-control: pool thread alive=true, child loader still reachable after 30 GC
+classloader pin-control: threadLocals: key java.lang.ThreadLocal (weak), value WebApp$Value(WebApp$Value@3b07d329) (strong, child-loaded class)
+classloader pin-control: pool thread alive=true, child loader still reachable after 30 GC
+classloader reporter: no entry of the pool thread has a child-loaded key or value
+classloader reporter: pool thread alive=true, child loader collected after 1 GC
+classloader reporter: no entry of the pool thread has a child-loaded key or value
+classloader reporter: pool thread alive=true, child loader collected after 1 GC
+classloader reporter: no entry of the pool thread has a child-loaded key or value
+classloader reporter: pool thread alive=true, child loader collected after 1 GC
+== web application, DefaultThreadContextMap asked for by name
+classloader reporter: no entry of the pool thread has a child-loaded key or value
+classloader reporter: pool thread alive=true, child loader collected after 1 GC
+classloader reporter: no entry of the pool thread has a child-loaded key or value
+classloader reporter: pool thread alive=true, child loader collected after 1 GC
+classloader reporter: no entry of the pool thread has a child-loaded key or value
+classloader reporter: pool thread alive=true, child loader collected after 1 GC
+== web application, CopyOnWriteSortedArrayThreadContextMap asked for by name
+2026-12-04T00:17:19.510653Z pool-1-thread-1 ERROR Unable to create instance of class org.apache.logging.log4j.spi.CopyOnWriteSortedArrayThreadContextMap.
+java.lang.ClassNotFoundException: org.apache.logging.log4j.spi.CopyOnWriteSortedArrayThreadContextMap
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641)
+	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:525)
+	at java.base/java.lang.Class.forName0(Native Method)
+	at java.base/java.lang.Class.forName(Class.java:467)
+	at org.apache.logging.log4j.util.LoaderUtil.loadClass(LoaderUtil.java:212)
+	at org.apache.logging.log4j.util.LoaderUtil.newCheckedInstanceOf(LoaderUtil.java:414)
+	at org.apache.logging.log4j.core.impl.Log4jProvider.createThreadContextMap(Log4jProvider.java:137)
+	at org.apache.logging.log4j.util.LazyUtil$SafeLazy.value(LazyUtil.java:113)
+	at org.apache.logging.log4j.util.Lazy.get(Lazy.java:40)
+	at org.apache.logging.log4j.core.impl.Log4jProvider.getThreadContextMapInstance(Log4jProvider.java:102)
+	at org.apache.logging.log4j.spi.ThreadContextMapFactory.init(ThreadContextMapFactory.java:53)
+	at org.apache.logging.log4j.ThreadContext.init(ThreadContext.java:227)
+	at org.apache.logging.log4j.ThreadContext.<clinit>(ThreadContext.java:208)
+	at WebApp.run(WebApp.java:17)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at Driver.lambda$runApp$1(Driver.java:51)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+
+classloader reporter: threadLocals: key java.lang.ThreadLocal$SuppliedThreadLocal (weak), value org.apache.logging.log4j.message.ParameterizedMessage$FormatBufferHolder(org.apache.logging.log4j.message.ParameterizedMessage$FormatBufferHolder@3b07d329) (strong, child-loaded class)
+classloader reporter: pool thread alive=true, child loader still reachable after 30 GC
+2026-12-04T00:17:22.942353Z pool-1-thread-1 ERROR Unable to create instance of class org.apache.logging.log4j.spi.CopyOnWriteSortedArrayThreadContextMap.
+java.lang.ClassNotFoundException: org.apache.logging.log4j.spi.CopyOnWriteSortedArrayThreadContextMap
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641)
+	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:525)
+	at java.base/java.lang.Class.forName0(Native Method)
+	at java.base/java.lang.Class.forName(Class.java:467)
+	at org.apache.logging.log4j.util.LoaderUtil.loadClass(LoaderUtil.java:212)
+	at org.apache.logging.log4j.util.LoaderUtil.newCheckedInstanceOf(LoaderUtil.java:414)
+	at org.apache.logging.log4j.core.impl.Log4jProvider.createThreadContextMap(Log4jProvider.java:137)
+	at org.apache.logging.log4j.util.LazyUtil$SafeLazy.value(LazyUtil.java:113)
+	at org.apache.logging.log4j.util.Lazy.get(Lazy.java:40)
+	at org.apache.logging.log4j.core.impl.Log4jProvider.getThreadContextMapInstance(Log4jProvider.java:102)
+	at org.apache.logging.log4j.spi.ThreadContextMapFactory.init(ThreadContextMapFactory.java:53)
+	at org.apache.logging.log4j.ThreadContext.init(ThreadContext.java:227)
+	at org.apache.logging.log4j.ThreadContext.<clinit>(ThreadContext.java:208)
+	at WebApp.run(WebApp.java:17)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at Driver.lambda$runApp$1(Driver.java:51)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+
+classloader reporter: threadLocals: key java.lang.ThreadLocal$SuppliedThreadLocal (weak), value org.apache.logging.log4j.message.ParameterizedMessage$FormatBufferHolder(org.apache.logging.log4j.message.ParameterizedMessage$FormatBufferHolder@3b07d329) (strong, child-loaded class)
+classloader reporter: pool thread alive=true, child loader still reachable after 30 GC
+2026-12-04T00:17:26.397586Z pool-1-thread-1 ERROR Unable to create instance of class org.apache.logging.log4j.spi.CopyOnWriteSortedArrayThreadContextMap.
+java.lang.ClassNotFoundException: org.apache.logging.log4j.spi.CopyOnWriteSortedArrayThreadContextMap
+	at java.base/jdk.internal.loader.BuiltinClassLoader.loadClass(BuiltinClassLoader.java:641)
+	at java.base/jdk.internal.loader.ClassLoaders$AppClassLoader.loadClass(ClassLoaders.java:188)
+	at java.base/java.lang.ClassLoader.loadClass(ClassLoader.java:525)
+	at java.base/java.lang.Class.forName0(Native Method)
+	at java.base/java.lang.Class.forName(Class.java:467)
+	at org.apache.logging.log4j.util.LoaderUtil.loadClass(LoaderUtil.java:212)
+	at org.apache.logging.log4j.util.LoaderUtil.newCheckedInstanceOf(LoaderUtil.java:414)
+	at org.apache.logging.log4j.core.impl.Log4jProvider.createThreadContextMap(Log4jProvider.java:137)
+	at org.apache.logging.log4j.util.LazyUtil$SafeLazy.value(LazyUtil.java:113)
+	at org.apache.logging.log4j.util.Lazy.get(Lazy.java:40)
+	at org.apache.logging.log4j.core.impl.Log4jProvider.getThreadContextMapInstance(Log4jProvider.java:102)
+	at org.apache.logging.log4j.spi.ThreadContextMapFactory.init(ThreadContextMapFactory.java:53)
+	at org.apache.logging.log4j.ThreadContext.init(ThreadContext.java:227)
+	at org.apache.logging.log4j.ThreadContext.<clinit>(ThreadContext.java:208)
+	at WebApp.run(WebApp.java:17)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at Driver.lambda$runApp$1(Driver.java:51)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:264)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.base/java.lang.Thread.run(Thread.java:840)
+
+classloader reporter: threadLocals: key java.lang.ThreadLocal$SuppliedThreadLocal (weak), value org.apache.logging.log4j.message.ParameterizedMessage$FormatBufferHolder(org.apache.logging.log4j.message.ParameterizedMessage$FormatBufferHolder@3b07d329) (strong, child-loaded class)
+classloader reporter: pool thread alive=true, child loader still reachable after 30 GC

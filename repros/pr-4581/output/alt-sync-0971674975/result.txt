@@ -1,0 +1,82 @@
+date: 2026-12-25 13:38:25 IST
+row: alt-sync
+worktree: $HOME/apache/log4j-wt/pr4581
+head: 0971674975 fix: keep Delete actions away from the file a direct write rollover opens next
+origin/2.x: ea152e344e
+java: openjdk version "17.0.14" 2025-01-21
+machine: Darwin arm64 Apple M2
+== git status
+ M log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/DirectWriteRolloverStrategy.java
+?? log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/rolling/Issue4580ReproTest.java
+?? log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/rolling/Pr4581ScriptGuardTest.java
+== maven exit code: 0
+[INFO] BUILD SUCCESS
+== surefire results
+Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.403 s <<< FAILURE! -- in org.apache.logging.log4j.core.appender.rolling.DirectWriteDeleteNextFileTest
+Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.367 s <<< FAILURE! -- in org.apache.logging.log4j.core.appender.rolling.Issue4580ReproTest
+Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 1.250 s <<< FAILURE! -- in org.apache.logging.log4j.core.appender.rolling.Pr4581ScriptGuardTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.953 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDeleteAccumulatedCount1Test
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.885 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDeleteAccumulatedCount2Test
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.842 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDeleteAccumulatedSizeTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.844 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDeleteMaxDepthTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.812 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDeleteNestedTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.043 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDeleteScriptFri13thTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.400 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDeleteScriptTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.344 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDirectCronTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.814 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDirectCustomDeleteActionTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.645 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDirectWrite1906Test
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.687 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDirectWriteStartupSizeTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0.004 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDirectWriteTempCompressedFilePatternTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.912 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDirectWriteTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.622 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDirectWriteWithFilenameTest
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.815 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDirectWriteWithHtmlLayoutTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.009 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDirectWriteWithReconfigureTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.748 s -- in org.apache.logging.log4j.core.appender.rolling.RollingDirectSize3490Test
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.976 s -- in org.apache.logging.log4j.core.appender.rolling.RollingDirectSizeTimeNewDirectoryTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.905 s -- in org.apache.logging.log4j.core.appender.rolling.RollingDirectTimeNewDirectoryTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.190 s -- in org.apache.logging.log4j.core.appender.rolling.RollingRandomAppenderDirectWriteAndSwitchDirectorTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.857 s -- in org.apache.logging.log4j.core.appender.rolling.RollingRandomAppenderDirectWriteTest
+Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.342 s -- in org.apache.logging.log4j.core.appender.rolling.RollingRandomAppenderDirectWriteWithFilenameTest
+Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.342 s -- in org.apache.logging.log4j.core.appender.rolling.action.DeleteActionTest
+Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.429 s -- in org.apache.logging.log4j.core.appender.rolling.action.ScriptConditionTest
+== failures
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.545 s <<< FAILURE! -- in org.apache.logging.log4j.core.appender.rolling.DirectWriteDeleteNextFileTest
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0.001 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDirectWriteTempCompressedFilePatternTest
+Issue4580: next file = test-2.log
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.406 s <<< FAILURE! -- in org.apache.logging.log4j.core.appender.rolling.Issue4580ReproTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.532 s -- in org.apache.logging.log4j.core.appender.rolling.RollingDirectSizeTimeNewDirectoryTest
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 1.333 s <<< FAILURE! -- in org.apache.logging.log4j.core.appender.rolling.Pr4581ScriptGuardTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.341 s -- in org.apache.logging.log4j.core.appender.rolling.RollingDirectTimeNewDirectoryTest
+[ERROR]   DirectWriteDeleteNextFileTest.deleteActionKeepsTheFileBeingWritten:87 NullPointer Cannot invoke "org.apache.logging.log4j.core.appender.rolling.action.Action.execute()" because the return value of "org.apache.logging.log4j.core.appender.rolling.RolloverDescription.getAsynchronous()" is null
+[ERROR]   Issue4580ReproTest.asyncDeleteRunningAfterNextFileIsOpenedKeepsIt:78 NullPointer Cannot invoke "org.apache.logging.log4j.core.appender.rolling.action.Action.execute()" because the return value of "org.apache.logging.log4j.core.appender.rolling.RolloverDescription.getAsynchronous()" is null
+[ERROR]   Pr4581ScriptGuardTest.scriptDeleteKeepsTheFileBeingWritten:80 NullPointer Cannot invoke "org.apache.logging.log4j.core.appender.rolling.action.Action.execute()" because the return value of "org.apache.logging.log4j.core.appender.rolling.RolloverDescription.getAsynchronous()" is null
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0.003 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDirectWriteTempCompressedFilePatternTest
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.379 s <<< FAILURE! -- in org.apache.logging.log4j.core.appender.rolling.DirectWriteDeleteNextFileTest
+Issue4580: next file = test-2.log
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.275 s <<< FAILURE! -- in org.apache.logging.log4j.core.appender.rolling.Issue4580ReproTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.114 s -- in org.apache.logging.log4j.core.appender.rolling.RollingDirectTimeNewDirectoryTest
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.549 s <<< FAILURE! -- in org.apache.logging.log4j.core.appender.rolling.Pr4581ScriptGuardTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.955 s -- in org.apache.logging.log4j.core.appender.rolling.RollingDirectSizeTimeNewDirectoryTest
+[ERROR]   DirectWriteDeleteNextFileTest.deleteActionKeepsTheFileBeingWritten:87 NullPointer Cannot invoke "org.apache.logging.log4j.core.appender.rolling.action.Action.execute()" because the return value of "org.apache.logging.log4j.core.appender.rolling.RolloverDescription.getAsynchronous()" is null
+[ERROR]   Issue4580ReproTest.asyncDeleteRunningAfterNextFileIsOpenedKeepsIt:78 NullPointer Cannot invoke "org.apache.logging.log4j.core.appender.rolling.action.Action.execute()" because the return value of "org.apache.logging.log4j.core.appender.rolling.RolloverDescription.getAsynchronous()" is null
+[ERROR]   Pr4581ScriptGuardTest.scriptDeleteKeepsTheFileBeingWritten:80 NullPointer Cannot invoke "org.apache.logging.log4j.core.appender.rolling.action.Action.execute()" because the return value of "org.apache.logging.log4j.core.appender.rolling.RolloverDescription.getAsynchronous()" is null
+Issue4580: next file = test-2.log
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.393 s <<< FAILURE! -- in org.apache.logging.log4j.core.appender.rolling.Issue4580ReproTest
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.425 s <<< FAILURE! -- in org.apache.logging.log4j.core.appender.rolling.DirectWriteDeleteNextFileTest
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 1.265 s <<< FAILURE! -- in org.apache.logging.log4j.core.appender.rolling.Pr4581ScriptGuardTest
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0.001 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDirectWriteTempCompressedFilePatternTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.382 s -- in org.apache.logging.log4j.core.appender.rolling.RollingDirectTimeNewDirectoryTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.422 s -- in org.apache.logging.log4j.core.appender.rolling.RollingDirectSizeTimeNewDirectoryTest
+[ERROR]   DirectWriteDeleteNextFileTest.deleteActionKeepsTheFileBeingWritten:87 NullPointer Cannot invoke "org.apache.logging.log4j.core.appender.rolling.action.Action.execute()" because the return value of "org.apache.logging.log4j.core.appender.rolling.RolloverDescription.getAsynchronous()" is null
+[ERROR]   Issue4580ReproTest.asyncDeleteRunningAfterNextFileIsOpenedKeepsIt:78 NullPointer Cannot invoke "org.apache.logging.log4j.core.appender.rolling.action.Action.execute()" because the return value of "org.apache.logging.log4j.core.appender.rolling.RolloverDescription.getAsynchronous()" is null
+[ERROR]   Pr4581ScriptGuardTest.scriptDeleteKeepsTheFileBeingWritten:80 NullPointer Cannot invoke "org.apache.logging.log4j.core.appender.rolling.action.Action.execute()" because the return value of "org.apache.logging.log4j.core.appender.rolling.RolloverDescription.getAsynchronous()" is null
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.403 s <<< FAILURE! -- in org.apache.logging.log4j.core.appender.rolling.DirectWriteDeleteNextFileTest
+Issue4580: next file = test-2.log
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.367 s <<< FAILURE! -- in org.apache.logging.log4j.core.appender.rolling.Issue4580ReproTest
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0.004 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDirectWriteTempCompressedFilePatternTest
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 1.250 s <<< FAILURE! -- in org.apache.logging.log4j.core.appender.rolling.Pr4581ScriptGuardTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.976 s -- in org.apache.logging.log4j.core.appender.rolling.RollingDirectSizeTimeNewDirectoryTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.905 s -- in org.apache.logging.log4j.core.appender.rolling.RollingDirectTimeNewDirectoryTest
+[ERROR]   DirectWriteDeleteNextFileTest.deleteActionKeepsTheFileBeingWritten:87 NullPointer Cannot invoke "org.apache.logging.log4j.core.appender.rolling.action.Action.execute()" because the return value of "org.apache.logging.log4j.core.appender.rolling.RolloverDescription.getAsynchronous()" is null
+[ERROR]   Issue4580ReproTest.asyncDeleteRunningAfterNextFileIsOpenedKeepsIt:78 NullPointer Cannot invoke "org.apache.logging.log4j.core.appender.rolling.action.Action.execute()" because the return value of "org.apache.logging.log4j.core.appender.rolling.RolloverDescription.getAsynchronous()" is null
+[ERROR]   Pr4581ScriptGuardTest.scriptDeleteKeepsTheFileBeingWritten:80 NullPointer Cannot invoke "org.apache.logging.log4j.core.appender.rolling.action.Action.execute()" because the return value of "org.apache.logging.log4j.core.appender.rolling.RolloverDescription.getAsynchronous()" is null

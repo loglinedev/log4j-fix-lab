@@ -1,0 +1,34 @@
+{
+  "resourceLogs": [
+    {
+      "resource": {
+        "attributes": [
+          {"key": "service.name", "value": {"stringValue": "${sys:otel.service.name:-unknown_service}"}}
+        ]
+      },
+      "scopeLogs": [
+        {
+          "scope": {"name": {"$resolver": "logger", "field": "name"}},
+          "logRecords": [
+            {
+              "timeUnixNano": {"$resolver": "timestamp", "epoch": {"unit": "nanos"}},
+              "severityNumber": {"$resolver": "level", "field": "severity", "severity": {"field": "code"}},
+              "severityText": {"$resolver": "level", "field": "name"},
+              "body": {"stringValue": {"$resolver": "message", "stringified": true}},
+              "attributes": [
+                {"key": "thread.name", "value": {"stringValue": {"$resolver": "thread", "field": "name"}}},
+                {"key": "exception.type", "value": {"stringValue": {"$resolver": "exception", "field": "className"}}},
+                {"key": "exception.message", "value": {"stringValue": {"$resolver": "exception", "field": "message"}}},
+                {"key": "exception.stacktrace", "value": {"stringValue": {"$resolver": "exception", "field": "stackTrace", "stackTrace": {"stringified": true}}}},
+                {"key": "log4j.context_data", "value": {"stringValue": {"$resolver": "mdc", "stringified": true}}}
+              ],
+              "traceId": {"$resolver": "mdc", "key": "trace_id"},
+              "spanId": {"$resolver": "mdc", "key": "span_id"},
+              "flags": {"$resolver": "mdc", "key": "trace_flags"}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

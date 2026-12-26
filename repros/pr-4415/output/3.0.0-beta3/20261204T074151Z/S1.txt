@@ -1,0 +1,16 @@
+CHECK core jar=log4j-core-3.0.0-beta3.jar
+CHECK configuration at start=XmlConfiguration[workout-A]
+CHECK Log4j2Metrics.bindTo=java.lang.NoSuchMethodError: 'void org.apache.logging.log4j.core.LoggerContext.addPropertyChangeListener(java.beans.PropertyChangeListener)'
+CHECK addPropertyChangeListener=java.lang.NoSuchMethodError: 'void org.apache.logging.log4j.core.LoggerContext.addPropertyChangeListener(java.beans.PropertyChangeListener)'
+A|INFO|workout|a1
+A|WARN|workout|a2
+A|ERROR|workout|a3
+A|DEBUG|workout.child|a4
+CHECK counters before reconfiguration=debug=1 info=1 warn=1 error=1
+CHECK configuration after reconfiguration=XmlConfiguration[workout-B]
+B|INFO|workout|b1
+B|INFO|workout|b2
+B|WARN|workout|b3
+B|DEBUG|workout.child|b4
+CHECK counters after reconfiguration=debug=1 info=1 warn=1 error=1
+CHECK events=[]

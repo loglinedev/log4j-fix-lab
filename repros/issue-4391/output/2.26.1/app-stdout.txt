@@ -1,0 +1,3 @@
+RollingFileManager non-daemon threads 3 s after the last rollover=0
+first names=[]
+main returning

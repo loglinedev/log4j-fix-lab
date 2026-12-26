@@ -1,0 +1,3 @@
+warning: [Log4j] org.apache.logging.log4j.core.config.plugins.processor.GraalVmProcessor: unrecognized value `bogus` for option `log4j.plugin.processor.minAllowedMessageKind`, using default `ERROR`. Valid values: [ERROR, WARNING, MANDATORY_WARNING, NOTE, OTHER]
+warning: [Log4j] org.apache.logging.log4j.core.config.plugins.processor.PluginProcessor: unrecognized value `bogus` for option `log4j.plugin.processor.minAllowedMessageKind`, using default `ERROR`. Valid values: [ERROR, WARNING, MANDATORY_WARNING, NOTE, OTHER]
+2 warnings

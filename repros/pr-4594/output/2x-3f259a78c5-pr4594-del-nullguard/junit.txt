@@ -1,0 +1,23 @@
+#### 2x-3f259a78c5-pr4594-del-nullguard · 2026-12-25 13:02:08 IST · Darwin 27.0.0 arm64
+#### java: openjdk version "17.0.14" 2025-01-21
+worktree $HOME/apache/log4j-wt/pr4594 at 353d0c42353e6769978b95c5fbe9ff5de2763aef on review/pr-4594; origin/2.x ea152e344e0d8b1fc22d7b675f1cda74a17b446a
+variant: nullguard
+ .../main/java/org/apache/logging/log4j/spi/AbstractLoggerAdapter.java   | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+diff --git a/log4j-api/src/main/java/org/apache/logging/log4j/spi/AbstractLoggerAdapter.java b/log4j-api/src/main/java/org/apache/logging/log4j/spi/AbstractLoggerAdapter.java
+index f969afca2b..82db3babf6 100644
+--- a/log4j-api/src/main/java/org/apache/logging/log4j/spi/AbstractLoggerAdapter.java
++++ b/log4j-api/src/main/java/org/apache/logging/log4j/spi/AbstractLoggerAdapter.java
+@@ -149,7 +149,7 @@ public abstract class AbstractLoggerAdapter<L> implements LoggerAdapter<L>, Logg
+                 if (context instanceof LoggerContextShutdownEnabled) {
+                     final List<LoggerContextShutdownAware> listeners =
+                             ((LoggerContextShutdownEnabled) context).getListeners();
+-                    if (listeners != null) {
++                    if (true) {
+                         // The adapter may be registered more than once if the context was reused after a shutdown
+                         listeners.removeIf(listener -> listener == this);
+                     }
+== T1 org.apache.logging.log4j.spi.LoggerAdapterTest: $HOME/apache/log4j-wt/mvn1 ./mvnw -pl log4j-api-test -am package
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.079 s -- in org.apache.logging.log4j.spi.LoggerAdapterTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS

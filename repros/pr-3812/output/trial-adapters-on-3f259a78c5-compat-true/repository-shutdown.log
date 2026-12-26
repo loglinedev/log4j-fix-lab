@@ -1,0 +1,1 @@
+RESULT repository-shutdown | v1 LoggerRepository.shutdown(): context started=false

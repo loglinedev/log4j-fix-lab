@@ -1,0 +1,4 @@
+PASS both-events-stored expected=2 observed=2 users=[u1, u2]
+PASS reserved-_id-not-copied expected=ObjectId observed=[ObjectId:6b11a300f1cb1ded7db90018, ObjectId:6b11a300f1cb1ded7db90019]
+PASS non-reserved-_rev-kept-control expected=r1 present observed=[r1, r2]
+INFO gelf-lead MapMessage key id written as _id: true

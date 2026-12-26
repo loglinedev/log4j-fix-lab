@@ -1,0 +1,20 @@
+label=origin-2.x-4a6005db8f
+log4j jars: log4j-api-2.27.0-SNAPSHOT.jar log4j-core-2.27.0-SNAPSHOT.jar 
+== main class Repro
+== 1. a second appender instance under a name already registered
+events: registered=0 given=1
+config.getAppender("Dup") is the registered one: true
+logger appender is: given
+== 2. a first appender instance under a new name
+events: fresh=1 registered in the configuration: true
+== 3. null arguments
+addLoggerFilter(null, filter) -> returned
+addLoggerFilter(logger, null) -> returned
+setLoggerAdditive(null, false) -> returned
+addLoggerAppender(null, appender) -> returned
+== 4. two filters on a logger with no LoggerConfig of its own
+LoggerConfigs added=1 filterCount=2
+== 5. additivity on a logger with no LoggerConfig of its own
+isAdditive=false
+== 6. after the context stops
+stopped: registered=true given=false fresh=true

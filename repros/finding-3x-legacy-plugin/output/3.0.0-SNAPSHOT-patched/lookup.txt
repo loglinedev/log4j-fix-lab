@@ -1,0 +1,2 @@
+OUT lookup-key hello
+OUT lookup-key a secret line

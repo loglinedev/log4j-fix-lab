@@ -1,0 +1,16 @@
+== 2-async-rewrite-only.xml on 2.26.1 ==
+log4j jar            : log4j-1.2-api-2.26.1.jar
+configuration        : 2-async-rewrite-only.xml
+file on disk         : via-async.log (44 bytes)
+file on disk         : via-rewrite.log (44 bytes)
+loopback connections : 0
+CountingAppender     : 3 instance(s)
+  instance           : name=CUSTOM_VIA_ASYNC events=0
+  instance           : name=CUSTOM_VIA_ASYNC events=1
+  instance           : name=CUSTOM_UNUSED events=0
+root logger appenders: []
+Log4j 2 Configuration: XmlConfiguration ["ASYNC", "CUSTOM_UNUSED", "CUSTOM_VIA_ASYNC", "FILE_VIA_ASYNC", "FILE_VIA_REWRITE", "REWRITE"]
+exit: 0
+content of via-async.log: INFO repro.App - hello from the application|
+content of via-rewrite.log: INFO repro.App - hello from the application|
+

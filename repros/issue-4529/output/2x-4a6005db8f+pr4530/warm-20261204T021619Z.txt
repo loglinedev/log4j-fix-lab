@@ -1,0 +1,5 @@
+TRIAL 2x-4a6005db8f+pr4530 0 lead=2316us init=5679us tick=07:46:21.000 rolloverWall=+3ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f+pr4530 1 lead=377us init=1592us tick=07:46:22.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f+pr4530 2 lead=775us init=1751us tick=07:46:23.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f+pr4530 3 lead=451us init=1466us tick=07:46:24.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+SIG RACE 2x-4a6005db8f+pr4530 statusDebug=true load=0 maxLead=3000us hits=0 of 4 starts (fired before the tick passed: 4, named right: 4, too late for this tick: 0, scheduler errors: 0, other: 0) initMedian=1751us | hits/fired by lead bucket: 0us:0/0 300us:0/2 600us:0/1 900us:0/0 1200us:0/0 1500us:0/0 1800us:0/0 2100us:0/1 2400us:0/0 2700us:0/0

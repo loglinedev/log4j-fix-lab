@@ -1,0 +1,42 @@
+#### 2026-12-25-pr4525-1410e3fe50 · ref ea152e344e · ea152e344e · mode pr · 2026-12-25 12:24:21 IST
+#### git status of the worktree:
+ M log4j-1.2-api/src/main/java/org/apache/log4j/Category.java
+?? log4j-1.2-api/src/test/java/org/apache/log4j/CategoryConcurrencyTest.java
+?? log4j-1.2-api/src/test/java/org/apache/log4j/Issue4512RaceTest.java
+?? src/changelog/.2.x.x/4512_fix_Category_aai_synchronization.xml
+=== JUnit (reactor run, -pl log4j-1.2-api -am test)
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.575 s -- in org.apache.log4j.CategoryConcurrencyTest
+issue4512: 0 NPE in 14305038 removeAppender calls
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.340 s -- in org.apache.log4j.Issue4512RaceTest
+[INFO] BUILD SUCCESS
+=== CallRace, no log4j-core, default JVM, 1 s
+Exception in thread "main" java.lang.NoClassDefFoundError: org/apache/logging/log4j/core/LogEvent
+	at CallRace.main(CallRace.java:8)
+Caused by: java.lang.ClassNotFoundException: org.apache.logging.log4j.core.LogEvent
+=== CallRace, no log4j-core, -XX:-BytecodeVerificationRemote, 5 runs of 3000 ms
+--- run 1 of 5
+2026-12-25T06:57:30.364788Z main ERROR Log4j API could not find a logging provider.
+Log4j API will use Simple Logger by default.
+See https://logging.apache.org/log4j/2.x/manual/installation.html#impl for instructions on how to configure Log4j API.
+callAppenders: 0 NPE in 13594378 calls
+--- run 2 of 5
+2026-12-25T06:57:33.593755Z main ERROR Log4j API could not find a logging provider.
+Log4j API will use Simple Logger by default.
+See https://logging.apache.org/log4j/2.x/manual/installation.html#impl for instructions on how to configure Log4j API.
+callAppenders: 0 NPE in 18110156 calls
+--- run 3 of 5
+2026-12-25T06:57:36.838767Z main ERROR Log4j API could not find a logging provider.
+Log4j API will use Simple Logger by default.
+See https://logging.apache.org/log4j/2.x/manual/installation.html#impl for instructions on how to configure Log4j API.
+callAppenders: 0 NPE in 12130760 calls
+--- run 4 of 5
+2026-12-25T06:57:40.149956Z main ERROR Log4j API could not find a logging provider.
+Log4j API will use Simple Logger by default.
+See https://logging.apache.org/log4j/2.x/manual/installation.html#impl for instructions on how to configure Log4j API.
+callAppenders: 0 NPE in 12151253 calls
+--- run 5 of 5
+2026-12-25T06:57:43.531991Z main ERROR Log4j API could not find a logging provider.
+Log4j API will use Simple Logger by default.
+See https://logging.apache.org/log4j/2.x/manual/installation.html#impl for instructions on how to configure Log4j API.
+callAppenders: 0 NPE in 14931513 calls
+>>> CallRace: 0 failing runs in 5 runs

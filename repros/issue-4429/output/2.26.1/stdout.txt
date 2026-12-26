@@ -1,0 +1,5 @@
+PASS control statuslogger-init expected=no-throw observed=ok
+PASS control level-granted-by-name expected=INFO observed=INFO
+PASS control logmanager-getLogger expected=no-throw observed=ok
+FAIL deny-props statuslogger-init expected=no-throw observed=java.lang.ExceptionInInitializerError <- java.lang.SecurityException: denied by the repro: ("java.util.PropertyPermission" "*" "read,write")
+FAIL deny-env statuslogger-init expected=no-throw observed=java.lang.ExceptionInInitializerError <- java.lang.SecurityException: denied by the repro: ("java.lang.RuntimePermission" "getenv.*")

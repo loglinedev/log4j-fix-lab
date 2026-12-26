@@ -1,0 +1,14 @@
+== main-base, no SpotBugs-annotated class referenced, five libraries, JDK 17
+0
+javac exit 0
+== main-base, full consumer, five libraries, JDK javac 22.0.2
+   1 6 warnings
+   1 class file for edu.umd.cs.findbugs.annotations.SuppressFBWarnings not found
+   1 error: warnings found and -Werror specified
+== pr-4468-head, no SpotBugs-annotated class referenced, five libraries, JDK 17
+0
+javac exit 0
+== pr-4468-head, full consumer, five libraries, JDK javac 22.0.2
+   1 6 warnings
+   1 class file for edu.umd.cs.findbugs.annotations.SuppressFBWarnings not found
+   1 error: warnings found and -Werror specified

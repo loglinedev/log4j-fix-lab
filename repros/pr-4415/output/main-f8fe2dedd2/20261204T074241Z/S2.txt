@@ -1,0 +1,8 @@
+CHECK java.desktop present=false
+CHECK Log4j Core starts=ok, configuration=XmlConfiguration[workout-A]
+A|INFO|workout|a1
+CHECK LoggerContext.class.getMethods()=java.lang.NoClassDefFoundError: java/beans/PropertyChangeListener
+CHECK reconfiguration=ok, configuration=XmlConfiguration[workout-B]
+B|INFO|workout|b1
+CHECK addPropertyChangeListener=java.lang.NoClassDefFoundError: java/beans/PropertyChangeListener
+B|INFO|workout|c1

@@ -1,0 +1,2 @@
+2026-12-03T18:32:25.874554Z main WARN LOG4J2-2031: Log4j2 logged an event out of order to prevent deadlock caused by domain objects logging from their toString method when the async queue is full
+2026-12-03T18:32:25.875017Z main ERROR Recursive call to appender nesting

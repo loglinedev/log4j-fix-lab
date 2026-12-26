@@ -1,0 +1,962 @@
+default-test	17.0.14	org.apache.logging.log4j.AbstractLoggerTest	testMessageThrowsAndNullFormat	ran
+default-test	17.0.14	org.apache.logging.log4j.AbstractLoggerTest	testLogDebug	ran
+default-test	17.0.14	org.apache.logging.log4j.AbstractLoggerTest	testLogError	ran
+default-test	17.0.14	org.apache.logging.log4j.AbstractLoggerTest	testLogFatal	ran
+default-test	17.0.14	org.apache.logging.log4j.AbstractLoggerTest	testLogTrace	ran
+default-test	17.0.14	org.apache.logging.log4j.AbstractLoggerTest	testDebug	ran
+default-test	17.0.14	org.apache.logging.log4j.AbstractLoggerTest	testError	ran
+default-test	17.0.14	org.apache.logging.log4j.AbstractLoggerTest	testFatal	ran
+default-test	17.0.14	org.apache.logging.log4j.AbstractLoggerTest	testTrace	ran
+default-test	17.0.14	org.apache.logging.log4j.AbstractLoggerTest	testInfo	ran
+default-test	17.0.14	org.apache.logging.log4j.AbstractLoggerTest	testWarn	ran
+default-test	17.0.14	org.apache.logging.log4j.AbstractLoggerTest	testMessageWithThrowable	ran
+default-test	17.0.14	org.apache.logging.log4j.AbstractLoggerTest	testLogInfo	ran
+default-test	17.0.14	org.apache.logging.log4j.AbstractLoggerTest	testLogWarn	ran
+default-test	17.0.14	org.apache.logging.log4j.AbstractLoggerTest	testSupplierWithoutThrowable	ran
+default-test	17.0.14	org.apache.logging.log4j.AbstractLoggerTest	testMessageThrows	ran
+default-test	17.0.14	org.apache.logging.log4j.AbstractLoggerTest	testSupplierWithThrowable	ran
+default-test	17.0.14	org.apache.logging.log4j.AbstractLoggerTest	testMessageWithoutThrowable	ran
+default-test	17.0.14	org.apache.logging.log4j.AbstractLoggerTest	testMessageSupplierWithThrowable	ran
+default-test	17.0.14	org.apache.logging.log4j.AbstractLoggerTest	testMessageSupplierWithoutThrowable	ran
+default-test	17.0.14	org.apache.logging.log4j.CloseableThreadContextTest	shouldPushAndPopAnEntryToTheStack	ran
+default-test	17.0.14	org.apache.logging.log4j.CloseableThreadContextTest	canReuseCloseableThreadContext	ran
+default-test	17.0.14	org.apache.logging.log4j.CloseableThreadContextTest	putAllWillPutAllValues	ran
+default-test	17.0.14	org.apache.logging.log4j.CloseableThreadContextTest	closeIsIdempotent	ran
+default-test	17.0.14	org.apache.logging.log4j.CloseableThreadContextTest	shouldPreserveOldEntriesFromTheMapWhenAutoClosed	ran
+default-test	17.0.14	org.apache.logging.log4j.CloseableThreadContextTest	testAutoCloseableThreadContextPutAll	ran
+default-test	17.0.14	org.apache.logging.log4j.CloseableThreadContextTest	pushAllWillPushAllValues	ran
+default-test	17.0.14	org.apache.logging.log4j.CloseableThreadContextTest	shouldAddEntriesToBothStackAndMap	ran
+default-test	17.0.14	org.apache.logging.log4j.CloseableThreadContextTest	shouldRemoveAnEntryFromTheMapWhenAutoClosed	ran
+default-test	17.0.14	org.apache.logging.log4j.CloseableThreadContextTest	shouldAddTwoEntriesToTheMap	ran
+default-test	17.0.14	org.apache.logging.log4j.CloseableThreadContextTest	shouldNestEntries	ran
+default-test	17.0.14	org.apache.logging.log4j.CloseableThreadContextTest	shouldPushAndPopTwoEntriesToTheStack	ran
+default-test	17.0.14	org.apache.logging.log4j.CloseableThreadContextTest	ifTheSameKeyIsAddedTwiceTheOriginalShouldBeUsed	ran
+default-test	17.0.14	org.apache.logging.log4j.CloseableThreadContextTest	testAutoCloseableThreadContextPut	ran
+default-test	17.0.14	org.apache.logging.log4j.CloseableThreadContextTest	shouldAddAnEntryToTheMap	ran
+default-test	17.0.14	org.apache.logging.log4j.CloseableThreadContextTest	shouldPushAndPopAParameterizedEntryToTheStack	ran
+default-test	17.0.14	org.apache.logging.log4j.EventLoggerTest	structuredData	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testLogMessageSupplierThrowable	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testFatalMessageSupplierThrowable	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testFatalMarkerMessageSupplier	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testErrorMarkerMessageSupplier	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testWarnSupplierThrowable	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testDebugSupplier	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testTraceMarkerSupplier	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testFatalSupplier	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testWarnMarkerSupplier	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testDebugMarkerSupplier	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testTraceMarkerMessageSupplier	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testInfoSupplier	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testFatalStringParamSupplier	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testErrorStringParamSupplier	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testDebugMessageSupplier	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testWarnMarkerMessageSupplier	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testLogMarkerMessageSupplier	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testInfoMarkerSupplier	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testInfoMarkerStringParamSupplier	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testInfoMarkerSupplierThrowable	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testInfoSupplierThrowable	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testLogMessageSupplier	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testFatalMarkerStringParamSupplier	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testErrorSupplier	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testLogSupplier	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testErrorMarkerStringParamSupplier	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testDebugStringParamSupplier	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testTraceMessageSupplierThrowable	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testInfoMessageSupplier	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testTraceSupplier	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testFatalMarkerSupplier	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testDebugMarkerMessageSupplierThrowable	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testDebugMarkerStringParamSupplier	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testWarnMarkerSupplierThrowable	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testTraceMarkerSupplierThrowable	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testErrorMarkerSupplierThrowable	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testErrorMarkerSupplier	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testFatalMarkerSupplierThrowable	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testFatalSupplierThrowable	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testDebugMarkerMessageSupplier	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testErrorMarkerMessageSupplierThrowable	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testErrorMessageSupplierThrowable	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testWarnMessageSupplier	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testDebugSupplierThrowable	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testTraceMarkerStringParamSupplier	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testErrorMessageSupplier	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testLogStringParamSupplier	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testTraceStringParamSupplier	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testLogMarkerMessageSupplierThrowable	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testFatalMessageSupplier	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testInfoMarkerMessageSupplierThrowable	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testWarnMessageSupplierThrowable	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testLogMarkerSupplierThrowable	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testTraceMarkerMessageSupplierThrowable	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testTraceSupplierThrowable	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testDebugMarkerSupplierThrowable	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testInfoMarkerMessageSupplier	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testWarnStringParamSupplier	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testWarnSupplier	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testErrorSupplierThrowable	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testInfoMessageSupplierThrowable	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testTraceMessageSupplier	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testFatalStringParam2Suppliers	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testInfoStringParamSupplier	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testFatalMarkerMessageSupplierThrowable	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testWarnMarkerStringParamSupplier	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testLogMarkerStringParamSupplier	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testLogMarkerSupplier	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testLogSupplierThrowable	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testDebugMessageSupplierThrowable	ran
+default-test	17.0.14	org.apache.logging.log4j.LambdaLoggerTest	testWarnMarkerMessageSupplierThrowable	ran
+default-test	17.0.14	org.apache.logging.log4j.LevelTest	testIsInRangeFatalToTrace	ran
+default-test	17.0.14	org.apache.logging.log4j.LevelTest	testGoodLevels	ran
+default-test	17.0.14	org.apache.logging.log4j.LevelTest	testIsInRangeWarnToInfo	ran
+default-test	17.0.14	org.apache.logging.log4j.LevelTest	testIsInRangeSameLevels	ran
+default-test	17.0.14	org.apache.logging.log4j.LevelTest	testThrowsOnNull	ran
+default-test	17.0.14	org.apache.logging.log4j.LevelTest	testIsInRangeErrorToDebug	ran
+default-test	17.0.14	org.apache.logging.log4j.LevelTest	testIsLessSpecificThan	ran
+default-test	17.0.14	org.apache.logging.log4j.LevelTest	testDefault	ran
+default-test	17.0.14	org.apache.logging.log4j.LevelTest	testForNameEquals	ran
+default-test	17.0.14	org.apache.logging.log4j.LevelTest	testIsInRangeOffToAll	ran
+default-test	17.0.14	org.apache.logging.log4j.LogManagerTest	testGetLoggerForInner	ran
+default-test	17.0.14	org.apache.logging.log4j.LogManagerTest	testGetLoggerForAnonymousInnerClass1	ran
+default-test	17.0.14	org.apache.logging.log4j.LogManagerTest	testGetLoggerForAnonymousInnerClass2	ran
+default-test	17.0.14	org.apache.logging.log4j.LogManagerTest	testGetLoggerForInnerByClass	ran
+default-test	17.0.14	org.apache.logging.log4j.LogManagerTest	testShutdown	ran
+default-test	17.0.14	org.apache.logging.log4j.LogManagerTest	testGetLogger	ran
+default-test	17.0.14	org.apache.logging.log4j.LogManagerTest	testGetLoggerForStaticInner	ran
+default-test	17.0.14	org.apache.logging.log4j.LogManagerTest	testGetLoggerForStaticInnerByClass	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerSupplierTest	flowTracing_SupplierOfObjectArrayMessage	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerSupplierTest	flowTracing_SupplierOfLocalizedMessage	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerSupplierTest	flowTracing_SupplierOfThreadDumpMessage	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerSupplierTest	flowTracing_SupplierOfObjectMessage	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerSupplierTest	flowTracing_SupplierOfJsonMessage	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerSupplierTest	flowTracing_SupplierOfMessageFormatMessage	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerSupplierTest	flowTracing_SupplierOfStringFormattedMessage	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerSupplierTest	flowTracing_SupplierOfString	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerSupplierTest	flowTracing_SupplierOfParameterizedMessage	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerSupplierTest	flowTracing_SupplierOfFormattedMessage	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerSupplierTest	flowTracing_SupplierOfSimpleMessage	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerSupplierTest	flowTracing_SupplierOfLong	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	isOffEnabledWithMarker	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	isErrorEnabled	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	isTraceEnabled	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	getRootLogger	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	getFormatterLogger_Class	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	basicFlow	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	debugObject	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	isDebugEnabled	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	getLogger_Object_ParameterizedMessageFactory	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	getLogger_Class_StringFormatterMessageFactory	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	getFormatterLogger_Object	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	getFormatterLogger_String	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	printf	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	flowTracingVoidReturn	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	isInfoEnabled	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	flowTracingNoExitArgs	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	isWarnEnabledWithMarker	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	flowTracingNoFormat	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	isOffEnabled	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	getLogger_String_ParameterizedMessageFactory	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	isFatalEnabledWithMarker	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	flowTracingString_ObjectArray1	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	flowTracingString_ObjectArray2	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	mdc	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	catching	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	isFatalEnabled	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	debug	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	getLogger_Class_ParameterizedMessageFactory	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	flowTracingString_SupplierOfObjectMessages	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	builder	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	flowTracingMessage	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	isDebugEnabledWithMarker	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	isInfoEnabledWithMarker	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	getLoggerByClass	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	flowTracingExitValueOnly	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	flowTracingNoArgs	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	isWarnEnabled	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	getLogger_String_MessageFactoryMismatch	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	getLogger_String_StringFormatterMessageFactory	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	isTraceEnabledWithMarker	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	debugWithParmsAndThrowable	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	isAllEnabledWithMarker	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	getLoggerByNullClass	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	debugWithParms	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	isErrorEnabledWithMarker	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	throwing	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	getLoggerByObject	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	structuredData	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	getLogger_String_SimpleMessageFactory	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	isAllEnabled	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	getLoggerByNullObject	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	flowTracingString_SupplierOfStrings	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	getFormatterLogger	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	getLoggerByNullString	ran
+default-test	17.0.14	org.apache.logging.log4j.LoggerTest	getLogger_Object_StringFormatterMessageFactory	ran
+default-test	17.0.14	org.apache.logging.log4j.MarkerTest	testAddToExistingParents	ran
+default-test	17.0.14	org.apache.logging.log4j.MarkerTest	testMarkerSharedIntermediaryMarker	ran
+default-test	17.0.14	org.apache.logging.log4j.MarkerTest	testDuplicateParents	ran
+default-test	17.0.14	org.apache.logging.log4j.MarkerTest	testGetMarkerWithParents	ran
+default-test	17.0.14	org.apache.logging.log4j.MarkerTest	testHasParents	ran
+default-test	17.0.14	org.apache.logging.log4j.MarkerTest	testMultipleParents	ran
+default-test	17.0.14	org.apache.logging.log4j.MarkerTest	testGetMarker	ran
+default-test	17.0.14	org.apache.logging.log4j.MarkerTest	testMarker	ran
+default-test	17.0.14	org.apache.logging.log4j.NoopThreadContextTest	testNoop	ran
+default-test	17.0.14	org.apache.logging.log4j.ThreadContextInheritanceTest	testGetImmutableContextReturnsEmptyMapIfEmpty	ran
+default-test	17.0.14	org.apache.logging.log4j.ThreadContextInheritanceTest	testGetImmutableContextReturnsImmutableMapIfNonEmpty	ran
+default-test	17.0.14	org.apache.logging.log4j.ThreadContextInheritanceTest	testPut	ran
+default-test	17.0.14	org.apache.logging.log4j.ThreadContextInheritanceTest	testGetContextReturnsEmptyMapIfEmpty	ran
+default-test	17.0.14	org.apache.logging.log4j.ThreadContextInheritanceTest	testPush	ran
+default-test	17.0.14	org.apache.logging.log4j.ThreadContextInheritanceTest	testContainsKey	ran
+default-test	17.0.14	org.apache.logging.log4j.ThreadContextInheritanceTest	testGetImmutableStackReturnsEmptyStackIfEmpty	ran
+default-test	17.0.14	org.apache.logging.log4j.ThreadContextInheritanceTest	testGetContextReturnsMutableCopy	ran
+default-test	17.0.14	org.apache.logging.log4j.ThreadContextInheritanceTest	testRemove	ran
+default-test	17.0.14	org.apache.logging.log4j.ThreadContextInheritanceTest	testGetImmutableContextReturnsImmutableMapIfEmpty	ran
+default-test	17.0.14	org.apache.logging.log4j.ThreadContextTest	testInheritanceSwitchedOffByDefault	ran
+default-test	17.0.14	org.apache.logging.log4j.ThreadContextTest	testGetImmutableContextReturnsEmptyMapIfEmpty	ran
+default-test	17.0.14	org.apache.logging.log4j.ThreadContextTest	testGetImmutableContextReturnsImmutableMapIfNonEmpty	ran
+default-test	17.0.14	org.apache.logging.log4j.ThreadContextTest	testPut	ran
+default-test	17.0.14	org.apache.logging.log4j.ThreadContextTest	testGetContextReturnsEmptyMapIfEmpty	ran
+default-test	17.0.14	org.apache.logging.log4j.ThreadContextTest	testPush	ran
+default-test	17.0.14	org.apache.logging.log4j.ThreadContextTest	testContainsKey	ran
+default-test	17.0.14	org.apache.logging.log4j.ThreadContextTest	testPutIfNotNull	ran
+default-test	17.0.14	org.apache.logging.log4j.ThreadContextTest	testGetImmutableStackReturnsEmptyStackIfEmpty	ran
+default-test	17.0.14	org.apache.logging.log4j.ThreadContextTest	testGetContextReturnsMutableCopy	ran
+default-test	17.0.14	org.apache.logging.log4j.ThreadContextTest	testPutAll	ran
+default-test	17.0.14	org.apache.logging.log4j.ThreadContextTest	testRemove	ran
+default-test	17.0.14	org.apache.logging.log4j.ThreadContextTest	testRemoveAll	ran
+default-test	17.0.14	org.apache.logging.log4j.ThreadContextTest	testGetImmutableContextReturnsImmutableMapIfEmpty	ran
+default-test	17.0.14	org.apache.logging.log4j.TraceLoggingTest	testTraceEntryMessage	ran
+default-test	17.0.14	org.apache.logging.log4j.TraceLoggingTest	testTraceEntryExit	ran
+default-test	17.0.14	org.apache.logging.log4j.internal.DefaultLogBuilderTest	testConcurrentUsage	ran
+default-test	17.0.14	org.apache.logging.log4j.internal.map.UnmodifiableArrayBackedMapTest	testCopyAndPut	ran
+default-test	17.0.14	org.apache.logging.log4j.internal.map.UnmodifiableArrayBackedMapTest	copyAndRemoveAll_should_work	ran
+default-test	17.0.14	org.apache.logging.log4j.internal.map.UnmodifiableArrayBackedMapTest	testEntrySetMutatorsBlocked	ran
+default-test	17.0.14	org.apache.logging.log4j.internal.map.UnmodifiableArrayBackedMapTest	testCopyAndRemoveAll	ran
+default-test	17.0.14	org.apache.logging.log4j.internal.map.UnmodifiableArrayBackedMapTest	testReads	ran
+default-test	17.0.14	org.apache.logging.log4j.internal.map.UnmodifiableArrayBackedMapTest	testState	ran
+default-test	17.0.14	org.apache.logging.log4j.internal.map.UnmodifiableArrayBackedMapTest	testToMap	ran
+default-test	17.0.14	org.apache.logging.log4j.internal.map.UnmodifiableArrayBackedMapTest	testForEachTriConsumer	ran
+default-test	17.0.14	org.apache.logging.log4j.internal.map.UnmodifiableArrayBackedMapTest	testMutatorsBlocked	ran
+default-test	17.0.14	org.apache.logging.log4j.internal.map.UnmodifiableArrayBackedMapTest	testEqualsHashCodeWithIdenticalContent	ran
+default-test	17.0.14	org.apache.logging.log4j.internal.map.UnmodifiableArrayBackedMapTest	testEqualsHashCodeWithOneEmptyMap	ran
+default-test	17.0.14	org.apache.logging.log4j.internal.map.UnmodifiableArrayBackedMapTest	testInstanceCopy	ran
+default-test	17.0.14	org.apache.logging.log4j.internal.map.UnmodifiableArrayBackedMapTest	testForEachBiConsumer_JavaUtil	ran
+default-test	17.0.14	org.apache.logging.log4j.internal.map.UnmodifiableArrayBackedMapTest	testCopyAndRemove	ran
+default-test	17.0.14	org.apache.logging.log4j.internal.map.UnmodifiableArrayBackedMapTest	testEqualsHashCodeWithOneKeyRemoved	ran
+default-test	17.0.14	org.apache.logging.log4j.internal.map.UnmodifiableArrayBackedMapTest	testForEachBiConsumer_Log4jUtil	ran
+default-test	17.0.14	org.apache.logging.log4j.internal.map.UnmodifiableArrayBackedMapTest	testEntrySetIteratorAndSize	ran
+default-test	17.0.14	org.apache.logging.log4j.internal.map.UnmodifiableArrayBackedMapTest	testImmutability	ran
+default-test	17.0.14	org.apache.logging.log4j.internal.map.UnmodifiableArrayBackedMapTest	testEqualsWhenOneValueDiffers	ran
+default-test	17.0.14	org.apache.logging.log4j.internal.map.UnmodifiableArrayBackedMapTest	testNullValue	ran
+default-test	17.0.14	org.apache.logging.log4j.internal.map.UnmodifiableArrayBackedMapTest	testEmptyMap	ran
+default-test	17.0.14	org.apache.logging.log4j.message.FormattedMessageTest	testSerialization	ran
+default-test	17.0.14	org.apache.logging.log4j.message.FormattedMessageTest	tesStringOneArgLocaleFrance_MessageFormatMessage	ran
+default-test	17.0.14	org.apache.logging.log4j.message.FormattedMessageTest	tesStringOneArgLocaleFrance_StringFormattedMessage	ran
+default-test	17.0.14	org.apache.logging.log4j.message.FormattedMessageTest	tesStringOneArgLocaleUs_MessageFormatMessage	ran
+default-test	17.0.14	org.apache.logging.log4j.message.FormattedMessageTest	testParamNoArgs	ran
+default-test	17.0.14	org.apache.logging.log4j.message.FormattedMessageTest	testStringNoArgs	ran
+default-test	17.0.14	org.apache.logging.log4j.message.FormattedMessageTest	tesStringOneStringArg	ran
+default-test	17.0.14	org.apache.logging.log4j.message.FormattedMessageTest	tesStringOneArgLocaleUs	ran
+default-test	17.0.14	org.apache.logging.log4j.message.FormattedMessageTest	testUnsafeWithMutableParams	ran
+default-test	17.0.14	org.apache.logging.log4j.message.FormattedMessageTest	testNoArgs	ran
+default-test	17.0.14	org.apache.logging.log4j.message.FormattedMessageTest	testOneArg	ran
+default-test	17.0.14	org.apache.logging.log4j.message.FormattedMessageTest	testSafeAfterGetFormattedMessageIsCalled	ran
+default-test	17.0.14	org.apache.logging.log4j.message.LocalizedMessageFactoryTest	testMessageMarkersDataNo	ran
+default-test	17.0.14	org.apache.logging.log4j.message.LocalizedMessageFactoryTest	testNoMatchPercentInMessageArgsYes	ran
+default-test	17.0.14	org.apache.logging.log4j.message.LocalizedMessageFactoryTest	testNewMessage	ran
+default-test	17.0.14	org.apache.logging.log4j.message.LocalizedMessageFactoryTest	testNoMatchPercentInMessageNoArgsNo	ran
+default-test	17.0.14	org.apache.logging.log4j.message.LocalizedMessageFactoryTest	testNoMatch	ran
+default-test	17.0.14	org.apache.logging.log4j.message.LocalizedMessageFactoryTest	testMessageMarkersNoDataYes	ran
+default-test	17.0.14	org.apache.logging.log4j.message.LocalizedMessageTest	testSerializationMessageFormat	ran
+default-test	17.0.14	org.apache.logging.log4j.message.LocalizedMessageTest	testMessageFormat	ran
+default-test	17.0.14	org.apache.logging.log4j.message.LocalizedMessageTest	testStringFormat	ran
+default-test	17.0.14	org.apache.logging.log4j.message.LocalizedMessageTest	testUnsafeWithMutableParams	ran
+default-test	17.0.14	org.apache.logging.log4j.message.LocalizedMessageTest	testSerializationStringFormat	ran
+default-test	17.0.14	org.apache.logging.log4j.message.LocalizedMessageTest	testSafeAfterGetFormattedMessageIsCalled	ran
+default-test	17.0.14	org.apache.logging.log4j.message.MapMessageTest	testGetUsesDeepToString	ran
+default-test	17.0.14	org.apache.logging.log4j.message.MapMessageTest	testRemoveNonStringValue	ran
+default-test	17.0.14	org.apache.logging.log4j.message.MapMessageTest	testDefaultFormatEscapesStructuredDataValues	ran
+default-test	17.0.14	org.apache.logging.log4j.message.MapMessageTest	testMap	ran
+default-test	17.0.14	org.apache.logging.log4j.message.MapMessageTest	testXML	ran
+default-test	17.0.14	org.apache.logging.log4j.message.MapMessageTest	testJSONEscape	ran
+default-test	17.0.14	org.apache.logging.log4j.message.MapMessageTest	testDate	ran
+default-test	17.0.14	org.apache.logging.log4j.message.MapMessageTest	testJSON	ran
+default-test	17.0.14	org.apache.logging.log4j.message.MapMessageTest	testJava	ran
+default-test	17.0.14	org.apache.logging.log4j.message.MapMessageTest	testTime	ran
+default-test	17.0.14	org.apache.logging.log4j.message.MapMessageTest	testJsonFormatterMaxDepthConformance	ran
+default-test	17.0.14	org.apache.logging.log4j.message.MapMessageTest	testJsonFormatterNestedObjectSupport	ran
+default-test	17.0.14	org.apache.logging.log4j.message.MapMessageTest	testJsonFormatterMaxDepthViolation	ran
+default-test	17.0.14	org.apache.logging.log4j.message.MapMessageTest	testJSONFormatNonStringValue	ran
+default-test	17.0.14	org.apache.logging.log4j.message.MapMessageTest	testFormatToUsedInOutputDefault	ran
+default-test	17.0.14	org.apache.logging.log4j.message.MapMessageTest	testBuilder	ran
+default-test	17.0.14	org.apache.logging.log4j.message.MapMessageTest	testJsonFormatterDoubleNonFiniteSupport(double)[1]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.MapMessageTest	testJsonFormatterDoubleNonFiniteSupport(double)[2]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.MapMessageTest	testJsonFormatterDoubleNonFiniteSupport(double)[3]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.MapMessageTest	testXMLEscape	ran
+default-test	17.0.14	org.apache.logging.log4j.message.MapMessageTest	testFormatToUsedInOutputJava	ran
+default-test	17.0.14	org.apache.logging.log4j.message.MapMessageTest	testFormatToUsedInOutputJson	ran
+default-test	17.0.14	org.apache.logging.log4j.message.MapMessageTest	testJsonFormatterInfiniteRecursionPrevention	ran
+default-test	17.0.14	org.apache.logging.log4j.message.MapMessageTest	testXMLFormatNonStringValue	ran
+default-test	17.0.14	org.apache.logging.log4j.message.MapMessageTest	testJSONEscapeNewlineAndOtherControlCharacters	ran
+default-test	17.0.14	org.apache.logging.log4j.message.MapMessageTest	testFormatToUsedInOutputXml	ran
+default-test	17.0.14	org.apache.logging.log4j.message.MapMessageTest	testGetNonStringValue	ran
+default-test	17.0.14	org.apache.logging.log4j.message.MapMessageTest	testMutableByDesign	ran
+default-test	17.0.14	org.apache.logging.log4j.message.MapMessageTest	testRemoveUsesDeepToString	ran
+default-test	17.0.14	org.apache.logging.log4j.message.MapMessageTest	testJsonFormatterFloatNonFiniteSupport(float)[1]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.MapMessageTest	testJsonFormatterFloatNonFiniteSupport(float)[2]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.MapMessageTest	testJsonFormatterFloatNonFiniteSupport(float)[3]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.MessageFormatMessageTest	testException	ran
+default-test	17.0.14	org.apache.logging.log4j.message.MessageFormatMessageTest	testOneIntArgLocaleUs	ran
+default-test	17.0.14	org.apache.logging.log4j.message.MessageFormatMessageTest	testOneIntArgLocaleFrance	ran
+default-test	17.0.14	org.apache.logging.log4j.message.MessageFormatMessageTest	testUnsafeWithMutableParams	ran
+default-test	17.0.14	org.apache.logging.log4j.message.MessageFormatMessageTest	testOneStringArg	ran
+default-test	17.0.14	org.apache.logging.log4j.message.MessageFormatMessageTest	testNoArgs	ran
+default-test	17.0.14	org.apache.logging.log4j.message.MessageFormatMessageTest	testSafeAfterGetFormattedMessageIsCalled	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ObjectArrayMessageTest	testGetThrowable	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ObjectArrayMessageTest	testSerializableRoundTripThroughFilteredStream	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ObjectArrayMessageTest	testNonSerializableElementIsReplacedByItsStringForm	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ObjectArrayMessageTest	testGetParameters	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ObjectMessageTest	testNull	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ObjectMessageTest	formatTo_usesCachedMessageString	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ObjectMessageTest	testDeserializationOfClassNotOnAllowlist	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ObjectMessageTest	testUnsafeWithMutableParams	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ObjectMessageTest	testNotNull	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ObjectMessageTest	testSerializable(Object)[1]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ObjectMessageTest	testSerializable(Object)[2]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ObjectMessageTest	testSerializable(Object)[3]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ObjectMessageTest	testSerializable(Object)[4]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ObjectMessageTest	testSerializable(Object)[5]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ObjectMessageTest	testSerializable(Object)[6]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ObjectMessageTest	testSafeAfterGetFormattedMessageIsCalled	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterFormatterTest	testDeepToStringPrimitiveArrays(Object, String)[1]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterFormatterTest	testDeepToStringPrimitiveArrays(Object, String)[2]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterFormatterTest	testDeepToStringPrimitiveArrays(Object, String)[3]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterFormatterTest	testDeepToStringPrimitiveArrays(Object, String)[4]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterFormatterTest	testDeepToStringPrimitiveArrays(Object, String)[5]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterFormatterTest	testDeepToStringPrimitiveArrays(Object, String)[6]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterFormatterTest	testDeepToStringPrimitiveArrays(Object, String)[7]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterFormatterTest	testDeepToStringPrimitiveArrays(Object, String)[8]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterFormatterTest	test_pattern_analysis(int, String, boolean, String)[1]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterFormatterTest	test_pattern_analysis(int, String, boolean, String)[2]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterFormatterTest	test_pattern_analysis(int, String, boolean, String)[3]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterFormatterTest	test_pattern_analysis(int, String, boolean, String)[4]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterFormatterTest	test_pattern_analysis(int, String, boolean, String)[5]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterFormatterTest	test_pattern_analysis(int, String, boolean, String)[6]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterFormatterTest	test_pattern_analysis(int, String, boolean, String)[7]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterFormatterTest	test_pattern_analysis(int, String, boolean, String)[8]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterFormatterTest	test_pattern_analysis(int, String, boolean, String)[9]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterFormatterTest	test_pattern_analysis(int, String, boolean, String)[10]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterFormatterTest	test_pattern_analysis(int, String, boolean, String)[11]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterFormatterTest	test_pattern_analysis(int, String, boolean, String)[12]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterFormatterTest	test_pattern_analysis(int, String, boolean, String)[13]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterFormatterTest	testDeepToStringUsingNonRecursiveButConsequentObjects	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterFormatterTest	testDeepToString	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterFormatterTest	testIdentityToString	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterFormatterTest	format_should_warn_on_insufficient_args(int, String, String, String)[1]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterFormatterTest	format_should_warn_on_insufficient_args(int, String, String, String)[2]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterFormatterTest	format_should_warn_on_insufficient_args(int, String, String, String)[3]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterFormatterTest	format_should_not_warn_on_insufficient_args	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterFormatterTest	format_should_work(String, Object[], int, String)[1]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterFormatterTest	format_should_work(String, Object[], int, String)[2]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterFormatterTest	format_should_work(String, Object[], int, String)[3]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterFormatterTest	format_should_work(String, Object[], int, String)[4]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterFormatterTest	format_should_work(String, Object[], int, String)[5]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterFormatterTest	format_should_work(String, Object[], int, String)[6]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterFormatterTest	format_should_work(String, Object[], int, String)[7]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterFormatterTest	format_should_work(String, Object[], int, String)[8]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterFormatterTest	format_should_work(String, Object[], int, String)[9]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterFormatterTest	format_should_work(String, Object[], int, String)[10]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterFormatterTest	format_should_work(String, Object[], int, String)[11]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterFormatterTest	format_should_work(String, Object[], int, String)[12]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterFormatterTest	format_should_work(String, Object[], int, String)[13]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterFormatterTest	format_should_work(String, Object[], int, String)[14]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterFormatterTest	format_should_work(String, Object[], int, String)[15]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterFormatterTest	format_should_work(String, Object[], int, String)[16]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterFormatterTest	format_should_work(String, Object[], int, String)[17]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterizedMessageRecursiveFormattingWithThreadLocalsTest	thread_locals_toggle_should_match	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterizedMessageRecursiveFormattingWithThreadLocalsTest	recursion_should_not_corrupt_formatting	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterizedMessageRecursiveFormattingWithoutThreadLocalsTest	thread_locals_toggle_should_match	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterizedMessageRecursiveFormattingWithoutThreadLocalsTest	recursion_should_not_corrupt_formatting	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterizedMessageTest	testOneCharLength	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterizedMessageTest	testSafeWithMutableParams	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterizedMessageTest	formatWithExceptionButNoWarn(String, Object[], String)[1]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterizedMessageTest	formatWithExceptionButNoWarn(String, Object[], String)[2]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterizedMessageTest	formatToShouldWarnOnInsufficientArgs(String, int, Object[], String)[1]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterizedMessageTest	formatToShouldWarnOnInsufficientArgs(String, int, Object[], String)[2]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterizedMessageTest	formatToShouldWarnOnInsufficientArgs(String, int, Object[], String)[3]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterizedMessageTest	formatToShouldWarnOnInsufficientArgs(String, int, Object[], String)[4]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterizedMessageTest	formatToShouldWarnOnInsufficientArgs(String, int, Object[], String)[5]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterizedMessageTest	formatToShouldWarnOnInsufficientArgs(String, int, Object[], String)[6]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterizedMessageTest	testFormatStringArgsWithTrailingEscapedEscape	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterizedMessageTest	testFormatStringArgsWithEscapedEscape	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterizedMessageTest	formatToWithExceptionButNoWarn(String, Object[], String)[1]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterizedMessageTest	formatToWithExceptionButNoWarn(String, Object[], String)[2]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterizedMessageTest	testFormatStringArgsWithTrailingText	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterizedMessageTest	formatShouldWarnOnInsufficientArgs(String, int, Object[], String)[1]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterizedMessageTest	formatShouldWarnOnInsufficientArgs(String, int, Object[], String)[2]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterizedMessageTest	formatShouldWarnOnInsufficientArgs(String, int, Object[], String)[3]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterizedMessageTest	formatShouldWarnOnInsufficientArgs(String, int, Object[], String)[4]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterizedMessageTest	formatShouldWarnOnInsufficientArgs(String, int, Object[], String)[5]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterizedMessageTest	formatShouldWarnOnInsufficientArgs(String, int, Object[], String)[6]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterizedMessageTest	testFormat3StringArgs	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterizedMessageTest	testFormatStringArgsWithTrailingEscape	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterizedMessageTest	testFormatNullArgs	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterizedMessageTest	testSerializableWithNullArguments	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterizedMessageTest	testFormatStringArgsIgnoresSuperfluousArgs	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterizedMessageTest	testNoArgs	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterizedMessageTest	testSerializable(Object)[1]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterizedMessageTest	testSerializable(Object)[2]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterizedMessageTest	testSerializable(Object)[3]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterizedMessageTest	testSerializable(Object)[4]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterizedMessageTest	testSerializable(Object)[5]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterizedMessageTest	testSerializable(Object)[6]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterizedMessageTest	testZeroLength	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ParameterizedMessageTest	testFormatStringArgsWithEscape	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableMessageFactoryTest	testCreateEventReturnsSameInstance	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableMessageFactoryTest	testCreateEventOverwritesFields	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableMessageFactoryTest	canSerializeRoundTrip	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableMessageFactoryTest	testCreateEventReturnsDifferentInstanceIfNotReleased	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableMessageFactoryTest	testCreateEventReturnsThreadLocalInstance	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableObjectMessageTest	testGetThrowable_ReturnsNullAfterMessageSet	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableObjectMessageTest	testGetParameters_ReturnsSetObjectInParameterArrayAfterMessageSet	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableObjectMessageTest	testFormatTo_WritesLatestSetString	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableObjectMessageTest	testSet_InitializesFormattedMessage	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableObjectMessageTest	testGetParameters_InitiallyReturnsNullObjectInLength1Array	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableObjectMessageTest	testGetFormattedMessage_ReturnsLatestSetString	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableObjectMessageTest	testFormatTo_InitiallyWritesNull	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableObjectMessageTest	testGetFormat_ReturnsLatestSetString	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableObjectMessageTest	testGetThrowable_InitiallyReturnsNull	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableObjectMessageTest	testGetFormattedMessage_InitiallyNullString	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableObjectMessageTest	testGetFormat_InitiallyNull	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableObjectMessageTest	testSerializable(Object)[1]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableObjectMessageTest	testSerializable(Object)[2]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableObjectMessageTest	testSerializable(Object)[3]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableObjectMessageTest	testSerializable(Object)[4]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableObjectMessageTest	testSerializable(Object)[5]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableObjectMessageTest	testSerializable(Object)[6]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableParameterizedMessageTest	testFormatStringArgsWithTrailingEscapedEscape	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableParameterizedMessageTest	testFormatStringArgsWithEscapedEscape	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableParameterizedMessageTest	testThrowable	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableParameterizedMessageTest	testFormatStringArgsWithTrailingText	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableParameterizedMessageTest	testParameterConsumer	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableParameterizedMessageTest	testFormat3StringArgs	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableParameterizedMessageTest	testFormatStringArgsWithTrailingEscape	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableParameterizedMessageTest	testFormatNullArgs	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableParameterizedMessageTest	testFormatStringArgsIgnoresSuperfluousArgs	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableParameterizedMessageTest	testNoArgs	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableParameterizedMessageTest	testNotSafeWithMutableParams	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableParameterizedMessageTest	testSerializable(Object)[1]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableParameterizedMessageTest	testSerializable(Object)[2]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableParameterizedMessageTest	testSerializable(Object)[3]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableParameterizedMessageTest	testFormatStringArgsWithEscape	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableSimpleMessageTest	testGetParameters_ReturnsEmptyArrayAfterMessageSet	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableSimpleMessageTest	testGetThrowable_ReturnsNullAfterMessageSet	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableSimpleMessageTest	testFormatTo_WritesLatestSetString	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableSimpleMessageTest	testSet_InitializesFormattedMessage	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableSimpleMessageTest	testGetFormattedMessage_ReturnsLatestSetString	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableSimpleMessageTest	testFormatTo_InitiallyWritesNull	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableSimpleMessageTest	testGetFormat_ReturnsLatestSetString	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableSimpleMessageTest	testGetThrowable_InitiallyReturnsNull	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableSimpleMessageTest	testGetFormattedMessage_InitiallyStringNull	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableSimpleMessageTest	testGetFormat_InitiallyStringNull	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableSimpleMessageTest	testSerializable(CharSequence)[1]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableSimpleMessageTest	testSerializable(CharSequence)[2]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableSimpleMessageTest	testSerializable(CharSequence)[3]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ReusableSimpleMessageTest	testGetParameters_InitiallyReturnsEmptyArray	ran
+default-test	17.0.14	org.apache.logging.log4j.message.SimpleMessageTest	formatTo_usesCachedMessageString	ran
+default-test	17.0.14	org.apache.logging.log4j.message.SimpleMessageTest	testSerializable(CharSequence)[1]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.SimpleMessageTest	testSerializable(CharSequence)[2]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.SimpleMessageTest	testSerializable(CharSequence)[3]	ran
+default-test	17.0.14	org.apache.logging.log4j.message.StringFormattedMessageTest	testException	ran
+default-test	17.0.14	org.apache.logging.log4j.message.StringFormattedMessageTest	testOneArgLocaleFrance	ran
+default-test	17.0.14	org.apache.logging.log4j.message.StringFormattedMessageTest	testSerialization	ran
+default-test	17.0.14	org.apache.logging.log4j.message.StringFormattedMessageTest	testOneIntArgLocaleUs	ran
+default-test	17.0.14	org.apache.logging.log4j.message.StringFormattedMessageTest	testUnsafeWithMutableParams	ran
+default-test	17.0.14	org.apache.logging.log4j.message.StringFormattedMessageTest	testOneStringArg	ran
+default-test	17.0.14	org.apache.logging.log4j.message.StringFormattedMessageTest	testNoArgs	ran
+default-test	17.0.14	org.apache.logging.log4j.message.StringFormattedMessageTest	testPercentInMessageNoArgs	ran
+default-test	17.0.14	org.apache.logging.log4j.message.StringFormattedMessageTest	testSafeAfterGetFormattedMessageIsCalled	ran
+default-test	17.0.14	org.apache.logging.log4j.message.StructuredDataMessageTest	testMsgXmlDistinguishesConstructorMessageFromMapEntry	ran
+default-test	17.0.14	org.apache.logging.log4j.message.StructuredDataMessageTest	testMsg	ran
+default-test	17.0.14	org.apache.logging.log4j.message.StructuredDataMessageTest	testMsgXmlIncludesConstructorMessage	ran
+default-test	17.0.14	org.apache.logging.log4j.message.StructuredDataMessageTest	testMsgEscapesStructuredDataValues	ran
+default-test	17.0.14	org.apache.logging.log4j.message.StructuredDataMessageTest	testBuilder	ran
+default-test	17.0.14	org.apache.logging.log4j.message.StructuredDataMessageTest	testMsgNonFull	ran
+default-test	17.0.14	org.apache.logging.log4j.message.StructuredDataMessageTest	testMsgWithKeyTooLong	ran
+default-test	17.0.14	org.apache.logging.log4j.message.StructuredDataMessageTest	testXmlEncodingOfIdAndType1	ran
+default-test	17.0.14	org.apache.logging.log4j.message.StructuredDataMessageTest	testXmlEncodingOfIdAndType2	ran
+default-test	17.0.14	org.apache.logging.log4j.message.StructuredDataMessageTest	testMutableByDesign	ran
+default-test	17.0.14	org.apache.logging.log4j.message.StructuredDataMessageTest	testEnterpriseNoAsOidFragment	ran
+default-test	17.0.14	org.apache.logging.log4j.message.StructuredDataMessageTest	testMsgXml	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ThreadDumpMessageTest	testMessageWithLocks	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ThreadDumpMessageTest	testToString	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ThreadDumpMessageTest	testUseConstructorThread	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ThreadDumpMessageTest	formatTo_usesCachedMessageString	ran
+default-test	17.0.14	org.apache.logging.log4j.message.ThreadDumpMessageTest	testMessage	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.DefaultThreadContextMapTest	threadLocalNotInheritableByDefault	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.DefaultThreadContextMapTest	singleValue	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.DefaultThreadContextMapTest	testClear	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.DefaultThreadContextMapTest	getImmutableMapCopyNotAffectedByContextMapChanges	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.DefaultThreadContextMapTest	testGetCopyWithSingleElement	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.DefaultThreadContextMapTest	testGetCopyWithEmptyMap	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.DefaultThreadContextMapTest	testGetCopyWithMultipleElements	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.DefaultThreadContextMapTest	testGetCopyReturnsHashMap	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.DefaultThreadContextMapTest	getCopyReturnsMutableCopy	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.DefaultThreadContextMapTest	testToStringShowsMapContext	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.DefaultThreadContextMapTest	testGetCopyIndependence	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.DefaultThreadContextMapTest	getImmutableMapReturnsImmutableMapIfNonEmpty	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.DefaultThreadContextMapTest	threadLocalInheritableIfConfigured	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.DefaultThreadContextMapTest	testPutAll	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.DefaultThreadContextMapTest	getImmutableMapReturnsNullIfEmpty	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.DefaultThreadContextStackTest	testImmutableOrNullReturnsCopyOfContents	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.DefaultThreadContextStackTest	testPeekReturnsLastAddedItem	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.DefaultThreadContextStackTest	testImmutableOrNullReturnsNullIfUseStackIsFalse	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.DefaultThreadContextStackTest	testToArray	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.DefaultThreadContextStackTest	testImmutableOrNullReturnsNullIfStackIsEmpty	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.DefaultThreadContextStackTest	testClear	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.DefaultThreadContextStackTest	testCopy	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.DefaultThreadContextStackTest	testTrim	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.DefaultThreadContextStackTest	testEqualsVsMutable	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.DefaultThreadContextStackTest	testRetainAll	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.DefaultThreadContextStackTest	testContainsAll	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.DefaultThreadContextStackTest	testIteratorReturnsInListOrderNotStackOrder	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.DefaultThreadContextStackTest	testContains	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.DefaultThreadContextStackTest	testPopRemovesLastAddedItem	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.DefaultThreadContextStackTest	testToStringShowsListContents	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.DefaultThreadContextStackTest	testDoesNothingIfConstructedWithUseStackIsFalse	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.DefaultThreadContextStackTest	testHashCodeVsSameKind	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.DefaultThreadContextStackTest	testAddAll	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.DefaultThreadContextStackTest	testAsList	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.DefaultThreadContextStackTest	testEqualsVsSameKind	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.DefaultThreadContextStackTest	testRemove	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.DefaultThreadContextStackTest	testToArrayTArray	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.DefaultThreadContextStackTest	testModifyingImmutableOrNullThrowsException	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.DefaultThreadContextStackTest	testRemoveAll	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.DefaultThreadContextStackTest	testPushAndAddIncreaseStack	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.LoggerAdapterTest	testCleanup	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.LoggerAdapterTest	testGetLoggersInContextSynch	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.LoggerRegistryTest	doesNotLoseLoggerReferences(MessageFactory)[1]	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.LoggerRegistryTest	doesNotLoseLoggerReferences(MessageFactory)[2]	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.LoggerRegistryTest	doesNotLoseLoggerReferences(MessageFactory)[3]	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.LoggerRegistryTest	doesNotLoseLoggerReferences(MessageFactory)[4]	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.MutableThreadContextStackTest	testPeekReturnsLastAddedItem	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.MutableThreadContextStackTest	testToArray	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.MutableThreadContextStackTest	testClear	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.MutableThreadContextStackTest	testCopy	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.MutableThreadContextStackTest	testTrim	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.MutableThreadContextStackTest	testRetainAllOnFrozenStackThrowsException	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.MutableThreadContextStackTest	testRemoveOnFrozenStackThrowsException	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.MutableThreadContextStackTest	testAddAllOnFrozenStackThrowsException	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.MutableThreadContextStackTest	testRetainAll	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.MutableThreadContextStackTest	testTrimOnFrozenStackThrowsException	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.MutableThreadContextStackTest	testContainsAll	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.MutableThreadContextStackTest	testAddOnFrozenStackThrowsException	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.MutableThreadContextStackTest	testRemoveAllOnFrozenStackThrowsException	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.MutableThreadContextStackTest	testIteratorReturnsInListOrderNotStackOrder	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.MutableThreadContextStackTest	testContains	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.MutableThreadContextStackTest	testPopRemovesLastAddedItem	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.MutableThreadContextStackTest	testPopOnFrozenStackThrowsException	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.MutableThreadContextStackTest	testToStringShowsListContents	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.MutableThreadContextStackTest	testIsFrozenIsFalseByDefault	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.MutableThreadContextStackTest	testPushOnFrozenStackThrowsException	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.MutableThreadContextStackTest	testClearOnFrozenStackThrowsException	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.MutableThreadContextStackTest	testHashCodeVsSameKind	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.MutableThreadContextStackTest	testAddAll	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.MutableThreadContextStackTest	testAsList	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.MutableThreadContextStackTest	testEqualsVsSameKind	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.MutableThreadContextStackTest	testConstructorCopiesListContents	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.MutableThreadContextStackTest	testIsFrozenIsTrueAfterCallToFreeze	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.MutableThreadContextStackTest	testRemove	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.MutableThreadContextStackTest	testToArrayTArray	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.MutableThreadContextStackTest	testRemoveAll	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.MutableThreadContextStackTest	testEmptyIfConstructedWithEmptyList	ran
+default-test	17.0.14	org.apache.logging.log4j.spi.MutableThreadContextStackTest	testPushAndAddIncreaseStack	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusConsoleListenerTest	stream_should_be_honored	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusConsoleListenerTest	close_should_reset_to_initials	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusConsoleListenerTest	non_system_streams_should_be_closed	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusConsoleListenerTest	StatusData_getFormattedStatus_should_be_used	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusDataTest	test_getFormattedData_does_not_throw	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerBufferCapacityTest	invalid_buffer_capacity_should_cause_fallback_to_defaults	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerBufferCapacityTest	valid_buffer_capacity_should_be_effective	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerDateTest	invalid_date_format_zone_should_cause_fallback_to_defaults	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerDateTest	common_date_patterns_should_work(String)[1]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerDateTest	common_date_patterns_should_work(String)[2]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerDateTest	common_date_patterns_should_work(String)[3]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerDateTest	invalid_date_format_should_cause_fallback_to_defaults	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerFailingListenerTest	logging_with_failing_listener_should_not_cause_stack_overflow	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerLevelTest	debug_property_should_be_read_correctly(String, boolean)[1]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerLevelTest	debug_property_should_be_read_correctly(String, boolean)[2]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerLevelTest	debug_property_should_be_read_correctly(String, boolean)[3]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerLevelTest	debug_property_should_be_read_correctly(String, boolean)[4]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerLevelTest	debug_property_should_be_read_correctly(String, boolean)[5]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerLevelTest	debug_property_should_be_read_correctly(String, boolean)[6]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerLevelTest	debug_property_should_be_read_correctly(String, boolean)[7]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerLevelTest	debug_property_should_be_read_correctly(String, boolean)[8]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerLevelTest	debug_property_should_be_read_correctly(String, boolean)[9]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerLevelTest	debug_property_should_be_read_correctly(String, boolean)[10]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerLevelTest	debug_mode_should_override_log_filtering(boolean)[1]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerLevelTest	debug_mode_should_override_log_filtering(boolean)[2]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerLevelTest	effective_level_should_be_the_least_specific_one	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerLevelTest	debug_mode_should_override_listener_filtering(boolean)[1]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerLevelTest	debug_mode_should_override_listener_filtering(boolean)[2]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerLevelTest	invalid_level_should_cause_fallback_to_defaults	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerPropertiesUtilDoubleTest	environment_variables_should_work(TestCase)[1]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerPropertiesUtilDoubleTest	environment_variables_should_work(TestCase)[2]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerPropertiesUtilDoubleTest	environment_variables_should_work(TestCase)[3]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerPropertiesUtilDoubleTest	environment_variables_should_work(TestCase)[4]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerPropertiesUtilDoubleTest	environment_variables_should_work(TestCase)[5]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerPropertiesUtilDoubleTest	environment_variables_should_work(TestCase)[6]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerPropertiesUtilDoubleTest	environment_variables_should_work(TestCase)[7]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerPropertiesUtilDoubleTest	environment_variables_should_work(TestCase)[8]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerPropertiesUtilDoubleTest	environment_variables_should_work(TestCase)[9]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerPropertiesUtilDoubleTest	environment_variables_should_work(TestCase)[10]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerPropertiesUtilDoubleTest	environment_variables_should_work(TestCase)[11]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerPropertiesUtilDoubleTest	environment_variables_should_work(TestCase)[12]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerPropertiesUtilDoubleTest	environment_variables_should_work(TestCase)[13]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerPropertiesUtilDoubleTest	environment_variables_should_work(TestCase)[14]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerPropertiesUtilDoubleTest	environment_variables_should_work(TestCase)[15]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerPropertiesUtilDoubleTest	environment_variables_should_work(TestCase)[16]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerPropertiesUtilDoubleTest	environment_variables_should_work(TestCase)[17]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerPropertiesUtilDoubleTest	environment_variables_should_work(TestCase)[18]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerPropertiesUtilDoubleTest	environment_variables_should_work(TestCase)[19]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerPropertiesUtilDoubleTest	environment_variables_should_work(TestCase)[20]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerPropertiesUtilDoubleTest	environment_variables_should_work(TestCase)[21]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerPropertiesUtilDoubleTest	environment_variables_should_work(TestCase)[22]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerPropertiesUtilDoubleTest	environment_variables_should_work(TestCase)[23]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerPropertiesUtilDoubleTest	environment_variables_should_work(TestCase)[24]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerPropertiesUtilDoubleTest	properties_file_in_class_path_should_be_read	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerPropertiesUtilDoubleTest	system_properties_should_work(TestCase)[1]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerPropertiesUtilDoubleTest	system_properties_should_work(TestCase)[2]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerPropertiesUtilDoubleTest	system_properties_should_work(TestCase)[3]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerPropertiesUtilDoubleTest	system_properties_should_work(TestCase)[4]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerPropertiesUtilDoubleTest	system_properties_should_work(TestCase)[5]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerPropertiesUtilDoubleTest	system_properties_should_work(TestCase)[6]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerPropertiesUtilDoubleTest	system_properties_should_work(TestCase)[7]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerPropertiesUtilDoubleTest	system_properties_should_work(TestCase)[8]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerPropertiesUtilDoubleTest	system_properties_should_work(TestCase)[9]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerPropertiesUtilDoubleTest	system_properties_should_work(TestCase)[10]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerPropertiesUtilDoubleTest	system_properties_should_work(TestCase)[11]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerPropertiesUtilDoubleTest	system_properties_should_work(TestCase)[12]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerPropertiesUtilDoubleTest	system_properties_should_work(TestCase)[13]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerPropertiesUtilDoubleTest	system_properties_should_work(TestCase)[14]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerPropertiesUtilDoubleTest	system_properties_should_work(TestCase)[15]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerPropertiesUtilDoubleTest	system_properties_should_work(TestCase)[16]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerPropertiesUtilDoubleTest	system_properties_should_work(TestCase)[17]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerPropertiesUtilDoubleTest	system_properties_should_work(TestCase)[18]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerPropertiesUtilDoubleTest	system_properties_should_work(TestCase)[19]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerPropertiesUtilDoubleTest	system_properties_should_work(TestCase)[20]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerPropertiesUtilDoubleTest	system_properties_should_work(TestCase)[21]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerPropertiesUtilDoubleTest	system_properties_should_work(TestCase)[22]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerPropertiesUtilDoubleTest	system_properties_should_work(TestCase)[23]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerPropertiesUtilDoubleTest	system_properties_should_work(TestCase)[24]	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerResetTest	test_reset	ran
+default-test	17.0.14	org.apache.logging.log4j.status.StatusLoggerTest	status_logger_writes_to_stderr_by_default	ran
+default-test	17.0.14	org.apache.logging.log4j.test.junit.TempLoggingDirectoryTest	testInjectedFields(Path, TestProperties)	ran
+default-test	17.0.14	org.apache.logging.log4j.test.junit.TestPropertySourceTest	testInjectedFields	ran
+default-test	17.0.14	org.apache.logging.log4j.test.junit.TestPropertySourceTest	testInjectedParameter(TestProperties)	ran
+default-test	17.0.14	org.apache.logging.log4j.test.junit.TestPropertySourceTest	testSetTestProperty	ran
+default-test	17.0.14	org.apache.logging.log4j.util.CharsTest	invalidDigitReturnsNullCharacter(int)[1]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.CharsTest	invalidDigitReturnsNullCharacter(int)[2]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.CharsTest	invalidDigitReturnsNullCharacter(int)[3]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.CharsTest	invalidDigitReturnsNullCharacter(int)[4]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.CharsTest	invalidDigitReturnsNullCharacter(int)[5]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.CharsTest	invalidDigitReturnsNullCharacter(int)[6]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.CharsTest	validDigitReturnsProperCharacter	ran
+default-test	17.0.14	org.apache.logging.log4j.util.ConstantsTest	testJdkVersionDetection	ran
+default-test	17.0.14	org.apache.logging.log4j.util.EnvironmentPropertySourceTest	testNormalFormFollowsEnvironmentVariableConventions(CharSequence, List)[1]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.EnvironmentPropertySourceTest	testNormalFormFollowsEnvironmentVariableConventions(CharSequence, List)[2]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.EnvironmentPropertySourceTest	testNormalFormFollowsEnvironmentVariableConventions(CharSequence, List)[3]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.EnvironmentPropertySourceTest	testNormalFormFollowsEnvironmentVariableConventions(CharSequence, List)[4]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.EnvironmentPropertySourceTest	testNormalFormFollowsEnvironmentVariableConventions(CharSequence, List)[5]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.FilteredObjectInputStreamTest	allowed_extra_classes_do_not_re_enable_proxies	ran
+default-test	17.0.14	org.apache.logging.log4j.util.FilteredObjectInputStreamTest	class_outside_allow_list_is_rejected	ran
+default-test	17.0.14	org.apache.logging.log4j.util.FilteredObjectInputStreamTest	allow_listed_object_graph_round_trips	ran
+default-test	17.0.14	org.apache.logging.log4j.util.FilteredObjectInputStreamTest	dynamic_proxy_is_rejected	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LambdaUtilTest	testGetAllReturnsResultOfSuppliers	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LambdaUtilTest	testGetMessageSupplierExceptionIfSupplierThrowsException	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LambdaUtilTest	testGetAllThrowsExceptionIfAnyOfTheSuppliersThrowsException	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LambdaUtilTest	testGetSupplierExceptionIfSupplierThrowsException	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LambdaUtilTest	testGetSupplierReturnsNullIfSupplierNull	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LambdaUtilTest	testGetMessageSupplierReturnsNullIfSupplierNull	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LambdaUtilTest	testGetAllReturnsNullArrayIfSupplierArrayNull	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LambdaUtilTest	testGetAllReturnsNullElementsIfSupplierArrayContainsNulls	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LambdaUtilTest	testGetMessageSupplierResultOfSupplier	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LambdaUtilTest	testGetSupplierResultOfSupplier	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[1]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[2]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[3]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[4]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[5]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[6]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[7]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[8]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[9]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[10]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[11]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[12]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[13]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[14]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[15]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[16]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[17]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[18]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[19]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[20]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[21]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[22]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[23]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[24]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[25]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[26]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[27]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[28]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[29]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[30]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[31]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[32]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[33]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[34]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[35]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[36]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[37]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[38]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[39]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[40]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[41]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[42]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[43]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[44]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[45]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[46]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[47]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[48]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[49]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[50]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[51]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[52]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.LegacyPropertiesCompatibilityTest	compareNewWithOldName(String, String)[53]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.Log4jCharsetsPropertiesTest	testLoadAll	ran
+default-test	17.0.14	org.apache.logging.log4j.util.ProcessIdUtilTest	processIdTest	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesPropertySourceTest	testNormalFormFollowsCamelCaseConventions(String, List)[1]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesPropertySourceTest	testNormalFormFollowsCamelCaseConventions(String, List)[2]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesPropertySourceTest	testNormalFormFollowsCamelCaseConventions(String, List)[3]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesPropertySourceTest	testNormalFormFollowsCamelCaseConventions(String, List)[4]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesPropertySourceTest	testNormalFormFollowsCamelCaseConventions(String, List)[5]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesUtilOrderTest	testHighPriorityNonEnumerableSource(SystemProperties)	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesUtilOrderTest	testNormalizedOverrideLegacy	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesUtilOrderTest	testLegacySystemPropertyHasHigherPriorityThanEnv(EnvironmentVariables, SystemProperties)	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesUtilOrderTest	testNullChecks(SystemProperties)	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesUtilOrderTest	testOrderOfNormalizedProperties(EnvironmentVariables, SystemProperties)	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesUtilTest	testRecursivePropertySource(ListStatusListener)	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesUtilTest	testPublish	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesUtilTest	should_properly_parse_duration(Duration, CharSequence)[1]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesUtilTest	should_properly_parse_duration(Duration, CharSequence)[2]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesUtilTest	should_properly_parse_duration(Duration, CharSequence)[3]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesUtilTest	should_properly_parse_duration(Duration, CharSequence)[4]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesUtilTest	should_properly_parse_duration(Duration, CharSequence)[5]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesUtilTest	should_properly_parse_duration(Duration, CharSequence)[6]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesUtilTest	should_properly_parse_duration(Duration, CharSequence)[7]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesUtilTest	should_properly_parse_duration(Duration, CharSequence)[8]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesUtilTest	should_properly_parse_duration(Duration, CharSequence)[9]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesUtilTest	should_properly_parse_duration(Duration, CharSequence)[10]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesUtilTest	should_properly_parse_duration(Duration, CharSequence)[11]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesUtilTest	should_properly_parse_duration(Duration, CharSequence)[12]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesUtilTest	should_properly_parse_duration(Duration, CharSequence)[13]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesUtilTest	should_properly_parse_duration(Duration, CharSequence)[14]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesUtilTest	should_properly_parse_duration(Duration, CharSequence)[15]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesUtilTest	should_properly_parse_duration(Duration, CharSequence)[16]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesUtilTest	should_properly_parse_duration(Duration, CharSequence)[17]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesUtilTest	should_properly_parse_duration(Duration, CharSequence)[18]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesUtilTest	should_properly_parse_duration(Duration, CharSequence)[19]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesUtilTest	should_properly_parse_duration(Duration, CharSequence)[20]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesUtilTest	should_properly_parse_duration(Duration, CharSequence)[21]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesUtilTest	should_properly_parse_duration(Duration, CharSequence)[22]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesUtilTest	should_properly_parse_duration(Duration, CharSequence)[23]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesUtilTest	should_properly_parse_duration(Duration, CharSequence)[24]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesUtilTest	should_properly_parse_duration(Duration, CharSequence)[25]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesUtilTest	should_properly_parse_duration(Duration, CharSequence)[26]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesUtilTest	should_properly_parse_duration(Duration, CharSequence)[27]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesUtilTest	should_properly_parse_duration(Duration, CharSequence)[28]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesUtilTest	testGetCharsetProperty	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesUtilTest	should_support_multiple_sources_with_same_priority	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesUtilTest	testResolvesOnlyLog4jProperties	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesUtilTest	testLog4jProperty	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesUtilTest	testPartitionOnCommonPrefix	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesUtilTest	testExtractSubset	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesUtilTest	testNonStringSystemProperties	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesUtilTest	testGetMappedProperty_sun_stdout_encoding	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesUtilTest	testErrorPropertySource(ListStatusListener)	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesUtilTest	testGetMappedProperty_sun_stderr_encoding	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesUtilTest	should_throw_on_invalid_duration(CharSequence)[1]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesUtilTest	should_throw_on_invalid_duration(CharSequence)[2]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertiesUtilTest	should_throw_on_invalid_duration(CharSequence)[3]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertySourceCamelCaseTest	testJoinAsCamelCase(CharSequence, List)[1]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertySourceCamelCaseTest	testJoinAsCamelCase(CharSequence, List)[2]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertySourceCamelCaseTest	testJoinAsCamelCase(CharSequence, List)[3]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertySourceCamelCaseTest	testJoinAsCamelCase(CharSequence, List)[4]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertySourceTokenizerTest	testTokenize(String, List)[1]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertySourceTokenizerTest	testTokenize(String, List)[2]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertySourceTokenizerTest	testTokenize(String, List)[3]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertySourceTokenizerTest	testTokenize(String, List)[4]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertySourceTokenizerTest	testTokenize(String, List)[5]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertySourceTokenizerTest	testTokenize(String, List)[6]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertySourceTokenizerTest	testTokenize(String, List)[7]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertySourceTokenizerTest	testTokenize(String, List)[8]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertySourceTokenizerTest	testTokenize(String, List)[9]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertySourceTokenizerTest	testTokenize(String, List)[10]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertySourceTokenizerTest	testTokenize(String, List)[11]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertySourceTokenizerTest	testTokenize(String, List)[12]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertySourceTokenizerTest	testTokenize(String, List)[13]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertySourceTokenizerTest	testTokenize(String, List)[14]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertySourceTokenizerTest	testTokenize(String, List)[15]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertySourceTokenizerTest	testTokenize(String, List)[16]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertySourceTokenizerTest	testTokenize(String, List)[17]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.PropertySourceTokenizerTest	testTokenize(String, List)[18]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.ProviderUtilTest	should_select_provider_with_highest_priority	ran
+default-test	17.0.14	org.apache.logging.log4j.util.ProviderUtilTest	should_be_silent_with_a_single_provider	ran
+default-test	17.0.14	org.apache.logging.log4j.util.ProviderUtilTest	incorrect_configuration_do_not_throw(String, String)[1]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.ProviderUtilTest	incorrect_configuration_do_not_throw(String, String)[2]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.ProviderUtilTest	incorrect_configuration_do_not_throw(String, String)[3]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.ProviderUtilTest	incorrect_configuration_do_not_throw(String, String)[4]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.ProviderUtilTest	incorrect_configuration_do_not_throw(String, String)[5]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.ProviderUtilTest	should_recognize_log4j_provider_property	ran
+default-test	17.0.14	org.apache.logging.log4j.util.ProviderUtilTest	should_log_diagnostic_and_use_simple_provider_when_no_provider_is_available	ran
+default-test	17.0.14	org.apache.logging.log4j.util.ProviderUtilTest	log4j_provider_property_has_priority	ran
+default-test	17.0.14	org.apache.logging.log4j.util.ProviderUtilTest	should_recognize_log4j_factory_property	ran
+default-test	17.0.14	org.apache.logging.log4j.util.ServiceLoaderUtilTest	testBrokenServiceFile(ListStatusListener)	ran
+default-test	17.0.14	org.apache.logging.log4j.util.ServiceLoaderUtilTest	testOsgiUnavailable	ran
+default-test	17.0.14	org.apache.logging.log4j.util.ServiceLoaderUtilTest	testServiceResolution	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testDeserializationOfUnknownClass	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testConcurrentModificationBiConsumerClear	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testPutAll_nullKeyInSmallAdditional	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testNullKeysAllowed	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testSizeAndIsEmpty	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testFreezeAllowsClearIfEmpty	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testPutValueInsertsInAlphabeticOrder	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testGetValue_GetValueAt	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testConstructorAllowsZeroCapacity	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testPutAll_overwritesSameKeys1	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testPutAll_overwritesSameKeys2	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testSerialization	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testGet	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testClear	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testToMap	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testSerializationOfEmptyMap	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testToString	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testRemoveNullsOutRemovedSlot	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testPutAll_largeAddition	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testFreezeProhibitsClear	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testSerializationOfNonSerializableValue	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testRemoveWhenFull	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testForEachBiConsumer	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testConcurrentModificationBiConsumerPutValue	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testForEachTriConsumer	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testNullKeysCopiedToAsMap	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testConcurrentModificationTriConsumerPutValue	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testContainsKey	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testDeserializedMapCanBeModified	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testFreezeAllowsRemoveOfNonExistingKey	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testConstructorDisallowsNegativeCapacity	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testIndexOfKey	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testConcurrentModificationBiConsumerPut	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testNullValuesArePreserved	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testPutAllSelfDoesNotModify	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testPutAll_nullKeyInLargeAdditional	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testGetValueAt	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testConstructorIgnoresNull	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testPutAll_nullKeyInSmallOriginal	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testConcurrentModificationTriConsumerPut	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testPutAll_KeepsExistingValues	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testPutInsertsInAlphabeticOrder	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testPutAll_nullKeyInBoth_SmallOriginal	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testEquals	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testPutAll_sizePowerOfTwo	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testConcurrentModificationBiConsumerRemove	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testFreezeProhibitsPutValue	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testFreezeProhibitsRemove	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testInitiallyNotFrozen	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testConcurrentModificationTriConsumerRemove	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testPutAll_nullKeyInLargeOriginal	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testPutAll	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testRemove	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testIsFrozenAfterCallingFreeze	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testConstructorNonStringKeys	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testPutAll_nullKeyInBoth_LargeOriginal	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testFreezeAllowsRemoveIfEmpty	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SortedArrayStringMapTest	testConcurrentModificationTriConsumerClear	ran
+default-test	17.0.14	org.apache.logging.log4j.util.StackLocatorUtilTest	testGetCallerClassLoader	ran
+default-test	17.0.14	org.apache.logging.log4j.util.StackLocatorUtilTest	testGetCallerClassNameViaStackTrace	ran
+default-test	17.0.14	org.apache.logging.log4j.util.StackLocatorUtilTest	testStackTraceEquivalence	skipped
+default-test	17.0.14	org.apache.logging.log4j.util.StackLocatorUtilTest	testGetCurrentStackTrace	ran
+default-test	17.0.14	org.apache.logging.log4j.util.StackLocatorUtilTest	testTopElementInStackTrace	ran
+default-test	17.0.14	org.apache.logging.log4j.util.StackLocatorUtilTest	testGetCallerClass	ran
+default-test	17.0.14	org.apache.logging.log4j.util.StackLocatorUtilTest	testLocateClass	ran
+default-test	17.0.14	org.apache.logging.log4j.util.StackLocatorUtilTest	testGetCallerClassViaAnchorClass	ran
+default-test	17.0.14	org.apache.logging.log4j.util.StackLocatorUtilTest	testGetCallerClassViaName	ran
+default-test	17.0.14	org.apache.logging.log4j.util.StringBuildersTest	trimToMaxSizeWithLargeCapacity	ran
+default-test	17.0.14	org.apache.logging.log4j.util.StringBuildersTest	escapeXmlCharactersCorrectly(String, String)[1]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.StringBuildersTest	escapeXmlCharactersCorrectly(String, String)[2]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.StringBuildersTest	escapeXmlCharactersCorrectly(String, String)[3]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.StringBuildersTest	escapeXmlCharactersCorrectly(String, String)[4]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.StringBuildersTest	escapeXmlCharactersCorrectly(String, String)[5]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.StringBuildersTest	escapeXmlCharactersCorrectly(String, String)[6]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.StringBuildersTest	escapeXmlCharactersCorrectly(String, String)[7]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.StringBuildersTest	escapeXmlCharactersCorrectly(String, String)[8]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.StringBuildersTest	escapeXmlCharactersCorrectly(String, String)[9]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.StringBuildersTest	escapeXmlCharactersCorrectly(String, String)[10]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.StringBuildersTest	escapeXmlCharactersCorrectly(String, String)[11]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.StringBuildersTest	trimToMaxSize	ran
+default-test	17.0.14	org.apache.logging.log4j.util.StringBuildersTest	escapeJsonCharactersCorrectly	ran
+default-test	17.0.14	org.apache.logging.log4j.util.StringBuildersTest	escapeJsonCharactersISOControl	ran
+default-test	17.0.14	org.apache.logging.log4j.util.StringsTest	testToLowerCase	ran
+default-test	17.0.14	org.apache.logging.log4j.util.StringsTest	testEMPTY	ran
+default-test	17.0.14	org.apache.logging.log4j.util.StringsTest	testQuote	ran
+default-test	17.0.14	org.apache.logging.log4j.util.StringsTest	testJoin	ran
+default-test	17.0.14	org.apache.logging.log4j.util.StringsTest	splitList	ran
+default-test	17.0.14	org.apache.logging.log4j.util.StringsTest	testConcat	ran
+default-test	17.0.14	org.apache.logging.log4j.util.StringsTest	testIsBlank	ran
+default-test	17.0.14	org.apache.logging.log4j.util.StringsTest	testIsEmpty	ran
+default-test	17.0.14	org.apache.logging.log4j.util.SystemPropertiesPropertySourceTest	testMultiThreadedAccess	ran
+default-test	17.0.14	org.apache.logging.log4j.util.Unbox1Test	testBoxFloat	ran
+default-test	17.0.14	org.apache.logging.log4j.util.Unbox1Test	testBoxShort	ran
+default-test	17.0.14	org.apache.logging.log4j.util.Unbox1Test	testBoxBoolean	ran
+default-test	17.0.14	org.apache.logging.log4j.util.Unbox1Test	testBoxClaimsItHas32Slots	ran
+default-test	17.0.14	org.apache.logging.log4j.util.Unbox1Test	testBoxByte	ran
+default-test	17.0.14	org.apache.logging.log4j.util.Unbox1Test	testBoxChar	ran
+default-test	17.0.14	org.apache.logging.log4j.util.Unbox1Test	testBoxLong	ran
+default-test	17.0.14	org.apache.logging.log4j.util.Unbox1Test	testBoxDouble	ran
+default-test	17.0.14	org.apache.logging.log4j.util.Unbox1Test	testBoxIsThreadLocal	ran
+default-test	17.0.14	org.apache.logging.log4j.util.Unbox1Test	testBoxInt	ran
+default-test	17.0.14	org.apache.logging.log4j.util.Unbox1Test	testBoxHas32Slots	ran
+default-test	17.0.14	org.apache.logging.log4j.util.Unbox2ConfigurableTest	testBoxSuccessfullyConfiguredTo128Slots	skipped
+default-test	17.0.14	org.apache.logging.log4j.util.Unbox2ConfigurableTest	testBoxConfiguredTo128Slots	skipped
+default-test	17.0.14	org.apache.logging.log4j.util.internal.SerializationUtilTest	stripArrayString(Class, Class)[1]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.internal.SerializationUtilTest	stripArrayString(Class, Class)[2]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.internal.SerializationUtilTest	stripArrayString(Class, Class)[3]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.internal.SerializationUtilTest	stripArrayString(Class, Class)[4]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.internal.SerializationUtilTest	stripArrayString(Class, Class)[5]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.internal.SerializationUtilTest	stripArrayString(Class, Class)[6]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.internal.SerializationUtilTest	stripArrayString(Class, Class)[7]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.internal.SerializationUtilTest	stripArrayString(Class, Class)[8]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.internal.SerializationUtilTest	stripArrayString(Class, Class)[9]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.internal.SerializationUtilTest	stripArrayString(Class, Class)[10]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.internal.SerializationUtilTest	stripArrayString(Class, Class)[11]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.internal.SerializationUtilTest	stripArrayClass(Class, Class)[1]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.internal.SerializationUtilTest	stripArrayClass(Class, Class)[2]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.internal.SerializationUtilTest	stripArrayClass(Class, Class)[3]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.internal.SerializationUtilTest	stripArrayClass(Class, Class)[4]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.internal.SerializationUtilTest	stripArrayClass(Class, Class)[5]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.internal.SerializationUtilTest	stripArrayClass(Class, Class)[6]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.internal.SerializationUtilTest	stripArrayClass(Class, Class)[7]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.internal.SerializationUtilTest	stripArrayClass(Class, Class)[8]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.internal.SerializationUtilTest	stripArrayClass(Class, Class)[9]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.internal.SerializationUtilTest	stripArrayClass(Class, Class)[10]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.internal.SerializationUtilTest	stripArrayClass(Class, Class)[11]	ran
+default-test	17.0.14	org.apache.logging.log4j.util.internal.SerializationUtilTest	readWrappedObjectAddsNoAllowlistOfItsOwn	ran
+test-serial-filter	17.0.14	org.apache.logging.log4j.util.internal.SerializationUtilTest	readWrappedObjectUsesObjectInputFilterOfOuterStream	ran
+test-serial-filter	17.0.14	org.apache.logging.log4j.util.internal.SerializationUtilTest	readWrappedObjectUsesObjectInputFilterOfOuterFilteredStream	ran
+java9-variant-tests	17.0.14	org.apache.logging.log4j.util.java9.StackLocatorJava9IT	testCalcLocationWhenNotInTheStack	ran
+java9-variant-tests	17.0.14	org.apache.logging.log4j.util.java9.StackLocatorJava9IT	testGetCallerClass	ran
+java9-variant-tests	17.0.14	org.apache.logging.log4j.util.java9.StackLocatorJava9IT	testLocateClass	ran
+java9-variant-tests	17.0.14	org.apache.logging.log4j.util.java9.StackLocatorJava9IT	testGetCallerClassViaAnchorClass	ran
+java9-variant-tests	17.0.14	org.apache.logging.log4j.util.java9.StackLocatorJava9IT	testGetCallerClassViaName	ran
+java9-variant-tests	17.0.14	org.apache.logging.log4j.util.java9.StackLocatorJava9IT	testCalcLocation	ran

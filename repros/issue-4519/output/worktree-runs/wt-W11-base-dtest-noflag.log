@@ -1,0 +1,214 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] Apache Log4j BOM                                                   [pom]
+[INFO] Apache Log4j Parent                                                [pom]
+[INFO] Apache Log4j API                                                   [jar]
+[INFO] Apache Log4j API Tests                                             [jar]
+[INFO] 
+[INFO] -----------------< org.apache.logging.log4j:log4j-bom >-----------------
+[INFO] Building Apache Log4j BOM 2.27.0-SNAPSHOT                          [1/4]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-maven-version) @ log4j-bom ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireMavenVersion passed
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-java-version) @ log4j-bom ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-upper-bound-deps) @ log4j-bom ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.RequireUpperBoundDeps passed
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (ban-wildcard-imports) @ log4j-bom ---
+[INFO] Rule 0: org.apache.maven.plugins.enforcer.RestrictImports passed
+[INFO] 
+[INFO] --- build-helper:3.6.1:parse-version (parse-version) @ log4j-bom ---
+[INFO] 
+[INFO] --- xml:1.1.0:validate (validate-changelog) @ log4j-bom ---
+[INFO] 
+[INFO] --- remote-resources:3.3.0:process (process-resource-bundles) @ log4j-bom ---
+[INFO] Preparing remote bundle org.apache.apache.resources:apache-jar-resource-bundle:1.7
+[INFO] Copying 3 resources from 1 bundle.
+[INFO] 
+[INFO] --- flatten:1.7.0:flatten (flatten-revision) @ log4j-bom ---
+[INFO] Generating flattened POM of project org.apache.logging.log4j:log4j-bom:pom:2.27.0-SNAPSHOT...
+[INFO] 
+[INFO] --- flatten:1.7.0:flatten (flatten-bom) @ log4j-bom ---
+[INFO] Generating flattened POM of project org.apache.logging.log4j:log4j-bom:pom:2.27.0-SNAPSHOT...
+[INFO] 
+[INFO] --- clean:3.4.1:clean (delete-module-descriptor) @ log4j-bom ---
+[INFO] 
+[INFO] --- bnd:7.1.0:bnd-process (generate-module-descriptors) @ log4j-bom ---
+[INFO] 
+[INFO] --- cyclonedx:2.9.1:makeAggregateBom (generate-sbom) @ log4j-bom ---
+[INFO] CycloneDX: Resolving Aggregated Dependencies
+[INFO] CycloneDX: Creating BOM version 1.6 with 28 component(s)
+[INFO] CycloneDX: Writing and validating BOM (XML): $HOME/apache/log4j-wt/pr4523/target/bom.xml
+[INFO]            attaching as log4j-bom-2.27.0-SNAPSHOT-cyclonedx.xml
+[INFO] 
+[INFO] >>> spotbugs:4.9.3.0:check (default-spotbugs) > :spotbugs @ log4j-bom >>>
+[INFO] 
+[INFO] --- spotbugs:4.9.3.0:spotbugs (spotbugs) @ log4j-bom ---
+[INFO] Skipping com.github.spotbugs:spotbugs-maven-plugin:4.9.3.0:spotbugs report goal
+[INFO] 
+[INFO] <<< spotbugs:4.9.3.0:check (default-spotbugs) < :spotbugs @ log4j-bom <<<
+[INFO] 
+[INFO] 
+[INFO] --- spotbugs:4.9.3.0:check (default-spotbugs) @ log4j-bom ---
+[INFO] 
+[INFO] --- apache-rat:0.16.1:check (default) @ log4j-bom ---
+[INFO] Rat check: Summary over all files. Unapproved: 0, unknown: 0, generated: 1, approved: 405 licenses.
+[INFO] 
+[INFO] --- spotless:2.44.5:check (default-spotless) @ log4j-bom ---
+[INFO] Spotless.Format is keeping 79 files clean - 0 needs changes to be clean, 0 were already clean, 79 were skipped because caching determined they were already clean
+[INFO] Spotless.Format is keeping 67 files clean - 0 needs changes to be clean, 0 were already clean, 67 were skipped because caching determined they were already clean
+[INFO] Spotless.Java is keeping 15 files clean - 0 needs changes to be clean, 0 were already clean, 15 were skipped because caching determined they were already clean
+[INFO] Spotless.Pom is keeping 1 files clean - 0 needs changes to be clean, 0 were already clean, 1 were skipped because caching determined they were already clean
+[INFO] Spotless.Yaml is keeping 82 files clean - 0 needs changes to be clean, 0 were already clean, 82 were skipped because caching determined they were already clean
+[INFO] 
+[INFO] --- bnd-baseline:7.1.0:baseline (check-api-compat) @ log4j-bom ---
+[INFO] skip project with packaging=pom
+[INFO] 
+[INFO] -------------------< org.apache.logging.log4j:log4j >-------------------
+[INFO] Building Apache Log4j Parent 2.27.0-SNAPSHOT                       [2/4]
+[INFO]   from log4j-parent/pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-maven-version) @ log4j ---
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-java-version) @ log4j ---
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-upper-bound-deps) @ log4j ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.RequireUpperBoundDeps passed
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (ban-wildcard-imports) @ log4j ---
+[INFO] Rule 0: org.apache.maven.plugins.enforcer.RestrictImports passed
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (ban-logging-dependencies) @ log4j ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- build-helper:3.6.1:parse-version (parse-version) @ log4j ---
+[INFO] 
+[INFO] --- clean:3.4.1:clean (delete-module-descriptors) @ log4j ---
+[INFO] 
+[INFO] --- remote-resources:3.3.0:process (process-resource-bundles) @ log4j ---
+[INFO] Preparing remote bundle org.apache.apache.resources:apache-jar-resource-bundle:1.7
+[INFO] Copying 3 resources from 1 bundle.
+[INFO] 
+[INFO] --- flatten:1.7.0:flatten (flatten-revision) @ log4j ---
+[INFO] Generating flattened POM of project org.apache.logging.log4j:log4j:pom:2.27.0-SNAPSHOT...
+[INFO] 
+[INFO] --- clean:3.4.1:clean (delete-module-descriptor) @ log4j ---
+[INFO] 
+[INFO] --- bnd:7.1.0:bnd-process (generate-module-descriptors) @ log4j ---
+[INFO] 
+[INFO] --- cyclonedx:2.9.1:makeAggregateBom (generate-sbom) @ log4j ---
+[INFO] CycloneDX: Resolving Dependencies
+[INFO] CycloneDX: Creating BOM version 1.6 with 6 component(s)
+[INFO] CycloneDX: Writing and validating BOM (XML): $HOME/apache/log4j-wt/pr4523/log4j-parent/target/bom.xml
+[INFO]            attaching as log4j-2.27.0-SNAPSHOT-cyclonedx.xml
+[INFO] 
+[INFO] --- gradle-module-metadata:1.2:gmm (default) @ log4j ---
+[INFO] 
+[INFO] >>> spotbugs:4.9.3.0:check (default-spotbugs) > :spotbugs @ log4j >>>
+[INFO] 
+[INFO] --- spotbugs:4.9.3.0:spotbugs (spotbugs) @ log4j ---
+[INFO] Skipping com.github.spotbugs:spotbugs-maven-plugin:4.9.3.0:spotbugs report goal
+[INFO] 
+[INFO] <<< spotbugs:4.9.3.0:check (default-spotbugs) < :spotbugs @ log4j <<<
+[INFO] 
+[INFO] 
+[INFO] --- spotbugs:4.9.3.0:check (default-spotbugs) @ log4j ---
+[INFO] 
+[INFO] --- apache-rat:0.16.1:check (default) @ log4j ---
+[INFO] Rat check: Summary over all files. Unapproved: 0, unknown: 0, generated: 0, approved: 3 licenses.
+[INFO] 
+[INFO] --- spotless:2.44.5:check (default-spotless) @ log4j ---
+[INFO] Spotless.Pom is keeping 1 files clean - 0 needs changes to be clean, 0 were already clean, 1 were skipped because caching determined they were already clean
+[INFO] 
+[INFO] --- bnd-baseline:7.1.0:baseline (check-api-compat) @ log4j ---
+[INFO] skip project with packaging=pom
+[INFO] 
+[INFO] --- gplus:4.2.0:execute (ban-static-transitive) @ log4j ---
+[INFO] Using plugin classloader, includes GMavenPlus and project classpath.
+[INFO] Using Groovy 4.0.33 to perform execute.
+[INFO] Skipping module descriptor check, since the project type is not `jar`.
+[INFO] 
+[INFO] -----------------< org.apache.logging.log4j:log4j-api >-----------------
+[INFO] Building Apache Log4j API 2.27.0-SNAPSHOT                          [3/4]
+[INFO]   from log4j-api/pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-maven-version) @ log4j-api ---
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-java-version) @ log4j-api ---
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (enforce-upper-bound-deps) @ log4j-api ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.RequireUpperBoundDeps passed
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (ban-wildcard-imports) @ log4j-api ---
+[INFO] Rule 0: org.apache.maven.plugins.enforcer.RestrictImports passed
+[INFO] 
+[INFO] --- enforcer:3.5.0:enforce (ban-logging-dependencies) @ log4j-api ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.dependency.BannedDependencies passed
+[INFO] 
+[INFO] --- build-helper:3.6.1:parse-version (parse-version) @ log4j-api ---
+[INFO] 
+[INFO] --- clean:3.4.1:clean (delete-module-descriptors) @ log4j-api ---
+[INFO] Deleting $HOME/apache/log4j-wt/pr4523/log4j-api/target/classes (includes = [module-info.class, META-INF/versions/**], excludes = [])
+[INFO] 
+[INFO] --- remote-resources:3.3.0:process (process-resource-bundles) @ log4j-api ---
+[INFO] Preparing remote bundle org.apache.apache.resources:apache-jar-resource-bundle:1.7
+[INFO] Copying 3 resources from 1 bundle.
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ log4j-api ---
+[WARNING] 2 problems were encountered while building the effective model for org.apache.yetus:audience-annotations:jar:0.5.0 during dependency collection step for plugin (use -X to see details)
+[INFO] Copying 2 resources from src/main/resources to target/classes
+[INFO] Copying 3 resources from target/maven-shared-archive-resources to target/classes
+[INFO] 
+[INFO] --- flatten:1.7.0:flatten (flatten-revision) @ log4j-api ---
+[INFO] Generating flattened POM of project org.apache.logging.log4j:log4j-api:jar:2.27.0-SNAPSHOT...
+[INFO] 
+[INFO] --- clean:3.4.1:clean (delete-module-descriptor) @ log4j-api ---
+[INFO] Deleting $HOME/apache/log4j-wt/pr4523/log4j-api/target/classes (includes = [module-info.class], excludes = [])
+[INFO] 
+[INFO] --- compiler:3.14.0:compile (default-compile) @ log4j-api ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- bnd:7.1.0:bnd-process (generate-module-descriptors) @ log4j-api ---
+[WARNING] $HOME/apache/log4j-wt/pr4523/log4j-api/.flattened-pom.xml [0:0]: jpms.jarname calculated module names from file name: [org.osgi.core-6.0.0, org.osgi.resource-1.0.0, org.osgi.service.serviceloader-1.0.0]
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ log4j-api ---
+[INFO] skip non existing resourceDirectory $HOME/apache/log4j-wt/pr4523/log4j-api/src/test/resources
+[INFO] Copying 3 resources from target/maven-shared-archive-resources to target/test-classes
+[INFO] 
+[INFO] --- compiler:3.14.0:testCompile (default-testCompile) @ log4j-api ---
+[INFO] No sources to compile
+[INFO] 
+[INFO] --- surefire:3.5.2:test (default-test) @ log4j-api ---
+[INFO] Tests will run in random order. To reproduce ordering use flag -Dsurefire.runOrder.random.seed=326511781737500
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for Apache Log4j BOM 2.27.0-SNAPSHOT:
+[INFO] 
+[INFO] Apache Log4j BOM ................................... SUCCESS [  6.548 s]
+[INFO] Apache Log4j Parent ................................ SUCCESS [  0.903 s]
+[INFO] Apache Log4j API ................................... FAILURE [  0.936 s]
+[INFO] Apache Log4j API Tests ............................. SKIPPED
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  8.736 s
+[INFO] Finished at: 2026-12-04T05:14:30+05:30
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.5.2:test (default-test) on project log4j-api: No tests matching pattern "org.apache.logging.log4j.util.StringsTest" were executed! (Set -Dsurefire.failIfNoSpecifiedTests=false to ignore this error.) -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException
+[ERROR] 
+[ERROR] After correcting the problems, you can resume the build with the command
+[ERROR]   mvn <args> -rf :log4j-api

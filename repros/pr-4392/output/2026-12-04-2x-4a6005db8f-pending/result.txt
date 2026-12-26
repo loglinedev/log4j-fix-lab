@@ -1,0 +1,7 @@
+classpath log4j jars: $HOME/apache/log4j-fix-lab/repros/pr-4392/log4j-pr-4392-repro/target/jars/2x-4a6005db8f/log4j-api-2.27.0-SNAPSHOT.jar $HOME/apache/log4j-fix-lab/repros/pr-4392/log4j-pr-4392-repro/target/jars/2x-4a6005db8f/log4j-core-2.27.0-SNAPSHOT.jar 
+archives at return=1
+non-daemon threads at return=[Log4j2-TF-1-RollingFileManager-1]
+main returning at 1796368213788
+files left: app-1.log.gz=317367 app.log=366680 
+PASS control: archive written and valid observed=gz=1 corrupt=0
+PASS JVM exits on its own after main returns observed=process gone after 1.8s (cap 25s)

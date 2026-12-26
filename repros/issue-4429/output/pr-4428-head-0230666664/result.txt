@@ -1,0 +1,9 @@
+classpath: target/classes:target/pr-4428-head-jars/log4j-api-2.27.0-SNAPSHOT.jar
+openjdk version "17.0.14" 2025-01-21
+PASS control statuslogger-init expected=no-throw observed=ok
+PASS control level-granted-by-name expected=INFO observed=INFO
+PASS control logmanager-getLogger expected=no-throw observed=ok
+PASS deny-props statuslogger-init expected=no-throw observed=ok
+PASS deny-props level-granted-by-name expected=INFO observed=INFO
+PASS deny-env statuslogger-init expected=no-throw observed=ok
+PASS deny-env level-granted-by-name expected=DEBUG observed=DEBUG

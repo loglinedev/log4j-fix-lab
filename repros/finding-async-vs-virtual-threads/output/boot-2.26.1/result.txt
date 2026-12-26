@@ -1,0 +1,14 @@
+Spring Boot 3.4.3, log4j-core 2.26.1, openjdk version "21.0.12.1" 2026-08-18 LTS, ab -k -n 50000 -c 16, 5 runs, 5 log lines per request
+logging | virtual threads | runs | requests/s | mean ms | p99 ms | failed | server CPU us/request
+off | false | 5 | 18153-24863 | 0.64-0.88 | 1 | 0 | 51.8-180.0
+off | true | 5 | 20507-22904 | 0.70-0.78 | 1 | 0 | 53.4-170.0
+sync | false | 5 | 22179-23070 | 0.69-0.72 | 1 | 0 | 58.2-205.0
+sync | true | 5 | 17035-22595 | 0.71-0.94 | 1 | 0 | 59.0-151.6
+async-disruptor | false | 5 | 20941-25038 | 0.64-0.76 | 1 | 0 | 73.8-211.8
+async-disruptor | true | 5 | 22251-24614 | 0.65-0.72 | 1 | 0 | 70.8-141.8
+off | virtual threads false | log lines expected 0 | written 0 | lost 0
+off | virtual threads true | log lines expected 0 | written 0 | lost 0
+sync | virtual threads false | log lines expected 1400005 | written 1400005 | lost 0
+sync | virtual threads true | log lines expected 1400005 | written 1400005 | lost 0
+async-disruptor | virtual threads false | log lines expected 1400005 | written 1400005 | lost 0
+async-disruptor | virtual threads true | log lines expected 1400005 | written 1400005 | lost 0

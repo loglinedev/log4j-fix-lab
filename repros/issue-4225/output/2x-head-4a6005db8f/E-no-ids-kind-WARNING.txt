@@ -1,0 +1,5 @@
+warning: [Log4j] The `GraalVmProcessor` annotation processor is missing the recommended `log4j.graalvm.groupId` and `log4j.graalvm.artifactId` options.
+  To follow the GraalVM recommendations, please add the following options to your build tool:
+    -Alog4j.graalvm.groupId=<groupId>
+    -Alog4j.graalvm.artifactId=<artifactId>
+1 warning

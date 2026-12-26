@@ -1,0 +1,101 @@
+#### base · 2026-12-25 13:11:02 IST · Darwin 27.0.0 arm64
+#### java: openjdk version "17.0.14" 2025-01-21
+worktree $HOME/apache/log4j-wt/pr4576 at e1a25b66fc86c824ffa16821fcfb79ced1e98a44 on review/pr-4576; origin/2.x ea152e344e0d8b1fc22d7b675f1cda74a17b446a
+variant: base
+diff --git a/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/OutputStreamManager.java b/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/OutputStreamManager.java
+index b4ed783dc7..9b0a58dab5 100644
+--- a/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/OutputStreamManager.java
++++ b/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/OutputStreamManager.java
+@@ -320,14 +320,6 @@ public class OutputStreamManager extends AbstractManager implements ByteBufferDe
+         } catch (final IOException ex) {
+             logError("Unable to close stream", ex);
+             return false;
+-        } finally {
+-            // Clear the reference to the closed stream, so that a subsequent write
+-            // lazily creates a new stream instead of writing to the closed one.
+-            // This allows a RollingFileManager to recover when reopening the active
+-            // file after a rollover fails transiently.
+-            if (outputStream == stream) {
+-                outputStream = null;
+-            }
+         }
+         return true;
+     }
+diff --git a/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/RollingRandomAccessFileManager.java b/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/RollingRandomAccessFileManager.java
+index 175f766ee4..60c51b353b 100644
+--- a/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/RollingRandomAccessFileManager.java
++++ b/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/RollingRandomAccessFileManager.java
+@@ -377,12 +377,6 @@ public class RollingRandomAccessFileManager extends RollingFileManager {
+             } catch (final IOException e) {
+                 logError("Unable to close RandomAccessFile", e);
+                 return false;
+-            } finally {
+-                // Clear the reference to the closed file, so that a subsequent write
+-                // lazily reopens it instead of writing to the closed one. This allows
+-                // recovery when reopening the active file after a rollover fails
+-                // transiently.
+-                randomAccessFile = null;
+             }
+         }
+         return true;
+== $HOME/apache/log4j-wt/mvn1 ./mvnw -B -o -Dsurefire.failIfNoSpecifiedTests=false -Dmaven.test.failure.ignore=true -Dspotless.check.skip=true -Dmaven.javadoc.skip=true -pl log4j-core-test -am package -Dtest=<14 classes>
+	at org.apache.logging.log4j.core.appender.rolling.RollingRandomAccessFileManagerReopenTest.testWriteRecoversAfterTransientRolloverReopenFailure(RollingRandomAccessFileManagerReopenTest.java:72)
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.550 s <<< FAILURE! -- in org.apache.logging.log4j.core.appender.rolling.RollingRandomAccessFileManagerReopenTest
+[ERROR] org.apache.logging.log4j.core.appender.rolling.RollingRandomAccessFileManagerReopenTest.testWriteRecoversAfterTransientRolloverReopenFailure(File) -- Time elapsed: 0.514 s <<< ERROR!
+	at org.apache.logging.log4j.core.appender.rolling.RollingRandomAccessFileManagerReopenTest.testWriteRecoversAfterTransientRolloverReopenFailure(RollingRandomAccessFileManagerReopenTest.java:75)
+	at org.apache.logging.log4j.core.appender.rolling.RollingFileManagerTest.testWriteRecoversAfterTransientRolloverReopenFailure(RollingFileManagerTest.java:343)
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.838 s -- in org.apache.logging.log4j.core.appender.OutputStreamAppenderTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.871 s -- in org.apache.logging.log4j.core.appender.rolling.RollingRandomAccessFileManagerTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.172 s -- in org.apache.logging.log4j.core.appender.OutputStreamManagerTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.213 s -- in org.apache.logging.log4j.core.appender.rolling.RollingRandomAccessFileAppenderCreateOnDemandTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.321 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDirectWriteTest
+	at org.apache.logging.log4j.core.net.TcpSocketManagerTest.getContentFormatShouldReportResolvedAddressForLocalhost(TcpSocketManagerTest.java:28)
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.384 s -- in org.apache.logging.log4j.core.net.TcpSocketManagerTest
+	at org.apache.logging.log4j.core.appender.SocketAppenderTest.testTcpAppenderDeadlock(SocketAppenderTest.java:229)
+[ERROR] Tests run: 50, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 3.012 s <<< FAILURE! -- in org.apache.logging.log4j.core.appender.rolling.RollingFileManagerTest
+[ERROR] org.apache.logging.log4j.core.appender.rolling.RollingFileManagerTest.testWriteRecoversAfterTransientRolloverReopenFailure(File) -- Time elapsed: 0.140 s <<< ERROR!
+	at org.apache.logging.log4j.core.appender.rolling.RollingFileManagerTest.testWriteRecoversAfterTransientRolloverReopenFailure(RollingFileManagerTest.java:350)
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.175 s -- in org.apache.logging.log4j.core.appender.ConsoleAppenderTest
+	at org.apache.logging.log4j.core.appender.SocketAppenderTest.testTcpAppenderNoWait(SocketAppenderTest.java:261)
+	at org.apache.logging.log4j.core.appender.SocketAppenderTest.testTcpAppenderNoWait(SocketAppenderTest.java:270)
+	at org.apache.logging.log4j.core.appender.SocketAppenderTest.testTcpAppenderNoWait(SocketAppenderTest.java:270)
+[WARNING] Tests run: 6, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 1.497 s -- in org.apache.logging.log4j.core.appender.SocketAppenderTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.487 s -- in org.apache.logging.log4j.core.appender.SocketAppenderReconnectTest
+	at org.apache.logging.log4j.core.appender.TlsSocketAppenderTest.createLoggerContext(TlsSocketAppenderTest.java:283)
+	at org.apache.logging.log4j.core.appender.TlsSocketAppenderTest.connectionFailsOnHostNameMismatch(TlsSocketAppenderTest.java:228)
+	at org.apache.logging.log4j.core.appender.TlsSocketAppenderTest.createLoggerContext(TlsSocketAppenderTest.java:283)
+	at org.apache.logging.log4j.core.appender.TlsSocketAppenderTest.connectionFailsOnHostNameMismatch(TlsSocketAppenderTest.java:228)
+[INFO] Tests run: 28, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.647 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderSizeTest
+	at org.apache.logging.log4j.core.appender.TlsSocketAppenderTest.createLoggerContext(TlsSocketAppenderTest.java:283)
+	at org.apache.logging.log4j.core.appender.TlsSocketAppenderTest.connectionFailsOnHostNameMismatch(TlsSocketAppenderTest.java:228)
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 6.111 s -- in org.apache.logging.log4j.core.appender.TlsSocketAppenderTest
+[WARNING] Tests run: 13, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 18.09 s -- in org.apache.logging.log4j.core.appender.FileAppenderTest
+[ERROR] Errors: 
+[ERROR]   RollingFileManagerTest.testWriteRecoversAfterTransientRolloverReopenFailure:350 » AppenderLogging Error writing to stream /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/junit-17872476851994491329/app.log
+[ERROR]   RollingRandomAccessFileManagerReopenTest.testWriteRecoversAfterTransientRolloverReopenFailure:75 » AppenderLogging Error writing to RandomAccessFile /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/junit-14525239416858202320/app.log
+[ERROR] Tests run: 160, Failures: 0, Errors: 2, Skipped: 2
+[ERROR] 
+	at org.apache.logging.log4j.core.appender.rolling.RollingRandomAccessFileManagerReopenTest.testWriteRecoversAfterTransientRolloverReopenFailure(RollingRandomAccessFileManagerReopenTest.java:72)
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.436 s <<< FAILURE! -- in org.apache.logging.log4j.core.appender.rolling.RollingRandomAccessFileManagerReopenTest
+[ERROR] org.apache.logging.log4j.core.appender.rolling.RollingRandomAccessFileManagerReopenTest.testWriteRecoversAfterTransientRolloverReopenFailure(File) -- Time elapsed: 0.413 s <<< ERROR!
+	at org.apache.logging.log4j.core.appender.rolling.RollingRandomAccessFileManagerReopenTest.testWriteRecoversAfterTransientRolloverReopenFailure(RollingRandomAccessFileManagerReopenTest.java:75)
+	at org.apache.logging.log4j.core.appender.rolling.RollingFileManagerTest.testWriteRecoversAfterTransientRolloverReopenFailure(RollingFileManagerTest.java:343)
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.614 s -- in org.apache.logging.log4j.core.appender.rolling.RollingRandomAccessFileManagerTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.746 s -- in org.apache.logging.log4j.core.appender.OutputStreamManagerTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.847 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderDirectWriteTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.949 s -- in org.apache.logging.log4j.core.appender.rolling.RollingRandomAccessFileAppenderCreateOnDemandTest
+	at org.apache.logging.log4j.core.net.TcpSocketManagerTest.getContentFormatShouldReportResolvedAddressForLocalhost(TcpSocketManagerTest.java:28)
+[ERROR] Tests run: 1, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 0.063 s <<< FAILURE! -- in org.apache.logging.log4j.core.appender.SocketAppenderTest
+[ERROR] org.apache.logging.log4j.core.appender.SocketAppenderTest -- Time elapsed: 0.063 s <<< ERROR!
+	at org.apache.logging.log4j.core.appender.SocketAppenderTest.setupClass(SocketAppenderTest.java:76)
+		at org.apache.logging.log4j.core.appender.SocketAppenderTest.cleanupClass(SocketAppenderTest.java:86)
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.273 s -- in org.apache.logging.log4j.core.net.TcpSocketManagerTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.310 s -- in org.apache.logging.log4j.core.appender.OutputStreamAppenderTest
+[ERROR] Tests run: 50, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 2.242 s <<< FAILURE! -- in org.apache.logging.log4j.core.appender.rolling.RollingFileManagerTest
+[ERROR] org.apache.logging.log4j.core.appender.rolling.RollingFileManagerTest.testWriteRecoversAfterTransientRolloverReopenFailure(File) -- Time elapsed: 0.049 s <<< ERROR!
+	at org.apache.logging.log4j.core.appender.rolling.RollingFileManagerTest.testWriteRecoversAfterTransientRolloverReopenFailure(RollingFileManagerTest.java:350)
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.501 s -- in org.apache.logging.log4j.core.appender.SocketAppenderReconnectTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.515 s -- in org.apache.logging.log4j.core.appender.ConsoleAppenderTest
+[INFO] Tests run: 28, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.952 s -- in org.apache.logging.log4j.core.appender.rolling.RollingAppenderSizeTest
+	at org.apache.logging.log4j.core.appender.TlsSocketAppenderTest.createLoggerContext(TlsSocketAppenderTest.java:283)
+	at org.apache.logging.log4j.core.appender.TlsSocketAppenderTest.connectionFailsOnHostNameMismatch(TlsSocketAppenderTest.java:228)

@@ -1,0 +1,6 @@
+CORE=3.0.0-SNAPSHOT
+SPAN trace=7f249feab4db45a04e6fd3059aec79c7
+APP ERROR probe.TracingMain mdc={spanId=56503f3b0671d08f, span_id=56503f3b0671d08f, traceId=7f249feab4db45a04e6fd3059aec79c7, trace_flags=03, trace_id=7f249feab4db45a04e6fd3059aec79c7, user=alice} - in span
+java.lang.IllegalStateException: x
+	at probe.TracingMain.main(TracingMain.java:32)
+APP INFO probe.TracingMain mdc={user=alice} - after span

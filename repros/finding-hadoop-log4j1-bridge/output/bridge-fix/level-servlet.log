@@ -1,0 +1,2 @@
+2026-12-13T05:36:42.647151Z main ERROR Found configuration file `log4j.properties` for the inactive `org.apache.log4j.config.PropertiesConfigurationFactory`. This `ConfigurationFactory` implementation might be inactive due to a missing dependency or a disabled feature.
+RESULT level-servlet PASS slf4j debug before=false after=true servlet reports DEBUG=true

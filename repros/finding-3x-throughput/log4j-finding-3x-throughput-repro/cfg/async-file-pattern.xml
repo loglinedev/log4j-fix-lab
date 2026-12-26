@@ -1,0 +1,8 @@
+<Configuration status="ERROR">
+  <Appenders>
+    <File name="F" fileName="${sys:bench.out:-target}/async-file-pattern.log" append="false" immediateFlush="false">
+      <PatternLayout pattern="%d %p [%t] %c %X{requestId} - %m%n"/>
+    </File>
+  </Appenders>
+  <Loggers><AsyncRoot level="info"><AppenderRef ref="F"/></AsyncRoot></Loggers>
+</Configuration>

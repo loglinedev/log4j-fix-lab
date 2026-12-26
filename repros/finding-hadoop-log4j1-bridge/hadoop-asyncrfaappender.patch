@@ -1,0 +1,473 @@
+diff --git a/hadoop-hdfs-project/hadoop-hdfs/src/main/java/org/apache/hadoop/hdfs/util/AsyncRFAAppender.java b/hadoop-hdfs-project/hadoop-hdfs/src/main/java/org/apache/hadoop/hdfs/util/AsyncRFAAppender.java
+index 276e5b0987a..ff436c4efdf 100644
+--- a/hadoop-hdfs-project/hadoop-hdfs/src/main/java/org/apache/hadoop/hdfs/util/AsyncRFAAppender.java
++++ b/hadoop-hdfs-project/hadoop-hdfs/src/main/java/org/apache/hadoop/hdfs/util/AsyncRFAAppender.java
+@@ -19,21 +19,33 @@
+ package org.apache.hadoop.hdfs.util;
+ 
+ import java.io.IOException;
++import java.util.concurrent.ArrayBlockingQueue;
++import java.util.concurrent.BlockingQueue;
++import java.util.concurrent.TimeUnit;
+ 
+-import org.apache.log4j.AsyncAppender;
++import org.apache.log4j.AppenderSkeleton;
++import org.apache.log4j.Layout;
+ import org.apache.log4j.PatternLayout;
+ import org.apache.log4j.RollingFileAppender;
++import org.apache.log4j.helpers.CountingQuietWriter;
+ import org.apache.log4j.spi.LoggingEvent;
+ 
+ /**
+  * Until we migrate to log4j2, use this appender for namenode audit logger as well as
+  * datanode and namenode metric loggers with log4j properties, if async logging is required with
+  * RFA.
+- * This appender will take parameters necessary to supply RollingFileAppender to AsyncAppender.
+- * While migrating to log4j2, we can directly wrap RFA appender to Async appender as part of
+- * log4j2 properties. However, same is not possible with log4j1 properties.
++ * This appender formats each event on the calling thread and writes it to a rolling file on a
++ * separate thread. It uses only the Log4j 1 classes that reload4j and the Log4j 2 bridge
++ * (log4j-1.2-api) both provide, so it does not extend org.apache.log4j.AsyncAppender.
+  */
+-public class AsyncRFAAppender extends AsyncAppender {
++public class AsyncRFAAppender extends AppenderSkeleton {
++
++  /**
++   * The default buffer size, the same as in org.apache.log4j.AsyncAppender.
++   */
++  public static final int DEFAULT_BUFFER_SIZE = 128;
++
++  private static final long POLL_INTERVAL_MS = 100;
+ 
+   /**
+    * The default maximum file size is 10MB.
+@@ -62,40 +74,116 @@ public class AsyncRFAAppender extends AsyncAppender {
+    */
+   private int bufferSize = DEFAULT_BUFFER_SIZE;
+ 
+-  private RollingFileAppender rollingFileAppender = null;
++  private Layout lineLayout = null;
++
++  private LineWriter lineWriter = null;
++
++  private BlockingQueue<String> lines = null;
++
++  private Thread dispatcher = null;
+ 
+   private volatile boolean isRollingFileAppenderAssigned = false;
+ 
++  private volatile boolean isClosed = false;
++
+   @Override
+   public void append(LoggingEvent event) {
+-    if (rollingFileAppender == null) {
+-      appendRFAToAsyncAppender();
++    if (isClosed) {
++      return;
++    }
++    if (!isRollingFileAppenderAssigned) {
++      startRollingFileWriter();
++    }
++    String line = format(event);
++    if (!blocking) {
++      lines.offer(line);
++      return;
++    }
++    try {
++      while (!isClosed && !lines.offer(line, POLL_INTERVAL_MS, TimeUnit.MILLISECONDS)) {
++        if (!dispatcher.isAlive()) {
++          return;
++        }
++      }
++    } catch (InterruptedException e) {
++      Thread.currentThread().interrupt();
+     }
+-    super.append(event);
+   }
+ 
+-  private synchronized void appendRFAToAsyncAppender() {
++  private String format(LoggingEvent event) {
++    String line = lineLayout.format(event);
++    if (!lineLayout.ignoresThrowable()) {
++      return line;
++    }
++    String[] throwableLines = event.getThrowableStrRep();
++    if (throwableLines == null) {
++      return line;
++    }
++    StringBuilder builder = new StringBuilder(line);
++    for (String throwableLine : throwableLines) {
++      builder.append(throwableLine).append(Layout.LINE_SEP);
++    }
++    return builder.toString();
++  }
++
++  private synchronized void startRollingFileWriter() {
+     if (!isRollingFileAppenderAssigned) {
+-      PatternLayout patternLayout;
+       if (conversionPattern != null) {
+-        patternLayout = new PatternLayout(conversionPattern);
++        lineLayout = new PatternLayout(conversionPattern);
+       } else {
+-        patternLayout = new PatternLayout();
++        lineLayout = new PatternLayout();
+       }
+       try {
+-        rollingFileAppender = new RollingFileAppender(patternLayout, fileName, true);
++        lineWriter = new LineWriter(lineLayout, fileName);
+       } catch (IOException e) {
+         throw new RuntimeException(e);
+       }
+-      rollingFileAppender.setMaxBackupIndex(maxBackupIndex);
+-      rollingFileAppender.setMaxFileSize(maxFileSize);
+-      this.addAppender(rollingFileAppender);
++      lineWriter.setMaxBackupIndex(maxBackupIndex);
++      lineWriter.setMaxFileSize(maxFileSize);
++      lines = new ArrayBlockingQueue<>(Math.max(1, bufferSize));
++      dispatcher = new Thread(this::writeLines, "AsyncRFAAppender-Dispatcher-" + fileName);
++      dispatcher.setDaemon(true);
++      dispatcher.start();
+       isRollingFileAppenderAssigned = true;
+-      super.setBlocking(blocking);
+-      super.setBufferSize(bufferSize);
+     }
+   }
+ 
++  private void writeLines() {
++    try {
++      while (!isClosed || !lines.isEmpty()) {
++        String line = lines.poll(POLL_INTERVAL_MS, TimeUnit.MILLISECONDS);
++        if (line != null) {
++          lineWriter.writeLine(line);
++        }
++      }
++    } catch (InterruptedException e) {
++      Thread.currentThread().interrupt();
++    }
++  }
++
++  @Override
++  public void close() {
++    synchronized (this) {
++      if (isClosed) {
++        return;
++      }
++      isClosed = true;
++    }
++    if (dispatcher != null) {
++      try {
++        dispatcher.join();
++      } catch (InterruptedException e) {
++        Thread.currentThread().interrupt();
++      }
++      lineWriter.close();
++    }
++  }
++
++  @Override
++  public boolean requiresLayout() {
++    return false;
++  }
++
+   public String getMaxFileSize() {
+     return maxFileSize;
+   }
+@@ -143,4 +231,25 @@ public int getBufferSize() {
+   public void setBufferSize(int bufferSize) {
+     this.bufferSize = bufferSize;
+   }
++
++  /**
++   * Writes lines that are already formatted and rolls the file over by size.
++   */
++  private static final class LineWriter extends RollingFileAppender {
++
++    LineWriter(Layout layout, String fileName) throws IOException {
++      super(layout, fileName, true);
++    }
++
++    synchronized void writeLine(String line) {
++      if (qw == null) {
++        return;
++      }
++      qw.write(line);
++      qw.flush();
++      if (((CountingQuietWriter) qw).getCount() >= getMaximumFileSize()) {
++        rollOver();
++      }
++    }
++  }
+ }
+diff --git a/hadoop-hdfs-project/hadoop-hdfs/src/test/java/org/apache/hadoop/hdfs/server/datanode/TestDataNodeMetricsLogger.java b/hadoop-hdfs-project/hadoop-hdfs/src/test/java/org/apache/hadoop/hdfs/server/datanode/TestDataNodeMetricsLogger.java
+index 3692c4b7d94..588978e08f8 100644
+--- a/hadoop-hdfs-project/hadoop-hdfs/src/test/java/org/apache/hadoop/hdfs/server/datanode/TestDataNodeMetricsLogger.java
++++ b/hadoop-hdfs-project/hadoop-hdfs/src/test/java/org/apache/hadoop/hdfs/server/datanode/TestDataNodeMetricsLogger.java
+@@ -41,10 +41,10 @@
+ import org.apache.hadoop.hdfs.HdfsConfiguration;
+ import org.apache.hadoop.hdfs.MiniDFSCluster;
+ import org.apache.hadoop.hdfs.server.namenode.PatternMatchingAppender;
++import org.apache.hadoop.hdfs.util.AsyncRFAAppender;
+ import org.apache.hadoop.metrics2.util.MBeans;
+ import org.apache.hadoop.test.GenericTestUtils;
+ import org.apache.log4j.Appender;
+-import org.apache.log4j.AsyncAppender;
+ import org.junit.jupiter.api.AfterEach;
+ import org.junit.jupiter.api.Test;
+ 
+@@ -129,7 +129,7 @@ public void testMetricsLoggerIsAsync() throws IOException {
+     org.apache.log4j.Logger logger = org.apache.log4j.Logger.getLogger(DataNode.METRICS_LOG_NAME);
+     @SuppressWarnings("unchecked")
+     List<Appender> appenders = Collections.list(logger.getAllAppenders());
+-    assertTrue(appenders.get(0) instanceof AsyncAppender);
++    assertTrue(appenders.get(0) instanceof AsyncRFAAppender);
+   }
+ 
+   /**
+@@ -159,12 +159,6 @@ public Boolean get() {
+     dn.shutdown();
+   }
+ 
+-  private void addAppender(org.apache.log4j.Logger logger, Appender appender) {
+-    @SuppressWarnings("unchecked")
+-    List<Appender> appenders = Collections.list(logger.getAllAppenders());
+-    ((AsyncAppender) appenders.get(0)).addAppender(appender);
+-  }
+-
+   public interface TestFakeMetricMXBean {
+     int getFakeMetric();
+   }
+diff --git a/hadoop-hdfs-project/hadoop-hdfs/src/test/java/org/apache/hadoop/hdfs/server/namenode/TestAuditLogs.java b/hadoop-hdfs-project/hadoop-hdfs/src/test/java/org/apache/hadoop/hdfs/server/namenode/TestAuditLogs.java
+index 4aeaeaa638e..8806b0ac3b9 100644
+--- a/hadoop-hdfs-project/hadoop-hdfs/src/test/java/org/apache/hadoop/hdfs/server/namenode/TestAuditLogs.java
++++ b/hadoop-hdfs-project/hadoop-hdfs/src/test/java/org/apache/hadoop/hdfs/server/namenode/TestAuditLogs.java
+@@ -36,6 +36,7 @@
+ import org.apache.hadoop.hdfs.DFSTestUtil;
+ import org.apache.hadoop.hdfs.HdfsConfiguration;
+ import org.apache.hadoop.hdfs.MiniDFSCluster;
++import org.apache.hadoop.hdfs.util.AsyncRFAAppender;
+ import org.apache.hadoop.hdfs.web.WebHdfsConstants;
+ import org.apache.hadoop.hdfs.web.WebHdfsTestUtil;
+ import org.apache.hadoop.hdfs.web.WebHdfsFileSystem;
+@@ -43,7 +44,6 @@
+ import org.apache.hadoop.security.UserGroupInformation;
+ import org.apache.hadoop.test.GenericTestUtils.LogCapturer;
+ import org.apache.log4j.Appender;
+-import org.apache.log4j.AsyncAppender;
+ import org.apache.log4j.Logger;
+ 
+ import org.junit.jupiter.api.AfterEach;
+@@ -125,7 +125,7 @@ public void setupCluster() throws Exception {
+         "org.apache.hadoop.hdfs.server.namenode.FSNamesystem.audit");
+     @SuppressWarnings("unchecked")
+     List<Appender> appenders = Collections.list(logger.getAllAppenders());
+-    assertTrue(appenders.get(0) instanceof AsyncAppender);
++    assertTrue(appenders.get(0) instanceof AsyncRFAAppender);
+     
+     fnames = util.getFileNames(fileName);
+     util.waitReplication(fs, fileName, (short)3);
+diff --git a/hadoop-hdfs-project/hadoop-hdfs/src/test/java/org/apache/hadoop/hdfs/server/namenode/TestNameNodeMetricsLogger.java b/hadoop-hdfs-project/hadoop-hdfs/src/test/java/org/apache/hadoop/hdfs/server/namenode/TestNameNodeMetricsLogger.java
+index 05f09a5259e..92f3f70b8dc 100644
+--- a/hadoop-hdfs-project/hadoop-hdfs/src/test/java/org/apache/hadoop/hdfs/server/namenode/TestNameNodeMetricsLogger.java
++++ b/hadoop-hdfs-project/hadoop-hdfs/src/test/java/org/apache/hadoop/hdfs/server/namenode/TestNameNodeMetricsLogger.java
+@@ -25,10 +25,10 @@
+ import org.slf4j.LoggerFactory;
+ import org.apache.hadoop.conf.Configuration;
+ import org.apache.hadoop.hdfs.HdfsConfiguration;
++import org.apache.hadoop.hdfs.util.AsyncRFAAppender;
+ import org.apache.hadoop.metrics2.util.MBeans;
+ import org.apache.hadoop.test.GenericTestUtils;
+ import org.apache.log4j.Appender;
+-import org.apache.log4j.AsyncAppender;
+ 
+ import org.junit.jupiter.api.Test;
+ 
+@@ -67,7 +67,7 @@ public void testMetricsLoggerIsAsync() throws IOException {
+     org.apache.log4j.Logger logger = org.apache.log4j.Logger.getLogger(NameNode.METRICS_LOG_NAME);
+     @SuppressWarnings("unchecked")
+     List<Appender> appenders = Collections.list(logger.getAllAppenders());
+-    assertTrue(appenders.get(0) instanceof AsyncAppender);
++    assertTrue(appenders.get(0) instanceof AsyncRFAAppender);
+   }
+ 
+   /**
+diff --git a/hadoop-hdfs-project/hadoop-hdfs/src/test/java/org/apache/hadoop/hdfs/util/TestAsyncRFAAppender.java b/hadoop-hdfs-project/hadoop-hdfs/src/test/java/org/apache/hadoop/hdfs/util/TestAsyncRFAAppender.java
+new file mode 100644
+index 00000000000..355d94f24ba
+--- /dev/null
++++ b/hadoop-hdfs-project/hadoop-hdfs/src/test/java/org/apache/hadoop/hdfs/util/TestAsyncRFAAppender.java
+@@ -0,0 +1,175 @@
++/**
++ * Licensed to the Apache Software Foundation (ASF) under one
++ * or more contributor license agreements.  See the NOTICE file
++ * distributed with this work for additional information
++ * regarding copyright ownership.  The ASF licenses this file
++ * to you under the Apache License, Version 2.0 (the
++ * "License"); you may not use this file except in compliance
++ * with the License.  You may obtain a copy of the License at
++ *
++ *     http://www.apache.org/licenses/LICENSE-2.0
++ *
++ * Unless required by applicable law or agreed to in writing, software
++ * distributed under the License is distributed on an "AS IS" BASIS,
++ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
++ * See the License for the specific language governing permissions and
++ * limitations under the License.
++ */
++package org.apache.hadoop.hdfs.util;
++
++import static org.junit.jupiter.api.Assertions.assertEquals;
++import static org.junit.jupiter.api.Assertions.assertFalse;
++import static org.junit.jupiter.api.Assertions.assertTrue;
++
++import java.io.File;
++import java.io.IOException;
++import java.nio.charset.StandardCharsets;
++import java.nio.file.Files;
++import java.nio.file.Path;
++import java.util.ArrayList;
++import java.util.HashSet;
++import java.util.List;
++import java.util.Set;
++import java.util.concurrent.TimeUnit;
++
++import org.apache.log4j.Level;
++import org.apache.log4j.Logger;
++import org.junit.jupiter.api.AfterEach;
++import org.junit.jupiter.api.BeforeEach;
++import org.junit.jupiter.api.Test;
++import org.junit.jupiter.api.Timeout;
++import org.junit.jupiter.api.io.TempDir;
++
++/**
++ * Tests {@link AsyncRFAAppender}.
++ */
++public class TestAsyncRFAAppender {
++
++  private static final String LOGGER_NAME = TestAsyncRFAAppender.class.getName();
++
++  @TempDir
++  private Path directory;
++
++  private Logger logger;
++
++  private AsyncRFAAppender appender;
++
++  @BeforeEach
++  public void setUp() {
++    logger = Logger.getLogger(LOGGER_NAME);
++    logger.setLevel(Level.INFO);
++    logger.setAdditivity(false);
++  }
++
++  @AfterEach
++  public void tearDown() {
++    logger.removeAppender(appender);
++    appender.close();
++  }
++
++  private void attachAppender(String maxFileSize, int maxBackupIndex, boolean blocking,
++      int bufferSize) {
++    appender = new AsyncRFAAppender();
++    appender.setName("ASYNCRFA-" + directory.getFileName());
++    appender.setFileName(new File(directory.toFile(), "test.log").getPath());
++    appender.setConversionPattern("%p %c: %m%n");
++    appender.setMaxFileSize(maxFileSize);
++    appender.setMaxBackupIndex(maxBackupIndex);
++    appender.setBlocking(blocking);
++    appender.setBufferSize(bufferSize);
++    logger.addAppender(appender);
++  }
++
++  private List<String> writtenLines() throws IOException {
++    List<String> lines = new ArrayList<>();
++    File[] files = directory.toFile().listFiles();
++    for (File file : files) {
++      lines.addAll(Files.readAllLines(file.toPath(), StandardCharsets.UTF_8));
++    }
++    return lines;
++  }
++
++  @Test
++  @Timeout(value = 60, unit = TimeUnit.SECONDS)
++  public void testEveryLineIsWrittenAcrossRolledFiles() throws Exception {
++    attachAppender("4KB", 60, true, 16);
++    final int threadCount = 4;
++    final int linesPerThread = 500;
++    Thread[] writers = new Thread[threadCount];
++    for (int t = 0; t < threadCount; t++) {
++      final int id = t;
++      writers[t] = new Thread(() -> {
++        for (int i = 0; i < linesPerThread; i++) {
++          logger.info("line-" + id + "-" + i);
++        }
++      });
++      writers[t].start();
++    }
++    for (Thread writer : writers) {
++      writer.join();
++    }
++    appender.close();
++
++    List<String> lines = writtenLines();
++    Set<String> distinctLines = new HashSet<>(lines);
++    assertEquals(threadCount * linesPerThread, lines.size());
++    assertEquals(threadCount * linesPerThread, distinctLines.size());
++    assertTrue(distinctLines.contains("INFO " + LOGGER_NAME + ": line-0-0"));
++    assertTrue(directory.toFile().listFiles().length > 1);
++    assertTrue(new File(directory.toFile(), "test.log.1").exists());
++  }
++
++  @Test
++  @Timeout(value = 60, unit = TimeUnit.SECONDS)
++  public void testStackTraceIsWritten() throws Exception {
++    attachAppender("1MB", 1, true, AsyncRFAAppender.DEFAULT_BUFFER_SIZE);
++    logger.info("failed", new IllegalStateException("expected-in-test"));
++    appender.close();
++
++    List<String> lines = writtenLines();
++    assertEquals("INFO " + LOGGER_NAME + ": failed", lines.get(0));
++    assertEquals("java.lang.IllegalStateException: expected-in-test", lines.get(1));
++    assertTrue(lines.get(2).contains("testStackTraceIsWritten"));
++  }
++
++  @Test
++  @Timeout(value = 60, unit = TimeUnit.SECONDS)
++  public void testNonBlockingAppendDropsEventsWhenBufferIsFull() throws Exception {
++    attachAppender("1MB", 1, false, 1);
++    final int eventCount = 20000;
++    for (int i = 0; i < eventCount; i++) {
++      logger.info("line-" + i);
++    }
++    appender.close();
++
++    List<String> lines = writtenLines();
++    assertFalse(lines.isEmpty());
++    assertTrue(lines.size() <= eventCount);
++    assertEquals(lines.size(), new HashSet<>(lines).size());
++  }
++
++  @Test
++  @Timeout(value = 60, unit = TimeUnit.SECONDS)
++  public void testCloseWritesBufferedEventsAndLaterEventsAreIgnored() throws Exception {
++    attachAppender("1MB", 1, true, 1024);
++    for (int i = 0; i < 1000; i++) {
++      logger.info("line-" + i);
++    }
++    appender.close();
++    logger.info("after-close");
++    appender.close();
++
++    List<String> lines = writtenLines();
++    assertEquals(1000, lines.size());
++    assertFalse(lines.contains("INFO " + LOGGER_NAME + ": after-close"));
++  }
++
++  @Test
++  @Timeout(value = 60, unit = TimeUnit.SECONDS)
++  public void testCloseWithoutAnyEvent() {
++    attachAppender("1MB", 1, true, AsyncRFAAppender.DEFAULT_BUFFER_SIZE);
++    appender.close();
++
++    assertEquals(0, directory.toFile().listFiles().length);
++  }
++}

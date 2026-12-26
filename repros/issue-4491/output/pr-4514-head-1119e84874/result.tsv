@@ -1,0 +1,45 @@
+j2-2.20.0+j3-3.2.3	reporter: configuration loaded	Jackson3YamlConfiguration:$HOME/apache/log4j-fix-lab/repros/issue-4491/output/pr-4514-head-1119e84874/j2-2.20.0+j3-3.2.3/reporter/log4j2.yaml
+j2-2.20.0+j3-3.2.3	reporter: app.log (additivity: yes, expected 2 lines)	[org.example.Service m, org.example.Service m]
+j2-2.20.0+j3-3.2.3	reporter: seed.log (append: yes, expected [seed, appended])	[seed, appended]
+j2-2.20.0+j3-3.2.3	minimal: configuration loaded	Jackson3YamlConfiguration:$HOME/apache/log4j-fix-lab/repros/issue-4491/output/pr-4514-head-1119e84874/j2-2.20.0+j3-3.2.3/minimal/log4j2.yaml
+j2-2.20.0+j3-3.2.3	minimal: seed.log (append: yes, expected [seed, appended])	[seed, appended]
+j2-2.20.0	reporter: configuration loaded	YamlConfiguration:$HOME/apache/log4j-fix-lab/repros/issue-4491/output/pr-4514-head-1119e84874/j2-2.20.0/reporter/log4j2.yaml
+j2-2.20.0	reporter: app.log (additivity: yes, expected 2 lines)	[org.example.Service m, org.example.Service m]
+j2-2.20.0	reporter: seed.log (append: yes, expected [seed, appended])	[seed, appended]
+j2-2.20.0	minimal: configuration loaded	YamlConfiguration:$HOME/apache/log4j-fix-lab/repros/issue-4491/output/pr-4514-head-1119e84874/j2-2.20.0/minimal/log4j2.yaml
+j2-2.20.0	minimal: seed.log (append: yes, expected [seed, appended])	[seed, appended]
+j3-3.2.3	reporter: configuration loaded	Jackson3YamlConfiguration:$HOME/apache/log4j-fix-lab/repros/issue-4491/output/pr-4514-head-1119e84874/j3-3.2.3/reporter/log4j2.yaml
+j3-3.2.3	reporter: app.log (additivity: yes, expected 2 lines)	[org.example.Service m, org.example.Service m]
+j3-3.2.3	reporter: seed.log (append: yes, expected [seed, appended])	[seed, appended]
+j3-3.2.3	minimal: configuration loaded	Jackson3YamlConfiguration:$HOME/apache/log4j-fix-lab/repros/issue-4491/output/pr-4514-head-1119e84874/j3-3.2.3/minimal/log4j2.yaml
+j3-3.2.3	minimal: seed.log (append: yes, expected [seed, appended])	[seed, appended]
+j2-2.9.0+j3-3.0.0	reporter: configuration loaded	Jackson3YamlConfiguration:$HOME/apache/log4j-fix-lab/repros/issue-4491/output/pr-4514-head-1119e84874/j2-2.9.0+j3-3.0.0/reporter/log4j2.yaml
+j2-2.9.0+j3-3.0.0	reporter: app.log (additivity: yes, expected 2 lines)	[org.example.Service m, org.example.Service m]
+j2-2.9.0+j3-3.0.0	reporter: seed.log (append: yes, expected [seed, appended])	[seed, appended]
+j2-2.9.0+j3-3.0.0	minimal: configuration loaded	Jackson3YamlConfiguration:$HOME/apache/log4j-fix-lab/repros/issue-4491/output/pr-4514-head-1119e84874/j2-2.9.0+j3-3.0.0/minimal/log4j2.yaml
+j2-2.9.0+j3-3.0.0	minimal: seed.log (append: yes, expected [seed, appended])	[seed, appended]
+j2-2.9.0	reporter: configuration loaded	YamlConfiguration:$HOME/apache/log4j-fix-lab/repros/issue-4491/output/pr-4514-head-1119e84874/j2-2.9.0/reporter/log4j2.yaml
+j2-2.9.0	reporter: app.log (additivity: yes, expected 2 lines)	[org.example.Service m, org.example.Service m]
+j2-2.9.0	reporter: seed.log (append: yes, expected [seed, appended])	[seed, appended]
+j2-2.9.0	minimal: configuration loaded	YamlConfiguration:$HOME/apache/log4j-fix-lab/repros/issue-4491/output/pr-4514-head-1119e84874/j2-2.9.0/minimal/log4j2.yaml
+j2-2.9.0	minimal: seed.log (append: yes, expected [seed, appended])	[seed, appended]
+j3-3.0.0	reporter: configuration loaded	Jackson3YamlConfiguration:$HOME/apache/log4j-fix-lab/repros/issue-4491/output/pr-4514-head-1119e84874/j3-3.0.0/reporter/log4j2.yaml
+j3-3.0.0	reporter: app.log (additivity: yes, expected 2 lines)	[org.example.Service m, org.example.Service m]
+j3-3.0.0	reporter: seed.log (append: yes, expected [seed, appended])	[seed, appended]
+j3-3.0.0	minimal: configuration loaded	Jackson3YamlConfiguration:$HOME/apache/log4j-fix-lab/repros/issue-4491/output/pr-4514-head-1119e84874/j3-3.0.0/minimal/log4j2.yaml
+j3-3.0.0	minimal: seed.log (append: yes, expected [seed, appended])	[seed, appended]
+j2-2.23.0+j3-3.3.0	reporter: configuration loaded	Jackson3YamlConfiguration:$HOME/apache/log4j-fix-lab/repros/issue-4491/output/pr-4514-head-1119e84874/j2-2.23.0+j3-3.3.0/reporter/log4j2.yaml
+j2-2.23.0+j3-3.3.0	reporter: app.log (additivity: yes, expected 2 lines)	[org.example.Service m, org.example.Service m]
+j2-2.23.0+j3-3.3.0	reporter: seed.log (append: yes, expected [seed, appended])	[seed, appended]
+j2-2.23.0+j3-3.3.0	minimal: configuration loaded	Jackson3YamlConfiguration:$HOME/apache/log4j-fix-lab/repros/issue-4491/output/pr-4514-head-1119e84874/j2-2.23.0+j3-3.3.0/minimal/log4j2.yaml
+j2-2.23.0+j3-3.3.0	minimal: seed.log (append: yes, expected [seed, appended])	[seed, appended]
+j2-2.23.0	reporter: configuration loaded	YamlConfiguration:$HOME/apache/log4j-fix-lab/repros/issue-4491/output/pr-4514-head-1119e84874/j2-2.23.0/reporter/log4j2.yaml
+j2-2.23.0	reporter: app.log (additivity: yes, expected 2 lines)	[org.example.Service m, org.example.Service m]
+j2-2.23.0	reporter: seed.log (append: yes, expected [seed, appended])	[seed, appended]
+j2-2.23.0	minimal: configuration loaded	YamlConfiguration:$HOME/apache/log4j-fix-lab/repros/issue-4491/output/pr-4514-head-1119e84874/j2-2.23.0/minimal/log4j2.yaml
+j2-2.23.0	minimal: seed.log (append: yes, expected [seed, appended])	[seed, appended]
+j3-3.3.0	reporter: configuration loaded	Jackson3YamlConfiguration:$HOME/apache/log4j-fix-lab/repros/issue-4491/output/pr-4514-head-1119e84874/j3-3.3.0/reporter/log4j2.yaml
+j3-3.3.0	reporter: app.log (additivity: yes, expected 2 lines)	[org.example.Service m, org.example.Service m]
+j3-3.3.0	reporter: seed.log (append: yes, expected [seed, appended])	[seed, appended]
+j3-3.3.0	minimal: configuration loaded	Jackson3YamlConfiguration:$HOME/apache/log4j-fix-lab/repros/issue-4491/output/pr-4514-head-1119e84874/j3-3.3.0/minimal/log4j2.yaml
+j3-3.3.0	minimal: seed.log (append: yes, expected [seed, appended])	[seed, appended]

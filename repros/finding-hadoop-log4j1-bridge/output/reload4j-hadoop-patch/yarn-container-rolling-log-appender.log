@@ -1,0 +1,1 @@
+RESULT yarn-container-rolling-log-appender PASS last line in syslog=true rolled=true files=[log4j.properties(507b), syslog(216b), syslog.1(324b), syslog.2(324b)]

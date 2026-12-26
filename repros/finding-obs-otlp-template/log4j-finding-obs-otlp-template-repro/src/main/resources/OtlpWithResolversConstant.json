@@ -1,0 +1,27 @@
+{
+  "resourceLogs": [
+    {
+      "resource": {
+        "attributes": [
+          {"key": "service.name", "value": {"stringValue": "orders"}}
+        ]
+      },
+      "scopeLogs": [
+        {
+          "scope": {"name": {"$resolver": "logger", "field": "name"}},
+          "logRecords": [
+            {
+              "timeUnixNano": {"$resolver": "timestamp", "epoch": {"unit": "nanos"}},
+              "severityNumber": {"$resolver": "otlpSeverity"},
+              "severityText": {"$resolver": "level", "field": "name"},
+              "body": {"stringValue": {"$resolver": "message", "stringified": true}},
+              "attributes": {"$resolver": "otlpAttributes"},
+              "traceId": {"$resolver": "mdc", "key": "trace_id"},
+              "spanId": {"$resolver": "mdc", "key": "span_id"}
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

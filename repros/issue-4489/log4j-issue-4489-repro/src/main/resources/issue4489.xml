@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+  <Appenders>
+    <Console name="MS"><PatternLayout pattern="%d{HH:mm:ss.SSS}{UTC}"/></Console>
+    <Console name="S"><PatternLayout pattern="%d{HH:mm:ss}{UTC}"/></Console>
+    <Console name="DEFAULT"><PatternLayout pattern="%d{DEFAULT}{UTC}"/></Console>
+    <Console name="MINUTE"><PatternLayout pattern="%d{yyyy-MM-dd HH:mm}{UTC}"/></Console>
+    <Console name="UNIX_MILLIS"><PatternLayout pattern="%d{UNIX_MILLIS}"/></Console>
+    <Console name="JSON">
+      <JsonTemplateLayout eventTemplate='{"t":{"$resolver":"timestamp","pattern":{"format":"HH:mm:ss.SSS","timeZone":"UTC"}}}'/>
+    </Console>
+    <File name="FILE" fileName="target/issue4489-clock.log" append="false">
+      <PatternLayout pattern="%d{HH:mm:ss.SSS}{UTC}|%m%n"/>
+    </File>
+  </Appenders>
+  <Loggers>
+    <Logger name="clock" level="INFO" additivity="false"><AppenderRef ref="FILE"/></Logger>
+    <Root level="OFF"/>
+  </Loggers>
+</Configuration>

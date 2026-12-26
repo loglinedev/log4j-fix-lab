@@ -1,0 +1,5 @@
+TRIAL 2x-4a6005db8f 0 lead=2210us init=4358us tick=07:37:08.000 rolloverWall=+2ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 1 lead=847us init=2192us tick=07:37:09.000 rolloverWall=+1ms prevFileTime=tick0ms currentFileTime=tick1ms HIT files={app-073709.log=B: written after the first fire, app.log=C: written after the second fire} lineA=LOST
+TRIAL 2x-4a6005db8f 2 lead=2399us init=8626us tick=07:37:11.000 rolloverWall=+2ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+TRIAL 2x-4a6005db8f 3 lead=697us init=1645us tick=07:37:12.000 rolloverWall=+1ms prevFileTime=tick-1000ms currentFileTime=tick0ms ok
+SIG RACE 2x-4a6005db8f statusDebug=true load=0 maxLead=3000us hits=1 of 4 starts (fired before the tick passed: 4, named right: 3, too late for this tick: 0, scheduler errors: 0, other: 0) initMedian=4358us | hits/fired by lead bucket: 0us:0/0 300us:0/0 600us:1/2 900us:0/0 1200us:0/0 1500us:0/0 1800us:0/0 2100us:0/2 2400us:0/0 2700us:0/0

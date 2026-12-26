@@ -1,0 +1,11 @@
+<Configuration status="WARN">
+  <Appenders>
+    <Http name="H" url="${sys:bench.sink}/log">
+      <PatternLayout pattern="%d %p %X{requestId} %m%n"/>
+    </Http>
+    <Async name="A" bufferSize="262144"><AppenderRef ref="H"/></Async>
+  </Appenders>
+  <Loggers>
+    <Root level="info"><AppenderRef ref="A"/></Root>
+  </Loggers>
+</Configuration>

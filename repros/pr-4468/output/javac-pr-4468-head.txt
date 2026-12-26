@@ -1,0 +1,37 @@
+## pr-4468-head: log4j-core module file lists 5 annotation libraries: jspecify biz.aQute.bnd.annotation error_prone_annotations org.osgi.annotation.bundle org.osgi.annotation.versioning
+### class path
+as published                                  javac exit 1  warnings 6  missing edu.umd.cs.findbugs.annotations.SuppressFBWarnings
+    $HOME/apache/log4j-fix-lab/repros/pr-4468/log4j-pr-4468-repro/target/stage/pr-4468-head/log4j-core-3.0.0-SNAPSHOT.jar(/org/apache/logging/log4j/core/appender/FileManager.class): warning: Cannot find annotation method 
+    $HOME/apache/log4j-fix-lab/repros/pr-4468/log4j-pr-4468-repro/target/stage/pr-4468-head/log4j-core-3.0.0-SNAPSHOT.jar(/org/apache/logging/log4j/core/appender/FileManager.class): warning: Cannot find annotation method 
+    $HOME/apache/log4j-fix-lab/repros/pr-4468/log4j-pr-4468-repro/target/stage/pr-4468-head/log4j-core-3.0.0-SNAPSHOT.jar(/org/apache/logging/log4j/core/appender/FileManager.class): warning: Cannot find annotation method 
+    $HOME/apache/log4j-fix-lab/repros/pr-4468/log4j-pr-4468-repro/target/stage/pr-4468-head/log4j-core-3.0.0-SNAPSHOT.jar(/org/apache/logging/log4j/core/appender/FileManager.class): warning: Cannot find annotation method 
+    $HOME/apache/log4j-fix-lab/repros/pr-4468/log4j-pr-4468-repro/target/stage/pr-4468-head/log4j-core-3.0.0-SNAPSHOT.jar(/org/apache/logging/log4j/core/util/NetUtils.class): warning: Cannot find annotation method 'value(
+    $HOME/apache/log4j-fix-lab/repros/pr-4468/log4j-pr-4468-repro/target/stage/pr-4468-head/log4j-core-3.0.0-SNAPSHOT.jar(/org/apache/logging/log4j/core/util/NetUtils.class): warning: Cannot find annotation method 'justif
+    error: warnings found and -Werror specified
+    1 error
+without jspecify                              javac exit 1  warnings 6  missing edu.umd.cs.findbugs.annotations.SuppressFBWarnings
+without biz.aQute.bnd.annotation              javac exit 1  warnings 8  missing aQute.bnd.annotation.spi.ServiceConsumer edu.umd.cs.findbugs.annotations.SuppressFBWarnings
+without error_prone_annotations               javac exit 1  warnings 6  missing edu.umd.cs.findbugs.annotations.SuppressFBWarnings
+without org.osgi.annotation.bundle            javac exit 1  warnings 14  missing edu.umd.cs.findbugs.annotations.SuppressFBWarnings org.osgi.annotation.bundle.Requirement org.osgi.annotation.bundle.Requirements
+without org.osgi.annotation.versioning        javac exit 1  warnings 6  missing edu.umd.cs.findbugs.annotations.SuppressFBWarnings
+as published plus spotbugs-annotations        javac exit 0  warnings 0  missing -
+consumer adds the five 2.x libraries itself   javac exit 1  warnings 6  missing edu.umd.cs.findbugs.annotations.SuppressFBWarnings
+consumer adds the five and spotbugs itself    javac exit 0  warnings 0  missing -
+### module path, module-info requires log4j core and plugins
+as published                                  javac exit 1  warnings 6  missing edu.umd.cs.findbugs.annotations.SuppressFBWarnings
+    $HOME/apache/log4j-fix-lab/repros/pr-4468/log4j-pr-4468-repro/target/stage/pr-4468-head/log4j-core-3.0.0-SNAPSHOT.jar(/org/apache/logging/log4j/core/appender/FileManager.class): warning: Cannot find annotation method 
+    $HOME/apache/log4j-fix-lab/repros/pr-4468/log4j-pr-4468-repro/target/stage/pr-4468-head/log4j-core-3.0.0-SNAPSHOT.jar(/org/apache/logging/log4j/core/appender/FileManager.class): warning: Cannot find annotation method 
+    $HOME/apache/log4j-fix-lab/repros/pr-4468/log4j-pr-4468-repro/target/stage/pr-4468-head/log4j-core-3.0.0-SNAPSHOT.jar(/org/apache/logging/log4j/core/appender/FileManager.class): warning: Cannot find annotation method 
+    $HOME/apache/log4j-fix-lab/repros/pr-4468/log4j-pr-4468-repro/target/stage/pr-4468-head/log4j-core-3.0.0-SNAPSHOT.jar(/org/apache/logging/log4j/core/appender/FileManager.class): warning: Cannot find annotation method 
+    $HOME/apache/log4j-fix-lab/repros/pr-4468/log4j-pr-4468-repro/target/stage/pr-4468-head/log4j-core-3.0.0-SNAPSHOT.jar(/org/apache/logging/log4j/core/util/NetUtils.class): warning: Cannot find annotation method 'value(
+    $HOME/apache/log4j-fix-lab/repros/pr-4468/log4j-pr-4468-repro/target/stage/pr-4468-head/log4j-core-3.0.0-SNAPSHOT.jar(/org/apache/logging/log4j/core/util/NetUtils.class): warning: Cannot find annotation method 'justif
+    error: warnings found and -Werror specified
+    1 error
+without jspecify                              javac exit 1  warnings 6  missing edu.umd.cs.findbugs.annotations.SuppressFBWarnings
+without biz.aQute.bnd.annotation              javac exit 1  warnings 8  missing aQute.bnd.annotation.spi.ServiceConsumer edu.umd.cs.findbugs.annotations.SuppressFBWarnings
+without error_prone_annotations               javac exit 1  warnings 6  missing edu.umd.cs.findbugs.annotations.SuppressFBWarnings
+without org.osgi.annotation.bundle            javac exit 1  warnings 14  missing edu.umd.cs.findbugs.annotations.SuppressFBWarnings org.osgi.annotation.bundle.Requirement org.osgi.annotation.bundle.Requirements
+without org.osgi.annotation.versioning        javac exit 1  warnings 6  missing edu.umd.cs.findbugs.annotations.SuppressFBWarnings
+as published plus spotbugs-annotations        javac exit 0  warnings 0  missing -
+consumer adds the five 2.x libraries itself   javac exit 1  warnings 6  missing edu.umd.cs.findbugs.annotations.SuppressFBWarnings
+consumer adds the five and spotbugs itself    javac exit 0  warnings 0  missing -

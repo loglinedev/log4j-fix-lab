@@ -1,0 +1,17 @@
+mode: reporter
+status-lines: 8
+status: ERROR The parameter is null: fileName
+status: ERROR Could not create plugin of type class org.apache.logging.log4j.core.appender.FileAppender for element File
+status: ERROR No text provided for StringMatchFilter
+status: ERROR Could not create plugin of type class org.apache.logging.log4j.core.filter.StringMatchFilter for element StringMatchFilter
+status: ERROR Console contains an invalid element or attribute "bogusAttr"
+status: ERROR Null object returned for File in Appenders.
+status: ERROR Appender references must contain a reference
+status: ERROR Null object returned for AppenderRef in Logger.
+reported-as-invalid: [Console:bogusAttr]
+PASS config-loaded: created by the configuration: host.log
+PASS validation-error-reported: a status line names 'fileName'
+PASS validation-error-reported: a status line names 'Appender references must contain a reference'
+PASS control-truly-invalid-reported: Console:bogusAttr
+PASS no-valid-attribute-or-element-reported: falsely reported []
+RESULT reporter PASS

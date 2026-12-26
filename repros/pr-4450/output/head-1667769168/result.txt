@@ -1,0 +1,21 @@
+conf=cron.xml evaluateOnStartup=true label=head-1667769168 run=20261204T072110Z api=log4j-api-2.27.0-SNAPSHOT.jar core=log4j-core-2.27.0-SNAPSHOT.jar sha1=892209d5f4f6
+## E1
+run=A start=1796368873203 period=1796368872000 offsetInPeriod=1203
+run=A logged=8 end=1796368874284
+run=B start=1796368881203 period=1796368880000 offsetInPeriod=1203
+run=B logged=85 end=1796368890312
+FILE app-2026-12-04-12-51-12.log linesA=8 linesB=0 name-minus-period-of-first-line=0s
+FILE app-2026-12-04-12-51-20.log linesA=0 linesB=25 name-minus-period-of-first-line=0s
+FILE app-2026-12-04-12-51-24.log linesA=0 linesB=39 name-minus-period-of-first-line=0s
+FILE app.log linesA=0 linesB=21
+SIG written=93 found=93 lost=0 | run A's lines are in: [app-2026-12-04-12-51-12.log (name minus period of run A's file = 0s)]
+## E2
+run=A start=1796368893201 period=1796368892000 offsetInPeriod=1201
+run=A logged=39 end=1796368897537
+run=B start=1796368905204 period=1796368904000 offsetInPeriod=1204
+run=B logged=85 end=1796368914305
+FILE app-2026-12-04-12-51-32.log linesA=14 linesB=0 name-minus-period-of-first-line=-4s
+FILE app-2026-12-04-12-51-44.log linesA=0 linesB=25 name-minus-period-of-first-line=0s
+FILE app-2026-12-04-12-51-48.log linesA=0 linesB=39 name-minus-period-of-first-line=0s
+FILE app.log linesA=0 linesB=21
+SIG written=124 found=99 lost=25 | run A's lines are in: [app-2026-12-04-12-51-32.log (name minus period of run A's file = 0s)]

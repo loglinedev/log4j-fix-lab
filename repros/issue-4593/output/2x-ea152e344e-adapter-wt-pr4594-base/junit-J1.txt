@@ -1,0 +1,15 @@
+	at org.apache.logging.log4j.core.issue4593.Issue4593ReproTest.closeRemovesShutdownListener(Issue4593ReproTest.java:55)
+[ERROR]   Issue4593ReproTest.closeRemovesShutdownListener:55 still registered after close() ==> expected: <false> but was: <true>
+[ERROR] org.apache.logging.log4j.core.issue4593.Issue4593ReproTest.closeRemovesShutdownListener -- Time elapsed: 0.090 s <<< FAILURE!
+[ERROR] org.apache.logging.log4j.core.issue4593.Issue4593ReproTest.closeRemovesShutdownListener -- Time elapsed: 0.123 s <<< FAILURE!
+[ERROR] org.apache.logging.log4j.core.issue4593.Issue4593ReproTest.closeRemovesShutdownListener -- Time elapsed: 0.134 s <<< FAILURE!
+[ERROR] org.apache.logging.log4j.core.issue4593.Issue4593ReproTest.closeRemovesShutdownListener -- Time elapsed: 0.136 s <<< FAILURE!
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.099 s <<< FAILURE! -- in org.apache.logging.log4j.core.issue4593.Issue4593ReproTest
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.131 s <<< FAILURE! -- in org.apache.logging.log4j.core.issue4593.Issue4593ReproTest
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.143 s <<< FAILURE! -- in org.apache.logging.log4j.core.issue4593.Issue4593ReproTest
+[ERROR] Tests run: 1, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.144 s <<< FAILURE! -- in org.apache.logging.log4j.core.issue4593.Issue4593ReproTest
+#### 2x-3f259a78c5-pr4594-tests-adapter-from-2x-ea152e344e · 2026-12-25 12:59:32 IST · Darwin 27.0.0 arm64
+#### java: openjdk version "17.0.14" 2025-01-21
+== T1 org.apache.logging.log4j.spi.LoggerAdapterTest and J1 org.apache.logging.log4j.core.issue4593.Issue4593ReproTest: $HOME/apache/log4j-wt/mvn1 ./mvnw -pl log4j-api-test,log4j-core-test -am package
+variant: base
+worktree $HOME/apache/log4j-wt/pr4594 at 353d0c42353e6769978b95c5fbe9ff5de2763aef on review/pr-4594; origin/2.x ea152e344e0d8b1fc22d7b675f1cda74a17b446a

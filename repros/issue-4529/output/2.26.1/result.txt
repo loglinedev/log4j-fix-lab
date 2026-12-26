@@ -1,0 +1,11 @@
+#### 2.26.1 prevfire · 20261204T013202Z · jars: log4j-core-2.26.1.jar log4j-api-2.26.1.jar 
+SIG PREVFIRE late0ms=fire-1000 late1ms=fire-1000 late50ms=fire-1000 late999ms=fire-1000
+#### 2.26.1 forced run 1 of 3 · 20261204T013315Z-1 · jars: log4j-core-2.26.1.jar log4j-api-2.26.1.jar 
+SIG FORCED firstArchiveNamedAfter=ended-period(expected) lineA=kept files=[app-070316.log, app-070317.log, app.log]
+#### 2.26.1 forced run 2 of 3 · 20261204T013317Z-2 · jars: log4j-core-2.26.1.jar log4j-api-2.26.1.jar 
+SIG FORCED firstArchiveNamedAfter=ended-period(expected) lineA=kept files=[app-070317.log, app-070318.log, app.log]
+#### 2.26.1 forced run 3 of 3 · 20261204T013318Z-3 · jars: log4j-core-2.26.1.jar log4j-api-2.26.1.jar 
+SIG FORCED firstArchiveNamedAfter=ended-period(expected) lineA=kept files=[app-070318.log, app-070319.log, app.log]
+#### 2.26.1 warm · one JVM, 150 starts, lead 0..3000 us before a tick, status debug, busy threads 0 · 20261204T015925Z · jars: log4j-core-2.26.1.jar log4j-api-2.26.1.jar 
+TRIAL 2.26.1 0 lead=1194us init=6358us tick=07:29:26.000 SCHEDULER-ERROR
+SIG RACE 2.26.1 statusDebug=true load=0 maxLead=3000us hits=0 of 150 starts (fired before the tick passed: 146, named right: 146, too late for this tick: 3, scheduler errors: 1, other: 0) initMedian=640us | hits/fired by lead bucket: 0us:0/3 300us:0/15 600us:0/14 900us:0/18 1200us:0/12 1500us:0/19 1800us:0/17 2100us:0/15 2400us:0/16 2700us:0/17

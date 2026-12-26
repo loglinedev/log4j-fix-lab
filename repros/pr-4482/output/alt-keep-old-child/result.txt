@@ -1,0 +1,45 @@
+classpath: target/classes:target/alt-keep-old-child-jars/log4j-api-2.27.0-SNAPSHOT.jar:target/alt-keep-old-child-jars/log4j-core-2.27.0-SNAPSHOT.jar
+== S1
+  started, factory set with ConfigurationFactory.setConfigurationFactory(XmlConfigurationFactory)
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=INFO second=INFO
+2026-12-03T19:20:33.120718Z main WARN Unable to reload configuration second, keeping the current composite configuration
+2026-12-03T19:20:33.121808Z main ERROR No logging configuration
+  reload, second file deleted
+    thrown: nothing | active configuration replaced: true
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=DEBUG second=INFO
+  reload, both files back (first=WARN second=TRACE)
+    thrown: nothing | active configuration replaced: true
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=WARN second=TRACE
+== S2
+  started, factory set with ConfigurationFactory.setConfigurationFactory(XmlConfigurationFactory)
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=INFO second=INFO
+2026-12-03T19:20:33.341578Z main WARN Unable to reload configuration first, keeping the current composite configuration
+2026-12-03T19:20:33.343798Z main ERROR No logging configuration
+  reload, first file deleted
+    thrown: nothing | active configuration replaced: true
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, second] first=absent second=DEBUG
+  reload, both files back (first=WARN second=TRACE)
+    thrown: nothing | active configuration replaced: true
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=WARN second=TRACE
+== S3
+  started, factory set with ConfigurationFactory.setConfigurationFactory(XmlConfigurationFactory)
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=INFO second=INFO
+2026-12-03T19:20:33.562666Z main WARN Unable to reload configuration first, keeping the current composite configuration
+2026-12-03T19:20:33.563150Z main WARN Unable to reload configuration second, keeping the current composite configuration
+2026-12-03T19:20:33.563712Z main ERROR No logging configuration
+2026-12-03T19:20:33.563816Z main ERROR No logging configuration
+  reload, both files deleted
+    thrown: nothing | active configuration replaced: true
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, second] first=absent second=INFO
+  reload, both files back (first=WARN second=TRACE)
+    thrown: nothing | active configuration replaced: true
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=WARN second=TRACE
+== S8
+  started, factory set with ConfigurationFactory.setConfigurationFactory(XmlConfigurationFactory)
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=INFO second=INFO
+  reload, nothing lost, both files changed
+    thrown: nothing | active configuration replaced: true
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=DEBUG second=DEBUG
+  reload, both files back (first=WARN second=TRACE)
+    thrown: nothing | active configuration replaced: true
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=WARN second=TRACE

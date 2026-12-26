@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+  <Properties>
+    <Property name="CBRACE" value="}"/>
+    <Property name="tzPattern" value="%d{HH:mm:ss}{GMT+00}"/>
+  </Properties>
+  <Appenders>
+    <File name="file" fileName="${sys:outdir}/app.log" append="false">
+      <PatternLayout pattern="${sys:undefined.tz:-%d{HH:mm:ss$}{GMT+00$}} %m%n"/>
+    </File>
+    <File name="sec" fileName="${sys:outdir}/sec.log" append="false">
+      <PatternLayout pattern="[$${ctx:c}] [$${ctx:missing:-d}] [%X{c}] %m%n"/>
+    </File>
+    <RollingFile name="rolling" fileName="${sys:outdir}/roll.log"
+                 filePattern="${sys:undefined.pattern:-${sys:outdir}/roll.%d{yyyy-MM-dd$}.%i.log.gz}">
+      <PatternLayout pattern="%m%n"/>
+      <SizeBasedTriggeringPolicy size="200"/>
+    </RollingFile>
+  </Appenders>
+  <Loggers>
+    <Root level="INFO">
+      <AppenderRef ref="file"/>
+    </Root>
+    <Logger name="sec" level="INFO" additivity="false">
+      <AppenderRef ref="sec"/>
+    </Logger>
+    <Logger name="roll" level="INFO" additivity="false">
+      <AppenderRef ref="rolling"/>
+    </Logger>
+  </Loggers>
+</Configuration>

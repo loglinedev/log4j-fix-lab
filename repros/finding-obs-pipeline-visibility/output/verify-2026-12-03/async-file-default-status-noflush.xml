@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration >
+  <Appenders>
+    <File name="F" fileName="${sys:probe.file}" append="false" immediateFlush="false">
+      <PatternLayout pattern="%m%n"/>
+    </File>
+  </Appenders>
+  <Loggers><AsyncRoot level="INFO"><AppenderRef ref="F"/></AsyncRoot></Loggers>
+</Configuration>

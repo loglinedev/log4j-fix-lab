@@ -1,0 +1,1 @@
+LOGGED INFO HelloBase - hello from the image

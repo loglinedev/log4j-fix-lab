@@ -1,0 +1,1 @@
+{"s": "${sys:otel.service.name:-unknown_service}"}

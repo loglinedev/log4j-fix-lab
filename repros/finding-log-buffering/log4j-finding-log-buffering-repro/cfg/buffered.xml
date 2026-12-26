@@ -1,0 +1,6 @@
+<Configuration status="WARN">
+  <Appenders><File name="F" fileName="${sys:bench.out}/app.log" immediateFlush="false" append="false"><PatternLayout pattern="%d %p %X{requestId} %m%n"/></File>
+    <RequestBuffer name="B" flushLevel="WARN" capacity="256"><AppenderRef ref="F"/></RequestBuffer>
+  </Appenders>
+  <Loggers><Root level="debug" includeLocation="false"><AppenderRef ref="B"/></Root></Loggers>
+</Configuration>

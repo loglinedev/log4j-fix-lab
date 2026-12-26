@@ -1,0 +1,29 @@
+== 8-rewrite-no-policy.xml on 2.x-4a6005db8f ==
+2026-12-04T00:42:12.032593Z main ERROR An exception occurred processing Appender REWRITE
+java.lang.NullPointerException: Cannot invoke "org.apache.log4j.rewrite.RewritePolicy.rewrite(org.apache.log4j.spi.LoggingEvent)" because "this.policy" is null
+	at org.apache.log4j.bridge.RewritePolicyAdapter.rewrite(RewritePolicyAdapter.java:40)
+	at org.apache.logging.log4j.core.appender.rewrite.RewriteAppender.append(RewriteAppender.java:86)
+	at org.apache.logging.log4j.core.config.AppenderControl.tryCallAppender(AppenderControl.java:160)
+	at org.apache.logging.log4j.core.config.AppenderControl.callAppender0(AppenderControl.java:133)
+	at org.apache.logging.log4j.core.config.AppenderControl.callAppenderPreventRecursion(AppenderControl.java:124)
+	at org.apache.logging.log4j.core.config.AppenderControl.callAppender(AppenderControl.java:88)
+	at org.apache.logging.log4j.core.config.LoggerConfig.callAppenders(LoggerConfig.java:807)
+	at org.apache.logging.log4j.core.config.LoggerConfig.processLogEvent(LoggerConfig.java:765)
+	at org.apache.logging.log4j.core.config.LoggerConfig.log(LoggerConfig.java:741)
+	at org.apache.logging.log4j.core.config.LoggerConfig.log(LoggerConfig.java:650)
+	at org.apache.logging.log4j.core.config.DefaultReliabilityStrategy.log(DefaultReliabilityStrategy.java:53)
+	at org.apache.logging.log4j.core.Logger.logMessage(Logger.java:173)
+	at org.apache.log4j.Category.maybeLog(Category.java:560)
+	at org.apache.log4j.Category.info(Category.java:474)
+	at repro.Repro.main(Repro.java:52)
+
+log4j jar            : log4j-1.2-api-2.27.0-SNAPSHOT.jar
+configuration        : 8-rewrite-no-policy.xml
+file on disk         : via-rewrite.log (0 bytes)
+loopback connections : 0
+CountingAppender     : 0 instance(s)
+root logger appenders: []
+Log4j 2 Configuration: XmlConfiguration ["FILE_VIA_REWRITE", "REWRITE"]
+exit: 0
+content of via-rewrite.log: 
+

@@ -1,0 +1,1 @@
+RESULT reset-then-appender-in-code | early debug enabled=true debug events at the appender=1 error events at the appender=1

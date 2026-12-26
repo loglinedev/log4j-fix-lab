@@ -1,0 +1,56 @@
+log4j-core 2.26.1 , openjdk version "21.0.13.1" 2026-11-17, 100000 virtual threads alive
+MODE nolog HEAP_AFTER_MB 180 BYTES_PER_THREAD 1850
+   1:        100000      140751328  jdk.internal.vm.StackChunk (java.base@21.0.13.1)
+   2:        100000       14400000  java.lang.VirtualThread (java.base@21.0.13.1)
+   3:        100000        4800000  java.lang.VirtualThread$VThreadContinuation (java.base@21.0.13.1)
+   4:        126094        4158640  [B (java.base@21.0.13.1)
+   5:        100000        4000000  Breakdown$$Lambda/0x00000088020cde78
+   6:        105058        3361856  java.util.concurrent.ConcurrentHashMap$Node (java.base@21.0.13.1)
+   7:        100001        3200032  java.util.concurrent.locks.AbstractQueuedSynchronizer$SharedNode (java.base@21.0.13.1)
+   8:        125055        3001320  java.lang.String (java.base@21.0.13.1)
+   9:          2912        2744024  [Ljdk.internal.vm.FillerElement; (java.base@21.0.13.1)
+  10:        100000        2400000  java.lang.VirtualThread$VThreadContinuation$1 (java.base@21.0.13.1)
+MODE plain HEAP_AFTER_MB 215 BYTES_PER_THREAD 2215
+   1:        100001      177843496  jdk.internal.vm.StackChunk (java.base@21.0.13.1)
+   2:        100000       14400000  java.lang.VirtualThread (java.base@21.0.13.1)
+   3:        100000        4800000  java.lang.VirtualThread$VThreadContinuation (java.base@21.0.13.1)
+   4:        127308        4207768  [B (java.base@21.0.13.1)
+   5:        100000        4000000  Breakdown$$Lambda/0x00000080020cde78
+   6:        105131        3364192  java.util.concurrent.ConcurrentHashMap$Node (java.base@21.0.13.1)
+   7:        100001        3200032  java.util.concurrent.locks.AbstractQueuedSynchronizer$SharedNode (java.base@21.0.13.1)
+   8:        126269        3030456  java.lang.String (java.base@21.0.13.1)
+   9:        100000        2400000  java.lang.VirtualThread$VThreadContinuation$1 (java.base@21.0.13.1)
+  10:        101655        1626480  java.lang.Object (java.base@21.0.13.1)
+MODE ctx HEAP_AFTER_MB 215 BYTES_PER_THREAD 2220
+   1:        100000      157066120  jdk.internal.vm.StackChunk (java.base@21.0.13.1)
+   2:        100000       14400000  java.lang.VirtualThread (java.base@21.0.13.1)
+   3:        100001        8000144  [Ljava.lang.ThreadLocal$ThreadLocalMap$Entry; (java.base@21.0.13.1)
+   4:        226103        6559208  [B (java.base@21.0.13.1)
+   5:        225064        5401536  java.lang.String (java.base@21.0.13.1)
+   6:        100000        4800000  java.lang.VirtualThread$VThreadContinuation (java.base@21.0.13.1)
+   7:        100000        4000000  Breakdown$$Lambda/0x000000c0020ce380
+   8:        103978        3943520  [Ljava.lang.Object; (java.base@21.0.13.1)
+   9:        105062        3361984  java.util.concurrent.ConcurrentHashMap$Node (java.base@21.0.13.1)
+  10:        100019        3200608  java.lang.ThreadLocal$ThreadLocalMap$Entry (java.base@21.0.13.1)
+MODE log HEAP_AFTER_MB 1573 BYTES_PER_THREAD 16456
+   1:        726160     1004965888  [B (java.base@21.0.13.1)
+   2:        100037      411272704  [C (java.base@21.0.13.1)
+   3:        100000       73879152  jdk.internal.vm.StackChunk (java.base@21.0.13.1)
+   4:        900034       28801088  java.lang.ThreadLocal$ThreadLocalMap$Entry (java.base@21.0.13.1)
+   5:        403984       17544104  [Ljava.lang.Object; (java.base@21.0.13.1)
+   6:        100000       14400000  java.lang.VirtualThread (java.base@21.0.13.1)
+   7:        400007        9600168  java.lang.StringBuilder (java.base@21.0.13.1)
+   8:        100001        9600096  org.apache.logging.log4j.core.impl.MutableLogEvent
+   9:        100009        8000784  [Ljava.lang.ThreadLocal$ThreadLocalMap$Entry; (java.base@21.0.13.1)
+  10:         42169        7360128  [Ljdk.internal.vm.FillerElement; (java.base@21.0.13.1)
+MODE both HEAP_AFTER_MB 1598 BYTES_PER_THREAD 16719
+   1:        826193     1007367968  [B (java.base@21.0.13.1)
+   2:        100037      411272704  [C (java.base@21.0.13.1)
+   3:        100000       89328936  jdk.internal.vm.StackChunk (java.base@21.0.13.1)
+   4:        900036       28801152  java.lang.ThreadLocal$ThreadLocalMap$Entry (java.base@21.0.13.1)
+   5:        503989       20744288  [Ljava.lang.Object; (java.base@21.0.13.1)
+   6:        100000       14400000  java.lang.VirtualThread (java.base@21.0.13.1)
+   7:         42254       10184640  [Ljdk.internal.vm.FillerElement; (java.base@21.0.13.1)
+   8:        400007        9600168  java.lang.StringBuilder (java.base@21.0.13.1)
+   9:        100001        9600096  org.apache.logging.log4j.core.impl.MutableLogEvent
+  10:        100009        8000912  [Ljava.lang.ThreadLocal$ThreadLocalMap$Entry; (java.base@21.0.13.1)

@@ -1,0 +1,11 @@
+RESULT issue-3667 | events recorded=1 (issue expects 2)
+RESULT first-touch-config | LoggerConfig named 'root' before=false after=present at DEBUG
+RESULT set-level | v1 setLevel(DEBUG): Log4j 2 logger repro.a debug enabled=true
+RESULT add-appender | v1 addAppender then info: events in the v1 appender=1
+RESULT set-additivity | v1 setAdditivity(true): Log4j 2 logger repro.a additive before=false after=true
+RESULT reset-configuration | Configurator DEBUG on repro.a, then v1 resetConfiguration(): debug enabled=true context started=true
+RESULT shutdown | v1 shutdown(): context started=false info enabled=true
+RESULT category-shutdown | v1 Category.shutdown(): context started=false
+RESULT repository-shutdown | v1 LoggerRepository.shutdown(): context started=false
+RESULT basic-reset-configuration | Configurator DEBUG on repro.a, then v1 BasicConfigurator.resetConfiguration(): debug enabled=true context started=true
+RESULT basic-configure | Configurator DEBUG on repro.a, then v1 BasicConfigurator.configure(): debug enabled=false

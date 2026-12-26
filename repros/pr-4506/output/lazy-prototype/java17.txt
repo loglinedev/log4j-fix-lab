@@ -1,0 +1,18 @@
+#### lazy-prototype on java 17.0.14
+== A reporter's Main, no configuration, no flags, resolver delay 5000 ms
+107
+== B Repro, no configuration, no flags, delay 1500 ms
+first getLogger 107 ms, second getLogger 0 ms
+${hostName} = localhost, configuration DefaultConfiguration
+== E Repro, configuration with status="WARN", delay 1500 ms
+first getLogger 150 ms, second getLogger 0 ms
+2026-12-03T21:29:54.538869Z main WARN Local hostname resolution took 1522 ms. Check your local hostname resolution settings.
+${hostName} = localhost, configuration XmlConfiguration
+== G Repro reconfigure, status="WARN", Syslog + Rfc5424 + GELF layouts, delay 1500 ms
+2026-12-03T21:29:56.580209Z main WARN Local hostname resolution took 1524 ms. Check your local hostname resolution settings.
+2026-12-03T21:29:58.388845Z main WARN Local hostname resolution took 1790 ms. Check your local hostname resolution settings.
+first getLogger 3521 ms, second getLogger 0 ms
+${hostName} = localhost, configuration XmlConfiguration
+2026-12-03T21:30:05.456168Z main WARN Local hostname resolution took 1517 ms. Check your local hostname resolution settings.
+2026-12-03T21:30:07.284214Z main WARN Local hostname resolution took 1821 ms. Check your local hostname resolution settings.
+reconfigure after 5.5 s 3366 ms

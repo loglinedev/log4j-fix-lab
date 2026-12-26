@@ -1,0 +1,49 @@
+== release-2.26.1 on java 17.0.14
+2026-11-30T14:14:42.051143Z main ERROR The hostname is invalid
+java.net.UnknownHostException: Unable to resolve host collector.test in hosts file $HOME/apache/log4j-fix-lab/repros/pr-4462/log4j-pr-4462-repro/target/hosts
+
+2026-11-30T14:14:42.057662Z main ERROR Could not create plugin of type class org.apache.logging.log4j.core.appender.SocketAppender for element Socket
+org.apache.logging.log4j.core.config.ConfigurationException: Arguments given for element Socket are invalid: field 'host' has invalid value 'collector.test'
+
+2026-11-30T14:14:42.059716Z main ERROR The hostname is invalid
+java.net.UnknownHostException: Unable to resolve host collector.test in hosts file $HOME/apache/log4j-fix-lab/repros/pr-4462/log4j-pr-4462-repro/target/hosts
+
+2026-11-30T14:14:42.060083Z main ERROR Could not create plugin of type class org.apache.logging.log4j.core.appender.SyslogAppender for element Syslog
+org.apache.logging.log4j.core.config.ConfigurationException: Arguments given for element Syslog are invalid: field 'host' has invalid value 'collector.test'
+
+2026-11-30T14:14:42.073495Z main ERROR Null object returned for Socket in Appenders.
+2026-11-30T14:14:42.073575Z main ERROR Null object returned for Syslog in Appenders.
+2026-11-30T14:14:42.076954Z main WARN No Root logger was configured, creating default ERROR-level Root logger with Console appender
+2026-11-30T14:14:42.077109Z main ERROR Unable to locate appender "TCP" for logger config "repro"
+2026-11-30T14:14:42.077166Z main ERROR Unable to locate appender "UDP" for logger config "repro"
+appender TCP: MISSING
+appender UDP: MISSING
+appender UDP_LOCALHOST: present address=127.0.0.1
+first log call took 1 ms
+before DNS: tcp lines=0 udp packets=0
+after DNS (40 events): tcp lines=0 udp packets=0
+== pr-head on java 17.0.14
+2026-11-30T14:14:47.823388Z main WARN Host 'collector.test' cannot be resolved yet; it will be resolved when connecting
+2026-11-30T14:14:47.824874Z main ERROR Could not find address of collector.test: Unable to resolve host collector.test in hosts file $HOME/apache/log4j-fix-lab/repros/pr-4462/log4j-pr-446
+2026-11-30T14:14:47.827286Z main WARN Host 'collector.test' cannot be resolved yet; it will be resolved when connecting
+2026-11-30T14:14:47.842854Z main WARN No Root logger was configured, creating default ERROR-level Root logger with Console appender
+appender TCP: present address=collector.test
+appender UDP: present address=collector.test
+appender UDP_LOCALHOST: present address=127.0.0.1
+2026-11-30T14:14:47.847634Z main ERROR Unable to write to stream TCP:collector.test:56883 for appender TCP
+org.apache.logging.log4j.core.appender.AppenderLoggingException: Error writing to TCP:collector.test:56883: socket not available
+
+2026-11-30T14:14:47.847960Z main ERROR An exception occurred processing Appender TCP
+org.apache.logging.log4j.core.appender.AppenderLoggingException: Error writing to TCP:collector.test:56883: socket not available
+
+2026-11-30T14:14:47.848702Z main WARN Could not resolve host collector.test; datagrams will be dropped until it resolves
+first log call took 3 ms
+2026-11-30T14:14:47.850542Z main ERROR Unable to write to stream TCP:collector.test:56883 for appender TCP
+org.apache.logging.log4j.core.appender.AppenderLoggingException: Error writing to TCP:collector.test:56883: socket not available
+
+2026-11-30T14:14:47.850773Z main ERROR An exception occurred processing Appender TCP
+org.apache.logging.log4j.core.appender.AppenderLoggingException: Error writing to TCP:collector.test:56883: socket not available
+
+before DNS: tcp lines=0 udp packets=0
+after DNS (40 events): tcp lines=30 udp packets=40
+TCP address after reconnect=collector.test

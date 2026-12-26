@@ -1,0 +1,46 @@
+#### pr-head-2b10ebc724 on java 21.0.12.1
+== A reporter's Main, no configuration, no flags, resolver delay 5000 ms
+[resolver] lookupByName localhost, sleeping 5000 ms
+5138
+== B Repro, no configuration, no flags, delay 1500 ms
+[resolver] lookupByName localhost, sleeping 1500 ms
+first getLogger 1635 ms, second getLogger 0 ms
+${hostName} = localhost, configuration DefaultConfiguration
+== C Repro, -Dlog4j2.debug=true, delay 1500 ms (lines total, then every line naming the host or the resolver)
+     169
+127:[resolver] lookupByName localhost, sleeping 1500 ms
+128:2026-12-03T21:26:45.831619Z main WARN Local hostname resolution took 1513 ms. Check your local hostname resolution settings.
+153:first getLogger 1653 ms, second getLogger 0 ms
+154:${hostName} = localhost, configuration DefaultConfiguration
+== D Repro, -Dlog4j2.statusLoggerLevel=WARN, no configuration, delay 1500 ms
+2026-12-03T21:26:46.004202Z main WARN No Log4j 2 configuration file found. Using default configuration (logging only errors to the console), or user programmatically provided configurations. Set system property 'log4j2.debug' to s
+[resolver] lookupByName localhost, sleeping 1500 ms
+2026-12-03T21:26:47.543627Z main WARN Local hostname resolution took 1523 ms. Check your local hostname resolution settings.
+first getLogger 1651 ms, second getLogger 0 ms
+${hostName} = localhost, configuration DefaultConfiguration
+== E Repro, configuration with status="WARN", delay 1500 ms
+[resolver] lookupByName localhost, sleeping 1500 ms
+2026-12-03T21:26:49.265668Z main WARN Local hostname resolution took 1517 ms. Check your local hostname resolution settings.
+first getLogger 1690 ms, second getLogger 0 ms
+${hostName} = localhost, configuration XmlConfiguration
+== F Repro, configuration with <Property name="hostName">, delay 1500 ms
+[resolver] lookupByName localhost, sleeping 1500 ms
+2026-12-03T21:26:50.987122Z main WARN Local hostname resolution took 1521 ms. Check your local hostname resolution settings.
+first getLogger 1696 ms, second getLogger 0 ms
+${hostName} = fixed-by-config, configuration XmlConfiguration
+== G Repro reconfigure, status="WARN", Syslog + Rfc5424 + GELF layouts, delay 1500 ms
+[resolver] lookupByName localhost, sleeping 1500 ms
+2026-12-03T21:26:52.735145Z main WARN Local hostname resolution took 1521 ms. Check your local hostname resolution settings.
+[resolver] lookupByAddress, sleeping 1500 ms
+[resolver] lookupByName repro-host.example, sleeping 1500 ms
+2026-12-03T21:26:55.803826Z main WARN Local hostname resolution took 3020 ms. Check your local hostname resolution settings.
+first getLogger 4757 ms, second getLogger 0 ms
+${hostName} = localhost, configuration XmlConfiguration
+[resolver] lookupByName localhost, sleeping 1500 ms
+2026-12-03T21:27:02.869788Z main WARN Local hostname resolution took 1511 ms. Check your local hostname resolution settings.
+[resolver] lookupByAddress, sleeping 1500 ms
+2026-12-03T21:27:04.388726Z main WARN Local hostname resolution took 1510 ms. Check your local hostname resolution settings.
+reconfigure after 5.5 s 3045 ms
+== H control: Repro, no slow resolver, no configuration
+first getLogger 117 ms, second getLogger 0 ms
+${hostName} = localhost, configuration DefaultConfiguration

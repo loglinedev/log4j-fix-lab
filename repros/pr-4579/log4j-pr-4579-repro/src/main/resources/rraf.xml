@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="warn">
+  <Appenders>
+    <RollingRandomAccessFile name="R" fileName="${sys:repro.dir}/app.log" filePattern="${sys:repro.dir}/app-%i.log.gz">
+      <PatternLayout pattern="%m%n"/>
+      <SizeBasedTriggeringPolicy size="${sys:repro.size:-1 MB}"/>
+      <DefaultRolloverStrategy/>
+    </RollingRandomAccessFile>
+  </Appenders>
+  <Loggers>
+    <Root level="info">
+      <AppenderRef ref="R"/>
+    </Root>
+  </Loggers>
+</Configuration>

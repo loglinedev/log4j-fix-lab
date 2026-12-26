@@ -1,0 +1,2 @@
+total 16
+-rw-r--r--@ 1 user  staff  5560  4 Dec 13:05 logFile.log

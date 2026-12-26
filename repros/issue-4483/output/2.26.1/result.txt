@@ -1,0 +1,22 @@
+version=2.26.1 run=20261203T195105Z api=log4j-api-2.26.1.jar core=log4j-core-2.26.1.jar sha1=194135953771
+1 bytecode of the jar: declared=1 putfield=3 getfield=1
+2 source with only the declaration removed:
+declaration removed: 1, mode declaration-only, uses left: 4
+  WRITE line 76: lastRollDate = lastRollForFile;
+  WRITE line 88: lastRollDate = lastRegularRoll;
+  READ line 152: manager.rollover(cronExpression.getPrevFireTime(rollTime), lastRollDate);
+  WRITE line 154: lastRollDate = future.getFireTime();
+  javac exit=1 errors=4
+3 source with the declaration and every assignment removed:
+declaration removed: 1, mode all-writes, uses left: 1
+  READ line 150: manager.rollover(cronExpression.getPrevFireTime(rollTime), lastRollDate);
+  javac exit=1 errors=1
+  target/work/2.26.1/src-b/CronTriggeringPolicy.java:150: error: cannot find symbol
+          manager.rollover(cronExpression.getPrevFireTime(rollTime), lastRollDate);
+CLAIM 'only written, never read': FALSE on 2.26.1, the field is read
+4 behaviour, stock jar:
+SIG S1 deltas=[0] oldFileArchive=none lost=0 | archives=3 written=70 found=70
+SIG S2 deltas=[0] oldFileArchive=8s lost=0 | archives=5 written=73 found=73
+SIG S3 deltas=[-2, 0] oldFileArchive=none lost=0 | archives=11 written=70 found=70
+SIG S4 deltas=[-2, 0] oldFileArchive=8s lost=0 | archives=12 written=73 found=73
+5 behaviour with the field removed: not possible on 2.26.1, the class does not compile without it

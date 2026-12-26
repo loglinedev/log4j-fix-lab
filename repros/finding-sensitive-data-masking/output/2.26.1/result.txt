@@ -1,0 +1,12 @@
+log4j-core 2.26.1, openjdk version "21.0.12.1" 2026-08-18 LTS, secrets in five places, configuration only
+config | message text | message parameter | thread context | exception message | map message field
+plain | LEAKED | LEAKED | LEAKED | LEAKED | LEAKED
+replace-message | masked | masked | LEAKED | LEAKED | masked
+replace-line | masked | masked | masked | masked | masked
+json-ecs | LEAKED | LEAKED | LEAKED | LEAKED | LEAKED
+
+allocation and time, 500000 events on one thread, ranges over 5 JVM runs
+config | B/event | elapsed ms
+plain | 100-103 | 239-378
+replace-message | 820-845 | 626-759
+replace-line | 1265-1291 | 952-1097

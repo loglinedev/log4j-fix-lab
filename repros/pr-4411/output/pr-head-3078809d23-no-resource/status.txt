@@ -1,0 +1,88 @@
+Dec 03, 2026 10:42:34 PM com.mongodb.internal.diagnostics.logging.Loggers shouldUseSLF4J
+WARNING: SLF4J not found on the classpath.  Logging is disabled for the 'org.mongodb.driver' component
+2026-12-03T17:12:34.890479Z main WARN The MongoDb4 Appender is deprecated, use the MongoDb Appender instead.
+2026-12-03T17:12:34.909872Z main ERROR An exception occurred processing Appender mongo
+org.apache.logging.log4j.core.appender.AppenderLoggingException: java.lang.ExceptionInInitializerError
+	at org.apache.logging.log4j.core.config.AppenderControl.tryCallAppender(AppenderControl.java:164)
+	at org.apache.logging.log4j.core.config.AppenderControl.callAppender0(AppenderControl.java:133)
+	at org.apache.logging.log4j.core.config.AppenderControl.callAppenderPreventRecursion(AppenderControl.java:124)
+	at org.apache.logging.log4j.core.config.AppenderControl.callAppender(AppenderControl.java:88)
+	at org.apache.logging.log4j.core.config.LoggerConfig.callAppenders(LoggerConfig.java:807)
+	at org.apache.logging.log4j.core.config.LoggerConfig.processLogEvent(LoggerConfig.java:765)
+	at org.apache.logging.log4j.core.config.LoggerConfig.log(LoggerConfig.java:741)
+	at org.apache.logging.log4j.core.config.LoggerConfig.log(LoggerConfig.java:685)
+	at org.apache.logging.log4j.core.config.AwaitCompletionReliabilityStrategy.log(AwaitCompletionReliabilityStrategy.java:92)
+	at org.apache.logging.log4j.core.Logger.log(Logger.java:187)
+	at org.apache.logging.log4j.spi.AbstractLogger.tryLogMessage(AbstractLogger.java:2970)
+	at org.apache.logging.log4j.spi.AbstractLogger.logMessageTrackRecursion(AbstractLogger.java:2922)
+	at org.apache.logging.log4j.spi.AbstractLogger.logMessageSafely(AbstractLogger.java:2904)
+	at org.apache.logging.log4j.spi.AbstractLogger.logIfEnabled(AbstractLogger.java:2337)
+	at org.apache.logging.log4j.spi.AbstractLogger.info(AbstractLogger.java:1560)
+	at Repro.main(Repro.java:21)
+Caused by: java.lang.ExceptionInInitializerError
+	at org.apache.logging.log4j.mongodb4.MongoDb4Provider.getConnection(MongoDb4Provider.java:231)
+	at org.apache.logging.log4j.mongodb4.MongoDb4Provider.getConnection(MongoDb4Provider.java:40)
+	at org.apache.logging.log4j.core.appender.nosql.NoSqlDatabaseManager.connectAndStart(NoSqlDatabaseManager.java:160)
+	at org.apache.logging.log4j.core.appender.db.AbstractDatabaseManager.writeThrough(AbstractDatabaseManager.java:379)
+	at org.apache.logging.log4j.core.appender.db.AbstractDatabaseManager.write(AbstractDatabaseManager.java:354)
+	at org.apache.logging.log4j.core.appender.db.AbstractDatabaseAppender.append(AbstractDatabaseAppender.java:115)
+	at org.apache.logging.log4j.core.config.AppenderControl.tryCallAppender(AppenderControl.java:160)
+	... 15 more
+Caused by: java.lang.IllegalStateException: Missing reserved-field resource: org.apache.logging.log4j.mongodb4.MongoDb4Connection: reserved-fields.properties
+	at org.apache.logging.log4j.core.appender.nosql.AbstractNoSqlConnection.loadReservedFieldPattern(AbstractNoSqlConnection.java:50)
+	at org.apache.logging.log4j.mongodb4.MongoDb4Connection.<clinit>(MongoDb4Connection.java:43)
+	... 22 more
+
+2026-12-03T17:12:34.910546Z main ERROR An exception occurred processing Appender mongo
+org.apache.logging.log4j.core.appender.AppenderLoggingException: java.lang.NoClassDefFoundError: Could not initialize class org.apache.logging.log4j.mongodb4.MongoDb4Connection
+	at org.apache.logging.log4j.core.config.AppenderControl.tryCallAppender(AppenderControl.java:164)
+	at org.apache.logging.log4j.core.config.AppenderControl.callAppender0(AppenderControl.java:133)
+	at org.apache.logging.log4j.core.config.AppenderControl.callAppenderPreventRecursion(AppenderControl.java:124)
+	at org.apache.logging.log4j.core.config.AppenderControl.callAppender(AppenderControl.java:88)
+	at org.apache.logging.log4j.core.config.LoggerConfig.callAppenders(LoggerConfig.java:807)
+	at org.apache.logging.log4j.core.config.LoggerConfig.processLogEvent(LoggerConfig.java:765)
+	at org.apache.logging.log4j.core.config.LoggerConfig.log(LoggerConfig.java:741)
+	at org.apache.logging.log4j.core.config.LoggerConfig.log(LoggerConfig.java:685)
+	at org.apache.logging.log4j.core.config.AwaitCompletionReliabilityStrategy.log(AwaitCompletionReliabilityStrategy.java:92)
+	at org.apache.logging.log4j.core.Logger.log(Logger.java:187)
+	at org.apache.logging.log4j.spi.AbstractLogger.tryLogMessage(AbstractLogger.java:2970)
+	at org.apache.logging.log4j.spi.AbstractLogger.logMessageTrackRecursion(AbstractLogger.java:2922)
+	at org.apache.logging.log4j.spi.AbstractLogger.logMessageSafely(AbstractLogger.java:2904)
+	at org.apache.logging.log4j.spi.AbstractLogger.logIfEnabled(AbstractLogger.java:2337)
+	at org.apache.logging.log4j.spi.AbstractLogger.info(AbstractLogger.java:1560)
+	at Repro.main(Repro.java:22)
+Caused by: java.lang.NoClassDefFoundError: Could not initialize class org.apache.logging.log4j.mongodb4.MongoDb4Connection
+	at org.apache.logging.log4j.mongodb4.MongoDb4Provider.getConnection(MongoDb4Provider.java:231)
+	at org.apache.logging.log4j.mongodb4.MongoDb4Provider.getConnection(MongoDb4Provider.java:40)
+	at org.apache.logging.log4j.core.appender.nosql.NoSqlDatabaseManager.connectAndStart(NoSqlDatabaseManager.java:160)
+	at org.apache.logging.log4j.core.appender.db.AbstractDatabaseManager.writeThrough(AbstractDatabaseManager.java:379)
+	at org.apache.logging.log4j.core.appender.db.AbstractDatabaseManager.write(AbstractDatabaseManager.java:354)
+	at org.apache.logging.log4j.core.appender.db.AbstractDatabaseAppender.append(AbstractDatabaseAppender.java:115)
+	at org.apache.logging.log4j.core.config.AppenderControl.tryCallAppender(AppenderControl.java:160)
+	... 15 more
+Caused by: java.lang.ExceptionInInitializerError: Exception java.lang.IllegalStateException: Missing reserved-field resource: org.apache.logging.log4j.mongodb4.MongoDb4Connection: reserved-fields.properties [in thread "main"]
+	at org.apache.logging.log4j.core.appender.nosql.AbstractNoSqlConnection.loadReservedFieldPattern(AbstractNoSqlConnection.java:50)
+	at org.apache.logging.log4j.mongodb4.MongoDb4Connection.<clinit>(MongoDb4Connection.java:43)
+	at org.apache.logging.log4j.mongodb4.MongoDb4Provider.getConnection(MongoDb4Provider.java:231)
+	at org.apache.logging.log4j.mongodb4.MongoDb4Provider.getConnection(MongoDb4Provider.java:40)
+	at org.apache.logging.log4j.core.appender.nosql.NoSqlDatabaseManager.connectAndStart(NoSqlDatabaseManager.java:160)
+	at org.apache.logging.log4j.core.appender.db.AbstractDatabaseManager.writeThrough(AbstractDatabaseManager.java:379)
+	at org.apache.logging.log4j.core.appender.db.AbstractDatabaseManager.write(AbstractDatabaseManager.java:354)
+	at org.apache.logging.log4j.core.appender.db.AbstractDatabaseAppender.append(AbstractDatabaseAppender.java:115)
+	at org.apache.logging.log4j.core.config.AppenderControl.tryCallAppender(AppenderControl.java:160)
+	at org.apache.logging.log4j.core.config.AppenderControl.callAppender0(AppenderControl.java:133)
+	at org.apache.logging.log4j.core.config.AppenderControl.callAppenderPreventRecursion(AppenderControl.java:124)
+	at org.apache.logging.log4j.core.config.AppenderControl.callAppender(AppenderControl.java:88)
+	at org.apache.logging.log4j.core.config.LoggerConfig.callAppenders(LoggerConfig.java:807)
+	at org.apache.logging.log4j.core.config.LoggerConfig.processLogEvent(LoggerConfig.java:765)
+	at org.apache.logging.log4j.core.config.LoggerConfig.log(LoggerConfig.java:741)
+	at org.apache.logging.log4j.core.config.LoggerConfig.log(LoggerConfig.java:685)
+	at org.apache.logging.log4j.core.config.AwaitCompletionReliabilityStrategy.log(AwaitCompletionReliabilityStrategy.java:92)
+	at org.apache.logging.log4j.core.Logger.log(Logger.java:187)
+	at org.apache.logging.log4j.spi.AbstractLogger.tryLogMessage(AbstractLogger.java:2970)
+	at org.apache.logging.log4j.spi.AbstractLogger.logMessageTrackRecursion(AbstractLogger.java:2922)
+	at org.apache.logging.log4j.spi.AbstractLogger.logMessageSafely(AbstractLogger.java:2904)
+	at org.apache.logging.log4j.spi.AbstractLogger.logIfEnabled(AbstractLogger.java:2337)
+	at org.apache.logging.log4j.spi.AbstractLogger.info(AbstractLogger.java:1560)
+	at Repro.main(Repro.java:21)
+

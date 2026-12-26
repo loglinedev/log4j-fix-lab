@@ -1,0 +1,24 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>probe</groupId><artifactId>log4j-finding-async-vs-virtual-threads-repro</artifactId><version>1</version>
+  <properties>
+    <maven.compiler.release>21</maven.compiler.release>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <core.version>2.26.1</core.version>
+    <api.version>2.26.1</api.version>
+    <disruptor.version>4.0.0</disruptor.version>
+  </properties>
+  <dependencies>
+    <dependency><groupId>org.apache.logging.log4j</groupId><artifactId>log4j-api</artifactId><version>${api.version}</version></dependency>
+    <dependency><groupId>org.apache.logging.log4j</groupId><artifactId>log4j-core</artifactId><version>${core.version}</version></dependency>
+    <dependency><groupId>com.lmax</groupId><artifactId>disruptor</artifactId><version>${disruptor.version}</version></dependency>
+  </dependencies>
+  <profiles>
+    <profile>
+      <id>line3x</id>
+      <dependencies>
+        <dependency><groupId>org.apache.logging.log4j</groupId><artifactId>log4j-async-logger</artifactId><version>${core.version}</version></dependency>
+      </dependencies>
+    </profile>
+  </profiles>
+</project>

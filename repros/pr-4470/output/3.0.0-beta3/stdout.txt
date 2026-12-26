@@ -1,0 +1,9 @@
+info logger=org.apache.logging.log4j.async.logger.AsyncLogger threadlocals=default
+2026-12-03T18:32:35.795781Z main WARN LOG4J2-2031: Log4j2 logged an event out of order to prevent deadlock caused by domain objects logging from their toString method when the async queue is full
+2026-12-03T18:32:35.796251Z main ERROR Recursive call to appender nesting
+FAIL case-wrapper-enqueued expected=Repro.main:95 route=background-thread observed=null thread=Log4j2-TF-1-AsyncLogger[AsyncContext@67424e82]-1
+PASS case-classic expected=Repro.main:102 route=caller-thread observed=Repro.main:102 thread=main
+PASS case-builder expected=Repro.main:104 route=caller-thread observed=Repro.main:104 thread=main
+FAIL case-explicit expected=com.example.Caller.explicitMethod:4242 route=caller-thread observed=Repro.main:105 thread=main
+FAIL case-nested expected=com.example.Caller.nestedMethod:4243 route=caller-thread observed=Repro$NestingAppender.append:71 thread=main
+PASS case-wrapper expected=Repro.main:107 route=caller-thread observed=Repro.main:107 thread=main

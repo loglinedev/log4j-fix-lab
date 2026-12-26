@@ -1,0 +1,7 @@
+2026-12-09 20:20:55,694 INFO {} login ok password=*** for alice
+2026-12-09 20:20:55,696 INFO {} calling api with token=***
+2026-12-09 20:20:55,696 INFO {apiKey=SECRET3} request handled
+2026-12-09 20:20:55,697 ERROR {} payment failed
+java.lang.IllegalStateException: declined card=SECRET4
+	at probe.Main.main(Main.java:49)
+2026-12-09 20:20:55,698 INFO {} password=***" user="alice"

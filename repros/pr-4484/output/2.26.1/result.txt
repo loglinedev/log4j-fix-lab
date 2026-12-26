@@ -1,0 +1,9 @@
+label=2.26.1 run=20261203T194623Z lines=70
+api=log4j-api-2.26.1.jar core=log4j-core-2.26.1.jar sha1=194135953771
+bytecode: field declared=1 putfield=3 getfield=1
+SIG S1 deltas=[0] oldFileArchive=none lost=0 | archives=4 written=70 found=70
+S2 old file: creation=01:16:26.000 modified=01:16:26.300 wanted=01:16:26.300
+SIG S2 deltas=[0] oldFileArchive=8s lost=0 | archives=5 written=73 found=73
+SIG S3 deltas=[-2, 0] oldFileArchive=none lost=0 | archives=11 written=70 found=70
+S4 old file: creation=01:16:46.000 modified=01:16:46.300 wanted=01:16:46.300
+SIG S4 deltas=[-2, 0] oldFileArchive=8s lost=0 | archives=12 written=73 found=73

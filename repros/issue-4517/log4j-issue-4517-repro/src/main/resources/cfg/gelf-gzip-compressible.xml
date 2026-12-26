@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+  <Appenders>
+    <Socket name="UDP" host="127.0.0.1" port="${sys:udp.port}" protocol="UDP" ignoreExceptions="true"><GelfLayout host="repro"><KeyValuePair key="env" value="prod"/></GelfLayout></Socket>
+  </Appenders>
+  <Loggers>
+    <Root level="INFO"><AppenderRef ref="UDP"/></Root>
+  </Loggers>
+</Configuration>

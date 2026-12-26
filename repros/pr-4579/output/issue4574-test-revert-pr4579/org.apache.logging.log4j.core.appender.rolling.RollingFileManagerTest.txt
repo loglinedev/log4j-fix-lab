@@ -1,0 +1,19 @@
+-------------------------------------------------------------------------------
+Test set: org.apache.logging.log4j.core.appender.rolling.RollingFileManagerTest
+-------------------------------------------------------------------------------
+Tests run: 50, Failures: 0, Errors: 1, Skipped: 0, Time elapsed: 2.360 s <<< FAILURE! -- in org.apache.logging.log4j.core.appender.rolling.RollingFileManagerTest
+org.apache.logging.log4j.core.appender.rolling.RollingFileManagerTest.testReopensFileAfterRolloverOpenFailure(Path) -- Time elapsed: 0.014 s <<< ERROR!
+org.apache.logging.log4j.core.appender.AppenderLoggingException: Error writing to stream /var/folders/9p/3mz8f0gx5lzcxbx73gsvpbxw0000gn/T/junit-15439570480783919885/reopen.log
+	at org.apache.logging.log4j.core.appender.OutputStreamManager.writeToDestination(OutputStreamManager.java:265)
+	at org.apache.logging.log4j.core.appender.FileManager.writeToDestination(FileManager.java:351)
+	at org.apache.logging.log4j.core.appender.rolling.RollingFileManager.writeToDestination(RollingFileManager.java:479)
+	at org.apache.logging.log4j.core.appender.rolling.RollingFileManagerTest.testReopensFileAfterRolloverOpenFailure(RollingFileManagerTest.java:117)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: java.io.IOException: Stream Closed
+	at java.base/java.io.FileOutputStream.writeBytes(Native Method)
+	at java.base/java.io.FileOutputStream.write(FileOutputStream.java:349)
+	at org.apache.logging.log4j.core.appender.OutputStreamManager.writeToDestination(OutputStreamManager.java:263)
+	... 6 more
+

@@ -1,0 +1,21 @@
+mode: reporter
+status-lines: 12
+status: ERROR The parameter is null or empty: fileName
+status: ERROR Could not configure plugin element File: org.apache.logging.log4j.plugins.validation.ConstraintValidationException: Validation failed for fileName (source: private java.lang.String org.apache.logging.log4j.core.appender.FileAppender$Builder.fileName) and value null org.apache.logging.log4j.plugins.validation.ConstraintValidationException: Validation failed for fileName (source: private java.lang.String org.apache.logging.log4j.core.appender.FileAppender$Builder.fileName) and value null
+status: ERROR File contains invalid attributes "name", "append", "immediateFlush"
+status: ERROR appender File has no field or parameter that matches element PatternLayout
+status: ERROR Console contains an invalid element or attribute "bogusAttr"
+status: ERROR Skipping null child object with name File in element Appenders
+status: ERROR Appenders has no field or parameter that matches element File
+status: ERROR Appender references must contain a reference: ref
+status: ERROR Could not configure plugin element AppenderRef: org.apache.logging.log4j.plugins.validation.ConstraintValidationException: Validation failed for ref (source: final java.lang.String ref) and value null org.apache.logging.log4j.plugins.validation.ConstraintValidationException: Validation failed for ref (source: final java.lang.String ref) and value null
+status: ERROR AppenderRef contains an invalid element or attribute "level"
+status: ERROR Skipping null child object with name AppenderRef in element Logger
+status: ERROR Logger has no field or parameter that matches element AppenderRef
+reported-as-invalid: [File:name, File:append, File:immediateFlush, File:<PatternLayout>, Console:bogusAttr, Appenders:<File>, AppenderRef:level, Logger:<AppenderRef>]
+PASS config-loaded: created by the configuration: host.log
+PASS validation-error-reported: a status line names 'fileName'
+PASS validation-error-reported: a status line names 'Appender references must contain a reference'
+PASS control-truly-invalid-reported: Console:bogusAttr
+FAIL no-valid-attribute-or-element-reported: falsely reported [File:name, File:append, File:immediateFlush, File:<PatternLayout>, Appenders:<File>, AppenderRef:level, Logger:<AppenderRef>]
+RESULT reporter FAIL

@@ -1,0 +1,11 @@
+log4j-core 2.27.0-SNAPSHOT | log4j2.instantFormatter=<default> | log4j2.enableThreadlocals=<default>
+PASS | R1 reporter's code: %d{HH:mm:ss.SSS}{UTC}, setTimeMillis(-1), new thread | expected=[23:59:59.999] | observed=[23:59:59.999]
+PASS | R2 reporter's second case: %d{HH:mm:ss}{UTC}, setTimeMillis(-1000), new thread | expected=[23:59:59] | observed=[23:59:59]
+PASS | L1 %d{HH:mm:ss.SSS}{UTC}, events -1,-1,1,-1 ms | expected=[23:59:59.999, 23:59:59.999, 00:00:00.001, 23:59:59.999] | observed=[23:59:59.999, 23:59:59.999, 00:00:00.001, 23:59:59.999]
+PASS | L2 %d{DEFAULT}{UTC}, -1 ms | expected=[1969-12-31 23:59:59,999] | observed=[1969-12-31 23:59:59,999]
+PASS | L3 %d{HH:mm:ss}{UTC}, events -1000,-1000,1,-1000 ms | expected=[23:59:59, 23:59:59, 00:00:00, 23:59:59] | observed=[23:59:59, 23:59:59, 00:00:00, 23:59:59]
+PASS | L4 %d{yyyy-MM-dd HH:mm}{UTC}, -1000 ms | expected=[1969-12-31 23:59] | observed=[1969-12-31 23:59]
+PASS | L5 JsonTemplateLayout timestamp HH:mm:ss.SSS UTC, -1 ms | expected=[{"t":"23:59:59.999"}] | observed=[{"t":"23:59:59.999"}]
+PASS | L6 %d{HH:mm:ss}{UTC}, -500 ms | expected=[23:59:59] | observed=[23:59:59]
+PASS | L7 %d{UNIX_MILLIS}, -1 ms | expected=[-1] | observed=[-1]
+PASS | L8 custom clock returning -1,-1,0,-1 ms, Logger.info to File %d{HH:mm:ss.SSS}{UTC}|%m | expected=[23:59:59.999|a, 23:59:59.999|b, 00:00:00.000|c, 23:59:59.999|d] | observed=[23:59:59.999|a, 23:59:59.999|b, 00:00:00.000|c, 23:59:59.999|d]

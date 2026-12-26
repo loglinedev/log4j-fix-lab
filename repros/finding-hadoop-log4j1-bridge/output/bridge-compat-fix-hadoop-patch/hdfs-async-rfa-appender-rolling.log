@@ -1,0 +1,1 @@
+RESULT hdfs-async-rfa-appender-rolling PASS distinct lines=2000 of 2000 files=15 exception written=true wrong format=false

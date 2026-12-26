@@ -1,0 +1,9 @@
+label=head-1667769168 run=20261204T073214Z api=log4j-api-2.27.0-SNAPSHOT.jar core=log4j-core-2.27.0-SNAPSHOT.jar sha1=892209d5f4f6
+run=A start=1796369546005 period=1796369520000 offsetInPeriod=26005
+run=A logged=189 end=1796369566036
+run=B start=1796369689002 period=1796369640000 offsetInPeriod=49002
+run=B logged=236 end=1796369714037
+FILE logFile.log linesA=0 linesB=133
+FILE logFile.log.2026-12-04-13-02 linesA=189 linesB=0 name-minus-period-of-first-line=0s
+FILE logFile.log.2026-12-04-13-04 linesA=0 linesB=103 name-minus-period-of-first-line=0s
+SIG written=425 found=425 lost=0 | run A's lines are in: [logFile.log.2026-12-04-13-02 (name minus period of run A's file = 0s)]

@@ -1,0 +1,10 @@
+== 6-logger-before-appender.xml on pr4537-52b3824d11 ==
+log4j jar            : log4j-1.2-api-2.27.0-SNAPSHOT.jar
+configuration        : 6-logger-before-appender.xml
+loopback connections : 0
+CountingAppender     : 1 instance(s)
+  instance           : name=CUSTOM_USED events=1
+root logger appenders: [CUSTOM_USED]
+Log4j 2 Configuration: XmlConfiguration ["CUSTOM_USED"]
+exit: 0
+

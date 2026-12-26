@@ -1,0 +1,6 @@
+[Fatal Error] scalars.yaml:1:1: Content is not allowed in prolog.
+2026-12-03T22:54:54.810244Z main ERROR Error parsing $HOME/apache/log4j-fix-lab/repros/pr-4514/output/2.26.1/j3-3.3.0/scalars.yaml
+org.xml.sax.SAXParseException; systemId: file://$HOME/apache/log4j-fix-lab/repros/pr-4514/output/2.26.1/j3-3.3.0/scalars.yaml; lineNumber: 1; columnNumber: 1; Content is not allowed in prolog.
+2026-12-03T22:54:54.822723Z main ERROR No logging configuration
+2026-12-03T22:54:54.822992Z main WARN No Loggers were configured, using default. Is the Loggers element missing?
+Exception in thread "main" java.lang.IndexOutOfBoundsException: Index 0 out of bounds for length 0

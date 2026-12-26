@@ -1,0 +1,19 @@
+label=2.24.0
+jars: log4j-api-2.24.0.jar log4j-core-2.24.0.jar 
+java: openjdk version "17.0.14" 2025-01-21
+context: org.apache.logging.log4j.core.LoggerContext
+1 getLogger(name)            factory=ReusableMessageFactory
+2 getLogger(name, printf)    factory=StringFormatterMessageFactory sameInstanceAs1=false
+3 getLogger(name, null)      factory=ReusableMessageFactory sameInstanceAs1=true
+4 getLogger(name, printf)    factory=StringFormatterMessageFactory sameInstanceAs2=true
+hasLogger(name)=true hasLogger(name, printf)=true hasLogger("never", printf)=false
+CFG-4240|com.foo|braces FROM-1 percent %s
+CFG-4240|com.foo|braces {} percent FROM-2
+CFG-4240|com.foo|braces FROM-3 percent %s
+5 getLogger(bar, printf)     factory=StringFormatterMessageFactory
+6 getLogger(bar)             factory=ReusableMessageFactory sameInstanceAs5=false
+CFG-4240|com.bar|braces {} percent FROM-5
+CFG-4240|com.bar|braces FROM-6 percent %s
+status listener: 2 entries at WARN or above, 1 about the message factory
+  status: WARN listener self-check
+  status: WARN The Logger com.foo was created with the message factory org.apache.logging.log4j.message.ReusableMessageFactory@47d90b9e and is now requested with a null message factory (defaults to org.apache.logging.log4j.message.ParameterizedMessageFactory), which may create log events with unexpected formatting.

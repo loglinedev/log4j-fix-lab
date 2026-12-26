@@ -1,0 +1,153 @@
+classpath: target/classes:$HOME/.m2/repository/org/apache/logging/log4j/log4j-api/2.8.2/log4j-api-2.8.2.jar:$HOME/.m2/repository/org/apache/logging/log4j/log4j-core/2.8.2/log4j-core-2.8.2.jar
+== S1
+  started, factory set with ConfigurationFactory.setConfigurationFactory(XmlConfigurationFactory)
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=INFO second=INFO
+2026-12-04 00:53:11,033 main WARN Unable to determine URI for configuration first, changes to it will be ignored
+2026-12-04 00:53:11,035 main WARN Unable to determine URI for configuration second, changes to it will be ignored
+2026-12-04 00:53:11,035 main ERROR Unable to access file:$HOME/apache/log4j-fix-lab/repros/pr-4482/log4j-pr-4482-repro/target/work/S1-9146934187795707080/second.xml java.io.FileNotFoundException: $HOME/apache/log4j-fix-lab/repros/pr-4482/log4j-pr-4482-repro/target/work/S1-9146934187795707080/second.xml (No such file or directory)
+	at java.base/java.io.FileInputStream.open0(Native Method)
+	at java.base/java.io.FileInputStream.open(FileInputStream.java:216)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:157)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:111)
+	at java.base/sun.net.www.protocol.file.FileURLConnection.connect(FileURLConnection.java:86)
+	at java.base/sun.net.www.protocol.file.FileURLConnection.getInputStream(FileURLConnection.java:189)
+	at java.base/java.net.URL.openStream(URL.java:1161)
+	at org.apache.logging.log4j.core.config.ConfigurationFactory.getInputFromUri(ConfigurationFactory.java:307)
+	at org.apache.logging.log4j.core.config.ConfigurationFactory.getConfiguration(ConfigurationFactory.java:242)
+	at org.apache.logging.log4j.core.config.composite.CompositeConfiguration.reconfigure(CompositeConfiguration.java:157)
+	at org.apache.logging.log4j.core.LoggerContext.onChange(LoggerContext.java:665)
+	at Repro.reload(Repro.java:156)
+	at Repro.explicitFactory(Repro.java:77)
+	at Repro.main(Repro.java:34)
+
+2026-12-04 00:53:11,035 main WARN Unable to reload configuration second, changes to it will be ignored
+2026-12-04 00:53:11,036 main ERROR No logging configuration
+  reload, second file deleted
+    thrown: nothing | active configuration replaced: true
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=DEBUG second=INFO
+    status WARN: Unable to determine URI for configuration first, changes to it will be ignored
+    status WARN: Unable to determine URI for configuration second, changes to it will be ignored
+    status ERROR: Unable to access file:$HOME/apache/log4j-fix-lab/repros/pr-4482/log4j-pr-4482-repro/target/work/S1-9146934187795707080/second.xml
+    status WARN: Unable to reload configuration second, changes to it will be ignored
+    status ERROR: No logging configuration
+2026-12-04 00:53:11,038 main WARN Unable to determine URI for configuration first, changes to it will be ignored
+2026-12-04 00:53:11,039 main WARN Unable to determine URI for configuration second, changes to it will be ignored
+  reload, both files back (first=WARN second=TRACE)
+    thrown: nothing | active configuration replaced: true
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=WARN second=TRACE
+    status WARN: Unable to determine URI for configuration first, changes to it will be ignored
+    status WARN: Unable to determine URI for configuration second, changes to it will be ignored
+== S2
+  started, factory set with ConfigurationFactory.setConfigurationFactory(XmlConfigurationFactory)
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=INFO second=INFO
+2026-12-04 00:53:11,257 main WARN Unable to determine URI for configuration first, changes to it will be ignored
+2026-12-04 00:53:11,258 main ERROR Unable to access file:$HOME/apache/log4j-fix-lab/repros/pr-4482/log4j-pr-4482-repro/target/work/S2-5000080917401613424/first.xml java.io.FileNotFoundException: $HOME/apache/log4j-fix-lab/repros/pr-4482/log4j-pr-4482-repro/target/work/S2-5000080917401613424/first.xml (No such file or directory)
+	at java.base/java.io.FileInputStream.open0(Native Method)
+	at java.base/java.io.FileInputStream.open(FileInputStream.java:216)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:157)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:111)
+	at java.base/sun.net.www.protocol.file.FileURLConnection.connect(FileURLConnection.java:86)
+	at java.base/sun.net.www.protocol.file.FileURLConnection.getInputStream(FileURLConnection.java:189)
+	at java.base/java.net.URL.openStream(URL.java:1161)
+	at org.apache.logging.log4j.core.config.ConfigurationFactory.getInputFromUri(ConfigurationFactory.java:307)
+	at org.apache.logging.log4j.core.config.ConfigurationFactory.getConfiguration(ConfigurationFactory.java:242)
+	at org.apache.logging.log4j.core.config.composite.CompositeConfiguration.reconfigure(CompositeConfiguration.java:157)
+	at org.apache.logging.log4j.core.LoggerContext.onChange(LoggerContext.java:665)
+	at Repro.reload(Repro.java:156)
+	at Repro.explicitFactory(Repro.java:77)
+	at Repro.main(Repro.java:37)
+
+2026-12-04 00:53:11,259 main WARN Unable to reload configuration first, changes to it will be ignored
+2026-12-04 00:53:11,259 main WARN Unable to determine URI for configuration second, changes to it will be ignored
+2026-12-04 00:53:11,260 main ERROR No logging configuration
+  reload, first file deleted
+    thrown: nothing | active configuration replaced: true
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, second] first=absent second=DEBUG
+    status WARN: Unable to determine URI for configuration first, changes to it will be ignored
+    status ERROR: Unable to access file:$HOME/apache/log4j-fix-lab/repros/pr-4482/log4j-pr-4482-repro/target/work/S2-5000080917401613424/first.xml
+    status WARN: Unable to reload configuration first, changes to it will be ignored
+    status WARN: Unable to determine URI for configuration second, changes to it will be ignored
+    status ERROR: No logging configuration
+2026-12-04 00:53:11,262 main WARN Unable to determine URI for configuration first, changes to it will be ignored
+2026-12-04 00:53:11,262 main WARN Unable to determine URI for configuration second, changes to it will be ignored
+  reload, both files back (first=WARN second=TRACE)
+    thrown: nothing | active configuration replaced: true
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=WARN second=TRACE
+    status WARN: Unable to determine URI for configuration first, changes to it will be ignored
+    status WARN: Unable to determine URI for configuration second, changes to it will be ignored
+== S3
+  started, factory set with ConfigurationFactory.setConfigurationFactory(XmlConfigurationFactory)
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=INFO second=INFO
+2026-12-04 00:53:11,478 main WARN Unable to determine URI for configuration first, changes to it will be ignored
+2026-12-04 00:53:11,479 main ERROR Unable to access file:$HOME/apache/log4j-fix-lab/repros/pr-4482/log4j-pr-4482-repro/target/work/S3-16872872453102457495/first.xml java.io.FileNotFoundException: $HOME/apache/log4j-fix-lab/repros/pr-4482/log4j-pr-4482-repro/target/work/S3-16872872453102457495/first.xml (No such file or directory)
+	at java.base/java.io.FileInputStream.open0(Native Method)
+	at java.base/java.io.FileInputStream.open(FileInputStream.java:216)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:157)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:111)
+	at java.base/sun.net.www.protocol.file.FileURLConnection.connect(FileURLConnection.java:86)
+	at java.base/sun.net.www.protocol.file.FileURLConnection.getInputStream(FileURLConnection.java:189)
+	at java.base/java.net.URL.openStream(URL.java:1161)
+	at org.apache.logging.log4j.core.config.ConfigurationFactory.getInputFromUri(ConfigurationFactory.java:307)
+	at org.apache.logging.log4j.core.config.ConfigurationFactory.getConfiguration(ConfigurationFactory.java:242)
+	at org.apache.logging.log4j.core.config.composite.CompositeConfiguration.reconfigure(CompositeConfiguration.java:157)
+	at org.apache.logging.log4j.core.LoggerContext.onChange(LoggerContext.java:665)
+	at Repro.reload(Repro.java:156)
+	at Repro.explicitFactory(Repro.java:77)
+	at Repro.main(Repro.java:40)
+
+2026-12-04 00:53:11,479 main WARN Unable to reload configuration first, changes to it will be ignored
+2026-12-04 00:53:11,479 main WARN Unable to determine URI for configuration second, changes to it will be ignored
+2026-12-04 00:53:11,480 main ERROR Unable to access file:$HOME/apache/log4j-fix-lab/repros/pr-4482/log4j-pr-4482-repro/target/work/S3-16872872453102457495/second.xml java.io.FileNotFoundException: $HOME/apache/log4j-fix-lab/repros/pr-4482/log4j-pr-4482-repro/target/work/S3-16872872453102457495/second.xml (No such file or directory)
+	at java.base/java.io.FileInputStream.open0(Native Method)
+	at java.base/java.io.FileInputStream.open(FileInputStream.java:216)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:157)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:111)
+	at java.base/sun.net.www.protocol.file.FileURLConnection.connect(FileURLConnection.java:86)
+	at java.base/sun.net.www.protocol.file.FileURLConnection.getInputStream(FileURLConnection.java:189)
+	at java.base/java.net.URL.openStream(URL.java:1161)
+	at org.apache.logging.log4j.core.config.ConfigurationFactory.getInputFromUri(ConfigurationFactory.java:307)
+	at org.apache.logging.log4j.core.config.ConfigurationFactory.getConfiguration(ConfigurationFactory.java:242)
+	at org.apache.logging.log4j.core.config.composite.CompositeConfiguration.reconfigure(CompositeConfiguration.java:157)
+	at org.apache.logging.log4j.core.LoggerContext.onChange(LoggerContext.java:665)
+	at Repro.reload(Repro.java:156)
+	at Repro.explicitFactory(Repro.java:77)
+	at Repro.main(Repro.java:40)
+
+2026-12-04 00:53:11,480 main WARN Unable to reload configuration second, changes to it will be ignored
+2026-12-04 00:53:11,480 main ERROR No logging configuration
+2026-12-04 00:53:11,480 main ERROR No logging configuration
+  reload, both files deleted
+    thrown: nothing | active configuration replaced: true
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, second] first=absent second=INFO
+    status WARN: Unable to determine URI for configuration first, changes to it will be ignored
+    status ERROR: Unable to access file:$HOME/apache/log4j-fix-lab/repros/pr-4482/log4j-pr-4482-repro/target/work/S3-16872872453102457495/first.xml
+    status WARN: Unable to reload configuration first, changes to it will be ignored
+    status WARN: Unable to determine URI for configuration second, changes to it will be ignored
+    status ERROR: Unable to access file:$HOME/apache/log4j-fix-lab/repros/pr-4482/log4j-pr-4482-repro/target/work/S3-16872872453102457495/second.xml
+    status WARN: Unable to reload configuration second, changes to it will be ignored
+    status ERROR: No logging configuration
+    status ERROR: No logging configuration
+2026-12-04 00:53:11,482 main WARN Unable to determine URI for configuration first, changes to it will be ignored
+2026-12-04 00:53:11,483 main WARN Unable to determine URI for configuration second, changes to it will be ignored
+  reload, both files back (first=WARN second=TRACE)
+    thrown: nothing | active configuration replaced: true
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=WARN second=TRACE
+    status WARN: Unable to determine URI for configuration first, changes to it will be ignored
+    status WARN: Unable to determine URI for configuration second, changes to it will be ignored
+== S8
+  started, factory set with ConfigurationFactory.setConfigurationFactory(XmlConfigurationFactory)
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=INFO second=INFO
+2026-12-04 00:53:11,702 main WARN Unable to determine URI for configuration first, changes to it will be ignored
+2026-12-04 00:53:11,704 main WARN Unable to determine URI for configuration second, changes to it will be ignored
+  reload, nothing lost, both files changed
+    thrown: nothing | active configuration replaced: true
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=DEBUG second=DEBUG
+    status WARN: Unable to determine URI for configuration first, changes to it will be ignored
+    status WARN: Unable to determine URI for configuration second, changes to it will be ignored
+2026-12-04 00:53:11,707 main WARN Unable to determine URI for configuration first, changes to it will be ignored
+2026-12-04 00:53:11,708 main WARN Unable to determine URI for configuration second, changes to it will be ignored
+  reload, both files back (first=WARN second=TRACE)
+    thrown: nothing | active configuration replaced: true
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=WARN second=TRACE
+    status WARN: Unable to determine URI for configuration first, changes to it will be ignored
+    status WARN: Unable to determine URI for configuration second, changes to it will be ignored

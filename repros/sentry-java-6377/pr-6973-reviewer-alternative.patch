@@ -1,0 +1,46 @@
+diff --git a/sentry-log4j2/src/main/java/io/sentry/log4j2/SentryAppender.java b/sentry-log4j2/src/main/java/io/sentry/log4j2/SentryAppender.java
+index 04678eea8..c0532001a 100644
+--- a/sentry-log4j2/src/main/java/io/sentry/log4j2/SentryAppender.java
++++ b/sentry-log4j2/src/main/java/io/sentry/log4j2/SentryAppender.java
+@@ -42,6 +42,7 @@ import org.apache.logging.log4j.core.config.plugins.PluginAttribute;
+ import org.apache.logging.log4j.core.config.plugins.PluginElement;
+ import org.apache.logging.log4j.core.config.plugins.PluginFactory;
+ import org.apache.logging.log4j.message.FormattedMessage;
++import org.apache.logging.log4j.message.MapMessage;
+ import org.apache.logging.log4j.message.MessageFormatMessage;
+ import org.apache.logging.log4j.message.ParameterizedMessage;
+ import org.apache.logging.log4j.message.ReusableMessage;
+@@ -315,27 +316,13 @@ public class SentryAppender extends AbstractAppender {
+       final @NotNull org.apache.logging.log4j.message.Message message,
+       final @NotNull String formattedMessage,
+       final @Nullable Object[] messageParameters) {
+-    if (message instanceof ParameterizedMessage
+-        || message instanceof StringFormattedMessage
+-        || message instanceof MessageFormatMessage
+-        || message instanceof FormattedMessage
+-        || message instanceof SimpleMessage
+-        || message instanceof ReusableParameterizedMessage
+-        || message instanceof ReusableSimpleMessage) {
+-      return message.getFormat();
+-    }
+-    if (message instanceof ReusableMessage) {
+-      final @Nullable String messageFormat = message.getFormat();
+-      // Log4j Core erases reusable message subtypes, so equal format and body with parameters is
+-      // ambiguous.
+-      if (messageFormat != null
+-          && (messageParameters == null
+-              || messageParameters.length == 0
+-              || !messageFormat.equals(formattedMessage))) {
+-        return messageFormat;
+-      }
++    if (message instanceof MapMessage
++        || messageParameters == null
++        || messageParameters.length == 0) {
++      return null;
+     }
+-    return null;
++    final @Nullable String format = message.getFormat();
++    return format != null && !format.equals(formattedMessage) ? format : null;
+   }
+ 
+   private @NotNull List<String> toParams(final @Nullable Object[] arguments) {

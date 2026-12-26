@@ -1,0 +1,36 @@
+#### 2x-4a6005db8f run 1 of 3 · 20261204T011010Z · jars: log4j-api-2.27.0-SNAPSHOT.jar log4j-core-2.27.0-SNAPSHOT.jar 
+SIG T1 NAMES DIFFER yesterdayKept=false
+SIG T2 files=2/4 FILES DIFFER
+SIG R nameMinusContentPeriod=[-1, 0] wrongNames=4/10 lost=0 maxFileBytes=1600 limit=1500 | written=163 found=163
+SIG D40 nameMinusContentPeriod=[-1, 0] wrongNames=8/15 lost=0 maxFileBytes=800 limit=700 | written=90 found=90
+SIG D3 nameMinusContentPeriod=[-1, 0] wrongNames=8/13 lost=16 maxFileBytes=800 limit=700 | written=90 found=74
+SIG W nameMinusContentPeriod=[0] wrongNames=0/8 lost=0 maxFileBytes=3100 limit=700 | written=160 found=160
+SIG WZ nameMinusContentPeriod=[0] wrongNames=0/8 lost=101 maxFileBytes=800 limit=700 | written=160 found=59
+#### 2x-4a6005db8f run 2 of 3 · 20261204T011045Z · jars: log4j-api-2.27.0-SNAPSHOT.jar log4j-core-2.27.0-SNAPSHOT.jar 
+SIG T1 NAMES DIFFER yesterdayKept=false
+SIG T2 files=2/4 FILES DIFFER
+SIG R nameMinusContentPeriod=[-1, 0] wrongNames=4/10 lost=0 maxFileBytes=1600 limit=1500 | written=164 found=164
+SIG D40 nameMinusContentPeriod=[-1, 0] wrongNames=8/15 lost=0 maxFileBytes=800 limit=700 | written=90 found=90
+SIG D3 nameMinusContentPeriod=[-1, 0] wrongNames=8/13 lost=16 maxFileBytes=800 limit=700 | written=90 found=74
+SIG W nameMinusContentPeriod=[0] wrongNames=0/8 lost=0 maxFileBytes=3200 limit=700 | written=161 found=161
+SIG WZ nameMinusContentPeriod=[0] wrongNames=0/9 lost=93 maxFileBytes=800 limit=700 | written=162 found=69
+#### 2x-4a6005db8f run 3 of 3 · 20261204T011120Z · jars: log4j-api-2.27.0-SNAPSHOT.jar log4j-core-2.27.0-SNAPSHOT.jar 
+SIG T1 NAMES DIFFER yesterdayKept=false
+SIG T2 files=2/4 FILES DIFFER
+SIG R nameMinusContentPeriod=[-1, 0] wrongNames=4/10 lost=0 maxFileBytes=1600 limit=1500 | written=161 found=161
+SIG D40 nameMinusContentPeriod=[-1, 0] wrongNames=8/15 lost=0 maxFileBytes=800 limit=700 | written=90 found=90
+SIG D3 nameMinusContentPeriod=[-1, 0] wrongNames=8/13 lost=16 maxFileBytes=800 limit=700 | written=90 found=74
+SIG W nameMinusContentPeriod=[0] wrongNames=0/8 lost=0 maxFileBytes=3200 limit=700 | written=159 found=159
+SIG WZ nameMinusContentPeriod=[0] wrongNames=0/8 lost=102 maxFileBytes=800 limit=700 | written=159 found=57
+#### 2x-4a6005db8f run 1 of 3 · 20261204T011650Z · jars: log4j-api-2.27.0-SNAPSHOT.jar log4j-core-2.27.0-SNAPSHOT.jar 
+SIG E nameMinusContentPeriod=[-5, -1, 0] wrongNames=10/16 lost=0 maxFileBytes=800 limit=700 | written=93 found=93
+#### 2x-4a6005db8f run 2 of 3 · 20261204T011657Z · jars: log4j-api-2.27.0-SNAPSHOT.jar log4j-core-2.27.0-SNAPSHOT.jar 
+SIG E nameMinusContentPeriod=[-5, -1, 0] wrongNames=10/16 lost=0 maxFileBytes=800 limit=700 | written=93 found=93
+#### 2x-4a6005db8f run 3 of 3 · 20261204T011704Z · jars: log4j-api-2.27.0-SNAPSHOT.jar log4j-core-2.27.0-SNAPSHOT.jar 
+SIG E nameMinusContentPeriod=[-5, -1, 0] wrongNames=10/16 lost=0 maxFileBytes=800 limit=700 | written=93 found=93
+#### 2x-4a6005db8f run 1 of 2 · 20261204T012304Z · jars: log4j-api-2.27.0-SNAPSHOT.jar log4j-core-2.27.0-SNAPSHOT.jar 
+SIG O1 nameMinusContentPeriod=[-1, 0, 5] wrongNames=9/16 lost=0 maxFileBytes=800 limit=700 | written=93 found=93
+SIG O2 nameMinusContentPeriod=[-1, 0] wrongNames=8/16 lost=0 maxFileBytes=800 limit=700 | written=93 found=93
+#### 2x-4a6005db8f run 2 of 2 · 20261204T012318Z · jars: log4j-api-2.27.0-SNAPSHOT.jar log4j-core-2.27.0-SNAPSHOT.jar 
+SIG O1 nameMinusContentPeriod=[-1, 0, 5] wrongNames=9/16 lost=0 maxFileBytes=800 limit=700 | written=93 found=93
+SIG O2 nameMinusContentPeriod=[-1, 0] wrongNames=8/16 lost=0 maxFileBytes=800 limit=700 | written=93 found=93

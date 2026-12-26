@@ -1,0 +1,89 @@
+== %d legacy n patterns on 2.26.1 -Dlog4j2.instantFormatter=legacy -Dlog4j2.statusLoggerLevel=WARN ==
+log4j-core jar            : log4j-core-2.26.1.jar
+log4j2.instantFormatter   : legacy
+LEGACY_FORMATTERS_ENABLED : true
+instant                   : epoch second 1700000000 (2023-11-14T22:13:20Z) plus the nanoseconds shown
+
+pattern n
+   formatter / precision : builder threw java.lang.IllegalArgumentException: Illegal pattern component: n
+main WARN [DatePatternConverter] failed for options: `n`, `UTC`, falling back to the default instance
+java.lang.IllegalArgumentException: Illegal pattern component: n
+
+   nanos         0       : [2023-11-14 22:13:20,000]
+main WARN [DatePatternConverter] failed for options: `n`, `UTC`, falling back to the default instance
+java.lang.IllegalArgumentException: Illegal pattern component: n
+
+   nanos         1       : [2023-11-14 22:13:20,000]
+main WARN [DatePatternConverter] failed for options: `n`, `UTC`, falling back to the default instance
+java.lang.IllegalArgumentException: Illegal pattern component: n
+
+   nanos 123456789       : [2023-11-14 22:13:20,123]
+main WARN [DatePatternConverter] failed for options: `n`, `UTC`, falling back to the default instance
+java.lang.IllegalArgumentException: Illegal pattern component: n
+
+   nanos 999999999       : [2023-11-14 22:13:20,999]
+main WARN [DatePatternConverter] failed for options: `n`, `UTC`, falling back to the default instance
+java.lang.IllegalArgumentException: Illegal pattern component: n
+
+   one layout, 5 instants: [2023-11-14 22:13:20,123] | [2023-11-14 22:13:20,123] | [2023-11-14 22:13:20,123] | [2023-11-14 22:13:20,123] | [2023-11-14 22:13:20,124]
+pattern nnn
+   formatter / precision : builder threw java.lang.IllegalArgumentException: Illegal pattern component: nnn
+main WARN [DatePatternConverter] failed for options: `nnn`, `UTC`, falling back to the default instance
+java.lang.IllegalArgumentException: Illegal pattern component: nnn
+
+   nanos         0       : [2023-11-14 22:13:20,000]
+main WARN [DatePatternConverter] failed for options: `nnn`, `UTC`, falling back to the default instance
+java.lang.IllegalArgumentException: Illegal pattern component: nnn
+
+   nanos         1       : [2023-11-14 22:13:20,000]
+main WARN [DatePatternConverter] failed for options: `nnn`, `UTC`, falling back to the default instance
+java.lang.IllegalArgumentException: Illegal pattern component: nnn
+
+   nanos 123456789       : [2023-11-14 22:13:20,123]
+main WARN [DatePatternConverter] failed for options: `nnn`, `UTC`, falling back to the default instance
+java.lang.IllegalArgumentException: Illegal pattern component: nnn
+
+   nanos 999999999       : [2023-11-14 22:13:20,999]
+main WARN [DatePatternConverter] failed for options: `nnn`, `UTC`, falling back to the default instance
+java.lang.IllegalArgumentException: Illegal pattern component: nnn
+
+   one layout, 5 instants: [2023-11-14 22:13:20,123] | [2023-11-14 22:13:20,123] | [2023-11-14 22:13:20,123] | [2023-11-14 22:13:20,123] | [2023-11-14 22:13:20,124]
+pattern nnnnnn
+   formatter / precision : builder threw java.lang.IllegalArgumentException: Illegal pattern component: nnnnnn
+main WARN [DatePatternConverter] failed for options: `nnnnnn`, `UTC`, falling back to the default instance
+java.lang.IllegalArgumentException: Illegal pattern component: nnnnnn
+
+   nanos         0       : [2023-11-14 22:13:20,000]
+main WARN [DatePatternConverter] failed for options: `nnnnnn`, `UTC`, falling back to the default instance
+java.lang.IllegalArgumentException: Illegal pattern component: nnnnnn
+
+   nanos         1       : [2023-11-14 22:13:20,000]
+main WARN [DatePatternConverter] failed for options: `nnnnnn`, `UTC`, falling back to the default instance
+java.lang.IllegalArgumentException: Illegal pattern component: nnnnnn
+
+   nanos 123456789       : [2023-11-14 22:13:20,123]
+main WARN [DatePatternConverter] failed for options: `nnnnnn`, `UTC`, falling back to the default instance
+java.lang.IllegalArgumentException: Illegal pattern component: nnnnnn
+
+   nanos 999999999       : [2023-11-14 22:13:20,999]
+main WARN [DatePatternConverter] failed for options: `nnnnnn`, `UTC`, falling back to the default instance
+java.lang.IllegalArgumentException: Illegal pattern component: nnnnnn
+
+   one layout, 5 instants: [2023-11-14 22:13:20,123] | [2023-11-14 22:13:20,123] | [2023-11-14 22:13:20,123] | [2023-11-14 22:13:20,123] | [2023-11-14 22:13:20,124]
+pattern nnnnnnnnn
+   formatter / precision : builder threw java.lang.IllegalArgumentException: Illegal pattern component: nnnnnnnnn
+main WARN [DatePatternConverter] failed for options: `nnnnnnnnn`, `UTC`, falling back to the default instance
+java.lang.IllegalArgumentException: Illegal pattern component: nnnnnnnnn
+
+   nanos         0       : [2023-11-14 22:13:20,000]
+main WARN [DatePatternConverter] failed for options: `nnnnnnnnn`, `UTC`, falling back to the default instance
+java.lang.IllegalArgumentException: Illegal pattern component: nnnnnnnnn
+
+   nanos         1       : [2023-11-14 22:13:20,000]
+main WARN [DatePatternConverter] failed for options: `nnnnnnnnn`, `UTC`, falling back to the default instance
+java.lang.IllegalArgumentException: Illegal pattern component: nnnnnnnnn
+
+   nanos 123456789       : [2023-11-14 22:13:20,123]
+main WARN [DatePatternConverter] failed for options: `nnnnnnnnn`, `UTC`, falling back to the default instance
+java.lang.IllegalArgumentException: Illegal pattern component: nnnnnnnnn
+exit: 0

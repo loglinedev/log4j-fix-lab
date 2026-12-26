@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+  <Appenders>
+    <Socket name="TCP" host="collector.test" port="${sys:tcpPort}" protocol="TCP" reconnectionDelayMillis="1000" ignoreExceptions="true">
+      <PatternLayout pattern="%m%n"/>
+    </Socket>
+    <Syslog name="UDP" host="collector.test" port="${sys:udpPort}" protocol="UDP" appName="repro"/>
+    <Syslog name="UDP_LOCALHOST" host="localhost" port="${sys:udpPort}" protocol="UDP" appName="repro-local"/>
+  </Appenders>
+  <Loggers>
+    <Logger name="repro" level="INFO" additivity="false">
+      <AppenderRef ref="TCP"/>
+      <AppenderRef ref="UDP"/>
+    </Logger>
+  </Loggers>
+</Configuration>

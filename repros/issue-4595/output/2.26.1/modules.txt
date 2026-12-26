@@ -1,0 +1,157 @@
+== java --module-path lib:out --show-module-resolution -m example/example.Main (log4j lines)
+root example file://$HOME/apache/log4j-fix-lab/repros/issue-4595/log4j-issue-4595-repro/target/work-fa6Req/out/
+example requires org.apache.logging.log4j file://$HOME/apache/log4j-fix-lab/repros/issue-4595/log4j-issue-4595-repro/target/work-fa6Req/lib/log4j-api-2.26.1.jar
+org.apache.logging.log4j binds org.apache.logging.log4j.core file://$HOME/apache/log4j-fix-lab/repros/issue-4595/log4j-issue-4595-repro/target/work-fa6Req/lib/log4j-core-2.26.1.jar
+org.apache.logging.log4j.core requires org.apache.logging.log4j file://$HOME/apache/log4j-fix-lab/repros/issue-4595/log4j-issue-4595-repro/target/work-fa6Req/lib/log4j-api-2.26.1.jar
+org.apache.logging.log4j.core requires java.xml jrt:/java.xml
+org.apache.logging.log4j.core requires java.desktop jrt:/java.desktop
+org.apache.logging.log4j.core requires java.compiler jrt:/java.compiler
+org.apache.logging.log4j.core requires java.rmi jrt:/java.rmi
+org.apache.logging.log4j.core requires java.scripting jrt:/java.scripting
+jdk.compiler binds org.apache.logging.log4j.core file://$HOME/apache/log4j-fix-lab/repros/issue-4595/log4j-issue-4595-repro/target/work-fa6Req/lib/log4j-core-2.26.1.jar
+== jar --describe-module --file lib/log4j-api-2.26.1.jar
+org.apache.logging.log4j@2.26.1 jar:file://$HOME/apache/log4j-fix-lab/repros/issue-4595/log4j-issue-4595-repro/target/work-fa6Req/lib/log4j-api-2.26.1.jar!/module-info.class
+exports org.apache.logging.log4j
+exports org.apache.logging.log4j.message
+exports org.apache.logging.log4j.simple
+exports org.apache.logging.log4j.spi
+exports org.apache.logging.log4j.status
+exports org.apache.logging.log4j.util
+requires biz.aQute.bnd.annotation static
+requires com.google.errorprone.annotations static
+requires java.base
+requires java.management static
+requires java.sql static
+requires org.jspecify static
+requires org.osgi.annotation.bundle static
+requires org.osgi.annotation.versioning static
+requires org.osgi.core static
+uses org.apache.logging.log4j.message.ThreadDumpMessage$ThreadInfoFactory
+uses org.apache.logging.log4j.spi.Provider
+uses org.apache.logging.log4j.util.PropertySource
+provides org.apache.logging.log4j.util.PropertySource with org.apache.logging.log4j.util.EnvironmentPropertySource org.apache.logging.log4j.util.SystemPropertiesPropertySource
+contains org.apache.logging.log4j.internal
+contains org.apache.logging.log4j.internal.annotation
+contains org.apache.logging.log4j.internal.map
+contains org.apache.logging.log4j.simple.internal
+contains org.apache.logging.log4j.util.internal
+
+== jar --describe-module --file lib/log4j-core-2.26.1.jar
+org.apache.logging.log4j.core@2.26.1 jar:file://$HOME/apache/log4j-fix-lab/repros/issue-4595/log4j-issue-4595-repro/target/work-fa6Req/lib/log4j-core-2.26.1.jar!/module-info.class
+exports org.apache.logging.log4j.core
+exports org.apache.logging.log4j.core.appender
+exports org.apache.logging.log4j.core.appender.db
+exports org.apache.logging.log4j.core.appender.db.jdbc
+exports org.apache.logging.log4j.core.appender.mom
+exports org.apache.logging.log4j.core.appender.mom.jeromq
+exports org.apache.logging.log4j.core.appender.mom.kafka
+exports org.apache.logging.log4j.core.appender.nosql
+exports org.apache.logging.log4j.core.appender.rewrite
+exports org.apache.logging.log4j.core.appender.rolling
+exports org.apache.logging.log4j.core.appender.rolling.action
+exports org.apache.logging.log4j.core.appender.routing
+exports org.apache.logging.log4j.core.async
+exports org.apache.logging.log4j.core.config
+exports org.apache.logging.log4j.core.config.arbiters
+exports org.apache.logging.log4j.core.config.builder.api
+exports org.apache.logging.log4j.core.config.builder.impl
+exports org.apache.logging.log4j.core.config.composite
+exports org.apache.logging.log4j.core.config.json
+exports org.apache.logging.log4j.core.config.plugins
+exports org.apache.logging.log4j.core.config.plugins.convert
+exports org.apache.logging.log4j.core.config.plugins.processor
+exports org.apache.logging.log4j.core.config.plugins.util
+exports org.apache.logging.log4j.core.config.plugins.validation
+exports org.apache.logging.log4j.core.config.plugins.validation.constraints
+exports org.apache.logging.log4j.core.config.plugins.validation.validators
+exports org.apache.logging.log4j.core.config.plugins.visitors
+exports org.apache.logging.log4j.core.config.properties
+exports org.apache.logging.log4j.core.config.status
+exports org.apache.logging.log4j.core.config.xml
+exports org.apache.logging.log4j.core.config.yaml
+exports org.apache.logging.log4j.core.filter
+exports org.apache.logging.log4j.core.filter.mutable
+exports org.apache.logging.log4j.core.impl
+exports org.apache.logging.log4j.core.jackson
+exports org.apache.logging.log4j.core.jmx
+exports org.apache.logging.log4j.core.layout
+exports org.apache.logging.log4j.core.lookup
+exports org.apache.logging.log4j.core.net
+exports org.apache.logging.log4j.core.net.ssl
+exports org.apache.logging.log4j.core.osgi
+exports org.apache.logging.log4j.core.parser
+exports org.apache.logging.log4j.core.pattern
+exports org.apache.logging.log4j.core.script
+exports org.apache.logging.log4j.core.selector
+exports org.apache.logging.log4j.core.time
+exports org.apache.logging.log4j.core.tools
+exports org.apache.logging.log4j.core.util
+exports org.apache.logging.log4j.core.util.datetime
+requires biz.aQute.bnd.annotation static
+requires com.conversantmedia.disruptor static
+requires com.fasterxml.jackson.annotation static
+requires com.fasterxml.jackson.core static
+requires com.fasterxml.jackson.databind static
+requires com.fasterxml.jackson.dataformat.xml static
+requires com.fasterxml.jackson.dataformat.yaml static
+requires com.google.errorprone.annotations static
+requires com.lmax.disruptor static
+requires java.activation static
+requires java.base transitive
+requires java.compiler transitive
+requires java.desktop
+requires java.logging static
+requires java.management static
+requires java.naming static
+requires java.rmi
+requires java.scripting transitive
+requires java.sql static
+requires java.xml transitive
+requires javax.jms.api static
+requires javax.mail.api static
+requires kafka.clients static
+requires org.apache.commons.compress static
+requires org.apache.commons.csv static
+requires org.apache.logging.log4j transitive
+requires org.codehaus.stax2 static
+requires org.jctools.core static
+requires org.jspecify static
+requires org.osgi.annotation.bundle static
+requires org.osgi.annotation.versioning static
+requires org.osgi.core static
+requires org.zeromq.jeromq static
+uses org.apache.logging.log4j.core.util.ContextDataProvider
+uses org.apache.logging.log4j.core.util.WatchEventService
+provides javax.annotation.processing.Processor with org.apache.logging.log4j.core.config.plugins.processor.GraalVmProcessor org.apache.logging.log4j.core.config.plugins.processor.PluginProcessor
+provides org.apache.logging.log4j.core.util.ContextDataProvider with org.apache.logging.log4j.core.impl.ThreadContextDataProvider
+provides org.apache.logging.log4j.message.ThreadDumpMessage$ThreadInfoFactory with org.apache.logging.log4j.core.message.ExtendedThreadInfoFactory
+provides org.apache.logging.log4j.spi.Provider with org.apache.logging.log4j.core.impl.Log4jProvider
+qualified exports org.apache.logging.log4j.core.util.internal.instant to org.apache.logging.log4j.layout.template.json
+contains org.apache.logging.log4j.core.config.plugins.processor.internal
+contains org.apache.logging.log4j.core.context.internal
+contains org.apache.logging.log4j.core.internal.annotation
+contains org.apache.logging.log4j.core.jmx.internal
+contains org.apache.logging.log4j.core.layout.internal
+contains org.apache.logging.log4j.core.message
+contains org.apache.logging.log4j.core.time.internal
+contains org.apache.logging.log4j.core.tools.picocli
+contains org.apache.logging.log4j.core.util.internal
+
+== jar --describe-module --file lib/log4j-layout-template-json-2.26.1.jar
+org.apache.logging.log4j.layout.template.json@2.26.1 jar:file://$HOME/apache/log4j-fix-lab/repros/issue-4595/log4j-issue-4595-repro/target/work-fa6Req/lib/log4j-layout-template-json-2.26.1.jar!/module-info.class
+exports org.apache.logging.log4j.layout.template.json
+exports org.apache.logging.log4j.layout.template.json.resolver
+exports org.apache.logging.log4j.layout.template.json.util
+requires biz.aQute.bnd.annotation static
+requires com.google.errorprone.annotations static
+requires java.base
+requires org.apache.logging.log4j transitive
+requires org.apache.logging.log4j.core
+requires org.jctools.core static
+requires org.osgi.annotation.bundle static
+requires org.osgi.annotation.versioning static
+qualified opens org.apache.logging.log4j.layout.template.json to org.apache.logging.log4j.core
+qualified opens org.apache.logging.log4j.layout.template.json.resolver to org.apache.logging.log4j.core
+qualified opens org.apache.logging.log4j.layout.template.json.util to org.apache.logging.log4j.core
+contains org.apache.logging.log4j.layout.template.json.internal.annotation
+

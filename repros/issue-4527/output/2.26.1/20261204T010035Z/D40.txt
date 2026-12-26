@@ -1,0 +1,15 @@
+D40 start=06:30:43.395 size=700B max=40 periods=5 shape=per period: 8 lines at +300 ms, 1 at +600 ms, 1 at +800 ms
+  | # | made by | lines | bytes | first line | last line | expected name (period of the content) | actual name | actual - expected |
+  |---|---|---|---|---|---|---|---|---|
+  | 1 | size | 8 | 800 | 06:30:43.396 | 06:30:43.398 | app-20261204-063043-<i>.log | app-20261204-063042-1.log | -1 s |
+  | 2 | cron or stop | 2 | 200 | 06:30:43.601 | 06:30:43.801 | app-20261204-063043-<i>.log | app-20261204-063043-1.log | 0 s |
+  | 3 | size | 8 | 800 | 06:30:44.301 | 06:30:44.303 | app-20261204-063044-<i>.log | app-20261204-063043-2.log | -1 s |
+  | 4 | cron or stop | 2 | 200 | 06:30:44.601 | 06:30:44.800 | app-20261204-063044-<i>.log | app-20261204-063044-1.log | 0 s |
+  | 5 | size | 8 | 800 | 06:30:45.302 | 06:30:45.304 | app-20261204-063045-<i>.log | app-20261204-063044-2.log | -1 s |
+  | 6 | cron or stop | 2 | 200 | 06:30:45.602 | 06:30:45.801 | app-20261204-063045-<i>.log | app-20261204-063045-1.log | 0 s |
+  | 7 | size | 8 | 800 | 06:30:46.301 | 06:30:46.303 | app-20261204-063046-<i>.log | app-20261204-063045-2.log | -1 s |
+  | 8 | cron or stop | 2 | 200 | 06:30:46.601 | 06:30:46.801 | app-20261204-063046-<i>.log | app-20261204-063046-1.log | 0 s |
+  | 9 | size | 8 | 800 | 06:30:47.301 | 06:30:47.303 | app-20261204-063047-<i>.log | app-20261204-063046-2.log | -1 s |
+  | 10 | cron or stop | 2 | 200 | 06:30:47.601 | 06:30:47.801 | app-20261204-063047-<i>.log | app-20261204-063047-1.log | 0 s |
+  | - | active file | 0 | 0 | - | - | - | app.log | - |
+SIG D40 nameMinusContentPeriod=[-1, 0] wrongNames=5/10 lost=0 maxFileBytes=800 limit=700 | written=50 found=50

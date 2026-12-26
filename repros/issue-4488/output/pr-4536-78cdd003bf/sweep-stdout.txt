@@ -1,0 +1,201 @@
+2026-12-04T00:23:57.187975Z main ERROR The port number is invalid
+2026-12-04T00:23:57.194570Z main ERROR Could not configure plugin element Socket: org.apache.logging.log4j.plugins.validation.ConstraintValidationException: Validation failed for port (source: private int org.apache.logging.log4j.core.appender.SocketAppender$AbstractBuilder.port) and value 70000
+org.apache.logging.log4j.plugins.validation.ConstraintValidationException: Validation failed for port (source: private int org.apache.logging.log4j.core.appender.SocketAppender$AbstractBuilder.port) and value 70000
+	at org.apache.logging.log4j.plugins.di.ConfigurableInstanceFactory.validate(ConfigurableInstanceFactory.java:176)
+	at org.apache.logging.log4j.plugins.di.DefaultInstanceFactory.injectField(DefaultInstanceFactory.java:410)
+	at org.apache.logging.log4j.plugins.di.DefaultInstanceFactory.injectMembers(DefaultInstanceFactory.java:377)
+	at org.apache.logging.log4j.plugins.di.DefaultInstanceFactory.lambda$createDefaultFactory$6(DefaultInstanceFactory.java:154)
+	at org.apache.logging.log4j.plugins.di.InstanceFactory.getInstance(InstanceFactory.java:104)
+	at org.apache.logging.log4j.core.config.ConfigurationProcessor.instantiate(ConfigurationProcessor.java:115)
+	at org.apache.logging.log4j.core.config.ConfigurationProcessor.withNode(ConfigurationProcessor.java:90)
+	at org.apache.logging.log4j.core.config.ConfigurationProcessor.processNodeTree(ConfigurationProcessor.java:74)
+	at org.apache.logging.log4j.core.config.ConfigurationProcessor.withNode(ConfigurationProcessor.java:90)
+	at org.apache.logging.log4j.core.config.ConfigurationProcessor.lambda$processNodeTree$0(ConfigurationProcessor.java:67)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.apache.logging.log4j.core.config.ConfigurationProcessor.processNodeTree(ConfigurationProcessor.java:67)
+	at org.apache.logging.log4j.core.config.AbstractConfiguration.createConfiguration(AbstractConfiguration.java:1147)
+	at org.apache.logging.log4j.core.config.AbstractConfiguration.doConfigure(AbstractConfiguration.java:719)
+	at org.apache.logging.log4j.core.config.AbstractConfiguration.initialize(AbstractConfiguration.java:298)
+	at org.apache.logging.log4j.core.config.AbstractConfiguration.start(AbstractConfiguration.java:368)
+	at org.apache.logging.log4j.core.LoggerContext.setConfiguration(LoggerContext.java:682)
+	at org.apache.logging.log4j.core.LoggerContext.start(LoggerContext.java:337)
+	at org.apache.logging.log4j.core.impl.Log4jContextFactory.startContext(Log4jContextFactory.java:365)
+	at org.apache.logging.log4j.core.impl.Log4jContextFactory.getContext(Log4jContextFactory.java:156)
+	at org.apache.logging.log4j.core.impl.Log4jContextFactory.getContext(Log4jContextFactory.java:49)
+	at org.apache.logging.log4j.LogManager.getContext(LogManager.java:139)
+	at org.apache.logging.log4j.LogManager.getLogger(LogManager.java:557)
+	at Repro.main(Repro.java:35)
+
+2026-12-04T00:24:02.201534Z main ERROR The hostname is invalid
+java.net.UnknownHostException: not a host name: nodename nor servname provided, or not known
+	at java.base/java.net.Inet6AddressImpl.lookupAllHostAddr(Native Method)
+	at java.base/java.net.InetAddress$PlatformNameService.lookupAllHostAddr(InetAddress.java:934)
+	at java.base/java.net.InetAddress.getAddressesFromNameService(InetAddress.java:1543)
+	at java.base/java.net.InetAddress$NameServiceAddresses.get(InetAddress.java:852)
+	at java.base/java.net.InetAddress.getAllByName0(InetAddress.java:1533)
+	at java.base/java.net.InetAddress.getAllByName(InetAddress.java:1385)
+	at java.base/java.net.InetAddress.getAllByName(InetAddress.java:1306)
+	at java.base/java.net.InetAddress.getByName(InetAddress.java:1256)
+	at org.apache.logging.log4j.plugins.validation.validators.ValidHostValidator.isValid(ValidHostValidator.java:54)
+	at org.apache.logging.log4j.plugins.di.ConfigurableInstanceFactory.lambda$validate$0(ConfigurableInstanceFactory.java:173)
+	at java.base/java.util.stream.ReferencePipeline$2$1.accept(ReferencePipeline.java:178)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.Streams$StreamBuilderImpl.forEachRemaining(Streams.java:411)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ReduceOps$ReduceOp.evaluateSequential(ReduceOps.java:921)
+	at java.base/java.util.stream.ReduceOps$5.evaluateSequential(ReduceOps.java:258)
+	at java.base/java.util.stream.ReduceOps$5.evaluateSequential(ReduceOps.java:248)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.count(ReferencePipeline.java:709)
+	at org.apache.logging.log4j.plugins.di.ConfigurableInstanceFactory.validate(ConfigurableInstanceFactory.java:174)
+	at org.apache.logging.log4j.plugins.di.DefaultInstanceFactory.injectField(DefaultInstanceFactory.java:410)
+	at org.apache.logging.log4j.plugins.di.DefaultInstanceFactory.injectMembers(DefaultInstanceFactory.java:377)
+	at org.apache.logging.log4j.plugins.di.DefaultInstanceFactory.lambda$createDefaultFactory$6(DefaultInstanceFactory.java:154)
+	at org.apache.logging.log4j.plugins.di.InstanceFactory.getInstance(InstanceFactory.java:104)
+	at org.apache.logging.log4j.core.config.ConfigurationProcessor.instantiate(ConfigurationProcessor.java:115)
+	at org.apache.logging.log4j.core.config.ConfigurationProcessor.withNode(ConfigurationProcessor.java:90)
+	at org.apache.logging.log4j.core.config.ConfigurationProcessor.processNodeTree(ConfigurationProcessor.java:74)
+	at org.apache.logging.log4j.core.config.ConfigurationProcessor.withNode(ConfigurationProcessor.java:90)
+	at org.apache.logging.log4j.core.config.ConfigurationProcessor.lambda$processNodeTree$0(ConfigurationProcessor.java:67)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.apache.logging.log4j.core.config.ConfigurationProcessor.processNodeTree(ConfigurationProcessor.java:67)
+	at org.apache.logging.log4j.core.config.AbstractConfiguration.createConfiguration(AbstractConfiguration.java:1147)
+	at org.apache.logging.log4j.core.config.AbstractConfiguration.doConfigure(AbstractConfiguration.java:719)
+	at org.apache.logging.log4j.core.config.AbstractConfiguration.initialize(AbstractConfiguration.java:298)
+	at org.apache.logging.log4j.core.config.AbstractConfiguration.start(AbstractConfiguration.java:368)
+	at org.apache.logging.log4j.core.LoggerContext.setConfiguration(LoggerContext.java:682)
+	at org.apache.logging.log4j.core.LoggerContext.start(LoggerContext.java:337)
+	at org.apache.logging.log4j.core.impl.Log4jContextFactory.startContext(Log4jContextFactory.java:365)
+	at org.apache.logging.log4j.core.impl.Log4jContextFactory.getContext(Log4jContextFactory.java:156)
+	at org.apache.logging.log4j.core.impl.Log4jContextFactory.getContext(Log4jContextFactory.java:49)
+	at org.apache.logging.log4j.LogManager.getContext(LogManager.java:139)
+	at org.apache.logging.log4j.LogManager.getLogger(LogManager.java:557)
+	at Repro.main(Repro.java:35)
+
+2026-12-04T00:24:02.204317Z main ERROR Could not configure plugin element Socket: org.apache.logging.log4j.plugins.validation.ConstraintValidationException: Validation failed for host (source: private java.lang.String org.apache.logging.log4j.core.appender.SocketAppender$AbstractBuilder.host) and value not a host name
+org.apache.logging.log4j.plugins.validation.ConstraintValidationException: Validation failed for host (source: private java.lang.String org.apache.logging.log4j.core.appender.SocketAppender$AbstractBuilder.host) and value not a host name
+	at org.apache.logging.log4j.plugins.di.ConfigurableInstanceFactory.validate(ConfigurableInstanceFactory.java:176)
+	at org.apache.logging.log4j.plugins.di.DefaultInstanceFactory.injectField(DefaultInstanceFactory.java:410)
+	at org.apache.logging.log4j.plugins.di.DefaultInstanceFactory.injectMembers(DefaultInstanceFactory.java:377)
+	at org.apache.logging.log4j.plugins.di.DefaultInstanceFactory.lambda$createDefaultFactory$6(DefaultInstanceFactory.java:154)
+	at org.apache.logging.log4j.plugins.di.InstanceFactory.getInstance(InstanceFactory.java:104)
+	at org.apache.logging.log4j.core.config.ConfigurationProcessor.instantiate(ConfigurationProcessor.java:115)
+	at org.apache.logging.log4j.core.config.ConfigurationProcessor.withNode(ConfigurationProcessor.java:90)
+	at org.apache.logging.log4j.core.config.ConfigurationProcessor.processNodeTree(ConfigurationProcessor.java:74)
+	at org.apache.logging.log4j.core.config.ConfigurationProcessor.withNode(ConfigurationProcessor.java:90)
+	at org.apache.logging.log4j.core.config.ConfigurationProcessor.lambda$processNodeTree$0(ConfigurationProcessor.java:67)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.apache.logging.log4j.core.config.ConfigurationProcessor.processNodeTree(ConfigurationProcessor.java:67)
+	at org.apache.logging.log4j.core.config.AbstractConfiguration.createConfiguration(AbstractConfiguration.java:1147)
+	at org.apache.logging.log4j.core.config.AbstractConfiguration.doConfigure(AbstractConfiguration.java:719)
+	at org.apache.logging.log4j.core.config.AbstractConfiguration.initialize(AbstractConfiguration.java:298)
+	at org.apache.logging.log4j.core.config.AbstractConfiguration.start(AbstractConfiguration.java:368)
+	at org.apache.logging.log4j.core.LoggerContext.setConfiguration(LoggerContext.java:682)
+	at org.apache.logging.log4j.core.LoggerContext.start(LoggerContext.java:337)
+	at org.apache.logging.log4j.core.impl.Log4jContextFactory.startContext(Log4jContextFactory.java:365)
+	at org.apache.logging.log4j.core.impl.Log4jContextFactory.getContext(Log4jContextFactory.java:156)
+	at org.apache.logging.log4j.core.impl.Log4jContextFactory.getContext(Log4jContextFactory.java:49)
+	at org.apache.logging.log4j.LogManager.getContext(LogManager.java:139)
+	at org.apache.logging.log4j.LogManager.getLogger(LogManager.java:557)
+	at Repro.main(Repro.java:35)
+
+2026-12-04T00:24:02.221184Z main ERROR At least one failover Appender must be specified: failovers
+2026-12-04T00:24:02.221538Z main ERROR Could not configure plugin element Failover: org.apache.logging.log4j.plugins.validation.ConstraintValidationException: Validation failed for failovers (source: final java.lang.String[] failovers) and value []
+org.apache.logging.log4j.plugins.validation.ConstraintValidationException: Validation failed for failovers (source: final java.lang.String[] failovers) and value []
+	at org.apache.logging.log4j.plugins.di.ConfigurableInstanceFactory.validate(ConfigurableInstanceFactory.java:176)
+	at org.apache.logging.log4j.plugins.di.DefaultInstanceFactory.lambda$getArgumentFactory$9(DefaultInstanceFactory.java:224)
+	at org.apache.logging.log4j.plugins.di.DefaultInstanceFactory.lambda$getInjectableInstance$7(DefaultInstanceFactory.java:171)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1625)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:575)
+	at java.base/java.util.stream.AbstractPipeline.evaluateToArrayNode(AbstractPipeline.java:260)
+	at java.base/java.util.stream.ReferencePipeline.toArray(ReferencePipeline.java:616)
+	at java.base/java.util.stream.ReferencePipeline.toArray(ReferencePipeline.java:622)
+	at org.apache.logging.log4j.plugins.di.DefaultInstanceFactory.getInjectableInstance(DefaultInstanceFactory.java:172)
+	at org.apache.logging.log4j.plugins.di.DefaultInstanceFactory.lambda$createDefaultFactory$6(DefaultInstanceFactory.java:148)
+	at org.apache.logging.log4j.plugins.di.InstanceFactory.getInstance(InstanceFactory.java:104)
+	at org.apache.logging.log4j.core.config.ConfigurationProcessor.instantiate(ConfigurationProcessor.java:115)
+	at org.apache.logging.log4j.core.config.ConfigurationProcessor.withNode(ConfigurationProcessor.java:90)
+	at org.apache.logging.log4j.core.config.ConfigurationProcessor.processNodeTree(ConfigurationProcessor.java:74)
+	at org.apache.logging.log4j.core.config.ConfigurationProcessor.withNode(ConfigurationProcessor.java:90)
+	at org.apache.logging.log4j.core.config.ConfigurationProcessor.lambda$processNodeTree$0(ConfigurationProcessor.java:67)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.apache.logging.log4j.core.config.ConfigurationProcessor.processNodeTree(ConfigurationProcessor.java:67)
+	at org.apache.logging.log4j.core.config.AbstractConfiguration.createConfiguration(AbstractConfiguration.java:1147)
+	at org.apache.logging.log4j.core.config.AbstractConfiguration.doConfigure(AbstractConfiguration.java:719)
+	at org.apache.logging.log4j.core.config.AbstractConfiguration.initialize(AbstractConfiguration.java:298)
+	at org.apache.logging.log4j.core.config.AbstractConfiguration.start(AbstractConfiguration.java:368)
+	at org.apache.logging.log4j.core.LoggerContext.setConfiguration(LoggerContext.java:682)
+	at org.apache.logging.log4j.core.LoggerContext.start(LoggerContext.java:337)
+	at org.apache.logging.log4j.core.impl.Log4jContextFactory.startContext(Log4jContextFactory.java:365)
+	at org.apache.logging.log4j.core.impl.Log4jContextFactory.getContext(Log4jContextFactory.java:156)
+	at org.apache.logging.log4j.core.impl.Log4jContextFactory.getContext(Log4jContextFactory.java:49)
+	at org.apache.logging.log4j.LogManager.getContext(LogManager.java:139)
+	at org.apache.logging.log4j.LogManager.getLogger(LogManager.java:557)
+	at Repro.main(Repro.java:35)
+
+2026-12-04T00:24:02.225061Z main ERROR No appender references defined for RewriteAppender: appenderRefs
+2026-12-04T00:24:02.225257Z main ERROR Could not configure plugin element Rewrite: org.apache.logging.log4j.plugins.validation.ConstraintValidationException: Validation failed for appenderRefs (source: final org.apache.logging.log4j.core.config.AppenderRef[] appenderRefs) and value []
+org.apache.logging.log4j.plugins.validation.ConstraintValidationException: Validation failed for appenderRefs (source: final org.apache.logging.log4j.core.config.AppenderRef[] appenderRefs) and value []
+	at org.apache.logging.log4j.plugins.di.ConfigurableInstanceFactory.validate(ConfigurableInstanceFactory.java:176)
+	at org.apache.logging.log4j.plugins.di.DefaultInstanceFactory.lambda$getArgumentFactory$9(DefaultInstanceFactory.java:224)
+	at org.apache.logging.log4j.plugins.di.DefaultInstanceFactory.lambda$getInjectableInstance$7(DefaultInstanceFactory.java:171)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1625)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:575)
+	at java.base/java.util.stream.AbstractPipeline.evaluateToArrayNode(AbstractPipeline.java:260)
+	at java.base/java.util.stream.ReferencePipeline.toArray(ReferencePipeline.java:616)
+	at java.base/java.util.stream.ReferencePipeline.toArray(ReferencePipeline.java:622)
+	at org.apache.logging.log4j.plugins.di.DefaultInstanceFactory.getInjectableInstance(DefaultInstanceFactory.java:172)
+	at org.apache.logging.log4j.plugins.di.DefaultInstanceFactory.lambda$createDefaultFactory$6(DefaultInstanceFactory.java:148)
+	at org.apache.logging.log4j.plugins.di.InstanceFactory.getInstance(InstanceFactory.java:104)
+	at org.apache.logging.log4j.core.config.ConfigurationProcessor.instantiate(ConfigurationProcessor.java:115)
+	at org.apache.logging.log4j.core.config.ConfigurationProcessor.withNode(ConfigurationProcessor.java:90)
+	at org.apache.logging.log4j.core.config.ConfigurationProcessor.processNodeTree(ConfigurationProcessor.java:74)
+	at org.apache.logging.log4j.core.config.ConfigurationProcessor.withNode(ConfigurationProcessor.java:90)
+	at org.apache.logging.log4j.core.config.ConfigurationProcessor.lambda$processNodeTree$0(ConfigurationProcessor.java:67)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at org.apache.logging.log4j.core.config.ConfigurationProcessor.processNodeTree(ConfigurationProcessor.java:67)
+	at org.apache.logging.log4j.core.config.AbstractConfiguration.createConfiguration(AbstractConfiguration.java:1147)
+	at org.apache.logging.log4j.core.config.AbstractConfiguration.doConfigure(AbstractConfiguration.java:719)
+	at org.apache.logging.log4j.core.config.AbstractConfiguration.initialize(AbstractConfiguration.java:298)
+	at org.apache.logging.log4j.core.config.AbstractConfiguration.start(AbstractConfiguration.java:368)
+	at org.apache.logging.log4j.core.LoggerContext.setConfiguration(LoggerContext.java:682)
+	at org.apache.logging.log4j.core.LoggerContext.start(LoggerContext.java:337)
+	at org.apache.logging.log4j.core.impl.Log4jContextFactory.startContext(Log4jContextFactory.java:365)
+	at org.apache.logging.log4j.core.impl.Log4jContextFactory.getContext(Log4jContextFactory.java:156)
+	at org.apache.logging.log4j.core.impl.Log4jContextFactory.getContext(Log4jContextFactory.java:49)
+	at org.apache.logging.log4j.LogManager.getContext(LogManager.java:139)
+	at org.apache.logging.log4j.LogManager.getLogger(LogManager.java:557)
+	at Repro.main(Repro.java:35)
+
+2026-12-04T00:24:02.232218Z main ERROR Skipping null child object with name Socket in element Appenders
+2026-12-04T00:24:02.232333Z main ERROR Skipping null child object with name Socket in element Appenders
+2026-12-04T00:24:02.232419Z main ERROR Skipping null child object with name Failover in element Appenders
+2026-12-04T00:24:02.232498Z main ERROR Skipping null child object with name Rewrite in element Appenders
+mode: sweep
+status-lines: 12
+status: ERROR The port number is invalid
+status: ERROR Could not configure plugin element Socket: org.apache.logging.log4j.plugins.validation.ConstraintValidationException: Validation failed for port (source: private int org.apache.logging.log4j.core.appender.SocketAppender$AbstractBuilder.port) and value 70000
+status: ERROR The hostname is invalid
+status: ERROR Could not configure plugin element Socket: org.apache.logging.log4j.plugins.validation.ConstraintValidationException: Validation failed for host (source: private java.lang.String org.apache.logging.log4j.core.appender.SocketAppender$AbstractBuilder.host) and value not a host name
+status: ERROR At least one failover Appender must be specified: failovers
+status: ERROR Could not configure plugin element Failover: org.apache.logging.log4j.plugins.validation.ConstraintValidationException: Validation failed for failovers (source: final java.lang.String[] failovers) and value []
+status: ERROR No appender references defined for RewriteAppender: appenderRefs
+status: ERROR Could not configure plugin element Rewrite: org.apache.logging.log4j.plugins.validation.ConstraintValidationException: Validation failed for appenderRefs (source: final org.apache.logging.log4j.core.config.AppenderRef[] appenderRefs) and value []
+status: ERROR Skipping null child object with name Socket in element Appenders
+status: ERROR Skipping null child object with name Socket in element Appenders
+status: ERROR Skipping null child object with name Failover in element Appenders
+status: ERROR Skipping null child object with name Rewrite in element Appenders
+reported-as-invalid: []
+PASS config-loaded: 'SWP4488 hello' in sweep-app.log
+PASS validation-error-reported: a status line names 'port'
+PASS validation-error-reported: a status line names 'host'
+PASS validation-error-reported: a status line names 'failover'
+PASS no-valid-attribute-or-element-reported: falsely reported []
+RESULT sweep PASS

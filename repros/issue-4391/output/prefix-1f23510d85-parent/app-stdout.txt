@@ -1,0 +1,3 @@
+RollingFileManager non-daemon threads 3 s after the last rollover=30
+first names=[Log4j2-TF-1-RollingFileManager-1, Log4j2-TF-10-RollingFileManager-10, Log4j2-TF-11-RollingFileManager-11]
+main returning

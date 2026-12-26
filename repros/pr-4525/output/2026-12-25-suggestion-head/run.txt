@@ -1,0 +1,6 @@
+#### 2026-12-25-suggestion-head · 1410e3fe50 · block none · 2026-12-25 13:36:52 IST
+?? log4j-1.2-api/src/test/java/org/apache/log4j/CategoryLockSuggestionTest.java
+[ERROR] Tests run: 6, Failures: 2, Errors: 0, Skipped: 0, Time elapsed: 0.155 s <<< FAILURE! -- in org.apache.log4j.CategoryLockSuggestionTest
+[ERROR]   CategoryLockSuggestionTest.methodWaitsForCategoryMonitor:55 getAllAppenders ==> expected: <BLOCKED> but was: <TERMINATED>
+[ERROR]   CategoryLockSuggestionTest.methodWaitsForCategoryMonitor:55 getAppender ==> expected: <BLOCKED> but was: <TERMINATED>
+[INFO] BUILD SUCCESS

@@ -1,0 +1,100 @@
+label=2.26.1
+log4j-jars=log4j-api-2.26.1.jar log4j-core-2.26.1.jar 
+xmllint=xmllint: using libxml version 20913
+-- published schema
+url=https://logging.apache.org/xml/ns/log4j-config-2.xsd
+fetched=2026-12-04T02:30:14Z
+sha256=b4f637a43faac42bb1f23018985010261b0c59e08daec8e4e4e1ec3cec8ae4f2
+bytes=305189
+last-modified: Mon, 12 Jan 2026 13:13:21 GMT
+etag: "4a825-64830a3adfe24"
+schema version attribute= version="2.24.0-SNAPSHOT"
+-- xmllint
+== schema published (b4f637a43faa)
+log4j2.xml:12: element Logger: Schemas validity error : Element '{https://logging.apache.org/xml/ns}Logger', attribute 'additivity': The attribute 'additivity' is not allowed.
+log4j2.xml:15: element Logger: Schemas validity error : Element '{https://logging.apache.org/xml/ns}Logger', attribute 'additivity': The attribute 'additivity' is not allowed.
+log4j2.xml fails to validate
+log4j2-minimal.xml:7: element Logger: Schemas validity error : Element '{https://logging.apache.org/xml/ns}Logger', attribute 'additivity': The attribute 'additivity' is not allowed.
+log4j2-minimal.xml fails to validate
+log4j2-no-additivity.xml validates
+log4j2-minimal-no-additivity.xml validates
+log4j2-root-additivity.xml validates
+log4j2-charset.xml:8: element PatternLayout: Schemas validity error : Element '{https://logging.apache.org/xml/ns}PatternLayout', attribute 'charset': The attribute 'charset' is not allowed.
+log4j2-charset.xml fails to validate
+== schema head-4a6005db8f-docgen-0.9.0 (472261d1e627)
+log4j2.xml:12: element Logger: Schemas validity error : Element '{https://logging.apache.org/xml/ns}Logger', attribute 'additivity': The attribute 'additivity' is not allowed.
+log4j2.xml:15: element Logger: Schemas validity error : Element '{https://logging.apache.org/xml/ns}Logger', attribute 'additivity': The attribute 'additivity' is not allowed.
+log4j2.xml fails to validate
+log4j2-minimal.xml:7: element Logger: Schemas validity error : Element '{https://logging.apache.org/xml/ns}Logger', attribute 'additivity': The attribute 'additivity' is not allowed.
+log4j2-minimal.xml fails to validate
+log4j2-no-additivity.xml validates
+log4j2-minimal-no-additivity.xml validates
+log4j2-root-additivity.xml validates
+log4j2-charset.xml:8: element PatternLayout: Schemas validity error : Element '{https://logging.apache.org/xml/ns}PatternLayout', attribute 'charset': The attribute 'charset' is not allowed.
+log4j2-charset.xml fails to validate
+== schema logging-site-pr23-2.26.0 (5a4b29b62e78)
+log4j2.xml validates
+log4j2-minimal.xml validates
+log4j2-no-additivity.xml validates
+log4j2-minimal-no-additivity.xml validates
+log4j2-root-additivity.xml validates
+log4j2-charset.xml:8: element PatternLayout: Schemas validity error : Element '{https://logging.apache.org/xml/ns}PatternLayout', attribute 'charset': The attribute 'charset' is not allowed.
+log4j2-charset.xml fails to validate
+-- javax.xml.validation
+== schema published (b4f637a43faa)
+validator: javax.xml.validation, com.sun.org.apache.xerces.internal.jaxp.validation.XMLSchemaFactory, java 17.0.14
+log4j2.xml: error line 12: cvc-complex-type.3.2.2: Attribute 'additivity' is not allowed to appear in element 'Logger'.
+log4j2.xml: error line 15: cvc-complex-type.3.2.2: Attribute 'additivity' is not allowed to appear in element 'Logger'.
+log4j2.xml fails to validate
+log4j2-minimal.xml: error line 7: cvc-complex-type.3.2.2: Attribute 'additivity' is not allowed to appear in element 'Logger'.
+log4j2-minimal.xml fails to validate
+log4j2-no-additivity.xml validates
+log4j2-minimal-no-additivity.xml validates
+log4j2-root-additivity.xml validates
+log4j2-charset.xml: error line 8: cvc-complex-type.3.2.2: Attribute 'charset' is not allowed to appear in element 'PatternLayout'.
+log4j2-charset.xml fails to validate
+== schema head-4a6005db8f-docgen-0.9.0 (472261d1e627)
+validator: javax.xml.validation, com.sun.org.apache.xerces.internal.jaxp.validation.XMLSchemaFactory, java 17.0.14
+log4j2.xml: error line 12: cvc-complex-type.3.2.2: Attribute 'additivity' is not allowed to appear in element 'Logger'.
+log4j2.xml: error line 15: cvc-complex-type.3.2.2: Attribute 'additivity' is not allowed to appear in element 'Logger'.
+log4j2.xml fails to validate
+log4j2-minimal.xml: error line 7: cvc-complex-type.3.2.2: Attribute 'additivity' is not allowed to appear in element 'Logger'.
+log4j2-minimal.xml fails to validate
+log4j2-no-additivity.xml validates
+log4j2-minimal-no-additivity.xml validates
+log4j2-root-additivity.xml validates
+log4j2-charset.xml: error line 8: cvc-complex-type.3.2.2: Attribute 'charset' is not allowed to appear in element 'PatternLayout'.
+log4j2-charset.xml fails to validate
+== schema logging-site-pr23-2.26.0 (5a4b29b62e78)
+validator: javax.xml.validation, com.sun.org.apache.xerces.internal.jaxp.validation.XMLSchemaFactory, java 17.0.14
+log4j2.xml validates
+log4j2-minimal.xml validates
+log4j2-no-additivity.xml validates
+log4j2-minimal-no-additivity.xml validates
+log4j2-root-additivity.xml validates
+log4j2-charset.xml: error line 8: cvc-complex-type.3.2.2: Attribute 'charset' is not allowed to appear in element 'PatternLayout'.
+log4j2-charset.xml fails to validate
+-- runtime
+log4j-core 2.26.1
+reporter config: XmlConfiguration from log4j2.xml
+RESULT reporter my.package.here additive=false
+[32mINFO [m [here] from my.package.here
+RESULT reporter another.package.here additive=false
+[32mINFO [m [here] from another.package.here
+RESULT runtime child.cut additive=false
+RESULT runtime child.additive additive=true
+root-appender.log:  [child.additive event, other event]
+child-appender.log: [child.cut event, child.additive event]
+RESULT additivity="false" on <Logger> HONOURED: child.cut reached the root appender = false
+-- sweep (totals; every hit is in sweep.txt)
+runtime: log4j-core 2.26.1, plugin classes in Log4j2Plugins.dat: 221
+schema published: 287 complexTypes
+schema head-4a6005db8f-docgen-0.9.0: 225 complexTypes
+schema logging-site-pr23-2.26.0: 259 complexTypes
+221 of 221 plugin classes checked; 0 not loaded; 63 configured through a builder, 63 through a factory method, 95 through neither; 117 declare at least one attribute or element
+schema published: 115 of 117 types present, 2 absent; classes that differ 22; attributes missing from schema 45, attributes only in schema 0, elements missing from schema 14
+    missing attributes by Java type: {boolean=2, byte[]=2, java.lang.Boolean=8, java.lang.Character=6, java.lang.Class=2, java.lang.Integer=5, java.lang.String=5, java.net.InetAddress=1, java.net.URL=1, java.nio.charset.Charset=12, java.util.regex.Pattern=1}
+schema head-4a6005db8f-docgen-0.9.0: 117 of 117 types present, 0 absent; classes that differ 27; attributes missing from schema 38, attributes only in schema 5, elements missing from schema 15
+    missing attributes by Java type: {java.lang.Boolean=8, java.lang.Character=6, java.lang.Class=2, java.lang.Integer=6, java.net.InetAddress=1, java.net.URI=1, java.net.URL=1, java.nio.charset.Charset=12, java.util.regex.Pattern=1}
+schema logging-site-pr23-2.26.0: 117 of 117 types present, 0 absent; classes that differ 17; attributes missing from schema 22, attributes only in schema 0, elements missing from schema 14
+    missing attributes by Java type: {java.lang.Character=6, java.lang.Class=2, java.net.InetAddress=1, java.nio.charset.Charset=12, java.util.regex.Pattern=1}

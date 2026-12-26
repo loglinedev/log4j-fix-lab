@@ -1,0 +1,4 @@
+<Configuration status="WARN">
+  <Appenders><ChainedFile name="F" fileName="${sys:bench.out}/app.log" key="demo-key"><PatternLayout pattern="%d %p %t %m%n"/></ChainedFile></Appenders>
+  <Loggers><Root level="info"><AppenderRef ref="F"/></Root></Loggers>
+</Configuration>

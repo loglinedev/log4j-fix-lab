@@ -1,0 +1,6 @@
+CORE=2.26.1 ctx=org.apache.logging.log4j.core.async.AsyncLoggerContext
+2026-12-02 21:53:16,331 ERROR probe.OtelAppenderMain mdc={span_id=947b41638d6e1a93, trace_flags=03, trace_id=ba4ebf8f404903df0592ba38775be9d9, user=alice} - boom
+2026-12-02 21:53:16,332 INFO probe.OtelAppenderMain mdc={span_id=947b41638d6e1a93, trace_flags=03, trace_id=ba4ebf8f404903df0592ba38775be9d9, user=alice} - k="v" message="mapmsg"
+EXPORTED=2
+REC sev=ERROR body=ValueString{boom} attrs=[exception.message, exception.stacktrace, exception.type, span_id, thread.id, thread.name, trace_flags, trace_id, user] trace=ba4ebf8f404903df0592ba38775be9d9
+REC sev=INFO body=ValueString{mapmsg} attrs=[log4j.map_message.k, log4j.marker, span_id, thread.id, thread.name, trace_flags, trace_id, user] trace=ba4ebf8f404903df0592ba38775be9d9

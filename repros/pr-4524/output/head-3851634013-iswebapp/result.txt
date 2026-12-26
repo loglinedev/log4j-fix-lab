@@ -1,0 +1,52 @@
+log4j-api: $HOME/apache/log4j-fix-lab/repros/pr-4524/log4j-pr-4524-repro/target/head-jars-3851634013/log4j-api-2.27.0-SNAPSHOT.jar
+log4j-core: $HOME/apache/log4j-fix-lab/repros/pr-4524/log4j-pr-4524-repro/target/head-jars-3851634013/log4j-core-2.27.0-SNAPSHOT.jar
+java: openjdk version "17.0.14" 2025-01-21
+== classloader, -Dlog4j2.isWebapp=true (3 JVMs per mode)
+classloader none: no entry of the pool thread has a child-loaded key or value
+classloader none: pool thread alive=true, child loader collected after 1 GC
+classloader none: no entry of the pool thread has a child-loaded key or value
+classloader none: pool thread alive=true, child loader collected after 1 GC
+classloader none: no entry of the pool thread has a child-loaded key or value
+classloader none: pool thread alive=true, child loader collected after 1 GC
+classloader pin-control: threadLocals: key java.lang.ThreadLocal (weak), value WebApp$Value(WebApp$Value@3b07d329) (strong, child-loaded class)
+classloader pin-control: pool thread alive=true, child loader still reachable after 30 GC
+classloader pin-control: threadLocals: key java.lang.ThreadLocal (weak), value WebApp$Value(WebApp$Value@776ec8df) (strong, child-loaded class)
+classloader pin-control: pool thread alive=true, child loader still reachable after 30 GC
+classloader pin-control: threadLocals: key java.lang.ThreadLocal (weak), value WebApp$Value(WebApp$Value@3b07d329) (strong, child-loaded class)
+classloader pin-control: pool thread alive=true, child loader still reachable after 30 GC
+classloader map-put-remove: no entry of the pool thread has a child-loaded key or value
+classloader map-put-remove: pool thread alive=true, child loader collected after 1 GC
+classloader map-put-remove: no entry of the pool thread has a child-loaded key or value
+classloader map-put-remove: pool thread alive=true, child loader collected after 1 GC
+classloader map-put-remove: no entry of the pool thread has a child-loaded key or value
+classloader map-put-remove: pool thread alive=true, child loader collected after 1 GC
+classloader map-put-removeAll: no entry of the pool thread has a child-loaded key or value
+classloader map-put-removeAll: pool thread alive=true, child loader collected after 1 GC
+classloader map-put-removeAll: no entry of the pool thread has a child-loaded key or value
+classloader map-put-removeAll: pool thread alive=true, child loader collected after 1 GC
+classloader map-put-removeAll: no entry of the pool thread has a child-loaded key or value
+classloader map-put-removeAll: pool thread alive=true, child loader collected after 1 GC
+classloader stack-push-pop: threadLocals: key java.lang.ThreadLocal (weak), value org.apache.logging.log4j.spi.MutableThreadContextStack([]) (strong, child-loaded class)
+classloader stack-push-pop: pool thread alive=true, child loader still reachable after 30 GC
+classloader stack-push-pop: threadLocals: key java.lang.ThreadLocal (weak), value org.apache.logging.log4j.spi.MutableThreadContextStack([]) (strong, child-loaded class)
+classloader stack-push-pop: pool thread alive=true, child loader still reachable after 30 GC
+classloader stack-push-pop: threadLocals: key java.lang.ThreadLocal (weak), value org.apache.logging.log4j.spi.MutableThreadContextStack([]) (strong, child-loaded class)
+classloader stack-push-pop: pool thread alive=true, child loader still reachable after 30 GC
+classloader stack-push-trim: threadLocals: key java.lang.ThreadLocal (weak), value org.apache.logging.log4j.spi.MutableThreadContextStack([]) (strong, child-loaded class)
+classloader stack-push-trim: pool thread alive=true, child loader still reachable after 30 GC
+classloader stack-push-trim: threadLocals: key java.lang.ThreadLocal (weak), value org.apache.logging.log4j.spi.MutableThreadContextStack([]) (strong, child-loaded class)
+classloader stack-push-trim: pool thread alive=true, child loader still reachable after 30 GC
+classloader stack-push-trim: threadLocals: key java.lang.ThreadLocal (weak), value org.apache.logging.log4j.spi.MutableThreadContextStack([]) (strong, child-loaded class)
+classloader stack-push-trim: pool thread alive=true, child loader still reachable after 30 GC
+classloader closeable-stack: threadLocals: key java.lang.ThreadLocal (weak), value org.apache.logging.log4j.spi.MutableThreadContextStack([]) (strong, child-loaded class)
+classloader closeable-stack: pool thread alive=true, child loader still reachable after 30 GC
+classloader closeable-stack: threadLocals: key java.lang.ThreadLocal (weak), value org.apache.logging.log4j.spi.MutableThreadContextStack([]) (strong, child-loaded class)
+classloader closeable-stack: pool thread alive=true, child loader still reachable after 30 GC
+classloader closeable-stack: threadLocals: key java.lang.ThreadLocal (weak), value org.apache.logging.log4j.spi.MutableThreadContextStack([]) (strong, child-loaded class)
+classloader closeable-stack: pool thread alive=true, child loader still reachable after 30 GC
+classloader stack-push-clear: no entry of the pool thread has a child-loaded key or value
+classloader stack-push-clear: pool thread alive=true, child loader collected after 1 GC
+classloader stack-push-clear: no entry of the pool thread has a child-loaded key or value
+classloader stack-push-clear: pool thread alive=true, child loader collected after 1 GC
+classloader stack-push-clear: no entry of the pool thread has a child-loaded key or value
+classloader stack-push-clear: pool thread alive=true, child loader collected after 1 GC

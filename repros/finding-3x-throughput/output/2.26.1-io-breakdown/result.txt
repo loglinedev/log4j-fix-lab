@@ -1,0 +1,5 @@
+Benchmark                         (config)   Mode  Cnt     Score     Error   Units
+LogBench.parameterized       null-appender  thrpt   10  8527.219 ±  55.460  ops/ms
+LogBench.parameterized     devnull-pattern  thrpt   10  3709.972 ± 384.067  ops/ms
+LogBench.parameterized        file-pattern  thrpt   10  2605.366 ± 605.444  ops/ms
+LogBench.parameterized  file-pattern-flush  thrpt   10   390.298 ±  35.269  ops/ms

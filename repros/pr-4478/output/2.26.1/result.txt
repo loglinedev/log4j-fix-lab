@@ -1,0 +1,49 @@
+classpath: target/classes:$HOME/.m2/repository/org/apache/logging/log4j/log4j-api/2.26.1/log4j-api-2.26.1.jar:$HOME/.m2/repository/org/apache/logging/log4j/log4j-core/2.26.1/log4j-core-2.26.1.jar
+== S1
+configuration class : CompositeConfiguration
+configuration filter: Filters[ThresholdFilter(TRACE) | DynamicThresholdFilter(key=loginId, default=ERROR)]
+logger 'app' filter : none
+LOGGED ERROR loginId=unknown
+== S2
+configuration class : CompositeConfiguration
+configuration filter: Filters[ThresholdFilter(TRACE) | MarkerFilter(blocked) | Filters[DynamicThresholdFilter(key=loginId, default=ERROR{bob=INFOalice=DEBUG}) | LevelRangeFilter([FATAL,TRACE])]]
+logger 'app' filter : none
+LOGGED DEBUG loginId=alice
+LOGGED INFO  loginId=bob
+LOGGED ERROR loginId=unknown
+== S3
+configuration class : CompositeConfiguration
+configuration filter: Filters[ThresholdFilter(TRACE) | Filters[]]
+logger 'app' filter : none
+LOGGED DEBUG loginId=alice
+LOGGED DEBUG loginId=bob
+LOGGED INFO  loginId=bob
+LOGGED INFO  loginId=unknown
+LOGGED ERROR loginId=unknown
+== S4
+2026-12-03T18:56:29.876172Z main ERROR key and value pairs must be specified for the ThreadContextMapFilter
+2026-12-03T18:56:29.881694Z main ERROR Null object returned for ThreadContextMapFilter in filters.
+configuration class : CompositeConfiguration
+configuration filter: Filters[ThresholdFilter(TRACE)]
+logger 'app' filter : none
+LOGGED DEBUG loginId=alice
+LOGGED DEBUG loginId=bob
+LOGGED INFO  loginId=bob
+LOGGED INFO  loginId=unknown
+LOGGED ERROR loginId=unknown
+== S5
+configuration class : CompositeConfiguration
+configuration filter: none
+logger 'app' filter : ThresholdFilter(TRACE)
+LOGGED DEBUG loginId=alice
+LOGGED DEBUG loginId=bob
+LOGGED INFO  loginId=bob
+LOGGED INFO  loginId=unknown
+LOGGED ERROR loginId=unknown
+== S6
+configuration class : CompositeConfiguration
+configuration filter: none
+logger 'app' filter : Filters[ThresholdFilter(TRACE) | MarkerFilter(blocked) | DynamicThresholdFilter(key=loginId, default=ERROR{bob=INFOalice=DEBUG})]
+LOGGED DEBUG loginId=alice
+LOGGED INFO  loginId=bob
+LOGGED ERROR loginId=unknown

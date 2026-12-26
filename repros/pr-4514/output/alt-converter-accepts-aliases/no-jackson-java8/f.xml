@@ -1,0 +1,1 @@
+<Configuration name="XmlProbe" status="warn"><Appenders><Null name="N"/></Appenders><Loggers><Logger name="x.yes" additivity="yes"/><Logger name="x.on" additivity="on"/><Logger name="x.true" additivity="true"/><Logger name="x.loc" includeLocation="yes"/><Root level="error"><AppenderRef ref="N"/></Root></Loggers></Configuration>

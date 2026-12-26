@@ -1,0 +1,19 @@
+plain	leak	LEAKED	LEAKED	LEAKED	LEAKED	LEAKED
+replace-message	leak	masked	masked	LEAKED	LEAKED	masked
+replace-line	leak	masked	masked	masked	masked	masked
+json-ecs	leak	LEAKED	LEAKED	LEAKED	LEAKED	LEAKED
+plain	bench	102	239
+plain	bench	103	261
+plain	bench	101	364
+plain	bench	100	378
+plain	bench	102	299
+replace-message	bench	845	759
+replace-message	bench	845	700
+replace-message	bench	845	705
+replace-message	bench	820	656
+replace-message	bench	821	626
+replace-line	bench	1291	1097
+replace-line	bench	1289	983
+replace-line	bench	1290	952
+replace-line	bench	1265	975
+replace-line	bench	1265	961

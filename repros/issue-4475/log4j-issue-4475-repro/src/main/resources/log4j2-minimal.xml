@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration xmlns="https://logging.apache.org/xml/ns">
+    <Appenders>
+        <Console name="C"/>
+    </Appenders>
+    <Loggers>
+        <Logger name="a" additivity="false"/>
+        <Root level="WARN"/>
+    </Loggers>
+</Configuration>

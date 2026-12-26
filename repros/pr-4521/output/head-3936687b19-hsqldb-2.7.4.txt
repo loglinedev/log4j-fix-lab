@@ -1,0 +1,48 @@
+== log4j head-3936687b19, hsqldb 2.7.4, java 17.0.14
+-- A-source-first-varchar | HSQL Database Engine 2.7.4 | logs (id VARCHAR(255), level VARCHAR(255), msg VARCHAR(255)) | message: map
+   log call 1: returned
+   row 1: id=[7] level=[ERROR] msg=[id="7" resourceId="res-1" text="hello"]
+   rows: 1
+-- B-source-first-int | HSQL Database Engine 2.7.4 | logs (id INTEGER, level VARCHAR(255), msg VARCHAR(255)) | message: map
+   log call 1: returned
+   row 1: id=[7] level=[ERROR] msg=[id="7" resourceId="res-1" text="hello"]
+   rows: 1
+-- C-source-middle | HSQL Database Engine 2.7.4 | logs (level VARCHAR(255), id VARCHAR(255), msg VARCHAR(255)) | message: map
+   log call 1: returned
+   row 1: level=[ERROR] id=[7] msg=[id="7" resourceId="res-1" text="hello"]
+   rows: 1
+-- D-literal-default-type | HSQL Database Engine 2.7.4 | logs (seq INTEGER, level VARCHAR(255), ts TIMESTAMP, msg VARCHAR(255)) | message: plain
+   log call 1: returned
+   row 1: seq=[42] level=[ERROR] ts=<timestamp> msg=[plain text]
+   rows: 1
+-- E-literal-date-type-first | HSQL Database Engine 2.7.4 | logs (created TIMESTAMP, level VARCHAR(255), msg VARCHAR(255)) | message: plain
+   log call 1: returned
+   row 1: created=<timestamp> level=[ERROR] msg=[plain text]
+   rows: 1
+-- F-literal-date-type-last | HSQL Database Engine 2.7.4 | logs (level VARCHAR(255), msg VARCHAR(255), created TIMESTAMP) | message: plain
+   log call 1: returned
+   row 1: level=[ERROR] msg=[plain text] created=<timestamp>
+   rows: 1
+-- G-literal-contextmap-type | HSQL Database Engine 2.7.4 | logs (tag VARCHAR(255), level VARCHAR(255), msg VARCHAR(255)) | message: plain
+   log call 1: returned
+   row 1: tag=[fixed] level=[ERROR] msg=[plain text]
+   rows: 1
+-- H-mapping-plus-column | HSQL Database Engine 2.7.4 | logs (id VARCHAR(255), level VARCHAR(255), ts TIMESTAMP) | message: map
+   log call 1: returned
+   row 1: id=[7] level=[ERROR] ts=<timestamp>
+   rows: 1
+-- I-manual-example | HSQL Database Engine 2.7.4 | logs (seq INTEGER, level VARCHAR(255), msg VARCHAR(255), ts TIMESTAMP, mdc OTHER, resource VARCHAR(255)) | message: map
+   log call 1: returned
+-- J-all-source | HSQL Database Engine 2.7.4 | logs (id VARCHAR(255), msg VARCHAR(255)) | message: map
+   log call 1: returned
+   row 1: id=[7] msg=[hello]
+   rows: 1
+-- K-source-first-plain | HSQL Database Engine 2.7.4 | logs (id VARCHAR(255), level VARCHAR(255), msg VARCHAR(255)) | message: plain
+   log call 1: THROWS HsqlException: Parameter not set
+   rows: 0
+-- L-buffered | HSQL Database Engine 2.7.4 | logs (id VARCHAR(255), level VARCHAR(255), msg VARCHAR(255)) | message: map2
+   log call 1: returned
+   log call 2: THROWS HsqlException: statement is not in batch mode
+-- M-buffered-all-source | HSQL Database Engine 2.7.4 | logs (id VARCHAR(255), msg VARCHAR(255)) | message: map2
+   log call 1: returned
+   log call 2: THROWS HsqlException: statement is not in batch mode

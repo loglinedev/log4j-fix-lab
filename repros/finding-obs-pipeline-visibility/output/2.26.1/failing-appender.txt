@@ -1,0 +1,9 @@
+SENT 1000
+JMX_MBEANS 0
+MICROMETER bound log4j2.events{level=info}=1000 meters=[log4j2.events]
+REFLECTION discardCount=unreachable (NullPointerException: Cannot invoke "Object.getClass()" because "policy" is null)
+STATUS_LINES_TOTAL 81 STATUS_ERROR_OR_DISCARD 4
+STATUS ERROR Unable to send HTTP in appender [H]
+STATUS ERROR Unable to send HTTP in appender [H]
+STATUS ERROR Unable to send HTTP in appender [H]
+STATUS ERROR Unable to send HTTP in appender [H]

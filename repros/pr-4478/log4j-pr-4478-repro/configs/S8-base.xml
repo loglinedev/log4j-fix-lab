@@ -1,0 +1,13 @@
+<Configuration status="WARN">
+  <Appenders>
+    <Console name="OUT">
+      <PatternLayout pattern="LOGGED %-5p loginId=%X{loginId}%n"/>
+    </Console>
+  </Appenders>
+  <Loggers>
+    <Logger name="app" level="ALL"/>
+    <Root level="ALL">
+      <AppenderRef ref="OUT"/>
+    </Root>
+  </Loggers>
+</Configuration>

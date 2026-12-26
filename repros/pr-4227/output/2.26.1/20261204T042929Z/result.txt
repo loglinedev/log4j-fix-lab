@@ -1,0 +1,13 @@
+version=2.26.1 run=20261204T042929Z
+jars=log4j-api-2.26.1.jar log4j-core-2.26.1.jar 
+started 2026-12-04 09:59:31.786 IST (FRIDAY)
+FAIL yearly: expected [yearly.log-20260101], observed [yearly.log-20261204] (the day the appender started)
+FAIL weekly: expected [error.log-20261129], observed [error.log-20261204] (the day the appender started)
+PASS size-only: expected [size.log-20261204-1], observed [size.log-20261204-1]
+PASS time-based: expected [time.log-20261204-0959], observed [time.log-20261204-0959]
+tick: appender started at 09:59:35.252, period started at 09:59:34.000, 32 lines written
+FAIL tick tick.log-095935: 4 lines from 09:59:35.269 to 09:59:35.747, period name tick.log-095934
+PASS tick tick.log-095936: 9 lines from 09:59:36.388 to 09:59:37.649, period name tick.log-095936
+PASS tick tick.log-095938: 10 lines from 09:59:38.276 to 09:59:39.702, period name tick.log-095938
+PASS tick tick.log-095940: 9 lines from 09:59:40.336 to 09:59:41.603, period name tick.log-095940
+PASS tick: 32 of 32 lines found in 4 files

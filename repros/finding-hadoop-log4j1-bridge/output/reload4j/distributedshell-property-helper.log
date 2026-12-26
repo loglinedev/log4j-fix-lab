@@ -1,0 +1,3 @@
+DEBUG repro.ds: ds-line-1
+ERROR repro.ds: ds-line-2
+RESULT distributedshell-property-helper PASS debug before=false after=true ds.log=52 chars error line on disk=true

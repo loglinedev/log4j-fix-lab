@@ -1,0 +1,27 @@
+## main-base: log4j-core module file lists 0 annotation libraries: none
+### class path
+as published                                  javac exit 1  warnings 8  missing aQute.bnd.annotation.spi.ServiceConsumer edu.umd.cs.findbugs.annotations.SuppressFBWarnings
+    $HOME/apache/log4j-fix-lab/repros/pr-4510/log4j-pr-4510-repro/target/stage/main-base/log4j-core-3.0.0-SNAPSHOT.jar(/org/apache/logging/log4j/core/LoggerContext.class): warning: Cannot find annotation method 'value()' 
+    $HOME/apache/log4j-fix-lab/repros/pr-4510/log4j-pr-4510-repro/target/stage/main-base/log4j-core-3.0.0-SNAPSHOT.jar(/org/apache/logging/log4j/core/LoggerContext.class): warning: Cannot find annotation method 'cardinali
+    $HOME/apache/log4j-fix-lab/repros/pr-4510/log4j-pr-4510-repro/target/stage/main-base/log4j-core-3.0.0-SNAPSHOT.jar(/org/apache/logging/log4j/core/appender/FileManager.class): warning: Cannot find annotation method 'va
+    $HOME/apache/log4j-fix-lab/repros/pr-4510/log4j-pr-4510-repro/target/stage/main-base/log4j-core-3.0.0-SNAPSHOT.jar(/org/apache/logging/log4j/core/appender/FileManager.class): warning: Cannot find annotation method 'ju
+    $HOME/apache/log4j-fix-lab/repros/pr-4510/log4j-pr-4510-repro/target/stage/main-base/log4j-core-3.0.0-SNAPSHOT.jar(/org/apache/logging/log4j/core/appender/FileManager.class): warning: Cannot find annotation method 'va
+    $HOME/apache/log4j-fix-lab/repros/pr-4510/log4j-pr-4510-repro/target/stage/main-base/log4j-core-3.0.0-SNAPSHOT.jar(/org/apache/logging/log4j/core/appender/FileManager.class): warning: Cannot find annotation method 'ju
+    $HOME/apache/log4j-fix-lab/repros/pr-4510/log4j-pr-4510-repro/target/stage/main-base/log4j-core-3.0.0-SNAPSHOT.jar(/org/apache/logging/log4j/core/util/NetUtils.class): warning: Cannot find annotation method 'value()' 
+    $HOME/apache/log4j-fix-lab/repros/pr-4510/log4j-pr-4510-repro/target/stage/main-base/log4j-core-3.0.0-SNAPSHOT.jar(/org/apache/logging/log4j/core/util/NetUtils.class): warning: Cannot find annotation method 'justifica
+as published plus spotbugs-annotations        javac exit 1  warnings 2  missing aQute.bnd.annotation.spi.ServiceConsumer
+consumer adds the five 2.x libraries itself   javac exit 1  warnings 6  missing edu.umd.cs.findbugs.annotations.SuppressFBWarnings
+consumer adds the five and spotbugs itself    javac exit 0  warnings 0  missing -
+### module path, module-info requires log4j core and plugins
+as published                                  javac exit 1  warnings 8  missing aQute.bnd.annotation.spi.ServiceConsumer edu.umd.cs.findbugs.annotations.SuppressFBWarnings
+    $HOME/apache/log4j-fix-lab/repros/pr-4510/log4j-pr-4510-repro/target/stage/main-base/log4j-core-3.0.0-SNAPSHOT.jar(/org/apache/logging/log4j/core/LoggerContext.class): warning: Cannot find annotation method 'value()' 
+    $HOME/apache/log4j-fix-lab/repros/pr-4510/log4j-pr-4510-repro/target/stage/main-base/log4j-core-3.0.0-SNAPSHOT.jar(/org/apache/logging/log4j/core/LoggerContext.class): warning: Cannot find annotation method 'cardinali
+    $HOME/apache/log4j-fix-lab/repros/pr-4510/log4j-pr-4510-repro/target/stage/main-base/log4j-core-3.0.0-SNAPSHOT.jar(/org/apache/logging/log4j/core/appender/FileManager.class): warning: Cannot find annotation method 'va
+    $HOME/apache/log4j-fix-lab/repros/pr-4510/log4j-pr-4510-repro/target/stage/main-base/log4j-core-3.0.0-SNAPSHOT.jar(/org/apache/logging/log4j/core/appender/FileManager.class): warning: Cannot find annotation method 'ju
+    $HOME/apache/log4j-fix-lab/repros/pr-4510/log4j-pr-4510-repro/target/stage/main-base/log4j-core-3.0.0-SNAPSHOT.jar(/org/apache/logging/log4j/core/appender/FileManager.class): warning: Cannot find annotation method 'va
+    $HOME/apache/log4j-fix-lab/repros/pr-4510/log4j-pr-4510-repro/target/stage/main-base/log4j-core-3.0.0-SNAPSHOT.jar(/org/apache/logging/log4j/core/appender/FileManager.class): warning: Cannot find annotation method 'ju
+    $HOME/apache/log4j-fix-lab/repros/pr-4510/log4j-pr-4510-repro/target/stage/main-base/log4j-core-3.0.0-SNAPSHOT.jar(/org/apache/logging/log4j/core/util/NetUtils.class): warning: Cannot find annotation method 'value()' 
+    $HOME/apache/log4j-fix-lab/repros/pr-4510/log4j-pr-4510-repro/target/stage/main-base/log4j-core-3.0.0-SNAPSHOT.jar(/org/apache/logging/log4j/core/util/NetUtils.class): warning: Cannot find annotation method 'justifica
+as published plus spotbugs-annotations        javac exit 1  warnings 8  missing aQute.bnd.annotation.spi.ServiceConsumer edu.umd.cs.findbugs.annotations.SuppressFBWarnings
+consumer adds the five 2.x libraries itself   javac exit 1  warnings 8  missing aQute.bnd.annotation.spi.ServiceConsumer edu.umd.cs.findbugs.annotations.SuppressFBWarnings
+consumer adds the five and spotbugs itself    javac exit 1  warnings 8  missing aQute.bnd.annotation.spi.ServiceConsumer edu.umd.cs.findbugs.annotations.SuppressFBWarnings

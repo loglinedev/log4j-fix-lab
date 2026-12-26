@@ -1,0 +1,20 @@
+<Configuration status="WARN">
+  <Appenders>
+    <Socket name="BadPort" host="localhost" port="70000" protocol="UDP" immediateFail="false">
+      <PatternLayout pattern="%m%n"/>
+    </Socket>
+    <Socket name="BadHost" host="not a host name" port="4560" protocol="UDP" immediateFail="false">
+      <PatternLayout pattern="%m%n"/>
+    </Socket>
+    <Failover name="NoFailovers" primary="App" ignoreExceptions="false"/>
+    <Rewrite name="NoRefs" ignoreExceptions="false"/>
+    <File name="App" fileName="${sys:outdir}/sweep-app.log" append="false">
+      <PatternLayout pattern="SWP4488 %m%n"/>
+    </File>
+  </Appenders>
+  <Loggers>
+    <Root level="INFO">
+      <AppenderRef ref="App"/>
+    </Root>
+  </Loggers>
+</Configuration>

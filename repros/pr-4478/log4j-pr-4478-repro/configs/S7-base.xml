@@ -1,0 +1,15 @@
+<Configuration status="WARN">
+  <Filters>
+    <ThresholdFilter level="TRACE" onMatch="NEUTRAL" onMismatch="DENY"/>
+  </Filters>
+  <Appenders>
+    <Console name="OUT">
+      <PatternLayout pattern="LOGGED %-5p loginId=%X{loginId}%n"/>
+    </Console>
+  </Appenders>
+  <Loggers>
+    <Root level="ALL">
+      <AppenderRef ref="OUT"/>
+    </Root>
+  </Loggers>
+</Configuration>

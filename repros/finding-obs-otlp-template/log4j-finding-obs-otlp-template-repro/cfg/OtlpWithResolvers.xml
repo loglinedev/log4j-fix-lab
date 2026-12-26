@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+  <Appenders>
+    <File name="F" fileName="${sys:probe.out}/OtlpWithResolvers.jsonl" append="false">
+      <JsonTemplateLayout eventTemplateUri="classpath:OtlpWithResolvers.json"/>
+    </File>
+  </Appenders>
+  <Loggers><Root level="TRACE"><AppenderRef ref="F"/></Root></Loggers>
+</Configuration>

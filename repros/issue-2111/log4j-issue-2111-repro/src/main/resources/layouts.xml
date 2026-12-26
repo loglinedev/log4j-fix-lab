@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+  <Appenders>
+    <Console name="SYSLOG"><SyslogLayout/></Console>
+    <Console name="RFC5424"><Rfc5424Layout appName="repro"/></Console>
+    <Console name="GELF"><GelfLayout/></Console>
+  </Appenders>
+  <Loggers><Root level="INFO"><AppenderRef ref="SYSLOG"/></Root></Loggers>
+</Configuration>

@@ -1,0 +1,9 @@
+<Configuration>
+  <Filters>
+    <DynamicThresholdFilter key="loginId" defaultThreshold="ERROR">
+      <KeyValuePair key="alice" value="DEBUG"/>
+      <KeyValuePair key="bob" value="INFO"/>
+    </DynamicThresholdFilter>
+    <LevelRangeFilter minLevel="FATAL" maxLevel="TRACE" onMatch="NEUTRAL" onMismatch="DENY"/>
+  </Filters>
+</Configuration>

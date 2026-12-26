@@ -1,0 +1,5 @@
+| immediateFlush in XML | getImmediateFlush() | events per fork | forks | ns/event min–max | events/s min–max | B/event min–max |
+|---|---|---:|---:|---:|---:|---:|
+| false | false | 50000 | 7 | 203–365 | 2743190–4936241 | 0.00–24.00 |
+| true | false | 50000 | 7 | 223–337 | 2969489–4487089 | 0.00–24.02 |
+| absent | false | 50000 | 7 | 178–418 | 2393552–5618477 | 0.00–24.02 |

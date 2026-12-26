@@ -1,0 +1,2 @@
+2a3
+>   public org.apache.logging.log4j.core.appender.rolling.action.DeleteAction preserving(java.nio.file.Path);

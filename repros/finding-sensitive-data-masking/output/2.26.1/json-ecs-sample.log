@@ -1,0 +1,5 @@
+{"@timestamp":"2026-12-09T14:50:56.148Z","ecs.version":"1.2.0","log.level":"INFO","message":"login ok password=SECRET1 for alice","process.thread.name":"main","log.logger":"app"}
+{"@timestamp":"2026-12-09T14:50:56.151Z","ecs.version":"1.2.0","log.level":"INFO","message":"calling api with token=SECRET2","process.thread.name":"main","log.logger":"app"}
+{"@timestamp":"2026-12-09T14:50:56.151Z","ecs.version":"1.2.0","log.level":"INFO","message":"request handled","process.thread.name":"main","log.logger":"app","apiKey":"SECRET3"}
+{"@timestamp":"2026-12-09T14:50:56.152Z","ecs.version":"1.2.0","log.level":"ERROR","message":"payment failed","process.thread.name":"main","log.logger":"app","error.type":"java.lang.IllegalStateException","error.message":"declined card=SECRET4","error.stack_trace":"java.lang.IllegalStateException: declined card=SECRET4\n\tat probe.Main.main(Main.java:49)\n"}
+{"@timestamp":"2026-12-09T14:50:56.153Z","ecs.version":"1.2.0","log.level":"INFO","message":"password=\"SECRET5\" user=\"alice\"","process.thread.name":"main","log.logger":"app"}

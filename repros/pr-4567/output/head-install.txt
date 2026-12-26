@@ -1,0 +1,15 @@
+[INFO] Installing $HOME/apache/logging-log4j2/pom.xml to /tmp/work/repo4567/org/apache/logging/log4j/log4j-build/3.0.0-SNAPSHOT/log4j-build-3.0.0-SNAPSHOT-build.pom
+[INFO] Installing $HOME/apache/logging-log4j2/target/consumer-6397367938921960691.pom to /tmp/work/repo4567/org/apache/logging/log4j/log4j-build/3.0.0-SNAPSHOT/log4j-build-3.0.0-SNAPSHOT.pom
+[INFO] Installing $HOME/apache/logging-log4j2/log4j-parent/pom.xml to /tmp/work/repo4567/org/apache/logging/log4j/log4j/3.0.0-SNAPSHOT/log4j-3.0.0-SNAPSHOT-build.pom
+[INFO] Installing $HOME/apache/logging-log4j2/log4j-parent/target/consumer-14079406514270337889.pom to /tmp/work/repo4567/org/apache/logging/log4j/log4j/3.0.0-SNAPSHOT/log4j-3.0.0-SNAPSHOT.pom
+[INFO] Installing $HOME/apache/logging-log4j2/log4j-bom/pom.xml to /tmp/work/repo4567/org/apache/logging/log4j/log4j-bom/3.0.0-SNAPSHOT/log4j-bom-3.0.0-SNAPSHOT-build.pom
+[INFO] Installing $HOME/apache/logging-log4j2/log4j-bom/target/consumer-16053330698025622981.pom to /tmp/work/repo4567/org/apache/logging/log4j/log4j-bom/3.0.0-SNAPSHOT/log4j-bom-3.0.0-SNAPSHOT.pom
+[INFO] Installing $HOME/apache/logging-log4j2/log4j-kit/pom.xml to /tmp/work/repo4567/org/apache/logging/log4j/log4j-kit/3.0.0-SNAPSHOT/log4j-kit-3.0.0-SNAPSHOT-build.pom
+[INFO] Installing $HOME/apache/logging-log4j2/log4j-kit/target/consumer-4723882106460266273.pom to /tmp/work/repo4567/org/apache/logging/log4j/log4j-kit/3.0.0-SNAPSHOT/log4j-kit-3.0.0-SNAPSHOT.pom
+[INFO] Installing $HOME/apache/logging-log4j2/log4j-plugins/pom.xml to /tmp/work/repo4567/org/apache/logging/log4j/log4j-plugins/3.0.0-SNAPSHOT/log4j-plugins-3.0.0-SNAPSHOT-build.pom
+[INFO] Installing $HOME/apache/logging-log4j2/log4j-plugins/target/consumer-7795730919849961954.pom to /tmp/work/repo4567/org/apache/logging/log4j/log4j-plugins/3.0.0-SNAPSHOT/log4j-plugins-3.0.0-SNAPSHOT.pom
+[INFO] Installing $HOME/apache/logging-log4j2/log4j-plugin-processor/pom.xml to /tmp/work/repo4567/org/apache/logging/log4j/log4j-plugin-processor/3.0.0-SNAPSHOT/log4j-plugin-processor-3.0.0-SNAPSHOT-build.pom
+[INFO] Installing $HOME/apache/logging-log4j2/log4j-plugin-processor/target/consumer-14730712950253539496.pom to /tmp/work/repo4567/org/apache/logging/log4j/log4j-plugin-processor/3.0.0-SNAPSHOT/log4j-plugin-processor-3.0.0-SNAPSHOT.pom
+[INFO] Installing $HOME/apache/logging-log4j2/log4j-core/pom.xml to /tmp/work/repo4567/org/apache/logging/log4j/log4j-core/3.0.0-SNAPSHOT/log4j-core-3.0.0-SNAPSHOT-build.pom
+[INFO] Installing $HOME/apache/logging-log4j2/log4j-core/target/consumer-5476339549822312692.pom to /tmp/work/repo4567/org/apache/logging/log4j/log4j-core/3.0.0-SNAPSHOT/log4j-core-3.0.0-SNAPSHOT.pom
+[INFO] BUILD SUCCESS

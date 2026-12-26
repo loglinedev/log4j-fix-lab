@@ -1,0 +1,12 @@
+== 3-target-before-wrapper.xml on pr4537-52b3824d11 ==
+log4j jar            : log4j-1.2-api-2.27.0-SNAPSHOT.jar
+configuration        : 3-target-before-wrapper.xml
+file on disk         : via-async.log (44 bytes)
+loopback connections : 0
+CountingAppender     : 1 instance(s)
+  instance           : name=CUSTOM_VIA_ASYNC events=1
+root logger appenders: []
+Log4j 2 Configuration: XmlConfiguration ["ASYNC", "CUSTOM_VIA_ASYNC", "FILE_VIA_ASYNC"]
+exit: 0
+content of via-async.log: INFO repro.App - hello from the application|
+

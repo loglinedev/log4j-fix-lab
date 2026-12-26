@@ -1,0 +1,6 @@
+#### head · 1410e3fe50 · 2026-12-25 12:56:36 IST
+?? log4j-1.2-api/src/test/java/org/apache/log4j/Issue4512RaceTest.java
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.269 s -- in org.apache.log4j.CategoryConcurrencyTest
+issue4512: 0 NPE in 933419 removeAppender calls
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 5.137 s -- in org.apache.log4j.Issue4512RaceTest
+[INFO] BUILD SUCCESS

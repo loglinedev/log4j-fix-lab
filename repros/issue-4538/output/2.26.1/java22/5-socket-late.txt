@@ -1,0 +1,36 @@
+== 5-socket-late.xml on 2.26.1, java 22 ==
+java 22.0.2 · resolver path: java.net.spi.InetAddressResolverProvider (in-process table)
+lookup late.cassandra.test before: UnknownHostException
+lookup never.cassandra.invalid: UnknownHostException
+--- status logger output of the first configuration ---
+main ERROR The hostname is invalid
+java.net.UnknownHostException: late.collector.test: not in the repro name table
+
+main ERROR Could not create plugin of type class org.apache.logging.log4j.core.appender.SocketAppender for element Socket
+org.apache.logging.log4j.core.config.ConfigurationException: Arguments given for element Socket are invalid: field 'host' has invalid value 'late.collector.test'
+
+main ERROR Null object returned for Socket in Appenders.
+main ERROR Unable to locate appender "SOCKET" for logger config "root"
+--- end ---
+=== after the first configuration (XmlConfiguration) ===
+  appender FILE: present started=true attachedToRoot=true
+  appender CASSANDRA: MISSING
+  appender SOCKET: MISSING
+  5 events logged before the name exists: FILE lines total=5 · TCP lines received total=0
+=== name table changed: late.cassandra.test and late.collector.test -> 127.0.0.1 ===
+lookup late.cassandra.test after: 127.0.0.1
+=== 3 s after the name exists, no reconfigure (XmlConfiguration) ===
+  appender FILE: present started=true attachedToRoot=true
+  appender CASSANDRA: MISSING
+  appender SOCKET: MISSING
+  20 more events logged after the name exists: FILE lines total=25 · TCP lines received total=0
+--- status logger output of reconfigure() ---
+--- end ---
+=== after reconfigure() (XmlConfiguration) ===
+  appender FILE: present started=true attachedToRoot=true
+  appender CASSANDRA: MISSING
+  appender SOCKET: present started=true attachedToRoot=true
+  5 more events logged after reconfigure(): FILE lines total=30 · TCP lines received total=5
+main finished
+exit: 0
+

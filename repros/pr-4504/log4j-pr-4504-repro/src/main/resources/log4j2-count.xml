@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+  <Appenders>
+    <MemoryMappedFile name="MMF_DEFAULT" fileName="${sys:outdir}/mmf-default.log" append="false" regionLength="1048576">
+      <PatternLayout pattern="%m%n"/>
+    </MemoryMappedFile>
+    <MemoryMappedFile name="MMF_TRUE" fileName="${sys:outdir}/mmf-true.log" append="false" regionLength="1048576" immediateFlush="true">
+      <PatternLayout pattern="%m%n"/>
+    </MemoryMappedFile>
+    <MemoryMappedFile name="MMF_FALSE" fileName="${sys:outdir}/mmf-false.log" append="false" regionLength="1048576" immediateFlush="false">
+      <PatternLayout pattern="%m%n"/>
+    </MemoryMappedFile>
+    <MemoryMappedFile name="MMF_ASYNC" fileName="${sys:outdir}/mmf-async.log" append="false" regionLength="1048576" immediateFlush="false">
+      <PatternLayout pattern="%m%n"/>
+    </MemoryMappedFile>
+    <MemoryMappedFile name="MMF_REMAP" fileName="${sys:outdir}/mmf-remap.log" append="false" regionLength="4096" immediateFlush="true">
+      <PatternLayout pattern="%m%n"/>
+    </MemoryMappedFile>
+    <MemoryMappedFile name="MMF_ASYNCDEFAULT" fileName="${sys:outdir}/mmf-asyncdefault.log" append="false" regionLength="1048576">
+      <PatternLayout pattern="%m%n"/>
+    </MemoryMappedFile>
+    <Async name="ASYNCDEFAULT">
+      <AppenderRef ref="MMF_ASYNCDEFAULT"/>
+    </Async>
+    <Async name="ASYNC">
+      <AppenderRef ref="MMF_ASYNC"/>
+    </Async>
+  </Appenders>
+  <Loggers>
+    <Logger name="default" level="info" additivity="false"><AppenderRef ref="MMF_DEFAULT"/></Logger>
+    <Logger name="true" level="info" additivity="false"><AppenderRef ref="MMF_TRUE"/></Logger>
+    <Logger name="false" level="info" additivity="false"><AppenderRef ref="MMF_FALSE"/></Logger>
+    <Logger name="async" level="info" additivity="false"><AppenderRef ref="ASYNC"/></Logger>
+    <Logger name="asyncdefault" level="info" additivity="false"><AppenderRef ref="ASYNCDEFAULT"/></Logger>
+    <Logger name="remap" level="info" additivity="false"><AppenderRef ref="MMF_REMAP"/></Logger>
+    <Root level="off"/>
+  </Loggers>
+</Configuration>

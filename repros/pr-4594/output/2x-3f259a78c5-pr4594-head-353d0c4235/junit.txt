@@ -1,0 +1,18 @@
+#### 2x-3f259a78c5-pr4594-head-353d0c4235 · 2026-12-25 12:55:49 IST · Darwin 27.0.0 arm64
+#### java: openjdk version "17.0.14" 2025-01-21
+worktree $HOME/apache/log4j-wt/pr4594 at 353d0c42353e6769978b95c5fbe9ff5de2763aef on review/pr-4594; origin/2.x ea152e344e0d8b1fc22d7b675f1cda74a17b446a
+variant: head
+== T1 org.apache.logging.log4j.spi.LoggerAdapterTest and J1 org.apache.logging.log4j.core.issue4593.Issue4593ReproTest: $HOME/apache/log4j-wt/mvn1 ./mvnw -pl log4j-api-test,log4j-core-test -am package
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.066 s -- in org.apache.logging.log4j.spi.LoggerAdapterTest
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.127 s -- in org.apache.logging.log4j.core.issue4593.Issue4593ReproTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 0, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.086 s -- in org.apache.logging.log4j.core.issue4593.Issue4593ReproTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.116 s -- in org.apache.logging.log4j.core.issue4593.Issue4593ReproTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.126 s -- in org.apache.logging.log4j.core.issue4593.Issue4593ReproTest
+[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS

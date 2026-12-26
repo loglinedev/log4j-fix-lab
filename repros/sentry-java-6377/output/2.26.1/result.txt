@@ -1,0 +1,33 @@
+== runtime: what an appender reads from LogEvent.getMessage() ==
+2026-12-04T10:05:52.524259Z main WARN No Log4j 2 configuration file found. Using default configuration (logging only errors to the console), or user programmatically provided configurations. Set system property 'log4j2.debug' to show Log4j 2 internal initialization logging. See https://logging.apache.org/log4j/2.x/manual/configuration.html for instructions on how to configure Log4j 2
+log4j-api  2.26.1
+log4j-core 2.26.1
+messageFactory ReusableMessageFactory
+info("user {} did {}", a, 1)       | MutableLogEvent                | getFormat="user {} did {}"       | formatted="user a did 1"     | params=[a, 1]   | sentry.message.template="user {} did {}"
+info("plain text")                 | MutableLogEvent                | getFormat="plain text"           | formatted="plain text"       | params=[]       | sentry.message.template=(not set)
+info("braces {} no args")          | MutableLogEvent                | getFormat="braces {} no args"    | formatted="braces {} no args" | params=[]       | sentry.message.template=(not set)
+2026-12-04T10:05:52.548013Z main WARN found 1 argument placeholders, but provided 2 for pattern `one {}`
+info("one {}", a, b) extra arg     | MutableLogEvent                | getFormat="one {}"               | formatted="one a"            | params=[a, b]   | sentry.message.template="one {}"
+printf("%s-%d", a, 1)              | StringFormattedMessage         | getFormat="%s-%d"                | formatted="a-1"              | params=[a, 1]   | sentry.message.template="%s-%d"
+new ParameterizedMessage           | ParameterizedMessage           | getFormat="pm {}"                | formatted="pm a"             | params=[a]      | sentry.message.template="pm {}"
+new SimpleMessage                  | SimpleMessage                  | getFormat="simple"               | formatted="simple"           | params=null     | sentry.message.template=(not set)
+new ObjectMessage(42)              | ObjectMessage                  | getFormat="42"                   | formatted="42"               | params=[42]     | sentry.message.template=(not set)
+new StringFormattedMessage         | StringFormattedMessage         | getFormat="sf %s"                | formatted="sf a"             | params=[a]      | sentry.message.template="sf %s"
+new MessageFormatMessage           | MessageFormatMessage           | getFormat="mf {0}"               | formatted="mf a"             | params=[a]      | sentry.message.template="mf {0}"
+new StringMapMessage k=v           | StringMapMessage               | getFormat=""                     | formatted="k="v""            | params=[v]      | sentry.message.template=""
+
+== javac -Xlint:deprecation -Werror lint/InterfaceCall.java ==
+lint/InterfaceCall.java:5: warning: [deprecation] getFormat() in Message has been deprecated
+    return message.getFormat();
+                  ^
+error: warnings found and -Werror specified
+1 error
+1 warning
+COMPILE FAILS
+
+== javac -Xlint:deprecation -Werror lint/ConcreteCall.java ==
+COMPILES, no warning
+
+== javac -Xlint:deprecation -Werror lint/CustomMessage.java ==
+COMPILES, no warning
+getFormat=null formatted=custom text

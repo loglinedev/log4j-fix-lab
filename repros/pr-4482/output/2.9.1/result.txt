@@ -1,0 +1,69 @@
+classpath: target/classes:$HOME/.m2/repository/org/apache/logging/log4j/log4j-api/2.9.1/log4j-api-2.9.1.jar:$HOME/.m2/repository/org/apache/logging/log4j/log4j-core/2.9.1/log4j-core-2.9.1.jar
+== S1
+  started, factory set with ConfigurationFactory.setConfigurationFactory(XmlConfigurationFactory)
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=INFO second=INFO
+2026-12-04 00:50:38,259 main ERROR No logging configuration
+2026-12-04 00:50:38,260 main ERROR No logging configuration
+  reload, second file deleted
+    thrown: nothing | active configuration replaced: true
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, second] first=absent second=INFO
+    status ERROR: No logging configuration
+    status ERROR: No logging configuration
+2026-12-04 00:50:38,262 main ERROR No logging configuration
+2026-12-04 00:50:38,262 main ERROR No logging configuration
+  reload, both files back (first=WARN second=TRACE)
+    thrown: nothing | active configuration replaced: true
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, second] first=absent second=INFO
+    status ERROR: No logging configuration
+    status ERROR: No logging configuration
+== S2
+  started, factory set with ConfigurationFactory.setConfigurationFactory(XmlConfigurationFactory)
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=INFO second=INFO
+2026-12-04 00:50:38,481 main ERROR No logging configuration
+2026-12-04 00:50:38,481 main ERROR No logging configuration
+  reload, first file deleted
+    thrown: nothing | active configuration replaced: true
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, second] first=absent second=INFO
+    status ERROR: No logging configuration
+    status ERROR: No logging configuration
+2026-12-04 00:50:38,483 main ERROR No logging configuration
+2026-12-04 00:50:38,483 main ERROR No logging configuration
+  reload, both files back (first=WARN second=TRACE)
+    thrown: nothing | active configuration replaced: true
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, second] first=absent second=INFO
+    status ERROR: No logging configuration
+    status ERROR: No logging configuration
+== S3
+  started, factory set with ConfigurationFactory.setConfigurationFactory(XmlConfigurationFactory)
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=INFO second=INFO
+2026-12-04 00:50:38,705 main ERROR No logging configuration
+2026-12-04 00:50:38,706 main ERROR No logging configuration
+  reload, both files deleted
+    thrown: nothing | active configuration replaced: true
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, second] first=absent second=INFO
+    status ERROR: No logging configuration
+    status ERROR: No logging configuration
+2026-12-04 00:50:38,708 main ERROR No logging configuration
+2026-12-04 00:50:38,708 main ERROR No logging configuration
+  reload, both files back (first=WARN second=TRACE)
+    thrown: nothing | active configuration replaced: true
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, second] first=absent second=INFO
+    status ERROR: No logging configuration
+    status ERROR: No logging configuration
+== S8
+  started, factory set with ConfigurationFactory.setConfigurationFactory(XmlConfigurationFactory)
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, first, second] first=INFO second=INFO
+2026-12-04 00:50:38,929 main ERROR No logging configuration
+2026-12-04 00:50:38,929 main ERROR No logging configuration
+  reload, nothing lost, both files changed
+    thrown: nothing | active configuration replaced: true
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, second] first=absent second=INFO
+    status ERROR: No logging configuration
+    status ERROR: No logging configuration
+2026-12-04 00:50:38,931 main ERROR No logging configuration
+2026-12-04 00:50:38,931 main ERROR No logging configuration
+  reload, both files back (first=WARN second=TRACE)
+    thrown: nothing | active configuration replaced: true
+    config=CompositeConfiguration children=[XmlConfiguration(first.xml), XmlConfiguration(second.xml)] loggers=[, second] first=absent second=INFO
+    status ERROR: No logging configuration
+    status ERROR: No logging configuration
