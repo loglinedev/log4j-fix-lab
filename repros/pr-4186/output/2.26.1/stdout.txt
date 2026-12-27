@@ -1,2 +1,4 @@
-FAIL ecs-mdc-cannot-overwrite-structural-fields message-keys=2 log.level-keys=2 forged-present=true line={"@timestamp":"2026-12-26T19:48:02.842Z","ecs.version":"1.2.0","log.level":"INFO","message":"real-message","process.thread.name":"main","log.logger":"ecs","log.level":"FATAL","message":"forged-by-mdc","secret":"s3cr3t","user":"alice"}
+FAIL ecs-mdc-cannot-overwrite-structural-fields message-keys=2 log.level-keys=2 forged-present=true line={"@timestamp":"2026-12-27T02:56:13.684Z","ecs.version":"1.2.0","log.level":"INFO","message":"real-message","process.thread.name":"main","log.logger":"ecs","log.level":"FATAL","message":"forged-by-mdc","secret":"s3cr3t","user":"alice"}
 FAIL mdc-key-allowed-[user] line=real-message
+PASS workaround-pattern-excludes-ecs-fields line={"@timestamp":"2026-12-27T02:56:13.686Z","ecs.version":"1.2.0","log.level":"INFO","message":"real-message","process.thread.name":"main","log.logger":"workaround-ecs","messageId":"m-1","secret":"s3cr3t","user":"alice"}
+PASS workaround-pattern-allows-[user,requestId] line={"message":"real-message","ctx":{"user":"alice"}}

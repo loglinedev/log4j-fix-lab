@@ -1,0 +1,1 @@
+{"@timestamp":"2026-12-27T02:56:13.686Z","ecs.version":"1.2.0","log.level":"INFO","message":"real-message","process.thread.name":"main","log.logger":"workaround-ecs","messageId":"m-1","secret":"s3cr3t","user":"alice"}

@@ -1,4 +1,4 @@
-2026-12-26T19:48:02.828042Z main ERROR Could not create plugin of type class org.apache.logging.log4j.layout.template.json.JsonTemplateLayout for element JsonTemplateLayout: java.lang.IllegalArgumentException: was expecting String at path [key]: {allowed=[user]} (of type java.util.LinkedHashMap)
+2026-12-27T02:56:13.666510Z main ERROR Could not create plugin of type class org.apache.logging.log4j.layout.template.json.JsonTemplateLayout for element JsonTemplateLayout: java.lang.IllegalArgumentException: was expecting String at path [key]: {allowed=[user]} (of type java.util.LinkedHashMap)
 java.lang.IllegalArgumentException: was expecting String at path [key]: {allowed=[user]} (of type java.util.LinkedHashMap)
 	at org.apache.logging.log4j.layout.template.json.util.MapAccessor.getObject(MapAccessor.java:159)
 	at org.apache.logging.log4j.layout.template.json.util.MapAccessor.getString(MapAccessor.java:34)
@@ -39,7 +39,7 @@ java.lang.IllegalArgumentException: was expecting String at path [key]: {allowed
 	at org.apache.logging.log4j.LogManager.getLogger(LogManager.java:624)
 	at Repro.main(Repro.java:16)
 
-2026-12-26T19:48:02.829064Z main ERROR Unable to invoke factory method in class org.apache.logging.log4j.layout.template.json.JsonTemplateLayout for element JsonTemplateLayout: java.lang.IllegalStateException: No factory method found for class org.apache.logging.log4j.layout.template.json.JsonTemplateLayout
+2026-12-27T02:56:13.667698Z main ERROR Unable to invoke factory method in class org.apache.logging.log4j.layout.template.json.JsonTemplateLayout for element JsonTemplateLayout: java.lang.IllegalStateException: No factory method found for class org.apache.logging.log4j.layout.template.json.JsonTemplateLayout
 java.lang.IllegalStateException: No factory method found for class org.apache.logging.log4j.layout.template.json.JsonTemplateLayout
 	at org.apache.logging.log4j.core.config.plugins.util.PluginBuilder.findFactoryMethod(PluginBuilder.java:268)
 	at org.apache.logging.log4j.core.config.plugins.util.PluginBuilder.build(PluginBuilder.java:140)
