@@ -1,3 +1,5 @@
-PASS ecs-mdc-cannot-overwrite-structural-fields message-keys=1 log.level-keys=1 forged-present=false line={"@timestamp":"2026-12-26T17:15:13.249Z","ecs.version":"1.2.0","log.level":"INFO","message":"real-message","process.thread.name":"main","log.logger":"ecs","secret":"s3cr3t","user":"alice"}
+PASS ecs-mdc-cannot-overwrite-structural-fields message-keys=1 log.level-keys=1 forged-present=false line={"@timestamp":"2026-12-27T02:56:15.741Z","ecs.version":"1.2.0","log.level":"INFO","message":"real-message","process.thread.name":"main","log.logger":"ecs","secret":"s3cr3t","user":"alice"}
 PASS mdc-key-allowed-[user] line={"message":"real-message","ctx":{"user":"alice"}}
+PASS workaround-pattern-excludes-ecs-fields line={"@timestamp":"2026-12-27T02:56:15.744Z","ecs.version":"1.2.0","log.level":"INFO","message":"real-message","process.thread.name":"main","log.logger":"workaround-ecs","messageId":"m-1","secret":"s3cr3t","user":"alice"}
+PASS workaround-pattern-allows-[user,requestId] line={"message":"real-message","ctx":{"user":"alice"}}
 statuslogger: 

@@ -1,1 +1,1 @@
-{"@timestamp":"2026-12-26T19:48:02.842Z","ecs.version":"1.2.0","log.level":"INFO","message":"real-message","process.thread.name":"main","log.logger":"ecs","log.level":"FATAL","message":"forged-by-mdc","secret":"s3cr3t","user":"alice"}
+{"@timestamp":"2026-12-27T02:56:13.684Z","ecs.version":"1.2.0","log.level":"INFO","message":"real-message","process.thread.name":"main","log.logger":"ecs","log.level":"FATAL","message":"forged-by-mdc","secret":"s3cr3t","user":"alice"}

@@ -7,6 +7,12 @@
     <File name="allow" fileName="${sys:allowfile}" append="false">
       <JsonTemplateLayout eventTemplate='{"message":{"$resolver":"message","stringified":true},"ctx":{"$resolver":"mdc","key":{"allowed":["user"]}}}'/>
     </File>
+    <File name="workaround-ecs" fileName="${sys:waecsfile}" append="false">
+      <JsonTemplateLayout eventTemplateUri="classpath:EcsLayoutWorkaround.json"/>
+    </File>
+    <File name="workaround-allow" fileName="${sys:waallowfile}" append="false">
+      <JsonTemplateLayout eventTemplate='{"message":{"$resolver":"message","stringified":true},"ctx":{"$resolver":"mdc","pattern":"user|requestId"}}'/>
+    </File>
   </Appenders>
   <Loggers>
     <Logger name="ecs" level="INFO" additivity="false">
@@ -14,6 +20,12 @@
     </Logger>
     <Logger name="allow" level="INFO" additivity="false">
       <AppenderRef ref="allow"/>
+    </Logger>
+    <Logger name="workaround-ecs" level="INFO" additivity="false">
+      <AppenderRef ref="workaround-ecs"/>
+    </Logger>
+    <Logger name="workaround-allow" level="INFO" additivity="false">
+      <AppenderRef ref="workaround-allow"/>
     </Logger>
     <Root level="OFF"/>
   </Loggers>

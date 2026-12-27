@@ -15,6 +15,9 @@ public class Repro {
         ThreadContext.put("secret", "s3cr3t");
         LogManager.getLogger("ecs").info("real-message");
         LogManager.getLogger("allow").info("real-message");
+        ThreadContext.put("messageId", "m-1");
+        LogManager.getLogger("workaround-ecs").info("real-message");
+        LogManager.getLogger("workaround-allow").info("real-message");
         ((LoggerContext) LogManager.getContext(false)).stop();
 
         String ecs = read(System.getProperty("ecsfile"));
@@ -27,6 +30,20 @@ public class Repro {
         String allow = read(System.getProperty("allowfile"));
         boolean allowOk = allow.contains("\"ctx\":{\"user\":\"alice\"}");
         System.out.println((allowOk ? "PASS " : "FAIL ") + "mdc-key-allowed-[user] line=" + (allow.isEmpty() ? "<empty>" : allow));
+
+        String workaroundEcs = read(System.getProperty("waecsfile"));
+        boolean workaroundEcsOk = count(workaroundEcs, "\"message\":") == 1
+                && count(workaroundEcs, "\"log.level\":") == 1
+                && workaroundEcs.contains("\"message\":\"real-message\"")
+                && workaroundEcs.contains("\"messageId\":\"m-1\"")
+                && workaroundEcs.contains("\"user\":\"alice\"");
+        System.out.println((workaroundEcsOk ? "PASS " : "FAIL ") + "workaround-pattern-excludes-ecs-fields line="
+                + (workaroundEcs.isEmpty() ? "<empty>" : workaroundEcs));
+
+        String workaroundAllow = read(System.getProperty("waallowfile"));
+        boolean workaroundAllowOk = workaroundAllow.contains("\"ctx\":{\"user\":\"alice\"}");
+        System.out.println((workaroundAllowOk ? "PASS " : "FAIL ") + "workaround-pattern-allows-[user,requestId] line="
+                + (workaroundAllow.isEmpty() ? "<empty>" : workaroundAllow));
     }
 
     static String read(String path) throws Exception {

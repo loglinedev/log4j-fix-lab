@@ -1,1 +1,1 @@
-{"@timestamp":"2026-12-26T17:15:13.249Z","ecs.version":"1.2.0","log.level":"INFO","message":"real-message","process.thread.name":"main","log.logger":"ecs","secret":"s3cr3t","user":"alice"}
+{"@timestamp":"2026-12-27T02:56:15.741Z","ecs.version":"1.2.0","log.level":"INFO","message":"real-message","process.thread.name":"main","log.logger":"ecs","secret":"s3cr3t","user":"alice"}
