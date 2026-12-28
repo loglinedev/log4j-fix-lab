@@ -1,0 +1,22 @@
+EVENT-equal-pair
+Repro$SameMessageException: Processing failed
+	at Repro.logReleased(Repro.java:66)
+	at Repro.main(Repro.java:99)
+Caused by: Repro$SameMessageException: Processing failed
+	at Repro.deep(Repro.java:62)
+	at Repro.deep(Repro.java:62)
+	at Repro.deep(Repro.java:62)
+	at Repro.deep(Repro.java:62)
+	... 2 more
+EVENT-equal-chain
+Repro$SameMessageException: same
+	at Repro.logReleased(Repro.java:67)
+	at Repro.main(Repro.java:99)
+Caused by: Repro$SameMessageException: same
+	... 2 more
+Caused by: java.lang.IllegalStateException: root-cause-marker
+	... 2 more
+EVENT-changing-hash
+Repro$ChangingHashException: changing-hash-marker
+	at Repro.logReleased(Repro.java:73)
+	at Repro.main(Repro.java:99)

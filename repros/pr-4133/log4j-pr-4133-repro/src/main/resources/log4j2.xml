@@ -7,8 +7,20 @@
     <File name="Text" fileName="${sys:outdir}/events.txt" append="false">
       <PatternLayout pattern="%m%n%xEx"/>
     </File>
+    <File name="Ex" fileName="${sys:outdir}/pattern-ex.log" append="false">
+      <PatternLayout pattern="%m%n%ex"/>
+    </File>
+    <File name="Template" fileName="${sys:outdir}/template.log" append="false">
+      <JsonTemplateLayout eventTemplateUri="classpath:EcsLayout.json"/>
+    </File>
   </Appenders>
   <Loggers>
+    <Logger name="pattern-ex" level="INFO" additivity="false">
+      <AppenderRef ref="Ex"/>
+    </Logger>
+    <Logger name="template" level="INFO" additivity="false">
+      <AppenderRef ref="Template"/>
+    </Logger>
     <Root level="INFO">
       <AppenderRef ref="Json"/>
       <AppenderRef ref="Text"/>
