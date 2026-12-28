@@ -62,12 +62,12 @@
     <dependency>
       <groupId>org.tukaani</groupId>
       <artifactId>xz</artifactId>
-      <version>1.12</version>
+      <version>1.13</version>
     </dependency>
     <dependency>
       <groupId>com.github.luben</groupId>
       <artifactId>zstd-jni</artifactId>
-      <version>1.5.7-26</version>
+      <version>1.6.0-3</version>
     </dependency>
 
     <!-- ══ CSV layouts (2.x: inside core; 3.x: log4j-csv, see profile) ══ -->
