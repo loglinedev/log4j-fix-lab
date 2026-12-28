@@ -1,0 +1,12 @@
+EVENT-equal-pair
+Repro$SameMessageException: Processing failed
+	at Repro.deep(Repro.java:62)
+	at Repro.deep(Repro.java:62)
+	at Repro.deep(Repro.java:62)
+	at Repro.deep(Repro.java:62)
+	... 2 more
+Caused by: [CIRCULAR REFERENCE: Repro$SameMessageException: Processing failed]
+EVENT-equal-chain
+Repro$SameMessageException: same
+	... 2 more
+Caused by: [CIRCULAR REFERENCE: Repro$SameMessageException: same]

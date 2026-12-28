@@ -1,0 +1,10 @@
+FAIL json-colliding-chain levels-rendered=outer,middle
+PASS json-plain-chain-control levels-rendered=outer,middle,inner
+FAIL pattern-xEx-colliding-chain levels-rendered=outer,middle
+PASS pattern-ex-equal-pair-line-written
+PASS pattern-ex-equal-chain-root-cause-shown
+PASS pattern-ex-changing-hash-line-written
+PASS template-equal-pair-line-written
+PASS template-equal-chain-root-cause-shown
+PASS template-changing-hash-line-written
+classpath-log4j: log4j-core-2.24.3.jar

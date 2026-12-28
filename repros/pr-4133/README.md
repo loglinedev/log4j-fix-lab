@@ -31,3 +31,38 @@ both files back and reports which levels were rendered.
 | 2.x HEAD ea28f5a78b | JsonLayout, colliding chain | outer,middle,inner | outer,middle,inner | PASS |
 | 2.x HEAD ea28f5a78b | JsonLayout, plain chain (control) | outer,middle,inner | outer,middle,inner | PASS |
 | 2.x HEAD ea28f5a78b | `%xEx`, colliding chain | outer,middle,inner | outer,middle,inner | PASS |
+
+## Cases on released versions
+
+Added on 2026-12-28. `Repro.java` also logs three exceptions through Pattern Layout `%m%n%ex` and through
+JSON Template Layout with `EcsLayout.json`:
+
+- equal pair: a `SameMessageException` that wraps another one with the same message and a deeper stack
+- equal chain: two equal `SameMessageException` levels above an `IllegalStateException` root cause
+- changing hash: an exception whose `hashCode()` returns a different value on each call
+
+```bash
+cd log4j-pr-4133-repro
+./run.sh 2.25.1
+./run.sh 2.26.1
+```
+
+Pattern Layout `%m%n%ex`:
+
+| Version | Equal pair, line written | Equal chain, root cause shown | Changing hash, line written |
+|---|---|---|---|
+| 2.24.3 | PASS | PASS | PASS |
+| 2.25.1 | FAIL | FAIL | FAIL |
+| 2.25.4 | FAIL | FAIL | FAIL |
+| 2.25.5 | PASS | PASS | PASS |
+| 2.26.0 | PASS | FAIL | FAIL |
+| 2.26.1 | PASS | PASS | PASS |
+
+JSON Template Layout: PASS for all three cases on all six versions.
+
+The `JsonLayout` and `%xEx` colliding chain from the first table is FAIL on 2.24.3, 2.25.1, 2.25.4 and 2.26.0, and
+PASS on 2.25.5 and 2.26.1.
+
+A lost line shows on the console as `ERROR An exception occurred processing Appender Ex`, followed by an
+`ArrayIndexOutOfBoundsException` or a `NullPointerException` from `ThrowableStackTraceRenderer`.
+

@@ -1,0 +1,4 @@
+EVENT-equal-chain
+Repro$SameMessageException: same
+	... 2 more
+Caused by: [CIRCULAR REFERENCE: Repro$SameMessageException: same]
