@@ -1,0 +1,8 @@
+date: 2026-12-29 20:04:52 IST
+log4j-api: ~/loglinedev/log4j-fix-lab/repros/pr-4581/log4j-pr-4581-repro/target/head-3eb0e115a9/log4j-api-2.27.0-SNAPSHOT.jar
+log4j-core: ~/loglinedev/log4j-fix-lab/repros/pr-4581/log4j-pr-4581-repro/target/head-3eb0e115a9/log4j-core-2.27.0-SNAPSHOT.jar
+java: openjdk version "17.0.14" 2025-01-21
+== standalone Repro.java
+next file = test-2.log
+next file exists after async Delete = true
+PASS file being written is kept

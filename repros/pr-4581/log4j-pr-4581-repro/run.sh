@@ -1,10 +1,10 @@
 #!/bin/bash
 set -euo pipefail
-USAGE="usage: run.sh <head|revert-strategy|revert-all|del-script-guard|del-visitor-guard|del-exists|del-nonematch|probe|alt-sync|jars> [label]"
+USAGE="usage: run.sh <head|revert-strategy|revert-all|del-script-guard|del-visitor-guard|del-exists|del-remove|del-empty|del-close|del-iscomplete|del-tostring|probe|alt-sync|jars> [label]"
 ROW="${1:?$USAGE}"
 cd "$(dirname "$0")"
 HERE="$PWD"
-WT="${LOG4J_WT:-$HOME/apache/log4j-wt/pr4581}"
+WT="${LOG4J_WT:-$HOME/apache/logging-log4j2}"
 MVN1="$HOME/apache/log4j-wt/mvn1"
 [ -x "$MVN1" ] || { echo "no $MVN1" >&2; exit 2; }
 HEAD_SHA=$(git -C "$WT" rev-parse --short=10 HEAD)
@@ -16,7 +16,8 @@ RD=log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling
 TD=log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/rolling
 STRAT="$RD/DirectWriteRolloverStrategy.java"
 DEL="$RD/action/DeleteAction.java"
-ISSUE_TEST="$HOME/apache/log4j-fix-lab/repros/issue-4580/log4j-issue-4580-repro/src/test/java/Issue4580ReproTest.java"
+PRES="$RD/action/internal/PreservedFile.java"
+ISSUE_TEST="$HERE/../../issue-4580/log4j-issue-4580-repro/src/test/java/Issue4580ReproTest.java"
 
 if [ "$ROW" = jars ]; then
   V=$(sed -n 's:.*<revision>\(.*\)</revision>.*:\1:p' "$WT/pom.xml" | head -1)
@@ -40,12 +41,12 @@ for t in RollingAppenderDirectCustomDeleteActionTest RollingAppenderDeleteScript
          RollingDirectSizeTimeNewDirectoryTest RollingDirectSize3490Test RollingDirectTimeNewDirectoryTest; do
   TESTS="$TESTS,$P.$t"
 done
-TESTS="$TESTS,$P.action.DeleteActionTest,$P.action.ScriptConditionTest"
+TESTS="$TESTS,$P.action.DeleteActionTest,$P.action.ScriptConditionTest,$P.action.internal.PreservedFileTest"
 [ "$ROW" = probe ] && TESTS="$P.Pr4581NoApiProbeTest"
 
 [ -z "$(git -C "$WT" status --porcelain)" ] || { echo "worktree not clean" >&2; git -C "$WT" status --short >&2; exit 3; }
 restore() {
-  git -C "$WT" checkout -- "$STRAT" "$DEL"
+  git -C "$WT" checkout -- "$STRAT" "$DEL" "$PRES"
   rm -f "$WT/$TD/Pr4581ScriptGuardTest.java" "$WT/$TD/Issue4580ReproTest.java" "$WT/$TD/Pr4581NoApiProbeTest.java"
 }
 trap restore EXIT
@@ -63,8 +64,12 @@ case "$ROW" in
   revert-all) git -C "$WT" show "origin/2.x:$STRAT" > "$WT/$STRAT"; git -C "$WT" show "origin/2.x:$DEL" > "$WT/$DEL" ;;
   del-script-guard) edit "$DEL" 's/(protected void delete\(final Path path\) throws IOException \{\n)        if \(isPreserved\(path\)\) \{\n            return;\n        \}\n/$1/' ;;
   del-visitor-guard) edit "$DEL" 's/                if \(!isPreserved\(file\)\) \{\n                    super\.delete\(file\);\n                \}\n/                super.delete(file);\n/' ;;
-  del-exists) edit "$DEL" 's/if \(preservedFile == null \|\| !Files\.exists\(path\) \|\| !Files\.exists\(preservedFile\)\) \{/if (preservedFile == null) {/' ;;
-  del-nonematch) edit "$STRAT" 's/        if \(actions\.stream\(\)\.noneMatch\(DeleteAction\.class::isInstance\)\) \{\n            return actions;\n        \}\n//' ;;
+  del-exists) edit "$PRES" 's/file != null && Files\.exists\(path\) && Files\.exists\(file\) && Files\.isSameFile\(path, file\)/file != null && Files.isSameFile(path, file)/' ;;
+  del-remove) edit "$PRES" 's/                    CURRENT\.remove\(\);\n//' ;;
+  del-empty) edit "$STRAT" 's/        if \(actions\.isEmpty\(\)\) \{\n            return actions;\n        \}\n//' ;;
+  del-close) edit "$PRES" 's/                action\.close\(\);\n//' ;;
+  del-iscomplete) edit "$PRES" 's/return super\.isComplete\(\) \|\| action\.isComplete\(\);/return super.isComplete();/' ;;
+  del-tostring) edit "$PRES" 's/return action\.toString\(\);/return super.toString();/' ;;
   probe) ;;
   alt-sync)
     git -C "$WT" show "origin/2.x:$STRAT" > "$WT/$STRAT"

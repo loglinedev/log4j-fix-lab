@@ -1,0 +1,12 @@
+diff --git a/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/action/internal/PreservedFile.java b/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/action/internal/PreservedFile.java
+index d2c4790d9d..73b17e0e14 100644
+--- a/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/action/internal/PreservedFile.java
++++ b/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/action/internal/PreservedFile.java
+@@ -47,7 +47,6 @@ public final class PreservedFile {
+                 try {
+                     return action.execute();
+                 } finally {
+-                    CURRENT.remove();
+                 }
+             }
+ 
