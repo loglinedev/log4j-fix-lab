@@ -16,6 +16,30 @@
       <PatternLayout pattern="%m%n"/>
       <SizeBasedTriggeringPolicy size="10MB"/>
     </RollingFile>
+    <File name="FILE" fileName="${sys:outdir}/logs/file/app.log" createOnDemand="true">
+      <PatternLayout pattern="%m%n"/>
+    </File>
+    <RollingRandomAccessFile name="ROLLING_RAF" fileName="${sys:outdir}/logs/rollingraf/app.log"
+                             filePattern="${sys:outdir}/logs/rollingraf/app-%i.log" createOnDemand="true">
+      <PatternLayout pattern="%m%n"/>
+      <SizeBasedTriggeringPolicy size="10MB"/>
+    </RollingRandomAccessFile>
+    <RandomAccessFile name="RAF" fileName="${sys:outdir}/logs/raf/app.log" createOnDemand="true">
+      <PatternLayout pattern="%m%n"/>
+    </RandomAccessFile>
+    <MemoryMappedFile name="MMAP" fileName="${sys:outdir}/logs/mmap/app.log" createOnDemand="true">
+      <PatternLayout pattern="%m%n"/>
+    </MemoryMappedFile>
+    <RollingFile name="NOT_WRITABLE" fileName="${sys:outdir}/logs/notwritable/sub/app.log"
+                 filePattern="${sys:outdir}/logs/notwritable/sub/app-%i.log" createOnDemand="true">
+      <PatternLayout pattern="%m%n"/>
+      <SizeBasedTriggeringPolicy size="10MB"/>
+    </RollingFile>
+    <RollingFile name="PRECREATED" fileName="${sys:outdir}/logs/precreated/sub/app.log"
+                 filePattern="${sys:outdir}/logs/precreated/sub/app-%i.log" createOnDemand="true">
+      <PatternLayout pattern="%m%n"/>
+      <SizeBasedTriggeringPolicy size="10MB"/>
+    </RollingFile>
   </Appenders>
   <Loggers>
     <Logger name="ondemand" level="INFO" additivity="false">
@@ -26,6 +50,24 @@
     </Logger>
     <Logger name="eager" level="INFO" additivity="false">
       <AppenderRef ref="EAGER"/>
+    </Logger>
+    <Logger name="file" level="INFO" additivity="false">
+      <AppenderRef ref="FILE"/>
+    </Logger>
+    <Logger name="rollingraf" level="INFO" additivity="false">
+      <AppenderRef ref="ROLLING_RAF"/>
+    </Logger>
+    <Logger name="raf" level="INFO" additivity="false">
+      <AppenderRef ref="RAF"/>
+    </Logger>
+    <Logger name="mmap" level="INFO" additivity="false">
+      <AppenderRef ref="MMAP"/>
+    </Logger>
+    <Logger name="notwritable" level="INFO" additivity="false">
+      <AppenderRef ref="NOT_WRITABLE"/>
+    </Logger>
+    <Logger name="precreated" level="INFO" additivity="false">
+      <AppenderRef ref="PRECREATED"/>
     </Logger>
     <Root level="OFF"/>
   </Loggers>

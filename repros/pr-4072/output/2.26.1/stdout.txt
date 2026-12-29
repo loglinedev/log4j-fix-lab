@@ -4,3 +4,11 @@ FAIL createOnDemand=true direct-write parent dir before first event exists=true
 PASS createOnDemand=true file after first event written=true bytes=21
 PASS createOnDemand=true direct-write file after first event written=true
 PASS control createOnDemand=false file at startup exists=true
+PASS directory not writable at startup: appender created=true
+PASS directory not writable at startup: event written after it became writable=true
+PASS directory created before startup, parent not writable: appender created=true
+PASS directory created before startup, parent not writable: event written=true
+INFO file createOnDemand=true dir at startup=true file at startup=false bytes after first event=12
+INFO rollingraf createOnDemand=true dir at startup=true file at startup=true bytes after first event=12
+INFO raf createOnDemand=true dir at startup=true file at startup=true bytes after first event=12
+INFO mmap createOnDemand=true dir at startup=true file at startup=true bytes after first event=12
