@@ -6,4 +6,83 @@ FAIL createOnDemand=true direct-write parent dir before first event exists=true
 PASS createOnDemand=true file after first event written=true bytes=21
 PASS createOnDemand=true direct-write file after first event written=true
 PASS control createOnDemand=false file at startup exists=true
+FAIL directory not writable at startup: appender created=false
+FAIL directory not writable at startup: event written after it became writable=false
+PASS directory created before startup, parent not writable: appender created=true
+PASS directory created before startup, parent not writable: event written=true
+INFO file createOnDemand=true dir at startup=true file at startup=false bytes after first event=12
+INFO rollingraf createOnDemand=true dir at startup=true file at startup=true bytes after first event=12
+INFO raf createOnDemand=true dir at startup=true file at startup=true bytes after first event=12
+INFO mmap createOnDemand=true dir at startup=true file at startup=true bytes after first event=12
 status-logger:
+  2026-12-29T12:31:03.437388Z main ERROR RollingRandomAccessFile contains an invalid element or attribute "createOnDemand"
+  2026-12-29T12:31:03.440220Z main ERROR RandomAccessFile contains an invalid element or attribute "createOnDemand"
+  2026-12-29T12:31:03.442162Z main ERROR MemoryMappedFile contains an invalid element or attribute "createOnDemand"
+  2026-12-29T12:31:03.449807Z main ERROR Unable to create file $HOME/loglinedev/log4j-fix-lab/repros/pr-4072/output/2.26.0/logs/notwritable/sub/app.log
+  java.io.IOException: Could not create directory $HOME/loglinedev/log4j-fix-lab/repros/pr-4072/output/2.26.0/logs/notwritable/sub
+  	at org.apache.logging.log4j.core.util.FileUtils.mkdir(FileUtils.java:129)
+  	at org.apache.logging.log4j.core.util.FileUtils.makeParentDirs(FileUtils.java:143)
+  	at org.apache.logging.log4j.core.appender.rolling.RollingFileManager.lambda$getFileManager$0(RollingFileManager.java:314)
+  	at org.apache.logging.log4j.core.appender.AbstractManager.getManager(AbstractManager.java:147)
+  	at org.apache.logging.log4j.core.appender.rolling.RollingFileManager.getFileManager(RollingFileManager.java:305)
+  	at org.apache.logging.log4j.core.appender.RollingFileAppender$Builder.build(RollingFileAppender.java:144)
+  	at org.apache.logging.log4j.core.appender.RollingFileAppender$Builder.build(RollingFileAppender.java:65)
+  	at org.apache.logging.log4j.core.config.plugins.util.PluginBuilder.build(PluginBuilder.java:124)
+  	at org.apache.logging.log4j.core.config.AbstractConfiguration.createPluginObject(AbstractConfiguration.java:1215)
+  	at org.apache.logging.log4j.core.config.AbstractConfiguration.createConfiguration(AbstractConfiguration.java:1134)
+  	at org.apache.logging.log4j.core.config.AbstractConfiguration.createConfiguration(AbstractConfiguration.java:1126)
+  	at org.apache.logging.log4j.core.config.AbstractConfiguration.doConfigure(AbstractConfiguration.java:734)
+  	at org.apache.logging.log4j.core.config.AbstractConfiguration.initialize(AbstractConfiguration.java:271)
+  	at org.apache.logging.log4j.core.config.AbstractConfiguration.start(AbstractConfiguration.java:324)
+  	at org.apache.logging.log4j.core.LoggerContext.setConfiguration(LoggerContext.java:697)
+  	at org.apache.logging.log4j.core.LoggerContext.reconfigure(LoggerContext.java:786)
+  	at org.apache.logging.log4j.core.LoggerContext.reconfigure(LoggerContext.java:808)
+  	at org.apache.logging.log4j.core.LoggerContext.start(LoggerContext.java:311)
+  	at org.apache.logging.log4j.core.impl.Log4jContextFactory.getContext(Log4jContextFactory.java:264)
+  	at org.apache.logging.log4j.core.impl.Log4jContextFactory.getContext(Log4jContextFactory.java:48)
+  	at org.apache.logging.log4j.LogManager.getContext(LogManager.java:119)
+  	at Repro.main(Repro.java:18)
+  
+  2026-12-29T12:31:03.450210Z main ERROR Could not create plugin of type class org.apache.logging.log4j.core.appender.RollingFileAppender for element RollingFile: java.lang.IllegalStateException: ManagerFactory [org.apache.logging.log4j.core.appender.rolling.RollingFileManager$$Lambda$95/0x00000080010b9a80@659a969b] unable to create manager for [$HOME/loglinedev/log4j-fix-lab/repros/pr-4072/output/2.26.0/logs/notwritable/sub/app.log] with data [org.apache.logging.log4j.core.appender.rolling.RollingFileManager$FactoryData@76908cc0]
+  java.lang.IllegalStateException: ManagerFactory [org.apache.logging.log4j.core.appender.rolling.RollingFileManager$$Lambda$95/0x00000080010b9a80@659a969b] unable to create manager for [$HOME/loglinedev/log4j-fix-lab/repros/pr-4072/output/2.26.0/logs/notwritable/sub/app.log] with data [org.apache.logging.log4j.core.appender.rolling.RollingFileManager$FactoryData@76908cc0]
+  	at org.apache.logging.log4j.core.appender.AbstractManager.getManager(AbstractManager.java:149)
+  	at org.apache.logging.log4j.core.appender.rolling.RollingFileManager.getFileManager(RollingFileManager.java:305)
+  	at org.apache.logging.log4j.core.appender.RollingFileAppender$Builder.build(RollingFileAppender.java:144)
+  	at org.apache.logging.log4j.core.appender.RollingFileAppender$Builder.build(RollingFileAppender.java:65)
+  	at org.apache.logging.log4j.core.config.plugins.util.PluginBuilder.build(PluginBuilder.java:124)
+  	at org.apache.logging.log4j.core.config.AbstractConfiguration.createPluginObject(AbstractConfiguration.java:1215)
+  	at org.apache.logging.log4j.core.config.AbstractConfiguration.createConfiguration(AbstractConfiguration.java:1134)
+  	at org.apache.logging.log4j.core.config.AbstractConfiguration.createConfiguration(AbstractConfiguration.java:1126)
+  	at org.apache.logging.log4j.core.config.AbstractConfiguration.doConfigure(AbstractConfiguration.java:734)
+  	at org.apache.logging.log4j.core.config.AbstractConfiguration.initialize(AbstractConfiguration.java:271)
+  	at org.apache.logging.log4j.core.config.AbstractConfiguration.start(AbstractConfiguration.java:324)
+  	at org.apache.logging.log4j.core.LoggerContext.setConfiguration(LoggerContext.java:697)
+  	at org.apache.logging.log4j.core.LoggerContext.reconfigure(LoggerContext.java:786)
+  	at org.apache.logging.log4j.core.LoggerContext.reconfigure(LoggerContext.java:808)
+  	at org.apache.logging.log4j.core.LoggerContext.start(LoggerContext.java:311)
+  	at org.apache.logging.log4j.core.impl.Log4jContextFactory.getContext(Log4jContextFactory.java:264)
+  	at org.apache.logging.log4j.core.impl.Log4jContextFactory.getContext(Log4jContextFactory.java:48)
+  	at org.apache.logging.log4j.LogManager.getContext(LogManager.java:119)
+  	at Repro.main(Repro.java:18)
+  
+  2026-12-29T12:31:03.450505Z main ERROR Unable to invoke factory method in class org.apache.logging.log4j.core.appender.RollingFileAppender for element RollingFile: java.lang.IllegalStateException: No factory method found for class org.apache.logging.log4j.core.appender.RollingFileAppender
+  java.lang.IllegalStateException: No factory method found for class org.apache.logging.log4j.core.appender.RollingFileAppender
+  	at org.apache.logging.log4j.core.config.plugins.util.PluginBuilder.findFactoryMethod(PluginBuilder.java:268)
+  	at org.apache.logging.log4j.core.config.plugins.util.PluginBuilder.build(PluginBuilder.java:140)
+  	at org.apache.logging.log4j.core.config.AbstractConfiguration.createPluginObject(AbstractConfiguration.java:1215)
+  	at org.apache.logging.log4j.core.config.AbstractConfiguration.createConfiguration(AbstractConfiguration.java:1134)
+  	at org.apache.logging.log4j.core.config.AbstractConfiguration.createConfiguration(AbstractConfiguration.java:1126)
+  	at org.apache.logging.log4j.core.config.AbstractConfiguration.doConfigure(AbstractConfiguration.java:734)
+  	at org.apache.logging.log4j.core.config.AbstractConfiguration.initialize(AbstractConfiguration.java:271)
+  	at org.apache.logging.log4j.core.config.AbstractConfiguration.start(AbstractConfiguration.java:324)
+  	at org.apache.logging.log4j.core.LoggerContext.setConfiguration(LoggerContext.java:697)
+  	at org.apache.logging.log4j.core.LoggerContext.reconfigure(LoggerContext.java:786)
+  	at org.apache.logging.log4j.core.LoggerContext.reconfigure(LoggerContext.java:808)
+  	at org.apache.logging.log4j.core.LoggerContext.start(LoggerContext.java:311)
+  	at org.apache.logging.log4j.core.impl.Log4jContextFactory.getContext(Log4jContextFactory.java:264)
+  	at org.apache.logging.log4j.core.impl.Log4jContextFactory.getContext(Log4jContextFactory.java:48)
+  	at org.apache.logging.log4j.LogManager.getContext(LogManager.java:119)
+  	at Repro.main(Repro.java:18)
+  
+  2026-12-29T12:31:03.451458Z main ERROR Null object returned for RollingFile in Appenders.
+  2026-12-29T12:31:03.455084Z main ERROR Unable to locate appender "NOT_WRITABLE" for logger config "notwritable"
