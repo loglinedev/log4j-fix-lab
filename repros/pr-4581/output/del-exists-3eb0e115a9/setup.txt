@@ -1,0 +1,11 @@
+date: 2026-12-29 20:08:10 IST
+row: del-exists
+worktree: ~/apache/logging-log4j2
+head: 3eb0e115a9 fix: preserve the next file from nested delete actions too
+origin/2.x: 48da08cf3d
+java: openjdk version "17.0.14" 2025-01-21
+machine: Darwin arm64 Apple M2
+== git status
+ M log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/action/internal/PreservedFile.java
+?? log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/rolling/Issue4580ReproTest.java
+?? log4j-core-test/src/test/java/org/apache/logging/log4j/core/appender/rolling/Pr4581ScriptGuardTest.java

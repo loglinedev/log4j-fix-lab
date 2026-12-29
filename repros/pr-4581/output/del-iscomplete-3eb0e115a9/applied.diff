@@ -1,0 +1,13 @@
+diff --git a/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/action/internal/PreservedFile.java b/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/action/internal/PreservedFile.java
+index d2c4790d9d..85166268aa 100644
+--- a/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/action/internal/PreservedFile.java
++++ b/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/action/internal/PreservedFile.java
+@@ -59,7 +59,7 @@ public final class PreservedFile {
+ 
+             @Override
+             public boolean isComplete() {
+-                return super.isComplete() || action.isComplete();
++                return super.isComplete();
+             }
+ 
+             @Override

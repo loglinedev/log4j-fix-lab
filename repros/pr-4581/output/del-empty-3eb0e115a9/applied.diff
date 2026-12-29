@@ -1,0 +1,14 @@
+diff --git a/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/DirectWriteRolloverStrategy.java b/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/DirectWriteRolloverStrategy.java
+index 49e86e225d..79c241988d 100644
+--- a/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/DirectWriteRolloverStrategy.java
++++ b/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/DirectWriteRolloverStrategy.java
+@@ -497,9 +497,6 @@ public class DirectWriteRolloverStrategy extends AbstractRolloverStrategy implem
+      * while that file is being written. Every action is wrapped, since any of them may contain a delete action.
+      */
+     private List<Action> preserveNextFile(final RollingFileManager manager, final List<Action> actions) {
+-        if (actions.isEmpty()) {
+-            return actions;
+-        }
+         // Fixes the name of the next file before any asynchronous action can change the content of its directory.
+         final Path nextFile = Paths.get(getCurrentFileName(manager));
+         return actions.stream()

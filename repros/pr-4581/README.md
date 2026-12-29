@@ -35,6 +35,26 @@ Every row: Maven exit 0, `BUILD SUCCESS` (failures are collected with `-Dmaven.t
 | `probe` | none; runs only `Pr4581NoApiProbeTest` (this folder): a `DeletingVisitor` that skips one file, passed to the existing public `DeleteAction.execute(FileVisitor)` | 2 tests, 0 failures · `Pr4581Probe conditions: a.log=false b.log=true` (path conditions honoured, file kept) · `Pr4581Probe script: execute() keeps a.log=true · execute(visitor) keeps a.log=false b.log=true` (a script that selects nothing deletes nothing through `execute()`, but `execute(visitor)` ignores the script and deletes every file it walks) |
 | `alt-sync` | `DirectWriteRolloverStrategy.java` from `origin/2.x`, custom actions moved to the synchronous slot of the `RolloverDescription`, compression left asynchronous | the 3 unit tests that call `getAsynchronous().execute()` fail with `NullPointerException` (no asynchronous action left); every appender-level test passes, including `RollingAppenderDirectCustomDeleteActionTest` |
 
+## Rows and results (head `3eb0e115a9`, 2026-12-29)
+
+The head no longer has `DeleteAction.preserving(Path)`. The next file is handed to `DeleteAction` through `PreservedFile` (a `ThreadLocal<Path>` set while the wrapped custom action runs), in the non-exported package `rolling.action.internal`. Run in the main checkout `~/apache/logging-log4j2` on the PR branch at `3eb0e115a9` (`LOG4J_WT` default changed in `run.sh`), `origin/2.x` `48da08cf3d`, JDK 17.0.14. Test list as above plus `action.internal.PreservedFileTest` (26 classes, 44 tests). Rows `del-exists` and `del-nonematch` of the old head no longer apply. `run.sh` now has `del-exists` on `PreservedFile.matches` and the new rows below.
+
+| Row | Tree change | Result |
+|---|---|---|
+| `head` | none | 44 tests, 0 failures, 1 skipped (`RollingAppenderDirectWriteTempCompressedFilePatternTest`, `@DisabledOnOs(OS.MAC)`) |
+| `revert-all` | `DirectWriteRolloverStrategy.java` and `DeleteAction.java` from `origin/2.x` | 3 classes fail: `DirectWriteDeleteNextFileTest…:94 the file being written is kept` (both parameters), `Issue4580ReproTest…:80`, `Pr4581ScriptGuardTest…:83` |
+| `del-script-guard` | `if (isPreserved(path)) { return; }` removed from `DeleteAction.delete(Path)` | 1 failure, `Pr4581ScriptGuardTest` only · **every test of the PR stays green** |
+| `del-visitor-guard` | the anonymous `DeletingVisitor.delete` override calls `super.delete(file)` unconditionally | `DirectWriteDeleteNextFileTest…:94` (both parameters), `Issue4580ReproTest…:80` fail |
+| `del-exists` | `Files.exists(path) && Files.exists(file) &&` removed from `PreservedFile.matches` | 0 failures · **untested** |
+| `del-remove` | `CURRENT.remove();` removed from `PreservedFile.during` | `DirectWriteDeleteNextFileTest…:100 the file is only preserved during the rollover action` fails (both parameters) |
+| `del-empty` | the `actions.isEmpty()` early return removed from `preserveNextFile` | 0 failures (it only skips work when no custom action is configured) |
+| `del-close` | `action.close();` removed from the wrapper | `PreservedFileTest.closeReachesTheWrappedAction:42` fails |
+| `del-iscomplete` | wrapper `isComplete()` returns `super.isComplete()` only | `PreservedFileTest.completionOfTheWrappedActionIsReported:53` fails |
+| `del-tostring` | wrapper `toString()` returns `super.toString()` | 0 failures (the text is only used in the manager's debug line) |
+| `probe` | none; `Pr4581NoApiProbeTest` only | 0 failures · `Pr4581Probe conditions: a.log=false b.log=true` · `Pr4581Probe script: execute() keeps a.log=true · execute(visitor) keeps a.log=false b.log=true` (same as on the old head) |
+| `alt-sync` | `DirectWriteRolloverStrategy.java` from `origin/2.x`, custom actions in the synchronous slot | the 3 unit tests that call `getAsynchronous().execute()` fail with `NullPointerException`; every appender-level test passes (same as on the old head) |
+| `verify-core` | none · `./mvnw -pl log4j-core,log4j-core-test -am verify -DskipTests` (by hand) | exit 0, `BUILD SUCCESS` · Spotless check ran on both modules · bnd-baseline vs 2.26.1 succeeded: `appender.rolling.action` is now `MICRO` (it was `MINOR` on the old head), `appender.rolling` `MINOR` · `javap -protected` vs 2.26.1: `DeleteAction` and `DirectWriteRolloverStrategy` have no member change · the jar's `Export-Package` and `module-info` list `appender.rolling` and `appender.rolling.action`, not `appender.rolling.action.internal` |
+
 ## Mechanism
 
 1. On `2.x` `RollingFileManager.rollover(strategy)` schedules the asynchronous action first (`asyncExecutor.schedule`) and only then opens the next file (`createFileAfterRollover()` → `getFileName()` → `DirectWriteRolloverStrategy.getCurrentFileName`), whose index comes from the files then on disk.

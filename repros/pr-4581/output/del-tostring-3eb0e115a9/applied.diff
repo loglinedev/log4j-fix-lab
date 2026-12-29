@@ -1,0 +1,13 @@
+diff --git a/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/action/internal/PreservedFile.java b/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/action/internal/PreservedFile.java
+index d2c4790d9d..0e1f32244d 100644
+--- a/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/action/internal/PreservedFile.java
++++ b/log4j-core/src/main/java/org/apache/logging/log4j/core/appender/rolling/action/internal/PreservedFile.java
+@@ -64,7 +64,7 @@ public final class PreservedFile {
+ 
+             @Override
+             public String toString() {
+-                return action.toString();
++                return super.toString();
+             }
+         };
+     }
