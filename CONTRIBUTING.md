@@ -1,73 +1,125 @@
 # Contributing
 
-This is a bench: nineteen real applications, run against real JVMs across a
-version × config × app matrix, used to answer *does this actually behave the way
-the issue says?* about Apache Log4j.
+This repository holds runnable reproductions of Apache Log4j issues and fixes.
+A contribution is one of three things:
 
-**Nothing here is ever pushed to an Apache project.** Findings are drafted here
-and filed by hand, upstream, by a person. If a change you make would post,
-comment or push anywhere outside this repository, it is out of scope — see
-the knowledge base (`Reference/unauthorised-writes-to-apachelogging-log4j2`) for why that rule exists in this shape.
+- a new case in an existing repro
+- a new repro for an upstream issue or pull request
+- a correction to a recorded result
 
-## Fork, then open a pull request
+## The rules
 
-`main` is protected and takes no direct pushes from anyone, including the
-maintainer.
+1. Every change comes through a pull request to `main`. Nobody pushes to `main`
+   directly.
+2. The maintainer reviews and approves every pull request before it is merged.
+3. Nothing here posts, comments or pushes to an Apache project. A finding about
+   Log4j is filed upstream by hand, by a person.
+4. Recorded output must not contain a home path or a host name.
+5. An undisclosed vulnerability in Log4j does not belong here, not as an issue
+   and not as a pull request. Report it to Apache Logging Services:
+   <https://logging.apache.org/security.html>
+
+## What you need
+
+- A JDK and Maven. The recorded outputs were made with Java 17.
+- Git. The commands below also use the GitHub CLI, `gh`.
+
+## Step by step
+
+### 1. Fork and make a branch
 
 ```bash
 gh repo fork loglinedev/log4j-fix-lab --clone
-git switch -c what-it-does
+cd log4j-fix-lab
+git switch -c reload-case-pr-4072
+```
+
+Name the branch after what it adds.
+
+### 2. Make the change
+
+Most repros have this layout. `repros/pr-4072` is a small one to copy from.
+
+```
+repros/pr-4072/
+  README.md                        what it checks, the commands, the results table
+  log4j-pr-4072-repro/
+    pom.xml
+    run.sh                         builds and runs the cases on one Log4j version
+    src/main/java/Repro.java       the cases
+    src/main/resources/log4j2.xml  the configuration under test
+  output/<label>/                  what each run printed
+```
+
+A case follows these points:
+
+- It prints one line that starts with `PASS` or `FAIL` and carries the value it
+  saw, for example
+  `FAIL directory not writable at startup: appender created=false`.
+- It judges from what was written, such as the content of the log file. The
+  exit code proves nothing: Log4j catches an appender error, reports it through
+  the status logger, and the JVM still exits with 0.
+- Files it writes go under a `logs/` folder. Git ignores `logs/`.
+
+### 3. Run it
+
+```bash
+cd repros/pr-4072/log4j-pr-4072-repro
+./run.sh 2.26.0
+./run.sh 2.26.1
+```
+
+`run.sh` takes a released Log4j version, which Maven resolves from Maven
+Central. It also takes a folder of `log4j-*.jar` files built from a branch,
+followed by a label for the output folder:
+
+```bash
+./run.sh /path/to/folder-with-log4j-jars 2.x-HEAD
+```
+
+Each run replaces `output/<label>/`.
+
+### 4. Remove your home path from the output
+
+A run writes absolute paths into the output files. Replace your home path with
+`$HOME` before you commit:
+
+```bash
+cd ../../..
+grep -rl "$HOME" repros/pr-4072/output | xargs perl -pi -e 's#\Q$ENV{HOME}\E#\$HOME#g'
+grep -r "$HOME" repros/pr-4072/output
+```
+
+The last command must print nothing.
+
+### 5. Update the README of the repro
+
+Add your case and its result for each version to the results table in the
+repro's own `README.md`.
+
+### 6. Open the pull request
+
+```bash
+git add repros/pr-4072
+git commit -m "Add a reload case to the #4072 repro"
+git push -u origin reload-case-pr-4072
 gh pr create --base main
 ```
 
-Target **`main`** — it is the only long-lived branch here. Merges are squashed,
-which keeps the history linear and readable.
+In the description, state which versions you ran and paste the `PASS` and
+`FAIL` lines they printed.
 
-CI runs roughly 200 matrix cells in about 13 minutes on every pull request into
-`main`, so **batch related work into one branch** rather than opening a pull
-request per fix. A documentation-only change reports no run at all — that is the
-path filter working, not a stuck check.
+## What CI does
 
-## What a good change looks like
+The `bench` workflow runs on every pull request to `main`. It runs the sample
+applications under `apps/` against the configurations under `configs/`.
 
-State what you ran and what it printed. On a bench, that is the whole
-contribution: "should fix the rollover" and "reproduced on 2.24.1 through 2.26.1,
-and the archive now verifies with `zstd -t`" cost the same to write.
+It does not run anything under `repros/`. That is why the pull request
+description has to show what your run printed.
 
-Two traps this repository has been bitten by, both worth knowing before you
-report a pass:
-
-- **A clean exit proves nothing.** Log4j catches appender exceptions, reports
-  them through `StatusLogger`, and exits 0. Raise the level before concluding
-  anything: `BENCH_JVM_ARGS='-Dlog4j2.debug=true -Dlog4j2.StatusLogger.level=TRACE'`.
-- **A repro can report PASS having done nothing.** A missing codec backend fails
-  on the *rollover thread* as a WARN, which a "no StatusLogger error" check reads
-  as success. Verify the artefact — `zstd -t`, `unzip -t` — not the exit code.
-
-## Adding to the bench
-
-The engine is `bench`; what it tests is `packs/`. To point the same machinery at
-a different project, copy `packs/example/` rather than editing the engine:
-
-```bash
-BENCH_PACK=example oss run list
-```
-
-Run `oss run help` after touching any script header — `usage()` reads that block,
-so a malformed one prints the script.
+A pull request that changes only `.md` files starts no run.
 
 ## Licence
 
-Apache 2.0. New scripts carry the standard header.
-
-By opening a pull request you agree that your contribution is licensed under the
-same terms.
-
-## Reporting something insecure
-
-Do not open a public issue. Use GitHub's **Report a vulnerability** button under
-the Security tab.
-
-Note that a finding *about Log4j itself* is not a vulnerability in this
-repository — it belongs upstream, filed by hand, following
-the knowledge base (`Reference/reviewing-a-contributor-pull-request`) and the Apache process.
+Apache 2.0, see [LICENSE](LICENSE). By opening a pull request you agree that
+your contribution is licensed under the same terms.
