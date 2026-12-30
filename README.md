@@ -9,7 +9,7 @@ contains it.
 Logline and is not endorsed by or affiliated with the ASF. Apache Log4j is a
 trademark of the Apache Software Foundation.
 
-## Try a fix yourself
+## Run a repro
 
 You need a JDK and Maven. The recorded outputs were made with Java 17.
 
@@ -23,14 +23,39 @@ cd repros/pr-4186/log4j-pr-4186-repro
 and a label. It prints one `PASS` or `FAIL` line per case and writes the full
 output to `repros/pr-4186/output/<label>/`.
 
-To see a fix that is not released yet, build that Log4j branch, copy its
-`log4j-*.jar` files into one folder, and pass the folder in place of the
-version:
+Every repro's own `README.md` states what it checks, the commands, and a
+results table.
+
+## Try a fix that is not released yet
+
+Build that Log4j branch, copy its `log4j-*.jar` files into one folder, and pass
+the folder in place of the version:
 
 ```bash
 ./run.sh /path/to/folder-with-log4j-jars 2.x-HEAD
 ```
 
-Every repro's own `README.md` states what it checks, the commands, and a
-results table. To try your own case, edit `src/main/java/Repro.java` and
-`src/main/resources/log4j2.xml` in the repro folder and run it again.
+## Try your own case
+
+Edit `src/main/java/Repro.java` and `src/main/resources/log4j2.xml` in the
+repro folder and run it again.
+
+## What is in the repository
+
+| Folder | Content |
+|---|---|
+| [`repros/`](repros/README.md) | One folder per reproduction. `pr-<number>` is an upstream pull request, `issue-<number>` an upstream issue, `finding-<name>` a problem found during a run |
+| `apps/` | Sample applications that the CI workflow runs |
+| `configs/` | Log4j configuration files, grouped by format |
+| `infra/` | Docker Compose file and init scripts for the services some apps need |
+| `log4j-samples/` | Candidate modules for the `logging-log4j-samples` repository. They are not part of this project's build |
+| `docs/evidence/` | Saved logs from runs |
+
+## Contributing
+
+Changes come through a pull request to `main`, and the maintainer approves each
+one. [CONTRIBUTING.md](CONTRIBUTING.md) is the step-by-step guide.
+
+## Licence
+
+Apache 2.0, see [LICENSE](LICENSE).
