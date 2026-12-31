@@ -1,0 +1,1 @@
+RESULT setting=syslog-ssl-empty-jvm-truststore config=syslog-ssl-empty.xml appenders=[LogToSyslog] sent=100 received=100 connections=1 thrownToCaller=0 millis=255

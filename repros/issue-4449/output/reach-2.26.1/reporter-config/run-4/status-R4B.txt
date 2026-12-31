@@ -1,0 +1,8 @@
+2026-12-29T18:42:49.327811Z main DEBUG Setting prev file time to 2026-12-30T00:10:26.000+0530
+2026-12-29T18:42:49.328686Z main DEBUG LastRollForFile 2026-12-30T00:10:00.000+0530, LastRegularRole 2026-12-30T00:12:00.000+0530
+2026-12-29T18:42:49.328757Z main DEBUG Setting prev file time to 2026-12-30T00:12:00.000+0530
+2026-12-29T18:42:49.329011Z main DEBUG Setting prev file time to 2026-12-30T00:12:00.000+0530
+2026-12-29T18:42:49.330501Z main DEBUG RollingFileManager executing synchronous FileRenameAction[../output/reach-2.26.1/reporter-config/run-4/logs/reporter/logFile.log to ../output/reach-2.26.1/reporter-config/run-4/logs/reporter/logFile.log.2026-12-30-00-12, renameEmptyFiles=false]
+2026-12-29T18:42:49.332507Z main DEBUG Log4j2 ConfigurationScheduler scheduled cron expression 0 * * * * ? to fire at 2026-12-30T00:13:00.000+0530
+2026-12-29T18:43:00.013876Z Log4j2-TF-2-Scheduled-1 DEBUG Setting prev file time to 2026-12-30T00:12:00.000+0530
+2026-12-29T18:43:00.017374Z Log4j2-TF-2-Scheduled-1 DEBUG RollingFileManager executing synchronous FileRenameAction[../output/reach-2.26.1/reporter-config/run-4/logs/reporter/logFile.log to ../output/reach-2.26.1/reporter-config/run-4/logs/reporter/logFile.log.2026-12-30-00-12, renameEmptyFiles=false]

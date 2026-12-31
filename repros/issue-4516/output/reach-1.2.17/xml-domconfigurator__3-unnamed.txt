@@ -1,0 +1,2 @@
+log4j:WARN Continuable parsing error 10 and column 51
+log4j:WARN Attribute "name" is required and must be specified for element type "appender".

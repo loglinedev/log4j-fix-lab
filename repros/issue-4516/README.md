@@ -171,3 +171,80 @@ the PR applied: `Tests run: 349, Failures: 0, Errors: 0, Skipped: 0`.
 ## Not run
 
 Nothing was left out. No container was needed.
+
+## Real configuration, settings (2026-12-29)
+
+Issue description: #4516 · last edited never
+
+`log4j-issue-4516-repro/reach.sh <version> [runs] [events]` runs `src/main/java/repro/ReachApp.java`: an application that uses the
+Log4j 1 API only, logs 100 numbered INFO events through `org.apache.log4j.Logger` and calls `LogManager.shutdown()`. No
+sleep, no test hook, no call into a Log4j 2 class. After the JVM exits the script counts the events in `used.log`, the
+file of the one appender the root logger references, and checks whether `unused.log` exists. Each run is its own JVM with
+`-Xmx256m`, a 60 s cap and console output cut at 20 kB.
+
+```bash
+cd log4j-issue-4516-repro
+SETTINGS="xml-property" ~/apache/log4j-wt/mvn1 ./reach.sh 2.26.1 1
+~/apache/log4j-wt/mvn1 ./reach.sh 2.26.1 5
+~/apache/log4j-wt/mvn1 ./reach.sh 1.2.17 5
+```
+
+Jars, downloaded from Maven Central into `target/reach-lib` and checked against the `.sha1` Maven Central serves
+(`output/reach-<version>/jars.txt`), JBR 17.0.14:
+
+| Jar | `shasum -a 256` |
+|---|---|
+| `log4j-api-2.26.1.jar` | `f1810a4704ccce019d02bba029dc02a4f2ac0c997f647b465e7d409c1927f822` |
+| `log4j-core-2.26.1.jar` | `2ec8c3bf5a6d7c89be8620116a2fc973f7dda1ad0261ad393c4d4726edfd3dcb` |
+| `log4j-1.2-api-2.26.1.jar` | `6f063c9c533788cb548d88ddb4bc7c59fbdb830182fc23d19e8d16ed0d8e2986` |
+| `log4j-1.2.17.jar` (reference column) | `1d31696445697720527091754369082a6651bd49781b6005deb94e56753406f9` |
+
+The issue gives no configuration file, no property and no version. The settings are the ones the manual documents for
+Log4j 1 configuration files (`properties-log4j-12-api.adoc`: `log4j.configuration`, `log4j1.compatibility` with the
+classpath scan, and `DOMConfigurator` / `PropertyConfigurator` in code), each in both formats:
+
+| Setting | How the file is loaded |
+|---|---|
+| `xml-property` | `-Dlog4j.configuration=file:<work>/conf/app-log4j.xml` |
+| `xml-classpath` | `-Dlog4j1.compatibility=true`, `log4j.xml` on the classpath |
+| `xml-domconfigurator` | `-Dlog4j1.compatibility=true`, `DOMConfigurator.configure(<file>)` before the first logger |
+| `properties-property` | `-Dlog4j.configuration=file:<work>/conf/app-log4j.properties` |
+| `properties-classpath` | `-Dlog4j1.compatibility=true`, `log4j.properties` on the classpath |
+| `properties-propertyconfigurator` | `-Dlog4j1.compatibility=true`, `PropertyConfigurator.configure(<file>)` before the first logger |
+
+The files are in `src/configs-reach/`. Every file has `FILE_USED` referenced by the root logger. The cases add one
+appender that nothing references: cases 1 to 3 are the three consequences the issue lists, case 4 is the layout-less
+`SocketAppender` from the runs of 2026-12-04, case 0 has no unreferenced appender.
+
+Events delivered to `used.log`, of 100, five runs a cell. Every run of a cell gave the same number
+(`output/reach-<version>/summary.txt`, 135 lines each).
+
+| Case | Setting | 2.26.1 | Log4j 1.2.17 |
+|---|---|---|---|
+| 0 no unreferenced appender | `xml-property`, `xml-classpath`, `xml-domconfigurator` | 100, 5 of 5 each | 100, 5 of 5 each |
+| 0 no unreferenced appender | the three `properties-*` settings | 100, 5 of 5 each | 100, 5 of 5 each |
+| 1 unreferenced `FileAppender` | the three `xml-*` settings | 100, 5 of 5 each. `unused.log` created in 15 of 15 | 100, 5 of 5 each. `unused.log` never created |
+| 1 unreferenced `FileAppender` | the three `properties-*` settings | 100, 5 of 5 each. `unused.log` never created | 100, 5 of 5 each. `unused.log` never created |
+| 2 unreferenced appender, class cannot be loaded | the three `xml-*` settings | **0, 5 of 5 each** | 100, 5 of 5 each |
+| 2 unreferenced appender, class cannot be loaded | the three `properties-*` settings | 100, 5 of 5 each | 100, 5 of 5 each |
+| 3 `<appender>` without `name` | the three `xml-*` settings | **0, 5 of 5 each** | 100, 5 of 5 each |
+| 3 `<appender>` without `name` | the three `properties-*` settings | not run: the properties format has no appender without a name | not run: same reason |
+| 4 unreferenced `SocketAppender` without a layout | the three `xml-*` settings | **0, 5 of 5 each** | 100, 5 of 5 each |
+| 4 unreferenced `SocketAppender` without a layout | the three `properties-*` settings | 100, 5 of 5 each | 100, 5 of 5 each |
+
+Console of the losing cells on 2.26.1 (`output/reach-2.26.1/xml-*__<case>.txt`):
+
+- case 2: `ERROR Could not create an Appender`, `java.lang.ClassNotFoundException: repro.DoesNotExistAppender`, then `ERROR Could not parse <file>`, `NullPointerException ... "appender" is null` (the saved file stops at 40 lines, before the second error)
+- case 3: `ERROR No appender name provided`, `ERROR FileAppender '': field 'name' has invalid value ''`, `ERROR Could not parse <work>/conf/app-log4j.xml`, `NullPointerException ... "this.appender" is null`
+- case 4: `ERROR No layout provided for SocketAppender`, `ERROR Could not parse <work>/conf/app-log4j.xml`, `NullPointerException ... "this.appender" is null`
+
+Log4j 1.2.17 prints two `log4j:WARN` lines for case 3 (`Attribute "name" is required`) and delivers the events.
+
+Workaround on 2.26.1, from the same table:
+
+- remove the unreferenced `<appender>` element: case 0, 100 of 100 in 15 of 15 runs over the three `xml-*` settings
+- the same content in the properties format: cases 1, 2 and 4, 100 of 100 in 45 of 45 runs over the three `properties-*` settings, and `unused.log` is not created
+
+Not run in this section: `2.x` and PR #4537. This pass ran released jars only. The columns for `2.x` `4a6005db8f` and
+PR #4537 head `52b3824d11` are in the tables above, from 2026-12-04, with `Repro.java` (which waits 1.5 s before it reads
+the result). The PR head was still `52b3824d11` on 2026-12-29.

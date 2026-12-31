@@ -1,0 +1,64 @@
+#### commonweb-norelease · Log4j 2.26.1 · Darwin 27.0.0 arm64
+#### java: openjdk version "17.0.14" 2025-01-21
+#### tomcat: Server number:  11.0.26.0
+sha256 f1810a4704ccce019d02bba029dc02a4f2ac0c997f647b465e7d409c1927f822  log4j-api-2.26.1.jar
+sha256 2ec8c3bf5a6d7c89be8620116a2fc973f7dda1ad0261ad393c4d4726edfd3dcb  log4j-core-2.26.1.jar
+sha256 fc330216d8118e715cf842e8a1fe42f730899dd3f7731ad596bb91642fed42bf  log4j-appserver-2.26.1.jar
+sha256 ab2cd29377a4e7379565e8539273decd5777667367e8825f3f05689285635e0b  log4j-jakarta-web-2.26.1.jar
+sha256 d175dbd751dd782a63bde28c7a039520e971f25e84b79c19b8435edc3603e0dc  commons-logging-1.4.0.jar
+sha256 8576d59e0f54f89af73f19b9a4ad5dd4758e2b420f58a67ec8fd850b502d819d  catalina.jar
+## cell=commonweb-norelease run=1 · 2026-12-29 21:39:24 IST · first GET /app/log: 200
+factory: logged by org.apache.commons.logging.impl.Log4jApiLogFactory
+reload 1: OK - Reloaded application at context path [/app] · GET /app/log: 200
+reload 2: OK - Reloaded application at context path [/app] · GET /app/log: 200
+reload 3: OK - Reloaded application at context path [/app] · GET /app/log: 200
+undeploy: OK - Undeployed application at context path [/app]
+findleaks: OK - Found potential memory leaks in the following applications: /app 
+ 419:             2            304  org.apache.catalina.loader.ParallelWebappClassLoader
+ 666:             2            112  org.apache.logging.log4j.core.LoggerContext
+1353:             1             24  org.apache.commons.logging.impl.Log4jApiLogFactory$LogAdapter
+RESULT cell=commonweb-norelease run=1 reloads=3 events=5 undeployedWebappLoadersAlive=1 logAdaptersAlive=1
+## cell=commonweb-norelease run=2 · 2026-12-29 21:39:26 IST · first GET /app/log: 200
+factory: logged by org.apache.commons.logging.impl.Log4jApiLogFactory
+reload 1: OK - Reloaded application at context path [/app] · GET /app/log: 200
+reload 2: OK - Reloaded application at context path [/app] · GET /app/log: 200
+reload 3: OK - Reloaded application at context path [/app] · GET /app/log: 200
+undeploy: OK - Undeployed application at context path [/app]
+findleaks: OK - Found potential memory leaks in the following applications: /app 
+ 420:             2            304  org.apache.catalina.loader.ParallelWebappClassLoader
+ 666:             2            112  org.apache.logging.log4j.core.LoggerContext
+1353:             1             24  org.apache.commons.logging.impl.Log4jApiLogFactory$LogAdapter
+RESULT cell=commonweb-norelease run=2 reloads=3 events=5 undeployedWebappLoadersAlive=1 logAdaptersAlive=1
+## cell=commonweb-norelease run=3 · 2026-12-29 21:39:29 IST · first GET /app/log: 200
+factory: logged by org.apache.commons.logging.impl.Log4jApiLogFactory
+reload 1: OK - Reloaded application at context path [/app] · GET /app/log: 200
+reload 2: OK - Reloaded application at context path [/app] · GET /app/log: 200
+reload 3: OK - Reloaded application at context path [/app] · GET /app/log: 200
+undeploy: OK - Undeployed application at context path [/app]
+findleaks: OK - Found potential memory leaks in the following applications: /app 
+ 417:             2            304  org.apache.catalina.loader.ParallelWebappClassLoader
+ 667:             2            112  org.apache.logging.log4j.core.LoggerContext
+1353:             1             24  org.apache.commons.logging.impl.Log4jApiLogFactory$LogAdapter
+RESULT cell=commonweb-norelease run=3 reloads=3 events=5 undeployedWebappLoadersAlive=1 logAdaptersAlive=1
+## cell=commonweb-norelease run=4 · 2026-12-29 21:39:31 IST · first GET /app/log: 200
+factory: logged by org.apache.commons.logging.impl.Log4jApiLogFactory
+reload 1: OK - Reloaded application at context path [/app] · GET /app/log: 200
+reload 2: OK - Reloaded application at context path [/app] · GET /app/log: 200
+reload 3: OK - Reloaded application at context path [/app] · GET /app/log: 200
+undeploy: OK - Undeployed application at context path [/app]
+findleaks: OK - Found potential memory leaks in the following applications: /app 
+ 417:             2            304  org.apache.catalina.loader.ParallelWebappClassLoader
+ 666:             2            112  org.apache.logging.log4j.core.LoggerContext
+1353:             1             24  org.apache.commons.logging.impl.Log4jApiLogFactory$LogAdapter
+RESULT cell=commonweb-norelease run=4 reloads=3 events=5 undeployedWebappLoadersAlive=1 logAdaptersAlive=1
+## cell=commonweb-norelease run=5 · 2026-12-29 21:39:34 IST · first GET /app/log: 200
+factory: logged by org.apache.commons.logging.impl.Log4jApiLogFactory
+reload 1: OK - Reloaded application at context path [/app] · GET /app/log: 200
+reload 2: OK - Reloaded application at context path [/app] · GET /app/log: 200
+reload 3: OK - Reloaded application at context path [/app] · GET /app/log: 200
+undeploy: OK - Undeployed application at context path [/app]
+findleaks: OK - Found potential memory leaks in the following applications: /app 
+ 418:             2            304  org.apache.catalina.loader.ParallelWebappClassLoader
+ 666:             2            112  org.apache.logging.log4j.core.LoggerContext
+1353:             1             24  org.apache.commons.logging.impl.Log4jApiLogFactory$LogAdapter
+RESULT cell=commonweb-norelease run=5 reloads=3 events=5 undeployedWebappLoadersAlive=1 logAdaptersAlive=1

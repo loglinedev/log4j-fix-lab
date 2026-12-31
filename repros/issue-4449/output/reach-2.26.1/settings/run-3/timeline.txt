@@ -1,0 +1,4 @@
+23:52:26 start R3A for 20s
+23:52:46 stop R3A
+23:54:49 start R3B for 25s
+23:55:14 stop R3B

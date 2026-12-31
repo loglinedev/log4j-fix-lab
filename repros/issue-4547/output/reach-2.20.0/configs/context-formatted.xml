@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+  <RegexFilter regex=".*user \w+ did \d" useRawMsg="false" onMatch="ACCEPT" onMismatch="DENY"/>
+  <Appenders>
+    <Console name="Console">
+      
+      <PatternLayout pattern="PASSED FILTER: %m%n"/>
+    </Console>
+  </Appenders>
+  <Loggers>
+    <Root level="INFO">
+      
+      <AppenderRef ref="Console"></AppenderRef>
+    </Root>
+  </Loggers>
+</Configuration>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="DEBUG">
+  <Appenders>
+    <Routing name="R">
+      <Routes pattern="$${ctx:key}">
+        <Route>
+          <File name="F-${ctx:key}" fileName="${sys:repro.dir}/app.log">
+            <PatternLayout pattern="%X{key} %m%n"/>
+          </File>
+        </Route>
+      </Routes>
+      <IdlePurgePolicy timeToLive="1" timeUnit="seconds"/>
+    </Routing>
+  </Appenders>
+  <Loggers>
+    <Root level="INFO">
+      <AppenderRef ref="R"/>
+    </Root>
+  </Loggers>
+</Configuration>

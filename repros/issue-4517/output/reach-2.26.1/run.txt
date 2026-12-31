@@ -1,0 +1,107 @@
+log4j-api-2.26.1.jar sha256 f1810a4704ccce019d02bba029dc02a4f2ac0c997f647b465e7d409c1927f822
+log4j-core-2.26.1.jar sha256 2ec8c3bf5a6d7c89be8620116a2fc973f7dda1ad0261ad393c4d4726edfd3dcb
+log4j-layout-template-json-2.26.1.jar sha256 91783f86db7f17700e4c4b4c2a1ea14132485d4faee91a11ff62fb6320eb26f7
+java: openjdk version "17.0.14" 2025-01-21
+os: Darwin 27.0.0, net.inet.udp.maxdgram=9216
+case syslog-rfc5424: cfg/reach/syslog-rfc5424.xml, udp, message of 80000 characters (plain)
+  run 1: datagrams [78 bytes (small-after)] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:55160 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+  run 2: datagrams [78 bytes (small-after)] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:54436 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+  run 3: datagrams [78 bytes (small-after)] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:49677 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+  run 4: datagrams [78 bytes (small-after)] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:55271 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+  run 5: datagrams [78 bytes (small-after)] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:63776 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+case syslog-bsd: cfg/reach/syslog-bsd.xml, udp, message of 80000 characters (plain)
+  run 1: datagrams [62 bytes (small-after)] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:60360 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+  run 2: datagrams [62 bytes (small-after)] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:57083 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+  run 3: datagrams [62 bytes (small-after)] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:65478 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+  run 4: datagrams [62 bytes (small-after)] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:59709 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+  run 5: datagrams [62 bytes (small-after)] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:58613 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+case syslog-rfc5424-noflush: cfg/reach/syslog-rfc5424-noflush.xml, udp, message of 80000 characters (plain)
+  run 1: context stop threw AppenderLoggingException | datagrams [] | status WARN+ 0
+  run 2: context stop threw AppenderLoggingException | datagrams [] | status WARN+ 0
+  run 3: context stop threw AppenderLoggingException | datagrams [] | status WARN+ 0
+  run 4: context stop threw AppenderLoggingException | datagrams [] | status WARN+ 0
+  run 5: context stop threw AppenderLoggingException | datagrams [] | status WARN+ 0
+case syslog-rfc5424-unbuffered: cfg/reach/syslog-rfc5424-unbuffered.xml, udp, message of 80000 characters (plain)
+  run 1: datagrams [78 bytes (small-after)] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:60368 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+  run 2: datagrams [78 bytes (small-after)] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:58096 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+  run 3: datagrams [78 bytes (small-after)] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:58486 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+  run 4: datagrams [78 bytes (small-after)] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:54409 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+  run 5: datagrams [78 bytes (small-after)] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:63536 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+case syslog-rfc5424-buffer128k: cfg/reach/syslog-rfc5424-buffer128k.xml, udp, message of 80000 characters (plain)
+  run 1: datagrams [78 bytes (small-after)] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:61658 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+  run 2: datagrams [78 bytes (small-after)] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:62672 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+  run 3: datagrams [78 bytes (small-after)] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:60098 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+  run 4: datagrams [78 bytes (small-after)] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:53980 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+  run 5: datagrams [78 bytes (small-after)] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:58769 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+case syslog-rfc5424-throw: cfg/reach/syslog-rfc5424-throw.xml, udp, message of 80000 characters (plain)
+  run 1: big event threw AppenderLoggingException | datagrams [78 bytes (small-after)] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:60185 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+  run 2: big event threw AppenderLoggingException | datagrams [78 bytes (small-after)] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:60527 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+  run 3: big event threw AppenderLoggingException | datagrams [78 bytes (small-after)] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:60761 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+  run 4: big event threw AppenderLoggingException | datagrams [78 bytes (small-after)] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:54067 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+  run 5: big event threw AppenderLoggingException | datagrams [78 bytes (small-after)] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:51316 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+case syslog-rfc5424-immediatefail-false: cfg/reach/syslog-rfc5424-immediatefail-false.xml, udp, message of 80000 characters (plain)
+  run 1: datagrams [78 bytes (small-after)] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:63980 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+  run 2: datagrams [78 bytes (small-after)] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:65143 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+  run 3: datagrams [78 bytes (small-after)] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:51563 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+  run 4: datagrams [78 bytes (small-after)] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:50150 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+  run 5: datagrams [78 bytes (small-after)] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:50511 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+case syslog-rfc5424-timeouts: cfg/reach/syslog-rfc5424-timeouts.xml, udp, message of 80000 characters (plain)
+  run 1: datagrams [78 bytes (small-after)] | status WARN+ 3 {ERROR Syslog contains an invalid element or attribute "readTimeoutMillis"} {ERROR Unable to write to stream UDP:127.0.0.1:50655 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+  run 2: datagrams [78 bytes (small-after)] | status WARN+ 3 {ERROR Syslog contains an invalid element or attribute "readTimeoutMillis"} {ERROR Unable to write to stream UDP:127.0.0.1:63232 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+  run 3: datagrams [78 bytes (small-after)] | status WARN+ 3 {ERROR Syslog contains an invalid element or attribute "readTimeoutMillis"} {ERROR Unable to write to stream UDP:127.0.0.1:56124 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+  run 4: datagrams [78 bytes (small-after)] | status WARN+ 3 {ERROR Syslog contains an invalid element or attribute "readTimeoutMillis"} {ERROR Unable to write to stream UDP:127.0.0.1:60165 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+  run 5: datagrams [78 bytes (small-after)] | status WARN+ 3 {ERROR Syslog contains an invalid element or attribute "readTimeoutMillis"} {ERROR Unable to write to stream UDP:127.0.0.1:53238 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+case socket-pattern: cfg/reach/socket-pattern.xml, udp, message of 80000 characters (plain)
+  run 1: datagrams [12 bytes (small-after)] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:50208 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+  run 2: datagrams [12 bytes (small-after)] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:58879 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+  run 3: datagrams [12 bytes (small-after)] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:57990 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+  run 4: datagrams [12 bytes (small-after)] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:58834 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+  run 5: datagrams [12 bytes (small-after)] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:59199 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+case socket-gelf-off: cfg/reach/socket-gelf-off.xml, udp, message of 80000 characters (plain)
+  run 1: datagrams [140 bytes (small-after)] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:60148 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+  run 2: datagrams [140 bytes (small-after)] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:55469 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+  run 3: datagrams [140 bytes (small-after)] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:58897 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+  run 4: datagrams [140 bytes (small-after)] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:63245 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+  run 5: datagrams [140 bytes (small-after)] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:63012 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+case socket-gelf-gzip: cfg/reach/socket-gelf-gzip.xml, udp, message of 120000 characters (random)
+  run 1: datagrams [140 bytes (small-after)] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:54998 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+  run 2: datagrams [140 bytes (small-after)] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:63912 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+  run 3: datagrams [140 bytes (small-after)] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:62772 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+  run 4: datagrams [140 bytes (small-after)] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:50368 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+  run 5: datagrams [140 bytes (small-after)] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:57369 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+case socket-jtl-unbounded: cfg/reach/socket-jtl-unbounded.xml, udp, message of 80000 characters (plain)
+  run 1: datagrams [163 bytes (small-after)] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:64954 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+  run 2: datagrams [163 bytes (small-after)] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:65472 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+  run 3: datagrams [163 bytes (small-after)] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:56338 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+  run 4: datagrams [163 bytes (small-after)] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:54342 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+  run 5: datagrams [163 bytes (small-after)] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:61187 for appender OUT} {ERROR An exception occurred processing Appender OUT}
+case syslog-rfc5424-20k: cfg/reach/syslog-rfc5424.xml, udp, message of 20000 characters (plain)
+  run 1: datagrams [20085 bytes (BIG-START BIG-END), 78 bytes (small-after)] | status WARN+ 0
+  run 2: datagrams [20085 bytes (BIG-START BIG-END), 78 bytes (small-after)] | status WARN+ 0
+  run 3: datagrams [20085 bytes (BIG-START BIG-END), 78 bytes (small-after)] | status WARN+ 0
+  run 4: datagrams [20085 bytes (BIG-START BIG-END), 78 bytes (small-after)] | status WARN+ 0
+  run 5: datagrams [20085 bytes (BIG-START BIG-END), 78 bytes (small-after)] | status WARN+ 0
+case socket-pattern-maxlen: cfg/reach/socket-pattern-maxlen.xml, udp, message of 80000 characters (plain)
+  run 1: datagrams [60004 bytes (BIG-START), 12 bytes (small-after)] | status WARN+ 0
+  run 2: datagrams [60004 bytes (BIG-START), 12 bytes (small-after)] | status WARN+ 0
+  run 3: datagrams [60004 bytes (BIG-START), 12 bytes (small-after)] | status WARN+ 0
+  run 4: datagrams [60004 bytes (BIG-START), 12 bytes (small-after)] | status WARN+ 0
+  run 5: datagrams [60004 bytes (BIG-START), 12 bytes (small-after)] | status WARN+ 0
+case socket-jtl-default: cfg/reach/socket-jtl-default.xml, udp, message of 80000 characters (plain)
+  run 1: datagrams [16539 bytes (BIG-START), 163 bytes (small-after)] | status WARN+ 0
+  run 2: datagrams [16539 bytes (BIG-START), 163 bytes (small-after)] | status WARN+ 0
+  run 3: datagrams [16539 bytes (BIG-START), 163 bytes (small-after)] | status WARN+ 0
+  run 4: datagrams [16539 bytes (BIG-START), 163 bytes (small-after)] | status WARN+ 0
+  run 5: datagrams [16539 bytes (BIG-START), 163 bytes (small-after)] | status WARN+ 0
+case failover: cfg/reach/failover.xml, udp, message of 80000 characters (plain)
+  run 1: datagrams [] | fallback file line lengths [80018 11] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:65204 for appender PRIMARY} {ERROR An exception occurred processing Appender PRIMARY}
+  run 2: datagrams [] | fallback file line lengths [80018 11] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:51556 for appender PRIMARY} {ERROR An exception occurred processing Appender PRIMARY}
+  run 3: datagrams [] | fallback file line lengths [80018 11] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:59531 for appender PRIMARY} {ERROR An exception occurred processing Appender PRIMARY}
+  run 4: datagrams [] | fallback file line lengths [80018 11] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:58250 for appender PRIMARY} {ERROR An exception occurred processing Appender PRIMARY}
+  run 5: datagrams [] | fallback file line lengths [80018 11] | status WARN+ 2 {ERROR Unable to write to stream UDP:127.0.0.1:51313 for appender PRIMARY} {ERROR An exception occurred processing Appender PRIMARY}
+case syslog-rfc5424-tcp: cfg/reach/syslog-rfc5424-tcp.xml, tcp, message of 80000 characters (plain)
+  run 1: stream 80163 chars, BIG-START BIG-END small-after | status WARN+ 0
+  run 2: stream 80163 chars, BIG-START BIG-END small-after | status WARN+ 0
+  run 3: stream 80163 chars, BIG-START BIG-END small-after | status WARN+ 0
+  run 4: stream 80163 chars, BIG-START BIG-END small-after | status WARN+ 0
+  run 5: stream 80163 chars, BIG-START BIG-END small-after | status WARN+ 0

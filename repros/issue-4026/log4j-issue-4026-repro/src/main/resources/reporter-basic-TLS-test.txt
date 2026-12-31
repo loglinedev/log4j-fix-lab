@@ -1,0 +1,120 @@
+import org.apache.logging.log4j.LogManager
+import org.apache.logging.log4j.core.config.Configurator
+import org.junit.jupiter.api.*
+import java.nio.file.Files
+import java.nio.file.Path
+import java.security.KeyStore
+import java.security.cert.CertificateFactory
+import kotlin.test.assertTrue
+
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
+@TestMethodOrder(MethodOrderer.OrderAnnotation::class)
+class SuccessSyslogJUnitTest {
+
+    private lateinit var tempTrustStore: Path
+
+    private val initialTrustStore =
+        System.getProperty("javax.net.ssl.trustStore")
+
+    private val initialTrustStorePassword =
+        System.getProperty("javax.net.ssl.trustStorePassword")
+
+    private val initialLoggingLevel =
+        System.getProperty("logging.level")?.takeUnless { it.isBlank() } ?: "INFO"
+
+    @BeforeAll
+    fun beforeAll() {
+        // Start syslog container once for the test class
+        TestSyslogContainer.start()
+    }
+
+    @AfterAll
+    fun afterAll() {
+        TestSyslogContainer.stop()
+    }
+
+    @BeforeEach
+    fun beforeEach() {
+        val caCertBytes = requireNotNull(
+            javaClass.getResourceAsStream("/test.crt")
+        ) { "test.crt not found on classpath" }.readBytes()
+
+        tempTrustStore = createTempTrustStore(caCertBytes)
+
+        System.setProperty("javax.net.ssl.trustStore", tempTrustStore.toString())
+        System.setProperty("javax.net.ssl.trustStorePassword", "changeit")
+        System.setProperty("logging.level", "INFO")
+        System.setProperty("logging.syslog.enabled", "true")
+        System.setProperty("logging.syslog.host", TestSyslogContainer.getHost())
+        System.setProperty("logging.syslog.port", TLS_PORT.toString())
+        System.setProperty("logging.syslog.protocol", "SSL")
+
+        Configurator.reconfigure()
+    }
+
+    @AfterEach
+    fun afterEach() {
+        System.setProperty("logging.syslog.enabled", "false")
+        System.setProperty("logging.level", initialLoggingLevel)
+
+        if (initialTrustStore != null) {
+            System.setProperty("javax.net.ssl.trustStore", initialTrustStore)
+        }
+        if (initialTrustStorePassword != null) {
+            System.setProperty(
+                "javax.net.ssl.trustStorePassword",
+                initialTrustStorePassword
+            )
+        }
+
+        Configurator.reconfigure()
+        Files.deleteIfExists(tempTrustStore)
+    }
+
+    @Test
+    @Order(1)
+    fun `send TLS syslog message`() {
+        val testMessage = "TLS_MESSAGE"
+        val logger = LogManager.getRootLogger()
+
+        logger.info(testMessage)
+
+        // Manual replacement for Kotest `eventually`
+        val timeoutMs = 30_000L
+        val pollIntervalMs = 500L
+        val startTime = System.currentTimeMillis()
+
+        var found = false
+
+        while (System.currentTimeMillis() - startTime < timeoutMs) {
+            val logs = TestSyslogContainer.getLogs()
+            if (logs.contains(testMessage)) {
+                found = true
+                break
+            }
+            Thread.sleep(pollIntervalMs)
+            logger.info(testMessage)
+        }
+
+        assertTrue(
+            found,
+            "Expected syslog container logs to contain message: $testMessage"
+        )
+    }
+
+    private fun createTempTrustStore(caCertBytes: ByteArray): Path {
+        val certFactory = CertificateFactory.getInstance("X.509")
+        val cert = certFactory.generateCertificate(caCertBytes.inputStream())
+
+        val keyStore = KeyStore.getInstance(KeyStore.getDefaultType())
+        keyStore.load(null, null)
+        keyStore.setCertificateEntry("test-ca", cert)
+
+        val tempFile = Files.createTempFile("truststore", ".jks")
+        Files.newOutputStream(tempFile).use {
+            keyStore.store(it, "changeit".toCharArray())
+        }
+
+        return tempFile
+    }
+}

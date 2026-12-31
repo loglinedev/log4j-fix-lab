@@ -1,0 +1,4 @@
+00:01:26 start R1A for 20s
+00:01:46 stop R1A
+00:03:49 start R1B for 25s
+00:04:14 stop R1B

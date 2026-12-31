@@ -1,0 +1,3 @@
+run=1 setting=reporter version=2.26.1 logged=174 found=97 lost=77
+  logFile.log 55 lines, first: 23:46:00.255 run=R1B seq=42, last: 23:46:14.163 run=R1B seq=96
+  logFile.log.2026-12-29-23-45 42 lines, first: 23:45:49.403 run=R1B seq=0, last: 23:45:59.995 run=R1B seq=41

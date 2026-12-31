@@ -1,0 +1,140 @@
+run=1 setting=cron-default version=2.26.1 logged=173 found=173 lost=0
+  logFile.log 55 lines, first: 23:49:00.055 run=R1B seq=41, last: 23:49:13.990 run=R1B seq=95
+  logFile.log.2026-12-29-23-48 118 lines, first: 23:46:26.311 run=R1A seq=0, last: 23:48:59.804 run=R1B seq=40
+run=1 setting=cron-startup-direct version=2.26.1 logged=173 found=173 lost=0
+  logFile.log.2026-12-29-23-46 77 lines, first: 23:46:26.311 run=R1A seq=0, last: 23:46:45.978 run=R1A seq=76
+  logFile.log.2026-12-29-23-48 41 lines, first: 23:48:49.459 run=R1B seq=0, last: 23:48:59.804 run=R1B seq=40
+  logFile.log.2026-12-29-23-49 55 lines, first: 23:49:00.055 run=R1B seq=41, last: 23:49:13.990 run=R1B seq=95
+run=1 setting=cron-startup-gz version=2.26.1 logged=173 found=96 lost=77
+  logFile.log 55 lines, first: 23:49:00.055 run=R1B seq=41, last: 23:49:13.990 run=R1B seq=95
+  logFile.log.2026-12-29-23-48.gz 41 lines, first: 23:48:49.459 run=R1B seq=0, last: 23:48:59.804 run=R1B seq=40
+run=1 setting=cron-startup-index version=2.26.1 logged=173 found=173 lost=0
+  logFile.log 55 lines, first: 23:49:00.055 run=R1B seq=41, last: 23:49:13.990 run=R1B seq=95
+  logFile.log.2026-12-29-23-48.1 77 lines, first: 23:46:26.311 run=R1A seq=0, last: 23:46:45.978 run=R1A seq=76
+  logFile.log.2026-12-29-23-48.2 41 lines, first: 23:48:49.459 run=R1B seq=0, last: 23:48:59.804 run=R1B seq=40
+run=1 setting=cron-startup-raf version=2.26.1 logged=173 found=96 lost=77
+  logFile.log 55 lines, first: 23:49:00.055 run=R1B seq=41, last: 23:49:13.990 run=R1B seq=95
+  logFile.log.2026-12-29-23-48 41 lines, first: 23:48:49.459 run=R1B seq=0, last: 23:48:59.804 run=R1B seq=40
+run=1 setting=cron-startup version=2.26.1 logged=173 found=96 lost=77
+  logFile.log 55 lines, first: 23:49:00.055 run=R1B seq=41, last: 23:49:13.990 run=R1B seq=95
+  logFile.log.2026-12-29-23-48 41 lines, first: 23:48:49.459 run=R1B seq=0, last: 23:48:59.804 run=R1B seq=40
+run=1 setting=startup-time-index version=2.26.1 logged=173 found=173 lost=0
+  logFile.log 55 lines, first: 23:49:00.055 run=R1B seq=41, last: 23:49:13.990 run=R1B seq=95
+  logFile.log.2026-12-29-23-46.1 77 lines, first: 23:46:26.311 run=R1A seq=0, last: 23:46:45.978 run=R1A seq=76
+  logFile.log.2026-12-29-23-48.1 41 lines, first: 23:48:49.459 run=R1B seq=0, last: 23:48:59.804 run=R1B seq=40
+run=1 setting=time-based version=2.26.1 logged=173 found=173 lost=0
+  logFile.log 55 lines, first: 23:49:00.055 run=R1B seq=41, last: 23:49:13.990 run=R1B seq=95
+  logFile.log.2026-12-29-23-46 77 lines, first: 23:46:26.311 run=R1A seq=0, last: 23:46:45.978 run=R1A seq=76
+  logFile.log.2026-12-29-23-48 41 lines, first: 23:48:49.459 run=R1B seq=0, last: 23:48:59.804 run=R1B seq=40
+run=2 setting=cron-default version=2.26.1 logged=173 found=173 lost=0
+  logFile.log 54 lines, first: 23:52:00.223 run=R2B seq=42, last: 23:52:13.921 run=R2B seq=95
+  logFile.log.2026-12-29-23-51 119 lines, first: 23:49:26.430 run=R2A seq=0, last: 23:51:59.971 run=R2B seq=41
+run=2 setting=cron-startup-direct version=2.26.1 logged=173 found=173 lost=0
+  logFile.log.2026-12-29-23-49 77 lines, first: 23:49:26.430 run=R2A seq=0, last: 23:49:46.082 run=R2A seq=76
+  logFile.log.2026-12-29-23-51 42 lines, first: 23:51:49.363 run=R2B seq=0, last: 23:51:59.971 run=R2B seq=41
+  logFile.log.2026-12-29-23-52 54 lines, first: 23:52:00.223 run=R2B seq=42, last: 23:52:13.921 run=R2B seq=95
+run=2 setting=cron-startup-gz version=2.26.1 logged=173 found=96 lost=77
+  logFile.log 54 lines, first: 23:52:00.223 run=R2B seq=42, last: 23:52:13.921 run=R2B seq=95
+  logFile.log.2026-12-29-23-51.gz 42 lines, first: 23:51:49.363 run=R2B seq=0, last: 23:51:59.971 run=R2B seq=41
+run=2 setting=cron-startup-index version=2.26.1 logged=173 found=173 lost=0
+  logFile.log 54 lines, first: 23:52:00.223 run=R2B seq=42, last: 23:52:13.921 run=R2B seq=95
+  logFile.log.2026-12-29-23-51.1 77 lines, first: 23:49:26.430 run=R2A seq=0, last: 23:49:46.082 run=R2A seq=76
+  logFile.log.2026-12-29-23-51.2 42 lines, first: 23:51:49.363 run=R2B seq=0, last: 23:51:59.971 run=R2B seq=41
+run=2 setting=cron-startup-raf version=2.26.1 logged=173 found=96 lost=77
+  logFile.log 54 lines, first: 23:52:00.223 run=R2B seq=42, last: 23:52:13.921 run=R2B seq=95
+  logFile.log.2026-12-29-23-51 42 lines, first: 23:51:49.363 run=R2B seq=0, last: 23:51:59.971 run=R2B seq=41
+run=2 setting=cron-startup version=2.26.1 logged=173 found=96 lost=77
+  logFile.log 54 lines, first: 23:52:00.223 run=R2B seq=42, last: 23:52:13.921 run=R2B seq=95
+  logFile.log.2026-12-29-23-51 42 lines, first: 23:51:49.363 run=R2B seq=0, last: 23:51:59.971 run=R2B seq=41
+run=2 setting=startup-time-index version=2.26.1 logged=173 found=173 lost=0
+  logFile.log 54 lines, first: 23:52:00.223 run=R2B seq=42, last: 23:52:13.921 run=R2B seq=95
+  logFile.log.2026-12-29-23-49.1 77 lines, first: 23:49:26.430 run=R2A seq=0, last: 23:49:46.082 run=R2A seq=76
+  logFile.log.2026-12-29-23-51.1 42 lines, first: 23:51:49.363 run=R2B seq=0, last: 23:51:59.971 run=R2B seq=41
+run=2 setting=time-based version=2.26.1 logged=173 found=173 lost=0
+  logFile.log 54 lines, first: 23:52:00.223 run=R2B seq=42, last: 23:52:13.921 run=R2B seq=95
+  logFile.log.2026-12-29-23-49 77 lines, first: 23:49:26.430 run=R2A seq=0, last: 23:49:46.082 run=R2A seq=76
+  logFile.log.2026-12-29-23-51 42 lines, first: 23:51:49.363 run=R2B seq=0, last: 23:51:59.971 run=R2B seq=41
+run=3 setting=cron-default version=2.26.1 logged=173 found=173 lost=0
+  logFile.log 54 lines, first: 23:55:00.293 run=R3B seq=42, last: 23:55:13.965 run=R3B seq=95
+  logFile.log.2026-12-29-23-54 119 lines, first: 23:52:26.363 run=R3A seq=0, last: 23:55:00.001 run=R3B seq=41
+run=3 setting=cron-startup-direct version=2.26.1 logged=173 found=173 lost=0
+  logFile.log.2026-12-29-23-52 77 lines, first: 23:52:26.363 run=R3A seq=0, last: 23:52:46.004 run=R3A seq=76
+  logFile.log.2026-12-29-23-54 41 lines, first: 23:54:49.375 run=R3B seq=0, last: 23:54:59.742 run=R3B seq=40
+  logFile.log.2026-12-29-23-55 55 lines, first: 23:55:00.001 run=R3B seq=41, last: 23:55:13.965 run=R3B seq=95
+run=3 setting=cron-startup-gz version=2.26.1 logged=173 found=96 lost=77
+  logFile.log 54 lines, first: 23:55:00.293 run=R3B seq=42, last: 23:55:13.965 run=R3B seq=95
+  logFile.log.2026-12-29-23-54.gz 42 lines, first: 23:54:49.375 run=R3B seq=0, last: 23:55:00.001 run=R3B seq=41
+run=3 setting=cron-startup-index version=2.26.1 logged=173 found=173 lost=0
+  logFile.log 55 lines, first: 23:55:00.001 run=R3B seq=41, last: 23:55:13.965 run=R3B seq=95
+  logFile.log.2026-12-29-23-54.1 77 lines, first: 23:52:26.363 run=R3A seq=0, last: 23:52:46.004 run=R3A seq=76
+  logFile.log.2026-12-29-23-54.2 41 lines, first: 23:54:49.375 run=R3B seq=0, last: 23:54:59.742 run=R3B seq=40
+run=3 setting=cron-startup-raf version=2.26.1 logged=173 found=96 lost=77
+  logFile.log 54 lines, first: 23:55:00.293 run=R3B seq=42, last: 23:55:13.965 run=R3B seq=95
+  logFile.log.2026-12-29-23-54 42 lines, first: 23:54:49.375 run=R3B seq=0, last: 23:55:00.001 run=R3B seq=41
+run=3 setting=cron-startup version=2.26.1 logged=173 found=96 lost=77
+  logFile.log 54 lines, first: 23:55:00.293 run=R3B seq=42, last: 23:55:13.965 run=R3B seq=95
+  logFile.log.2026-12-29-23-54 42 lines, first: 23:54:49.375 run=R3B seq=0, last: 23:55:00.001 run=R3B seq=41
+run=3 setting=startup-time-index version=2.26.1 logged=173 found=173 lost=0
+  logFile.log 55 lines, first: 23:55:00.001 run=R3B seq=41, last: 23:55:13.965 run=R3B seq=95
+  logFile.log.2026-12-29-23-52.1 77 lines, first: 23:52:26.363 run=R3A seq=0, last: 23:52:46.004 run=R3A seq=76
+  logFile.log.2026-12-29-23-54.1 41 lines, first: 23:54:49.375 run=R3B seq=0, last: 23:54:59.742 run=R3B seq=40
+run=3 setting=time-based version=2.26.1 logged=173 found=173 lost=0
+  logFile.log 55 lines, first: 23:55:00.001 run=R3B seq=41, last: 23:55:13.965 run=R3B seq=95
+  logFile.log.2026-12-29-23-52 77 lines, first: 23:52:26.363 run=R3A seq=0, last: 23:52:46.004 run=R3A seq=76
+  logFile.log.2026-12-29-23-54 41 lines, first: 23:54:49.375 run=R3B seq=0, last: 23:54:59.742 run=R3B seq=40
+run=4 setting=cron-default version=2.26.1 logged=173 found=173 lost=0
+  logFile.log 54 lines, first: 23:58:00.286 run=R4B seq=42, last: 23:58:13.958 run=R4B seq=95
+  logFile.log.2026-12-29-23-57 119 lines, first: 23:55:26.377 run=R4A seq=0, last: 23:58:00.006 run=R4B seq=41
+run=4 setting=cron-startup-direct version=2.26.1 logged=173 found=173 lost=0
+  logFile.log.2026-12-29-23-55 77 lines, first: 23:55:26.377 run=R4A seq=0, last: 23:55:46.028 run=R4A seq=76
+  logFile.log.2026-12-29-23-57 42 lines, first: 23:57:49.418 run=R4B seq=0, last: 23:58:00.006 run=R4B seq=41
+  logFile.log.2026-12-29-23-58 54 lines, first: 23:58:00.286 run=R4B seq=42, last: 23:58:13.958 run=R4B seq=95
+run=4 setting=cron-startup-gz version=2.26.1 logged=173 found=96 lost=77
+  logFile.log 54 lines, first: 23:58:00.286 run=R4B seq=42, last: 23:58:13.958 run=R4B seq=95
+  logFile.log.2026-12-29-23-57.gz 42 lines, first: 23:57:49.418 run=R4B seq=0, last: 23:58:00.006 run=R4B seq=41
+run=4 setting=cron-startup-index version=2.26.1 logged=173 found=173 lost=0
+  logFile.log 54 lines, first: 23:58:00.286 run=R4B seq=42, last: 23:58:13.958 run=R4B seq=95
+  logFile.log.2026-12-29-23-57.1 77 lines, first: 23:55:26.377 run=R4A seq=0, last: 23:55:46.028 run=R4A seq=76
+  logFile.log.2026-12-29-23-57.2 42 lines, first: 23:57:49.418 run=R4B seq=0, last: 23:58:00.006 run=R4B seq=41
+run=4 setting=cron-startup-raf version=2.26.1 logged=173 found=96 lost=77
+  logFile.log 54 lines, first: 23:58:00.286 run=R4B seq=42, last: 23:58:13.958 run=R4B seq=95
+  logFile.log.2026-12-29-23-57 42 lines, first: 23:57:49.418 run=R4B seq=0, last: 23:58:00.006 run=R4B seq=41
+run=4 setting=cron-startup version=2.26.1 logged=173 found=96 lost=77
+  logFile.log 54 lines, first: 23:58:00.286 run=R4B seq=42, last: 23:58:13.958 run=R4B seq=95
+  logFile.log.2026-12-29-23-57 42 lines, first: 23:57:49.418 run=R4B seq=0, last: 23:58:00.006 run=R4B seq=41
+run=4 setting=startup-time-index version=2.26.1 logged=173 found=173 lost=0
+  logFile.log 55 lines, first: 23:58:00.006 run=R4B seq=41, last: 23:58:13.958 run=R4B seq=95
+  logFile.log.2026-12-29-23-55.1 77 lines, first: 23:55:26.377 run=R4A seq=0, last: 23:55:46.028 run=R4A seq=76
+  logFile.log.2026-12-29-23-57.1 41 lines, first: 23:57:49.418 run=R4B seq=0, last: 23:57:59.749 run=R4B seq=40
+run=4 setting=time-based version=2.26.1 logged=173 found=173 lost=0
+  logFile.log 55 lines, first: 23:58:00.006 run=R4B seq=41, last: 23:58:13.958 run=R4B seq=95
+  logFile.log.2026-12-29-23-55 77 lines, first: 23:55:26.377 run=R4A seq=0, last: 23:55:46.028 run=R4A seq=76
+  logFile.log.2026-12-29-23-57 41 lines, first: 23:57:49.418 run=R4B seq=0, last: 23:57:59.749 run=R4B seq=40
+run=5 setting=cron-default version=2.26.1 logged=174 found=174 lost=0
+  logFile.log 56 lines, first: 00:01:00.104 run=R5B seq=41, last: 00:01:14.228 run=R5B seq=96
+  logFile.log.2026-12-30-00-00 118 lines, first: 23:58:26.342 run=R5A seq=0, last: 00:00:59.843 run=R5B seq=40
+run=5 setting=cron-startup-direct version=2.26.1 logged=174 found=174 lost=0
+  logFile.log.2026-12-29-23-58 77 lines, first: 23:58:26.342 run=R5A seq=0, last: 23:58:45.968 run=R5A seq=76
+  logFile.log.2026-12-30-00-00 41 lines, first: 00:00:49.528 run=R5B seq=0, last: 00:00:59.843 run=R5B seq=40
+  logFile.log.2026-12-30-00-01 56 lines, first: 00:01:00.104 run=R5B seq=41, last: 00:01:14.228 run=R5B seq=96
+run=5 setting=cron-startup-gz version=2.26.1 logged=174 found=97 lost=77
+  logFile.log 56 lines, first: 00:01:00.104 run=R5B seq=41, last: 00:01:14.228 run=R5B seq=96
+  logFile.log.2026-12-30-00-00.gz 41 lines, first: 00:00:49.528 run=R5B seq=0, last: 00:00:59.843 run=R5B seq=40
+run=5 setting=cron-startup-index version=2.26.1 logged=174 found=174 lost=0
+  logFile.log 56 lines, first: 00:01:00.104 run=R5B seq=41, last: 00:01:14.228 run=R5B seq=96
+  logFile.log.2026-12-30-00-00.1 77 lines, first: 23:58:26.342 run=R5A seq=0, last: 23:58:45.968 run=R5A seq=76
+  logFile.log.2026-12-30-00-00.2 41 lines, first: 00:00:49.528 run=R5B seq=0, last: 00:00:59.843 run=R5B seq=40
+run=5 setting=cron-startup-raf version=2.26.1 logged=174 found=97 lost=77
+  logFile.log 56 lines, first: 00:01:00.104 run=R5B seq=41, last: 00:01:14.228 run=R5B seq=96
+  logFile.log.2026-12-30-00-00 41 lines, first: 00:00:49.528 run=R5B seq=0, last: 00:00:59.843 run=R5B seq=40
+run=5 setting=cron-startup version=2.26.1 logged=174 found=97 lost=77
+  logFile.log 56 lines, first: 00:01:00.104 run=R5B seq=41, last: 00:01:14.228 run=R5B seq=96
+  logFile.log.2026-12-30-00-00 41 lines, first: 00:00:49.528 run=R5B seq=0, last: 00:00:59.843 run=R5B seq=40
+run=5 setting=startup-time-index version=2.26.1 logged=174 found=174 lost=0
+  logFile.log 56 lines, first: 00:01:00.104 run=R5B seq=41, last: 00:01:14.228 run=R5B seq=96
+  logFile.log.2026-12-29-23-58.1 77 lines, first: 23:58:26.342 run=R5A seq=0, last: 23:58:45.968 run=R5A seq=76
+  logFile.log.2026-12-30-00-00.1 41 lines, first: 00:00:49.528 run=R5B seq=0, last: 00:00:59.843 run=R5B seq=40
+run=5 setting=time-based version=2.26.1 logged=174 found=174 lost=0
+  logFile.log 56 lines, first: 00:01:00.104 run=R5B seq=41, last: 00:01:14.228 run=R5B seq=96
+  logFile.log.2026-12-29-23-58 77 lines, first: 23:58:26.342 run=R5A seq=0, last: 23:58:45.968 run=R5A seq=76
+  logFile.log.2026-12-30-00-00 41 lines, first: 00:00:49.528 run=R5B seq=0, last: 00:00:59.843 run=R5B seq=40

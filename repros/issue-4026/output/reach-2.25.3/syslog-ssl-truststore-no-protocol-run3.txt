@@ -1,0 +1,1 @@
+RESULT setting=syslog-ssl-truststore-no-protocol config=syslog-ssl-truststore-no-protocol.xml appenders=[LogToSyslog] sent=100 received=100 connections=1 thrownToCaller=0 millis=228

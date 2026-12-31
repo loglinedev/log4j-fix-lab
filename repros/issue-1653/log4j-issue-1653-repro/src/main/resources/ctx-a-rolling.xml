@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="ERROR" name="ctx-a">
+  <Appenders>
+    <RollingFile name="A" fileName="${sys:repro.dir}/app.log" filePattern="${sys:repro.dir}/app-%i.log">
+      <PatternLayout pattern="A %m%n"/>
+      <SizeBasedTriggeringPolicy size="10 MB"/>
+    </RollingFile>
+  </Appenders>
+  <Loggers>
+    <Root level="INFO">
+      <AppenderRef ref="A"/>
+    </Root>
+  </Loggers>
+</Configuration>

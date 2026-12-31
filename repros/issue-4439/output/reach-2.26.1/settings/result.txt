@@ -1,0 +1,240 @@
+run=1 S1 setting=cron-default version=2.26.1 logged=290 found=290 lost=0
+  app.log 33 lines, first: 23:25:00.053 run=R1S1B seq=180, last: 23:25:08.307 run=R1S1B seq=212
+  app.log.2026-12-29-23-23 38 lines, first: 23:23:50.315 run=R1S1A seq=0, last: 23:23:59.859 run=R1S1A seq=37
+  app.log.2026-12-29-23-24 219 lines, first: 23:24:00.116 run=R1S1A seq=38, last: 23:24:59.793 run=R1S1B seq=179
+run=1 S1 setting=cron-startup-direct version=2.26.1 logged=290 found=290 lost=0
+  app.log.2026-12-29-23-23 38 lines, first: 23:23:50.315 run=R1S1A seq=0, last: 23:23:59.859 run=R1S1A seq=37
+  app.log.2026-12-29-23-24 219 lines, first: 23:24:00.116 run=R1S1A seq=38, last: 23:24:59.793 run=R1S1B seq=179
+  app.log.2026-12-29-23-25 33 lines, first: 23:25:00.053 run=R1S1B seq=180, last: 23:25:08.307 run=R1S1B seq=212
+run=1 S1 setting=cron-startup-index version=2.26.1 logged=290 found=290 lost=0
+  app.log 33 lines, first: 23:25:00.053 run=R1S1B seq=180, last: 23:25:08.307 run=R1S1B seq=212
+  app.log.2026-12-29-23-23.1 38 lines, first: 23:23:50.315 run=R1S1A seq=0, last: 23:23:59.859 run=R1S1A seq=37
+  app.log.2026-12-29-23-24.1 39 lines, first: 23:24:00.116 run=R1S1A seq=38, last: 23:24:09.934 run=R1S1A seq=76
+  app.log.2026-12-29-23-24.2 180 lines, first: 23:24:13.569 run=R1S1B seq=0, last: 23:24:59.793 run=R1S1B seq=179
+run=1 S1 setting=cron-startup version=2.26.1 logged=290 found=251 lost=39
+  app.log 33 lines, first: 23:25:00.053 run=R1S1B seq=180, last: 23:25:08.307 run=R1S1B seq=212
+  app.log.2026-12-29-23-23 38 lines, first: 23:23:50.315 run=R1S1A seq=0, last: 23:23:59.859 run=R1S1A seq=37
+  app.log.2026-12-29-23-24 180 lines, first: 23:24:13.569 run=R1S1B seq=0, last: 23:24:59.793 run=R1S1B seq=179
+run=1 S1 setting=startup-time-index version=2.26.1 logged=290 found=290 lost=0
+  app.log 33 lines, first: 23:25:00.053 run=R1S1B seq=180, last: 23:25:08.307 run=R1S1B seq=212
+  app.log.2026-12-29-23-23.1 38 lines, first: 23:23:50.315 run=R1S1A seq=0, last: 23:23:59.859 run=R1S1A seq=37
+  app.log.2026-12-29-23-24.1 39 lines, first: 23:24:00.116 run=R1S1A seq=38, last: 23:24:09.934 run=R1S1A seq=76
+  app.log.2026-12-29-23-24.2 180 lines, first: 23:24:13.569 run=R1S1B seq=0, last: 23:24:59.793 run=R1S1B seq=179
+run=1 S1 setting=time-based version=2.26.1 logged=290 found=290 lost=0
+  app.log 33 lines, first: 23:25:00.053 run=R1S1B seq=180, last: 23:25:08.307 run=R1S1B seq=212
+  app.log.2026-12-29-23-23 38 lines, first: 23:23:50.315 run=R1S1A seq=0, last: 23:23:59.859 run=R1S1A seq=37
+  app.log.2026-12-29-23-24 219 lines, first: 23:24:00.116 run=R1S1A seq=38, last: 23:24:59.793 run=R1S1B seq=179
+run=1 S2 setting=cron-default version=2.26.1 logged=173 found=173 lost=0
+  app.log 55 lines, first: 23:26:00.167 run=R1S2B seq=41, last: 23:26:14.112 run=R1S2B seq=95
+  app.log.2026-12-29-23-25 118 lines, first: 23:23:26.430 run=R1S2A seq=0, last: 23:25:59.905 run=R1S2B seq=40
+run=1 S2 setting=cron-startup-direct version=2.26.1 logged=173 found=173 lost=0
+  app.log.2026-12-29-23-23 77 lines, first: 23:23:26.430 run=R1S2A seq=0, last: 23:23:46.102 run=R1S2A seq=76
+  app.log.2026-12-29-23-25 41 lines, first: 23:25:49.551 run=R1S2B seq=0, last: 23:25:59.905 run=R1S2B seq=40
+  app.log.2026-12-29-23-26 55 lines, first: 23:26:00.167 run=R1S2B seq=41, last: 23:26:14.112 run=R1S2B seq=95
+run=1 S2 setting=cron-startup-index version=2.26.1 logged=173 found=173 lost=0
+  app.log 55 lines, first: 23:26:00.167 run=R1S2B seq=41, last: 23:26:14.112 run=R1S2B seq=95
+  app.log.2026-12-29-23-25.1 77 lines, first: 23:23:26.430 run=R1S2A seq=0, last: 23:23:46.102 run=R1S2A seq=76
+  app.log.2026-12-29-23-25.2 41 lines, first: 23:25:49.551 run=R1S2B seq=0, last: 23:25:59.905 run=R1S2B seq=40
+run=1 S2 setting=cron-startup version=2.26.1 logged=173 found=96 lost=77
+  app.log 55 lines, first: 23:26:00.167 run=R1S2B seq=41, last: 23:26:14.112 run=R1S2B seq=95
+  app.log.2026-12-29-23-25 41 lines, first: 23:25:49.551 run=R1S2B seq=0, last: 23:25:59.905 run=R1S2B seq=40
+run=1 S2 setting=startup-time-index version=2.26.1 logged=173 found=173 lost=0
+  app.log 55 lines, first: 23:26:00.167 run=R1S2B seq=41, last: 23:26:14.112 run=R1S2B seq=95
+  app.log.2026-12-29-23-23.1 77 lines, first: 23:23:26.430 run=R1S2A seq=0, last: 23:23:46.102 run=R1S2A seq=76
+  app.log.2026-12-29-23-25.1 41 lines, first: 23:25:49.551 run=R1S2B seq=0, last: 23:25:59.905 run=R1S2B seq=40
+run=1 S2 setting=time-based version=2.26.1 logged=173 found=173 lost=0
+  app.log 55 lines, first: 23:26:00.167 run=R1S2B seq=41, last: 23:26:14.112 run=R1S2B seq=95
+  app.log.2026-12-29-23-23 77 lines, first: 23:23:26.430 run=R1S2A seq=0, last: 23:23:46.102 run=R1S2A seq=76
+  app.log.2026-12-29-23-25 41 lines, first: 23:25:49.551 run=R1S2B seq=0, last: 23:25:59.905 run=R1S2B seq=40
+run=2 S1 setting=cron-default version=2.26.1 logged=290 found=290 lost=0
+  app.log 33 lines, first: 23:28:00.198 run=R2S1B seq=180, last: 23:28:08.467 run=R2S1B seq=212
+  app.log.2026-12-29-23-26 38 lines, first: 23:26:50.449 run=R2S1A seq=0, last: 23:27:00.002 run=R2S1A seq=37
+  app.log.2026-12-29-23-27 219 lines, first: 23:27:00.289 run=R2S1A seq=38, last: 23:27:59.943 run=R2S1B seq=179
+run=2 S1 setting=cron-startup-direct version=2.26.1 logged=290 found=290 lost=0
+  app.log.2026-12-29-23-26 38 lines, first: 23:26:50.449 run=R2S1A seq=0, last: 23:27:00.002 run=R2S1A seq=37
+  app.log.2026-12-29-23-27 219 lines, first: 23:27:00.289 run=R2S1A seq=38, last: 23:27:59.943 run=R2S1B seq=179
+  app.log.2026-12-29-23-28 33 lines, first: 23:28:00.198 run=R2S1B seq=180, last: 23:28:08.467 run=R2S1B seq=212
+run=2 S1 setting=cron-startup-index version=2.26.1 logged=290 found=290 lost=0
+  app.log 33 lines, first: 23:28:00.198 run=R2S1B seq=180, last: 23:28:08.467 run=R2S1B seq=212
+  app.log.2026-12-29-23-26.1 38 lines, first: 23:26:50.449 run=R2S1A seq=0, last: 23:27:00.002 run=R2S1A seq=37
+  app.log.2026-12-29-23-27.1 39 lines, first: 23:27:00.289 run=R2S1A seq=38, last: 23:27:10.093 run=R2S1A seq=76
+  app.log.2026-12-29-23-27.2 180 lines, first: 23:27:13.717 run=R2S1B seq=0, last: 23:27:59.943 run=R2S1B seq=179
+run=2 S1 setting=cron-startup version=2.26.1 logged=290 found=251 lost=39
+  app.log 33 lines, first: 23:28:00.198 run=R2S1B seq=180, last: 23:28:08.467 run=R2S1B seq=212
+  app.log.2026-12-29-23-26 38 lines, first: 23:26:50.449 run=R2S1A seq=0, last: 23:27:00.002 run=R2S1A seq=37
+  app.log.2026-12-29-23-27 180 lines, first: 23:27:13.717 run=R2S1B seq=0, last: 23:27:59.943 run=R2S1B seq=179
+run=2 S1 setting=startup-time-index version=2.26.1 logged=290 found=290 lost=0
+  app.log 33 lines, first: 23:28:00.198 run=R2S1B seq=180, last: 23:28:08.467 run=R2S1B seq=212
+  app.log.2026-12-29-23-26.1 37 lines, first: 23:26:50.449 run=R2S1A seq=0, last: 23:26:59.742 run=R2S1A seq=36
+  app.log.2026-12-29-23-27.1 40 lines, first: 23:27:00.002 run=R2S1A seq=37, last: 23:27:10.093 run=R2S1A seq=76
+  app.log.2026-12-29-23-27.2 180 lines, first: 23:27:13.717 run=R2S1B seq=0, last: 23:27:59.943 run=R2S1B seq=179
+run=2 S1 setting=time-based version=2.26.1 logged=290 found=290 lost=0
+  app.log 33 lines, first: 23:28:00.198 run=R2S1B seq=180, last: 23:28:08.467 run=R2S1B seq=212
+  app.log.2026-12-29-23-26 37 lines, first: 23:26:50.449 run=R2S1A seq=0, last: 23:26:59.742 run=R2S1A seq=36
+  app.log.2026-12-29-23-27 220 lines, first: 23:27:00.002 run=R2S1A seq=37, last: 23:27:59.943 run=R2S1B seq=179
+run=2 S2 setting=cron-default version=2.26.1 logged=173 found=173 lost=0
+  app.log 54 lines, first: 23:29:00.199 run=R2S2B seq=42, last: 23:29:13.905 run=R2S2B seq=95
+  app.log.2026-12-29-23-28 119 lines, first: 23:26:26.422 run=R2S2A seq=0, last: 23:28:59.939 run=R2S2B seq=41
+run=2 S2 setting=cron-startup-direct version=2.26.1 logged=173 found=173 lost=0
+  app.log.2026-12-29-23-26 77 lines, first: 23:26:26.422 run=R2S2A seq=0, last: 23:26:46.047 run=R2S2A seq=76
+  app.log.2026-12-29-23-28 42 lines, first: 23:28:49.339 run=R2S2B seq=0, last: 23:28:59.939 run=R2S2B seq=41
+  app.log.2026-12-29-23-29 54 lines, first: 23:29:00.199 run=R2S2B seq=42, last: 23:29:13.905 run=R2S2B seq=95
+run=2 S2 setting=cron-startup-index version=2.26.1 logged=173 found=173 lost=0
+  app.log 54 lines, first: 23:29:00.199 run=R2S2B seq=42, last: 23:29:13.905 run=R2S2B seq=95
+  app.log.2026-12-29-23-28.1 77 lines, first: 23:26:26.422 run=R2S2A seq=0, last: 23:26:46.047 run=R2S2A seq=76
+  app.log.2026-12-29-23-28.2 42 lines, first: 23:28:49.339 run=R2S2B seq=0, last: 23:28:59.939 run=R2S2B seq=41
+run=2 S2 setting=cron-startup version=2.26.1 logged=173 found=96 lost=77
+  app.log 54 lines, first: 23:29:00.199 run=R2S2B seq=42, last: 23:29:13.905 run=R2S2B seq=95
+  app.log.2026-12-29-23-28 42 lines, first: 23:28:49.339 run=R2S2B seq=0, last: 23:28:59.939 run=R2S2B seq=41
+run=2 S2 setting=startup-time-index version=2.26.1 logged=173 found=173 lost=0
+  app.log 54 lines, first: 23:29:00.199 run=R2S2B seq=42, last: 23:29:13.905 run=R2S2B seq=95
+  app.log.2026-12-29-23-26.1 77 lines, first: 23:26:26.422 run=R2S2A seq=0, last: 23:26:46.047 run=R2S2A seq=76
+  app.log.2026-12-29-23-28.1 42 lines, first: 23:28:49.339 run=R2S2B seq=0, last: 23:28:59.939 run=R2S2B seq=41
+run=2 S2 setting=time-based version=2.26.1 logged=173 found=173 lost=0
+  app.log 54 lines, first: 23:29:00.199 run=R2S2B seq=42, last: 23:29:13.905 run=R2S2B seq=95
+  app.log.2026-12-29-23-26 77 lines, first: 23:26:26.422 run=R2S2A seq=0, last: 23:26:46.047 run=R2S2A seq=76
+  app.log.2026-12-29-23-28 42 lines, first: 23:28:49.339 run=R2S2B seq=0, last: 23:28:59.939 run=R2S2B seq=41
+run=3 S1 setting=cron-default version=2.26.1 logged=290 found=290 lost=0
+  app.log 33 lines, first: 23:31:00.208 run=R3S1B seq=180, last: 23:31:08.488 run=R3S1B seq=212
+  app.log.2026-12-29-23-29 37 lines, first: 23:29:50.496 run=R3S1A seq=0, last: 23:29:59.792 run=R3S1A seq=36
+  app.log.2026-12-29-23-30 220 lines, first: 23:30:00.045 run=R3S1A seq=37, last: 23:30:59.954 run=R3S1B seq=179
+run=3 S1 setting=cron-startup-direct version=2.26.1 logged=290 found=290 lost=0
+  app.log.2026-12-29-23-29 37 lines, first: 23:29:50.496 run=R3S1A seq=0, last: 23:29:59.792 run=R3S1A seq=36
+  app.log.2026-12-29-23-30 220 lines, first: 23:30:00.045 run=R3S1A seq=37, last: 23:30:59.954 run=R3S1B seq=179
+  app.log.2026-12-29-23-31 33 lines, first: 23:31:00.208 run=R3S1B seq=180, last: 23:31:08.488 run=R3S1B seq=212
+run=3 S1 setting=cron-startup-index version=2.26.1 logged=290 found=290 lost=0
+  app.log 33 lines, first: 23:31:00.208 run=R3S1B seq=180, last: 23:31:08.488 run=R3S1B seq=212
+  app.log.2026-12-29-23-29.1 37 lines, first: 23:29:50.496 run=R3S1A seq=0, last: 23:29:59.792 run=R3S1A seq=36
+  app.log.2026-12-29-23-30.1 40 lines, first: 23:30:00.045 run=R3S1A seq=37, last: 23:30:10.126 run=R3S1A seq=76
+  app.log.2026-12-29-23-30.2 180 lines, first: 23:30:13.771 run=R3S1B seq=0, last: 23:30:59.954 run=R3S1B seq=179
+run=3 S1 setting=cron-startup version=2.26.1 logged=290 found=250 lost=40
+  app.log 33 lines, first: 23:31:00.208 run=R3S1B seq=180, last: 23:31:08.488 run=R3S1B seq=212
+  app.log.2026-12-29-23-29 37 lines, first: 23:29:50.496 run=R3S1A seq=0, last: 23:29:59.792 run=R3S1A seq=36
+  app.log.2026-12-29-23-30 180 lines, first: 23:30:13.771 run=R3S1B seq=0, last: 23:30:59.954 run=R3S1B seq=179
+run=3 S1 setting=startup-time-index version=2.26.1 logged=290 found=290 lost=0
+  app.log 33 lines, first: 23:31:00.208 run=R3S1B seq=180, last: 23:31:08.488 run=R3S1B seq=212
+  app.log.2026-12-29-23-29.1 37 lines, first: 23:29:50.496 run=R3S1A seq=0, last: 23:29:59.792 run=R3S1A seq=36
+  app.log.2026-12-29-23-30.1 40 lines, first: 23:30:00.045 run=R3S1A seq=37, last: 23:30:10.126 run=R3S1A seq=76
+  app.log.2026-12-29-23-30.2 180 lines, first: 23:30:13.771 run=R3S1B seq=0, last: 23:30:59.954 run=R3S1B seq=179
+run=3 S1 setting=time-based version=2.26.1 logged=290 found=290 lost=0
+  app.log 33 lines, first: 23:31:00.208 run=R3S1B seq=180, last: 23:31:08.488 run=R3S1B seq=212
+  app.log.2026-12-29-23-29 37 lines, first: 23:29:50.496 run=R3S1A seq=0, last: 23:29:59.792 run=R3S1A seq=36
+  app.log.2026-12-29-23-30 220 lines, first: 23:30:00.045 run=R3S1A seq=37, last: 23:30:59.954 run=R3S1B seq=179
+run=3 S2 setting=cron-default version=2.26.1 logged=173 found=173 lost=0
+  app.log 54 lines, first: 23:32:00.217 run=R3S2B seq=42, last: 23:32:13.918 run=R3S2B seq=95
+  app.log.2026-12-29-23-31 119 lines, first: 23:29:26.418 run=R3S2A seq=0, last: 23:31:59.960 run=R3S2B seq=41
+run=3 S2 setting=cron-startup-direct version=2.26.1 logged=173 found=173 lost=0
+  app.log.2026-12-29-23-29 77 lines, first: 23:29:26.418 run=R3S2A seq=0, last: 23:29:46.063 run=R3S2A seq=76
+  app.log.2026-12-29-23-31 42 lines, first: 23:31:49.352 run=R3S2B seq=0, last: 23:31:59.960 run=R3S2B seq=41
+  app.log.2026-12-29-23-32 54 lines, first: 23:32:00.217 run=R3S2B seq=42, last: 23:32:13.918 run=R3S2B seq=95
+run=3 S2 setting=cron-startup-index version=2.26.1 logged=173 found=173 lost=0
+  app.log 54 lines, first: 23:32:00.217 run=R3S2B seq=42, last: 23:32:13.918 run=R3S2B seq=95
+  app.log.2026-12-29-23-31.1 77 lines, first: 23:29:26.418 run=R3S2A seq=0, last: 23:29:46.063 run=R3S2A seq=76
+  app.log.2026-12-29-23-31.2 42 lines, first: 23:31:49.352 run=R3S2B seq=0, last: 23:31:59.960 run=R3S2B seq=41
+run=3 S2 setting=cron-startup version=2.26.1 logged=173 found=96 lost=77
+  app.log 54 lines, first: 23:32:00.217 run=R3S2B seq=42, last: 23:32:13.918 run=R3S2B seq=95
+  app.log.2026-12-29-23-31 42 lines, first: 23:31:49.352 run=R3S2B seq=0, last: 23:31:59.960 run=R3S2B seq=41
+run=3 S2 setting=startup-time-index version=2.26.1 logged=173 found=173 lost=0
+  app.log 54 lines, first: 23:32:00.217 run=R3S2B seq=42, last: 23:32:13.918 run=R3S2B seq=95
+  app.log.2026-12-29-23-29.1 77 lines, first: 23:29:26.418 run=R3S2A seq=0, last: 23:29:46.063 run=R3S2A seq=76
+  app.log.2026-12-29-23-31.1 42 lines, first: 23:31:49.352 run=R3S2B seq=0, last: 23:31:59.960 run=R3S2B seq=41
+run=3 S2 setting=time-based version=2.26.1 logged=173 found=173 lost=0
+  app.log 54 lines, first: 23:32:00.217 run=R3S2B seq=42, last: 23:32:13.918 run=R3S2B seq=95
+  app.log.2026-12-29-23-29 77 lines, first: 23:29:26.418 run=R3S2A seq=0, last: 23:29:46.063 run=R3S2A seq=76
+  app.log.2026-12-29-23-31 42 lines, first: 23:31:49.352 run=R3S2B seq=0, last: 23:31:59.960 run=R3S2B seq=41
+run=4 S1 setting=cron-default version=2.26.1 logged=290 found=290 lost=0
+  app.log 33 lines, first: 23:34:00.207 run=R4S1B seq=180, last: 23:34:08.461 run=R4S1B seq=212
+  app.log.2026-12-29-23-32 38 lines, first: 23:32:50.450 run=R4S1A seq=0, last: 23:33:00.003 run=R4S1A seq=37
+  app.log.2026-12-29-23-33 219 lines, first: 23:33:00.286 run=R4S1A seq=38, last: 23:33:59.946 run=R4S1B seq=179
+run=4 S1 setting=cron-startup-direct version=2.26.1 logged=290 found=290 lost=0
+  app.log.2026-12-29-23-32 38 lines, first: 23:32:50.450 run=R4S1A seq=0, last: 23:33:00.003 run=R4S1A seq=37
+  app.log.2026-12-29-23-33 219 lines, first: 23:33:00.286 run=R4S1A seq=38, last: 23:33:59.946 run=R4S1B seq=179
+  app.log.2026-12-29-23-34 33 lines, first: 23:34:00.207 run=R4S1B seq=180, last: 23:34:08.461 run=R4S1B seq=212
+run=4 S1 setting=cron-startup-index version=2.26.1 logged=290 found=290 lost=0
+  app.log 33 lines, first: 23:34:00.207 run=R4S1B seq=180, last: 23:34:08.461 run=R4S1B seq=212
+  app.log.2026-12-29-23-32.1 38 lines, first: 23:32:50.450 run=R4S1A seq=0, last: 23:33:00.003 run=R4S1A seq=37
+  app.log.2026-12-29-23-33.1 39 lines, first: 23:33:00.286 run=R4S1A seq=38, last: 23:33:10.096 run=R4S1A seq=76
+  app.log.2026-12-29-23-33.2 180 lines, first: 23:33:13.731 run=R4S1B seq=0, last: 23:33:59.946 run=R4S1B seq=179
+run=4 S1 setting=cron-startup version=2.26.1 logged=290 found=251 lost=39
+  app.log 33 lines, first: 23:34:00.207 run=R4S1B seq=180, last: 23:34:08.461 run=R4S1B seq=212
+  app.log.2026-12-29-23-32 38 lines, first: 23:32:50.450 run=R4S1A seq=0, last: 23:33:00.003 run=R4S1A seq=37
+  app.log.2026-12-29-23-33 180 lines, first: 23:33:13.731 run=R4S1B seq=0, last: 23:33:59.946 run=R4S1B seq=179
+run=4 S1 setting=startup-time-index version=2.26.1 logged=290 found=290 lost=0
+  app.log 33 lines, first: 23:34:00.207 run=R4S1B seq=180, last: 23:34:08.461 run=R4S1B seq=212
+  app.log.2026-12-29-23-32.1 37 lines, first: 23:32:50.450 run=R4S1A seq=0, last: 23:32:59.751 run=R4S1A seq=36
+  app.log.2026-12-29-23-33.1 40 lines, first: 23:33:00.003 run=R4S1A seq=37, last: 23:33:10.096 run=R4S1A seq=76
+  app.log.2026-12-29-23-33.2 180 lines, first: 23:33:13.731 run=R4S1B seq=0, last: 23:33:59.946 run=R4S1B seq=179
+run=4 S1 setting=time-based version=2.26.1 logged=290 found=290 lost=0
+  app.log 33 lines, first: 23:34:00.207 run=R4S1B seq=180, last: 23:34:08.461 run=R4S1B seq=212
+  app.log.2026-12-29-23-32 37 lines, first: 23:32:50.450 run=R4S1A seq=0, last: 23:32:59.751 run=R4S1A seq=36
+  app.log.2026-12-29-23-33 220 lines, first: 23:33:00.003 run=R4S1A seq=37, last: 23:33:59.946 run=R4S1B seq=179
+run=4 S2 setting=cron-default version=2.26.1 logged=173 found=173 lost=0
+  app.log 55 lines, first: 23:35:00.066 run=R4S2B seq=41, last: 23:35:14.001 run=R4S2B seq=95
+  app.log.2026-12-29-23-34 118 lines, first: 23:32:26.424 run=R4S2A seq=0, last: 23:34:59.810 run=R4S2B seq=40
+run=4 S2 setting=cron-startup-direct version=2.26.1 logged=173 found=173 lost=0
+  app.log.2026-12-29-23-32 77 lines, first: 23:32:26.424 run=R4S2A seq=0, last: 23:32:46.011 run=R4S2A seq=76
+  app.log.2026-12-29-23-34 41 lines, first: 23:34:49.459 run=R4S2B seq=0, last: 23:34:59.810 run=R4S2B seq=40
+  app.log.2026-12-29-23-35 55 lines, first: 23:35:00.066 run=R4S2B seq=41, last: 23:35:14.001 run=R4S2B seq=95
+run=4 S2 setting=cron-startup-index version=2.26.1 logged=173 found=173 lost=0
+  app.log 55 lines, first: 23:35:00.066 run=R4S2B seq=41, last: 23:35:14.001 run=R4S2B seq=95
+  app.log.2026-12-29-23-34.1 77 lines, first: 23:32:26.424 run=R4S2A seq=0, last: 23:32:46.011 run=R4S2A seq=76
+  app.log.2026-12-29-23-34.2 41 lines, first: 23:34:49.459 run=R4S2B seq=0, last: 23:34:59.810 run=R4S2B seq=40
+run=4 S2 setting=cron-startup version=2.26.1 logged=173 found=96 lost=77
+  app.log 55 lines, first: 23:35:00.066 run=R4S2B seq=41, last: 23:35:14.001 run=R4S2B seq=95
+  app.log.2026-12-29-23-34 41 lines, first: 23:34:49.459 run=R4S2B seq=0, last: 23:34:59.810 run=R4S2B seq=40
+run=4 S2 setting=startup-time-index version=2.26.1 logged=173 found=173 lost=0
+  app.log 55 lines, first: 23:35:00.066 run=R4S2B seq=41, last: 23:35:14.001 run=R4S2B seq=95
+  app.log.2026-12-29-23-32.1 77 lines, first: 23:32:26.424 run=R4S2A seq=0, last: 23:32:46.011 run=R4S2A seq=76
+  app.log.2026-12-29-23-34.1 41 lines, first: 23:34:49.459 run=R4S2B seq=0, last: 23:34:59.810 run=R4S2B seq=40
+run=4 S2 setting=time-based version=2.26.1 logged=173 found=173 lost=0
+  app.log 55 lines, first: 23:35:00.066 run=R4S2B seq=41, last: 23:35:14.001 run=R4S2B seq=95
+  app.log.2026-12-29-23-32 77 lines, first: 23:32:26.424 run=R4S2A seq=0, last: 23:32:46.011 run=R4S2A seq=76
+  app.log.2026-12-29-23-34 41 lines, first: 23:34:49.459 run=R4S2B seq=0, last: 23:34:59.810 run=R4S2B seq=40
+run=5 S1 setting=cron-default version=2.26.1 logged=290 found=290 lost=0
+  app.log 33 lines, first: 23:37:00.041 run=R5S1B seq=180, last: 23:37:08.301 run=R5S1B seq=212
+  app.log.2026-12-29-23-35 38 lines, first: 23:35:50.365 run=R5S1A seq=0, last: 23:35:59.895 run=R5S1A seq=37
+  app.log.2026-12-29-23-36 219 lines, first: 23:36:00.154 run=R5S1A seq=38, last: 23:36:59.782 run=R5S1B seq=179
+run=5 S1 setting=cron-startup-direct version=2.26.1 logged=290 found=290 lost=0
+  app.log.2026-12-29-23-35 38 lines, first: 23:35:50.365 run=R5S1A seq=0, last: 23:35:59.895 run=R5S1A seq=37
+  app.log.2026-12-29-23-36 219 lines, first: 23:36:00.154 run=R5S1A seq=38, last: 23:36:59.782 run=R5S1B seq=179
+  app.log.2026-12-29-23-37 33 lines, first: 23:37:00.041 run=R5S1B seq=180, last: 23:37:08.301 run=R5S1B seq=212
+run=5 S1 setting=cron-startup-index version=2.26.1 logged=290 found=290 lost=0
+  app.log 33 lines, first: 23:37:00.041 run=R5S1B seq=180, last: 23:37:08.301 run=R5S1B seq=212
+  app.log.2026-12-29-23-35.1 38 lines, first: 23:35:50.365 run=R5S1A seq=0, last: 23:35:59.895 run=R5S1A seq=37
+  app.log.2026-12-29-23-36.1 39 lines, first: 23:36:00.154 run=R5S1A seq=38, last: 23:36:09.976 run=R5S1A seq=76
+  app.log.2026-12-29-23-36.2 180 lines, first: 23:36:13.614 run=R5S1B seq=0, last: 23:36:59.782 run=R5S1B seq=179
+run=5 S1 setting=cron-startup version=2.26.1 logged=290 found=251 lost=39
+  app.log 33 lines, first: 23:37:00.041 run=R5S1B seq=180, last: 23:37:08.301 run=R5S1B seq=212
+  app.log.2026-12-29-23-35 38 lines, first: 23:35:50.365 run=R5S1A seq=0, last: 23:35:59.895 run=R5S1A seq=37
+  app.log.2026-12-29-23-36 180 lines, first: 23:36:13.614 run=R5S1B seq=0, last: 23:36:59.782 run=R5S1B seq=179
+run=5 S1 setting=startup-time-index version=2.26.1 logged=290 found=290 lost=0
+  app.log 33 lines, first: 23:37:00.041 run=R5S1B seq=180, last: 23:37:08.301 run=R5S1B seq=212
+  app.log.2026-12-29-23-35.1 38 lines, first: 23:35:50.365 run=R5S1A seq=0, last: 23:35:59.895 run=R5S1A seq=37
+  app.log.2026-12-29-23-36.1 39 lines, first: 23:36:00.154 run=R5S1A seq=38, last: 23:36:09.976 run=R5S1A seq=76
+  app.log.2026-12-29-23-36.2 180 lines, first: 23:36:13.614 run=R5S1B seq=0, last: 23:36:59.782 run=R5S1B seq=179
+run=5 S1 setting=time-based version=2.26.1 logged=290 found=290 lost=0
+  app.log 33 lines, first: 23:37:00.041 run=R5S1B seq=180, last: 23:37:08.301 run=R5S1B seq=212
+  app.log.2026-12-29-23-35 38 lines, first: 23:35:50.365 run=R5S1A seq=0, last: 23:35:59.895 run=R5S1A seq=37
+  app.log.2026-12-29-23-36 219 lines, first: 23:36:00.154 run=R5S1A seq=38, last: 23:36:59.782 run=R5S1B seq=179
+run=5 S2 setting=cron-default version=2.26.1 logged=173 found=173 lost=0
+  app.log 55 lines, first: 23:38:00.135 run=R5S2B seq=41, last: 23:38:14.079 run=R5S2B seq=95
+  app.log.2026-12-29-23-37 118 lines, first: 23:35:26.504 run=R5S2A seq=0, last: 23:37:59.874 run=R5S2B seq=40
+run=5 S2 setting=cron-startup-direct version=2.26.1 logged=173 found=173 lost=0
+  app.log.2026-12-29-23-35 77 lines, first: 23:35:26.504 run=R5S2A seq=0, last: 23:35:46.156 run=R5S2A seq=76
+  app.log.2026-12-29-23-37 41 lines, first: 23:37:49.535 run=R5S2B seq=0, last: 23:37:59.874 run=R5S2B seq=40
+  app.log.2026-12-29-23-38 55 lines, first: 23:38:00.135 run=R5S2B seq=41, last: 23:38:14.079 run=R5S2B seq=95
+run=5 S2 setting=cron-startup-index version=2.26.1 logged=173 found=173 lost=0
+  app.log 55 lines, first: 23:38:00.135 run=R5S2B seq=41, last: 23:38:14.079 run=R5S2B seq=95
+  app.log.2026-12-29-23-37.1 77 lines, first: 23:35:26.504 run=R5S2A seq=0, last: 23:35:46.156 run=R5S2A seq=76
+  app.log.2026-12-29-23-37.2 41 lines, first: 23:37:49.535 run=R5S2B seq=0, last: 23:37:59.874 run=R5S2B seq=40
+run=5 S2 setting=cron-startup version=2.26.1 logged=173 found=96 lost=77
+  app.log 55 lines, first: 23:38:00.135 run=R5S2B seq=41, last: 23:38:14.079 run=R5S2B seq=95
+  app.log.2026-12-29-23-37 41 lines, first: 23:37:49.535 run=R5S2B seq=0, last: 23:37:59.874 run=R5S2B seq=40
+run=5 S2 setting=startup-time-index version=2.26.1 logged=173 found=173 lost=0
+  app.log 55 lines, first: 23:38:00.135 run=R5S2B seq=41, last: 23:38:14.079 run=R5S2B seq=95
+  app.log.2026-12-29-23-35.1 77 lines, first: 23:35:26.504 run=R5S2A seq=0, last: 23:35:46.156 run=R5S2A seq=76
+  app.log.2026-12-29-23-37.1 41 lines, first: 23:37:49.535 run=R5S2B seq=0, last: 23:37:59.874 run=R5S2B seq=40
+run=5 S2 setting=time-based version=2.26.1 logged=173 found=173 lost=0
+  app.log 55 lines, first: 23:38:00.135 run=R5S2B seq=41, last: 23:38:14.079 run=R5S2B seq=95
+  app.log.2026-12-29-23-35 77 lines, first: 23:35:26.504 run=R5S2A seq=0, last: 23:35:46.156 run=R5S2A seq=76
+  app.log.2026-12-29-23-37 41 lines, first: 23:37:49.535 run=R5S2B seq=0, last: 23:37:59.874 run=R5S2B seq=40

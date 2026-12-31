@@ -1,0 +1,8 @@
+log4j:WARN Continuable parsing error 2 and column 69
+log4j:WARN Document root element "log4j:configuration", must match DOCTYPE root "null".
+log4j:WARN Continuable parsing error 2 and column 69
+log4j:WARN Document is invalid: no grammar found.
+STATE early.isDebugEnabled()=true
+--- out.log
+DEBUG repro.early: early-line
+DEBUG repro.late: late-line

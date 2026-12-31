@@ -1,0 +1,20 @@
+== reporter
+written=37523
+files per %d stamp: {'12-29-2026-22-25-42': 7, '12-29-2026-22-25-43': 7, '12-29-2026-22-25-44': 7}
+gap: events 1 to 11264 are in no file; next file app.12-29-2026-22-25-42.1.log.gz holds 11265 to 11328
+gap: events 11650 to 24449 are in no file; next file app.12-29-2026-22-25-43.1.log.gz holds 24450 to 24513
+gap: events 24835 to 37058 are in no file; next file app.12-29-2026-22-25-44.1.log.gz holds 37059 to 37122
+gaps: 3 files: 22 last event on disk: 37523
+== direct
+written=39556
+files per %d stamp: {'12-29-2026-22-25-45': 98, '12-29-2026-22-25-46': 234, '12-29-2026-22-25-47': 210, '12-29-2026-22-25-48': 77}
+gap: events 6274 to 6337 are in no file; next file app.12-29-2026-22-25-46.100.log.gz holds 6338 to 6401
+gap: events 21250 to 21250 are in no file; next file app.12-29-2026-22-25-47.333.log.gz holds 21251 to 21314
+gap: events 34691 to 34691 are in no file; next file app.12-29-2026-22-25-48.543.log.gz holds 34692 to 34755
+gaps: 3 files: 619 last event on disk: 39556
+== direct-max-1000
+written=39981
+files per %d stamp: {'12-29-2026-22-25-49': 133, '12-29-2026-22-25-50': 220, '12-29-2026-22-25-51': 214, '12-29-2026-22-25-52': 58}
+gap: events 22585 to 22585 are in no file; next file app.12-29-2026-22-25-51.354.log.gz holds 22586 to 22649
+gap: events 36282 to 36282 are in no file; next file app.12-29-2026-22-25-52.568.log.gz holds 36283 to 36346
+gaps: 2 files: 625 last event on disk: 39981

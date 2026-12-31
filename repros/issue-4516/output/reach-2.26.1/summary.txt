@@ -1,0 +1,135 @@
+xml-property | 0-control | run 1 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-property | 0-control | run 2 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-property | 0-control | run 3 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-property | 0-control | run 4 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-property | 0-control | run 5 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-property | 1-unreferenced-file | run 1 | delivered 100/100 | unused.log created: yes | error lines: 0 | exit 0 | no warning or error
+xml-property | 1-unreferenced-file | run 2 | delivered 100/100 | unused.log created: yes | error lines: 0 | exit 0 | no warning or error
+xml-property | 1-unreferenced-file | run 3 | delivered 100/100 | unused.log created: yes | error lines: 0 | exit 0 | no warning or error
+xml-property | 1-unreferenced-file | run 4 | delivered 100/100 | unused.log created: yes | error lines: 0 | exit 0 | no warning or error
+xml-property | 1-unreferenced-file | run 5 | delivered 100/100 | unused.log created: yes | error lines: 0 | exit 0 | no warning or error
+xml-property | 2-unreferenced-missing-class | run 1 | delivered 0/100 | unused.log created: no | error lines: 2 | exit 0 | 2026-12-29T16:26:50.574202Z main ERROR Could not create an Appender. Reported error follows.
+xml-property | 2-unreferenced-missing-class | run 2 | delivered 0/100 | unused.log created: no | error lines: 2 | exit 0 | 2026-12-29T16:26:50.805595Z main ERROR Could not create an Appender. Reported error follows.
+xml-property | 2-unreferenced-missing-class | run 3 | delivered 0/100 | unused.log created: no | error lines: 2 | exit 0 | 2026-12-29T16:26:51.032822Z main ERROR Could not create an Appender. Reported error follows.
+xml-property | 2-unreferenced-missing-class | run 4 | delivered 0/100 | unused.log created: no | error lines: 2 | exit 0 | 2026-12-29T16:26:51.262531Z main ERROR Could not create an Appender. Reported error follows.
+xml-property | 2-unreferenced-missing-class | run 5 | delivered 0/100 | unused.log created: no | error lines: 2 | exit 0 | 2026-12-29T16:26:51.491793Z main ERROR Could not create an Appender. Reported error follows.
+xml-property | 3-unnamed | run 1 | delivered 0/100 | unused.log created: no | error lines: 3 | exit 0 | 2026-12-29T16:26:51.734491Z main ERROR No appender name provided
+xml-property | 3-unnamed | run 2 | delivered 0/100 | unused.log created: no | error lines: 3 | exit 0 | 2026-12-29T16:26:51.987965Z main ERROR No appender name provided
+xml-property | 3-unnamed | run 3 | delivered 0/100 | unused.log created: no | error lines: 3 | exit 0 | 2026-12-29T16:26:52.237314Z main ERROR No appender name provided
+xml-property | 3-unnamed | run 4 | delivered 0/100 | unused.log created: no | error lines: 3 | exit 0 | 2026-12-29T16:26:52.488517Z main ERROR No appender name provided
+xml-property | 3-unnamed | run 5 | delivered 0/100 | unused.log created: no | error lines: 3 | exit 0 | 2026-12-29T16:26:52.737563Z main ERROR No appender name provided
+xml-property | 4-unreferenced-socket-no-layout | run 1 | delivered 0/100 | unused.log created: no | error lines: 2 | exit 0 | 2026-12-29T16:26:52.980451Z main ERROR No layout provided for SocketAppender
+xml-property | 4-unreferenced-socket-no-layout | run 2 | delivered 0/100 | unused.log created: no | error lines: 2 | exit 0 | 2026-12-29T16:26:53.226989Z main ERROR No layout provided for SocketAppender
+xml-property | 4-unreferenced-socket-no-layout | run 3 | delivered 0/100 | unused.log created: no | error lines: 2 | exit 0 | 2026-12-29T16:26:53.467732Z main ERROR No layout provided for SocketAppender
+xml-property | 4-unreferenced-socket-no-layout | run 4 | delivered 0/100 | unused.log created: no | error lines: 2 | exit 0 | 2026-12-29T16:26:53.722594Z main ERROR No layout provided for SocketAppender
+xml-property | 4-unreferenced-socket-no-layout | run 5 | delivered 0/100 | unused.log created: no | error lines: 2 | exit 0 | 2026-12-29T16:26:53.965868Z main ERROR No layout provided for SocketAppender
+xml-classpath | 0-control | run 1 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-classpath | 0-control | run 2 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-classpath | 0-control | run 3 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-classpath | 0-control | run 4 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-classpath | 0-control | run 5 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-classpath | 1-unreferenced-file | run 1 | delivered 100/100 | unused.log created: yes | error lines: 0 | exit 0 | no warning or error
+xml-classpath | 1-unreferenced-file | run 2 | delivered 100/100 | unused.log created: yes | error lines: 0 | exit 0 | no warning or error
+xml-classpath | 1-unreferenced-file | run 3 | delivered 100/100 | unused.log created: yes | error lines: 0 | exit 0 | no warning or error
+xml-classpath | 1-unreferenced-file | run 4 | delivered 100/100 | unused.log created: yes | error lines: 0 | exit 0 | no warning or error
+xml-classpath | 1-unreferenced-file | run 5 | delivered 100/100 | unused.log created: yes | error lines: 0 | exit 0 | no warning or error
+xml-classpath | 2-unreferenced-missing-class | run 1 | delivered 0/100 | unused.log created: no | error lines: 2 | exit 0 | 2026-12-29T16:26:56.615449Z main ERROR Could not create an Appender. Reported error follows.
+xml-classpath | 2-unreferenced-missing-class | run 2 | delivered 0/100 | unused.log created: no | error lines: 2 | exit 0 | 2026-12-29T16:26:56.853389Z main ERROR Could not create an Appender. Reported error follows.
+xml-classpath | 2-unreferenced-missing-class | run 3 | delivered 0/100 | unused.log created: no | error lines: 2 | exit 0 | 2026-12-29T16:26:57.088572Z main ERROR Could not create an Appender. Reported error follows.
+xml-classpath | 2-unreferenced-missing-class | run 4 | delivered 0/100 | unused.log created: no | error lines: 2 | exit 0 | 2026-12-29T16:26:57.320841Z main ERROR Could not create an Appender. Reported error follows.
+xml-classpath | 2-unreferenced-missing-class | run 5 | delivered 0/100 | unused.log created: no | error lines: 2 | exit 0 | 2026-12-29T16:26:57.554096Z main ERROR Could not create an Appender. Reported error follows.
+xml-classpath | 3-unnamed | run 1 | delivered 0/100 | unused.log created: no | error lines: 3 | exit 0 | 2026-12-29T16:26:57.808726Z main ERROR No appender name provided
+xml-classpath | 3-unnamed | run 2 | delivered 0/100 | unused.log created: no | error lines: 3 | exit 0 | 2026-12-29T16:26:58.057475Z main ERROR No appender name provided
+xml-classpath | 3-unnamed | run 3 | delivered 0/100 | unused.log created: no | error lines: 3 | exit 0 | 2026-12-29T16:26:58.297215Z main ERROR No appender name provided
+xml-classpath | 3-unnamed | run 4 | delivered 0/100 | unused.log created: no | error lines: 3 | exit 0 | 2026-12-29T16:26:58.560644Z main ERROR No appender name provided
+xml-classpath | 3-unnamed | run 5 | delivered 0/100 | unused.log created: no | error lines: 3 | exit 0 | 2026-12-29T16:26:58.823988Z main ERROR No appender name provided
+xml-classpath | 4-unreferenced-socket-no-layout | run 1 | delivered 0/100 | unused.log created: no | error lines: 2 | exit 0 | 2026-12-29T16:26:59.072953Z main ERROR No layout provided for SocketAppender
+xml-classpath | 4-unreferenced-socket-no-layout | run 2 | delivered 0/100 | unused.log created: no | error lines: 2 | exit 0 | 2026-12-29T16:26:59.325742Z main ERROR No layout provided for SocketAppender
+xml-classpath | 4-unreferenced-socket-no-layout | run 3 | delivered 0/100 | unused.log created: no | error lines: 2 | exit 0 | 2026-12-29T16:26:59.563126Z main ERROR No layout provided for SocketAppender
+xml-classpath | 4-unreferenced-socket-no-layout | run 4 | delivered 0/100 | unused.log created: no | error lines: 2 | exit 0 | 2026-12-29T16:26:59.809986Z main ERROR No layout provided for SocketAppender
+xml-classpath | 4-unreferenced-socket-no-layout | run 5 | delivered 0/100 | unused.log created: no | error lines: 2 | exit 0 | 2026-12-29T16:27:00.057841Z main ERROR No layout provided for SocketAppender
+xml-domconfigurator | 0-control | run 1 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-domconfigurator | 0-control | run 2 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-domconfigurator | 0-control | run 3 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-domconfigurator | 0-control | run 4 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-domconfigurator | 0-control | run 5 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-domconfigurator | 1-unreferenced-file | run 1 | delivered 100/100 | unused.log created: yes | error lines: 0 | exit 0 | no warning or error
+xml-domconfigurator | 1-unreferenced-file | run 2 | delivered 100/100 | unused.log created: yes | error lines: 0 | exit 0 | no warning or error
+xml-domconfigurator | 1-unreferenced-file | run 3 | delivered 100/100 | unused.log created: yes | error lines: 0 | exit 0 | no warning or error
+xml-domconfigurator | 1-unreferenced-file | run 4 | delivered 100/100 | unused.log created: yes | error lines: 0 | exit 0 | no warning or error
+xml-domconfigurator | 1-unreferenced-file | run 5 | delivered 100/100 | unused.log created: yes | error lines: 0 | exit 0 | no warning or error
+xml-domconfigurator | 2-unreferenced-missing-class | run 1 | delivered 0/100 | unused.log created: no | error lines: 2 | exit 0 | 2026-12-29T16:27:02.706333Z main ERROR Could not create an Appender. Reported error follows.
+xml-domconfigurator | 2-unreferenced-missing-class | run 2 | delivered 0/100 | unused.log created: no | error lines: 2 | exit 0 | 2026-12-29T16:27:02.940729Z main ERROR Could not create an Appender. Reported error follows.
+xml-domconfigurator | 2-unreferenced-missing-class | run 3 | delivered 0/100 | unused.log created: no | error lines: 2 | exit 0 | 2026-12-29T16:27:03.173955Z main ERROR Could not create an Appender. Reported error follows.
+xml-domconfigurator | 2-unreferenced-missing-class | run 4 | delivered 0/100 | unused.log created: no | error lines: 2 | exit 0 | 2026-12-29T16:27:03.405612Z main ERROR Could not create an Appender. Reported error follows.
+xml-domconfigurator | 2-unreferenced-missing-class | run 5 | delivered 0/100 | unused.log created: no | error lines: 2 | exit 0 | 2026-12-29T16:27:03.654142Z main ERROR Could not create an Appender. Reported error follows.
+xml-domconfigurator | 3-unnamed | run 1 | delivered 0/100 | unused.log created: no | error lines: 3 | exit 0 | 2026-12-29T16:27:03.897332Z main ERROR No appender name provided
+xml-domconfigurator | 3-unnamed | run 2 | delivered 0/100 | unused.log created: no | error lines: 3 | exit 0 | 2026-12-29T16:27:04.154808Z main ERROR No appender name provided
+xml-domconfigurator | 3-unnamed | run 3 | delivered 0/100 | unused.log created: no | error lines: 3 | exit 0 | 2026-12-29T16:27:04.407729Z main ERROR No appender name provided
+xml-domconfigurator | 3-unnamed | run 4 | delivered 0/100 | unused.log created: no | error lines: 3 | exit 0 | 2026-12-29T16:27:04.661156Z main ERROR No appender name provided
+xml-domconfigurator | 3-unnamed | run 5 | delivered 0/100 | unused.log created: no | error lines: 3 | exit 0 | 2026-12-29T16:27:04.917057Z main ERROR No appender name provided
+xml-domconfigurator | 4-unreferenced-socket-no-layout | run 1 | delivered 0/100 | unused.log created: no | error lines: 2 | exit 0 | 2026-12-29T16:27:05.163958Z main ERROR No layout provided for SocketAppender
+xml-domconfigurator | 4-unreferenced-socket-no-layout | run 2 | delivered 0/100 | unused.log created: no | error lines: 2 | exit 0 | 2026-12-29T16:27:05.402235Z main ERROR No layout provided for SocketAppender
+xml-domconfigurator | 4-unreferenced-socket-no-layout | run 3 | delivered 0/100 | unused.log created: no | error lines: 2 | exit 0 | 2026-12-29T16:27:05.639488Z main ERROR No layout provided for SocketAppender
+xml-domconfigurator | 4-unreferenced-socket-no-layout | run 4 | delivered 0/100 | unused.log created: no | error lines: 2 | exit 0 | 2026-12-29T16:27:05.875551Z main ERROR No layout provided for SocketAppender
+xml-domconfigurator | 4-unreferenced-socket-no-layout | run 5 | delivered 0/100 | unused.log created: no | error lines: 2 | exit 0 | 2026-12-29T16:27:06.111575Z main ERROR No layout provided for SocketAppender
+properties-property | 0-control | run 1 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-property | 0-control | run 2 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-property | 0-control | run 3 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-property | 0-control | run 4 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-property | 0-control | run 5 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-property | 1-unreferenced-file | run 1 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-property | 1-unreferenced-file | run 2 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-property | 1-unreferenced-file | run 3 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-property | 1-unreferenced-file | run 4 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-property | 1-unreferenced-file | run 5 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-property | 2-unreferenced-missing-class | run 1 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-property | 2-unreferenced-missing-class | run 2 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-property | 2-unreferenced-missing-class | run 3 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-property | 2-unreferenced-missing-class | run 4 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-property | 2-unreferenced-missing-class | run 5 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-property | 4-unreferenced-socket-no-layout | run 1 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-property | 4-unreferenced-socket-no-layout | run 2 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-property | 4-unreferenced-socket-no-layout | run 3 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-property | 4-unreferenced-socket-no-layout | run 4 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-property | 4-unreferenced-socket-no-layout | run 5 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-classpath | 0-control | run 1 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-classpath | 0-control | run 2 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-classpath | 0-control | run 3 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-classpath | 0-control | run 4 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-classpath | 0-control | run 5 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-classpath | 1-unreferenced-file | run 1 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-classpath | 1-unreferenced-file | run 2 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-classpath | 1-unreferenced-file | run 3 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-classpath | 1-unreferenced-file | run 4 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-classpath | 1-unreferenced-file | run 5 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-classpath | 2-unreferenced-missing-class | run 1 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-classpath | 2-unreferenced-missing-class | run 2 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-classpath | 2-unreferenced-missing-class | run 3 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-classpath | 2-unreferenced-missing-class | run 4 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-classpath | 2-unreferenced-missing-class | run 5 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-classpath | 4-unreferenced-socket-no-layout | run 1 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-classpath | 4-unreferenced-socket-no-layout | run 2 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-classpath | 4-unreferenced-socket-no-layout | run 3 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-classpath | 4-unreferenced-socket-no-layout | run 4 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-classpath | 4-unreferenced-socket-no-layout | run 5 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-propertyconfigurator | 0-control | run 1 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-propertyconfigurator | 0-control | run 2 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-propertyconfigurator | 0-control | run 3 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-propertyconfigurator | 0-control | run 4 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-propertyconfigurator | 0-control | run 5 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-propertyconfigurator | 1-unreferenced-file | run 1 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-propertyconfigurator | 1-unreferenced-file | run 2 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-propertyconfigurator | 1-unreferenced-file | run 3 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-propertyconfigurator | 1-unreferenced-file | run 4 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-propertyconfigurator | 1-unreferenced-file | run 5 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-propertyconfigurator | 2-unreferenced-missing-class | run 1 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-propertyconfigurator | 2-unreferenced-missing-class | run 2 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-propertyconfigurator | 2-unreferenced-missing-class | run 3 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-propertyconfigurator | 2-unreferenced-missing-class | run 4 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-propertyconfigurator | 2-unreferenced-missing-class | run 5 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-propertyconfigurator | 4-unreferenced-socket-no-layout | run 1 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-propertyconfigurator | 4-unreferenced-socket-no-layout | run 2 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-propertyconfigurator | 4-unreferenced-socket-no-layout | run 3 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-propertyconfigurator | 4-unreferenced-socket-no-layout | run 4 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-propertyconfigurator | 4-unreferenced-socket-no-layout | run 5 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error

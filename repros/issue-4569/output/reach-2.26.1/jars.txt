@@ -1,0 +1,6 @@
+date: 2026-12-29 22:46:56 IST
+java: openjdk version "17.0.14" 2025-01-21
+runs a cell: 5
+jar: log4j-api-2.26.1.jar sha256 f1810a4704ccce019d02bba029dc02a4f2ac0c997f647b465e7d409c1927f822
+jar: log4j-core-2.26.1.jar sha256 2ec8c3bf5a6d7c89be8620116a2fc973f7dda1ad0261ad393c4d4726edfd3dcb
+jar: log4j-1.2-api-2.26.1.jar sha256 6f063c9c533788cb548d88ddb4bc7c59fbdb830182fc23d19e8d16ed0d8e2986

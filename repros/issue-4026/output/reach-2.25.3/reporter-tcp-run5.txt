@@ -1,0 +1,2 @@
+2026-12-29T17:10:24.270755Z main ERROR Unable to locate appender "LogToSyslog" for logger config "root"
+RESULT setting=reporter-tcp config=reporter-with-root.xml appenders=[LogToSyslog] sent=100 received=100 connections=1 thrownToCaller=0 millis=175

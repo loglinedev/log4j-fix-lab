@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="ERROR">
+  <Appenders>
+    <File name="A" fileName="${sys:repro.dir}/app.log">
+      <PatternLayout pattern="A %m%n"/>
+    </File>
+    <File name="B" fileName="${sys:repro.dir}/app.log">
+      <PatternLayout pattern="B %m%n"/>
+    </File>
+  </Appenders>
+  <Loggers>
+    <Logger name="a" level="INFO" additivity="false">
+      <AppenderRef ref="A"/>
+    </Logger>
+    <Logger name="b" level="INFO" additivity="false">
+      <AppenderRef ref="B"/>
+    </Logger>
+    <Root level="OFF"/>
+  </Loggers>
+</Configuration>

@@ -1,0 +1,6 @@
+log4j-core       log4j-core-2.26.1.jar
+commons-compress commons-compress-1.27.1.jar
+zstd-jni         zstd-jni-1.5.7-24.jar
+logged           line-1 to line-3500
+REACH files: app-1.log.zst=1372B app-2.log.zst=1350B app-3.log.zst=1270B app.log=62434B
+REACH PASS archives=3 emptyArchives=0 unreadable=0 uncompressedFiles=1 (the active file is 1) linesFound=3500/3500 badLines=0 duplicates=0

@@ -1,0 +1,15 @@
+--- run 1
+log4j-core 2.26.1 messageFactory ReusableMessageFactory logger AsyncLogger
+PASSED FILTER: user b did 2
+--- run 2
+log4j-core 2.26.1 messageFactory ReusableMessageFactory logger AsyncLogger
+PASSED FILTER: user b did 2
+--- run 3
+log4j-core 2.26.1 messageFactory ReusableMessageFactory logger AsyncLogger
+PASSED FILTER: user b did 2
+--- run 4
+log4j-core 2.26.1 messageFactory ReusableMessageFactory logger AsyncLogger
+PASSED FILTER: user b did 2
+--- run 5
+log4j-core 2.26.1 messageFactory ReusableMessageFactory logger AsyncLogger
+PASSED FILTER: user b did 2

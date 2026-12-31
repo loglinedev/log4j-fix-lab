@@ -1,0 +1,4 @@
+23:58:26 start R5A for 20s
+23:58:46 stop R5A
+00:00:49 start R5B for 25s
+00:01:14 stop R5B

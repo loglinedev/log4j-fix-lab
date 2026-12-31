@@ -1,0 +1,29 @@
+date: 2026-12-29 22:40:04 IST
+java: openjdk version "17.0.14" 2025-01-21
+setting: core-lazy-main (api bundle start=eager, provider bundles start=lazy, call from=main, bundles started by=direct)
+framework jar: org.apache.felix.framework-7.0.5.jar
+bundles in install order: log4j-api-2.26.1.jar log4j-core-2.26.1.jar repro-client.jar
+FRAMEWORK Apache Software Foundation org.apache.felix.framework 7.0.5
+FRAMEWORK started, state=32, start level=1
+LOCK-OWNER after framework start [FelixStartLevel] state=WAITING holds=java.util.concurrent.locks.ReentrantLock$NonfairSync@30b8a058
+BUNDLE org.apache.felix.framework 7.0.5 state=ACTIVE
+BUNDLE org.apache.logging.log4j.api 2.26.1 state=ACTIVE
+BUNDLE org.apache.logging.log4j.core 2.26.1 state=STARTING
+BUNDLE repro.client 1.0.0 state=ACTIVE
+CLIENT calling LogManager.getLogger on thread [main]
+RESULT not-returned after 8 s
+THREAD [main] state=WAITING waitingOn=java.util.concurrent.locks.ReentrantLock$NonfairSync@30b8a058 lockOwner=[FelixStartLevel]
+    at java.base@17.0.14/jdk.internal.misc.Unsafe.park(Native Method)
+    at java.base@17.0.14/java.util.concurrent.locks.LockSupport.park(LockSupport.java:211)
+    at java.base@17.0.14/java.util.concurrent.locks.AbstractQueuedSynchronizer.acquire(AbstractQueuedSynchronizer.java:715)
+    at java.base@17.0.14/java.util.concurrent.locks.AbstractQueuedSynchronizer.acquireInterruptibly(AbstractQueuedSynchronizer.java:958)
+    at java.base@17.0.14/java.util.concurrent.locks.ReentrantLock$Sync.lockInterruptibly(ReentrantLock.java:161)
+    at java.base@17.0.14/java.util.concurrent.locks.ReentrantLock.lockInterruptibly(ReentrantLock.java:372)
+    at org.apache.logging.log4j.util.ProviderUtil.lazyInit(ProviderUtil.java:150)
+    at org.apache.logging.log4j.util.ProviderUtil.getProvider(ProviderUtil.java:126)
+    at org.apache.logging.log4j.LogManager.<clinit>(LogManager.java:63)
+    at repro.client.ClientActivator.log(ClientActivator.java:14)
+    at repro.client.ClientActivator$$Lambda$67/0x0000009801031260.run(Unknown Source)
+    at app//OsgiReach.main(OsgiReach.java:90)
+LOCK-OWNER at timeout [FelixStartLevel] state=WAITING holds=java.util.concurrent.locks.ReentrantLock$NonfairSync@30b8a058
+exit: 3

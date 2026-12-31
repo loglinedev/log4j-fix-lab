@@ -1,0 +1,17 @@
+date: 2026-12-29 22:33:09 IST
+java: openjdk version "17.0.14" 2025-01-21
+setting: api-notstarted-main (api bundle start=none, provider bundles start=none, call from=main, bundles started by=direct)
+framework jar: org.eclipse.osgi-3.24.300.jar
+bundles in install order: log4j-api-2.26.1.jar repro-client.jar
+FRAMEWORK Eclipse org.eclipse.osgi 3.24.300.v20260721-1251
+FRAMEWORK started, state=32, start level=1
+LOCK-OWNER after framework start none
+BUNDLE org.eclipse.osgi 3.24.300.v20260721-1251 state=ACTIVE
+BUNDLE org.apache.logging.log4j.api 2.26.1 state=STARTING
+BUNDLE repro.client 1.0.0 state=ACTIVE
+CLIENT calling LogManager.getLogger on thread [main]
+2026-12-29T17:03:09.908507Z main ERROR Log4j API could not find a logging provider.
+ERROR client event from thread [main]
+CLIENT returned, logger=org.apache.logging.log4j.simple.SimpleLogger, factory=org.apache.logging.log4j.simple.SimpleLoggerContextFactory
+RESULT returned
+exit: 0

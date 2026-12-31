@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+  <Appenders>
+    <Socket name="SYSLOG" host="collector.test" port="${sys:sslPort}" protocol="SSL">
+      <PatternLayout pattern="%m%n"/>
+      <Ssl>
+        <TrustStore location="${sys:repro.keyStore}" password="changeit" type="PKCS12"/>
+      </Ssl>
+    </Socket>
+  </Appenders>
+  <Loggers>
+    <Root level="INFO">
+      <AppenderRef ref="SYSLOG"/>
+    </Root>
+  </Loggers>
+</Configuration>

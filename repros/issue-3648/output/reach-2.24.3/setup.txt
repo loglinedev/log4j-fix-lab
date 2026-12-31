@@ -1,0 +1,14 @@
+date: 2026-12-29 22:26:10 IST
+java: openjdk version "21.0.13.1" 2026-11-17
+runs per setting: 5, seconds of writing per run: 10
+log4j-api-2.24.3.jar sha256 5b4a0a0cd0e751ded431c162442bdbdd53328d1f8bb2bae5fc1bbeee0f66d80f (sha1 equals Maven Central)
+log4j-core-2.24.3.jar sha256 7eb4084596ae25bd3c61698e48e8d0ab65a9260758884ed5cbb9c6e55c44a56a (sha1 equals Maven Central)
+log4j-slf4j-impl-2.24.3.jar sha256 40dec251164d1576e000968cd02e56a1125f46b91fb694a06dfa168f1335da48 (sha1 equals Maven Central)
+slf4j-api-1.7.36.jar sha256 d3ef575e3e4979678dc01bf1dcce51021493b4d11fb7f1be8ad982877c16a1c0 (sha1 equals Maven Central)
+date: 2026-12-29 22:27:11 IST
+java: openjdk version "21.0.13.1" 2026-11-17
+runs per setting: 5, seconds of writing per run: 3
+log4j-api-2.24.3.jar sha256 5b4a0a0cd0e751ded431c162442bdbdd53328d1f8bb2bae5fc1bbeee0f66d80f (sha1 equals Maven Central)
+log4j-core-2.24.3.jar sha256 7eb4084596ae25bd3c61698e48e8d0ab65a9260758884ed5cbb9c6e55c44a56a (sha1 equals Maven Central)
+log4j-slf4j-impl-2.24.3.jar sha256 40dec251164d1576e000968cd02e56a1125f46b91fb694a06dfa168f1335da48 (sha1 equals Maven Central)
+slf4j-api-1.7.36.jar sha256 d3ef575e3e4979678dc01bf1dcce51021493b4d11fb7f1be8ad982877c16a1c0 (sha1 equals Maven Central)

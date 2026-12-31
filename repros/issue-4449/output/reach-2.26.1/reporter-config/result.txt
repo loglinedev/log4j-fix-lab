@@ -1,0 +1,15 @@
+run=1 setting=reporter version=2.26.1 logged=174 found=97 lost=77
+  logFile.log 55 lines, first: 00:04:00.257 run=R1B seq=42, last: 00:04:14.236 run=R1B seq=96
+  logFile.log.2026-12-30-00-03 42 lines, first: 00:03:49.450 run=R1B seq=0, last: 00:03:59.996 run=R1B seq=41
+run=2 setting=reporter version=2.26.1 logged=175 found=97 lost=78
+  logFile.log 55 lines, first: 00:07:00.154 run=R2B seq=42, last: 00:07:14.061 run=R2B seq=96
+  logFile.log.2026-12-30-00-06 42 lines, first: 00:06:49.319 run=R2B seq=0, last: 00:06:59.895 run=R2B seq=41
+run=3 setting=reporter version=2.26.1 logged=174 found=97 lost=77
+  logFile.log 55 lines, first: 00:10:00.198 run=R3B seq=42, last: 00:10:14.139 run=R3B seq=96
+  logFile.log.2026-12-30-00-09 42 lines, first: 00:09:49.372 run=R3B seq=0, last: 00:09:59.942 run=R3B seq=41
+run=4 setting=reporter version=2.26.1 logged=174 found=97 lost=77
+  logFile.log 55 lines, first: 00:13:00.181 run=R4B seq=42, last: 00:13:14.105 run=R4B seq=96
+  logFile.log.2026-12-30-00-12 42 lines, first: 00:12:49.340 run=R4B seq=0, last: 00:12:59.921 run=R4B seq=41
+run=5 setting=reporter version=2.26.1 logged=174 found=97 lost=77
+  logFile.log 55 lines, first: 00:16:00.246 run=R5B seq=42, last: 00:16:14.153 run=R5B seq=96
+  logFile.log.2026-12-30-00-15 42 lines, first: 00:15:49.460 run=R5B seq=0, last: 00:15:59.992 run=R5B seq=41

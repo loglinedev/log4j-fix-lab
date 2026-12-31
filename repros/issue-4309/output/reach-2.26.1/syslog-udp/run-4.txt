@@ -1,0 +1,19 @@
+date: 2026-12-29 23:02:00 IST
+jars: log4j-api-2.26.1.jar f1810a4704ccce019d02bba029dc02a4f2ac0c997f647b465e7d409c1927f822 · log4j-core-2.26.1.jar 2ec8c3bf5a6d7c89be8620116a2fc973f7dda1ad0261ad393c4d4726edfd3dcb
+java: openjdk version "17.0.14" 2025-01-21
+config: reach/syslog-udp.xml · flags: 
+2026-12-29T17:32:00.603915Z main ERROR The hostname is invalid
+java.net.UnknownHostException: Unable to resolve host collector.test in hosts file ~/loglinedev/log4j-fix-lab/repros/issue-4309/log4j-issue-4309-repro/target/work-xLe3HE/hosts
+
+2026-12-29T17:32:00.609605Z main ERROR Could not create plugin of type class org.apache.logging.log4j.core.appender.SyslogAppender for element Syslog
+org.apache.logging.log4j.core.config.ConfigurationException: Arguments given for element Syslog are invalid: field 'host' has invalid value 'collector.test'
+
+2026-12-29T17:32:00.610597Z main ERROR Null object returned for Syslog in Appenders.
+2026-12-29T17:32:00.613121Z main ERROR Unable to locate appender "SYSLOG" for logger config "root"
+appenders at start: []
+appenders at end: []
+collector received before DNS: 0 of 5
+collector received after DNS: 0 of 30
+fallback file before DNS: 0 of 5
+fallback file after DNS: 0 of 30
+RESULT NONE 0/30

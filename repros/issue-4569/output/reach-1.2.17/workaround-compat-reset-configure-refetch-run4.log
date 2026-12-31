@@ -1,0 +1,5 @@
+STATE early.isDebugEnabled()=true
+--- out.log
+DEBUG repro.early: refetched-line
+DEBUG repro.early: early-line
+DEBUG repro.late: late-line

@@ -1,0 +1,1 @@
+RESULT setting=socket-ssl-truststore config=socket-ssl-truststore.xml appenders=[LogToSyslog] sent=100 received=100 connections=1 thrownToCaller=0 millis=206

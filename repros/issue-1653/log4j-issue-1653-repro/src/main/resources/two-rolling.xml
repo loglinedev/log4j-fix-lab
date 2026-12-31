@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="ERROR">
+  <Appenders>
+    <RollingFile name="A" fileName="${sys:repro.dir}/app.log" filePattern="${sys:repro.dir}/app-%i.log">
+      <PatternLayout pattern="A %m%n"/>
+      <SizeBasedTriggeringPolicy size="10 MB"/>
+    </RollingFile>
+    <RollingFile name="B" fileName="${sys:repro.dir}/app.log" filePattern="${sys:repro.dir}/app-%i.log">
+      <PatternLayout pattern="B %m%n"/>
+      <SizeBasedTriggeringPolicy size="10 MB"/>
+    </RollingFile>
+  </Appenders>
+  <Loggers>
+    <Logger name="a" level="INFO" additivity="false">
+      <AppenderRef ref="A"/>
+    </Logger>
+    <Logger name="b" level="INFO" additivity="false">
+      <AppenderRef ref="B"/>
+    </Logger>
+    <Root level="OFF"/>
+  </Loggers>
+</Configuration>
