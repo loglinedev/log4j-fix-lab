@@ -5,6 +5,7 @@
 Issue: https://github.com/apache/logging-log4j2/issues/4502 · PR: https://github.com/apache/logging-log4j2/pull/4507
 Run on 2026-12-04, macOS (arm64), Java 17 (JBR 17.0.14) and Java 8 (Zulu).
 Review: the maintainer's private review notes.
+Issue description: #4502 · last edited never
 
 Written by hand: `oss run --pack ~/apache/log4j-fix-lab repro 4507` stopped with "scenario source not found … ExceptionScenario.java".
 
@@ -48,3 +49,21 @@ The issue gives no configuration and no program. It makes two statements:
 ## Mechanism
 
 `EventLookup.lookup` called `event.getMessage().getFormattedMessage()`. `Log4jLogEvent` stores a null message as it is (`Log4jLogEvent.java:743`), so the call throws. `StrSubstitutor.resolveVariable` catches every `Throwable`, logs it at ERROR and leaves the variable unresolved. The PR returns `null` when there is no message; `Interpolator` then asks the default lookup for `Message`, finds nothing, and the text stays as written.
+
+## Run again on 2026-12-29
+
+```
+./run.sh 2.26.1
+./run.sh head target/base-jars base-2.x-48da08cf3d
+./run.sh head target/head-jars pr-4507-head-ad98a5feda
+```
+
+`target/base-jars` holds `log4j-api` and `log4j-core` built from `2.x` at `48da08cf3d` (`./mvnw -pl log4j-core -am package -DskipTests`), `target/head-jars` the same two jars built from the PR head `ad98a5feda`.
+
+| Check | 2.26.1 | `2.x` `48da08cf3d` | PR #4507 head `ad98a5feda` |
+|---|---|---|---|
+| `EventLookup.lookup(event, "Message")`, event without a message | throws `NullPointerException` at `EventLookup.java:68` | throws at `EventLookup.java:68` | `null` |
+| `StrSubstitutor.replace`, 3 evaluations | text stays `msg=[${event:Message}]`, 3 status errors | text stays, 3 status errors | text stays, 0 status errors |
+| custom event with `AbstractLogEvent` defaults, key `Level` | throws at `EventLookup.java:47` | throws at `EventLookup.java:47` | throws at `EventLookup.java:48` |
+
+Outputs: `output/2.26.1/run.txt`, `output/base-2.x-48da08cf3d/run.txt`, `output/pr-4507-head-ad98a5feda/run.txt`.

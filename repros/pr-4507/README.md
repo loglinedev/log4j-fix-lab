@@ -81,3 +81,24 @@ The 13 readers that throw (scenario G): `CsvLogEventLayout`, `CsvParameterLayout
 ## Private, not for a public comment or issue
 
 Scenario C, steps 8 and 9, on both versions: with the default event factory, `info((Message) null)` right after `info("previous-message-text")` prints `previous-message-text` again. It is outside the PR. The review file's *Security check* has the note; `@ppkarwasz` / `@vy` decide where it is discussed.
+
+## Run again on 2026-12-29
+
+```
+./run.sh 2.26.1
+./run.sh head target/base-jars base-2.x-48da08cf3d
+./run.sh head target/head-jars pr-head-ad98a5feda
+```
+
+`target/base-jars` holds `log4j-api` and `log4j-core` built from `2.x` at `48da08cf3d`, `target/head-jars` the same two jars built from the PR head `ad98a5feda`. Scenarios A to H on all three.
+
+| Check | 2.26.1 | `2.x` `48da08cf3d` | PR head `ad98a5feda` |
+|---|---|---|---|
+| A, B: `${event:Message}`, `Log4jLogEvent` without a message | throws `NullPointerException` | throws | `null` |
+| A: `StrSubstitutor.replace`, 3 evaluations | 3 status errors | 3 status errors | 0 |
+| D: `info((Message) null)` with `log4j2.enableThreadlocals=false` | `event:Message=[${event:Message}]`, 5 status errors | same as 2.26.1 | same text, 0 status errors |
+| E: the same with a property named `Message` | `event:Message=[${event:Message}]` | same as 2.26.1 | `event:Message=[VALUE_OF_THE_Message_PROPERTY]` |
+| F: `Routes pattern="$${event:Message}"`, events without a message | `route=default` | `route=default` | `route=default` |
+| G: 33 readers of `getMessage()` | 20 return, 13 throw | 20 return, 13 throw | 20 return, 13 throw |
+
+The `alt-empty`, `alt-logger` and `alt-event` outputs are from 2026-12-04 and were not run again. Their patched classes are not in this folder.

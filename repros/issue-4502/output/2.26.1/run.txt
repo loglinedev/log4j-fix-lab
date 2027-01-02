@@ -7,7 +7,7 @@ no message   | ${event:Marker} -> null
 no message   | ${event:ThreadName} -> "main"
 no message   | ${event:Level} -> "INFO"
 no message   | ${event:ThreadId} -> "1"
-no message   | ${event:Timestamp} -> "1796335646214"
+no message   | ${event:Timestamp} -> "1798526494953"
 no message   | ${event:Exception} -> null
 no message   | ${event:Logger} -> "repro.Issue4502"
 no message   | ${event:NoSuchKey} -> null
@@ -17,7 +17,7 @@ with message | ${event:Marker} -> "M"
 with message | ${event:ThreadName} -> "main"
 with message | ${event:Level} -> "INFO"
 with message | ${event:ThreadId} -> "1"
-with message | ${event:Timestamp} -> "1796335646214"
+with message | ${event:Timestamp} -> "1798526494954"
 with message | ${event:Exception} -> "IllegalStateException"
 with message | ${event:Logger} -> "repro.Issue4502"
 with message | ${event:NoSuchKey} -> null
@@ -50,7 +50,7 @@ no message   | ${event:Marker} -> null
 no message   | ${event:ThreadName} -> "main"
 no message   | ${event:Level} -> "INFO"
 no message   | ${event:ThreadId} -> "1"
-no message   | ${event:Timestamp} -> "1796335646461"
+no message   | ${event:Timestamp} -> "1798526495240"
 no message   | ${event:Exception} -> null
 no message   | ${event:Logger} -> "repro.Issue4502"
 no message   | ${event:NoSuchKey} -> null
@@ -60,7 +60,7 @@ with message | ${event:Marker} -> "M"
 with message | ${event:ThreadName} -> "main"
 with message | ${event:Level} -> "INFO"
 with message | ${event:ThreadId} -> "1"
-with message | ${event:Timestamp} -> "1796335646462"
+with message | ${event:Timestamp} -> "1798526495240"
 with message | ${event:Exception} -> "IllegalStateException"
 with message | ${event:Logger} -> "repro.Issue4502"
 with message | ${event:NoSuchKey} -> null
