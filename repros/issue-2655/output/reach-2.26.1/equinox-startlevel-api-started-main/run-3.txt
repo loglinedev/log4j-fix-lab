@@ -1,0 +1,28 @@
+date: 2026-12-29 22:17:41 IST
+java: openjdk version "17.0.14" 2025-01-21
+setting: api-started-main (api bundle start=eager, provider bundles start=none, call from=main, bundles started by=startlevel)
+framework jar: org.eclipse.osgi-3.24.300.jar
+bundles in install order: log4j-api-2.26.1.jar repro-client.jar
+FRAMEWORK Eclipse org.eclipse.osgi 3.24.300.v20260721-1251
+FRAMEWORK started, state=32, start level=4
+LOCK-OWNER after framework start [Start Level: Equinox Container: 7adfa53e-8700-442a-8521-e12603fcc194] state=WAITING holds=java.util.concurrent.locks.ReentrantLock$NonfairSync@1aafa419
+BUNDLE org.eclipse.osgi 3.24.300.v20260721-1251 state=ACTIVE
+BUNDLE org.apache.logging.log4j.api 2.26.1 state=ACTIVE
+BUNDLE repro.client 1.0.0 state=ACTIVE
+CLIENT calling LogManager.getLogger on thread [main]
+RESULT not-returned after 8 s
+THREAD [main] state=WAITING waitingOn=java.util.concurrent.locks.ReentrantLock$NonfairSync@1aafa419 lockOwner=[Start Level: Equinox Container: 7adfa53e-8700-442a-8521-e12603fcc194]
+    at java.base@17.0.14/jdk.internal.misc.Unsafe.park(Native Method)
+    at java.base@17.0.14/java.util.concurrent.locks.LockSupport.park(LockSupport.java:211)
+    at java.base@17.0.14/java.util.concurrent.locks.AbstractQueuedSynchronizer.acquire(AbstractQueuedSynchronizer.java:715)
+    at java.base@17.0.14/java.util.concurrent.locks.AbstractQueuedSynchronizer.acquireInterruptibly(AbstractQueuedSynchronizer.java:958)
+    at java.base@17.0.14/java.util.concurrent.locks.ReentrantLock$Sync.lockInterruptibly(ReentrantLock.java:161)
+    at java.base@17.0.14/java.util.concurrent.locks.ReentrantLock.lockInterruptibly(ReentrantLock.java:372)
+    at org.apache.logging.log4j.util.ProviderUtil.lazyInit(ProviderUtil.java:150)
+    at org.apache.logging.log4j.util.ProviderUtil.getProvider(ProviderUtil.java:126)
+    at org.apache.logging.log4j.LogManager.<clinit>(LogManager.java:63)
+    at repro.client.ClientActivator.log(ClientActivator.java:14)
+    at repro.client.ClientActivator$$Lambda$82/0x0000007001114260.run(Unknown Source)
+    at app//OsgiReach.main(OsgiReach.java:90)
+LOCK-OWNER at timeout [Start Level: Equinox Container: 7adfa53e-8700-442a-8521-e12603fcc194] state=WAITING holds=java.util.concurrent.locks.ReentrantLock$NonfairSync@1aafa419
+exit: 3

@@ -1,0 +1,135 @@
+xml-property | 0-control | run 1 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-property | 0-control | run 2 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-property | 0-control | run 3 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-property | 0-control | run 4 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-property | 0-control | run 5 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-property | 1-unreferenced-file | run 1 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-property | 1-unreferenced-file | run 2 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-property | 1-unreferenced-file | run 3 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-property | 1-unreferenced-file | run 4 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-property | 1-unreferenced-file | run 5 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-property | 2-unreferenced-missing-class | run 1 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-property | 2-unreferenced-missing-class | run 2 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-property | 2-unreferenced-missing-class | run 3 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-property | 2-unreferenced-missing-class | run 4 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-property | 2-unreferenced-missing-class | run 5 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-property | 3-unnamed | run 1 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | log4j:WARN Continuable parsing error 10 and column 51
+xml-property | 3-unnamed | run 2 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | log4j:WARN Continuable parsing error 10 and column 51
+xml-property | 3-unnamed | run 3 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | log4j:WARN Continuable parsing error 10 and column 51
+xml-property | 3-unnamed | run 4 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | log4j:WARN Continuable parsing error 10 and column 51
+xml-property | 3-unnamed | run 5 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | log4j:WARN Continuable parsing error 10 and column 51
+xml-property | 4-unreferenced-socket-no-layout | run 1 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-property | 4-unreferenced-socket-no-layout | run 2 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-property | 4-unreferenced-socket-no-layout | run 3 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-property | 4-unreferenced-socket-no-layout | run 4 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-property | 4-unreferenced-socket-no-layout | run 5 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-classpath | 0-control | run 1 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-classpath | 0-control | run 2 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-classpath | 0-control | run 3 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-classpath | 0-control | run 4 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-classpath | 0-control | run 5 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-classpath | 1-unreferenced-file | run 1 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-classpath | 1-unreferenced-file | run 2 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-classpath | 1-unreferenced-file | run 3 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-classpath | 1-unreferenced-file | run 4 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-classpath | 1-unreferenced-file | run 5 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-classpath | 2-unreferenced-missing-class | run 1 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-classpath | 2-unreferenced-missing-class | run 2 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-classpath | 2-unreferenced-missing-class | run 3 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-classpath | 2-unreferenced-missing-class | run 4 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-classpath | 2-unreferenced-missing-class | run 5 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-classpath | 3-unnamed | run 1 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | log4j:WARN Continuable parsing error 10 and column 51
+xml-classpath | 3-unnamed | run 2 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | log4j:WARN Continuable parsing error 10 and column 51
+xml-classpath | 3-unnamed | run 3 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | log4j:WARN Continuable parsing error 10 and column 51
+xml-classpath | 3-unnamed | run 4 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | log4j:WARN Continuable parsing error 10 and column 51
+xml-classpath | 3-unnamed | run 5 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | log4j:WARN Continuable parsing error 10 and column 51
+xml-classpath | 4-unreferenced-socket-no-layout | run 1 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-classpath | 4-unreferenced-socket-no-layout | run 2 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-classpath | 4-unreferenced-socket-no-layout | run 3 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-classpath | 4-unreferenced-socket-no-layout | run 4 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-classpath | 4-unreferenced-socket-no-layout | run 5 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-domconfigurator | 0-control | run 1 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-domconfigurator | 0-control | run 2 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-domconfigurator | 0-control | run 3 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-domconfigurator | 0-control | run 4 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-domconfigurator | 0-control | run 5 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-domconfigurator | 1-unreferenced-file | run 1 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-domconfigurator | 1-unreferenced-file | run 2 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-domconfigurator | 1-unreferenced-file | run 3 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-domconfigurator | 1-unreferenced-file | run 4 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-domconfigurator | 1-unreferenced-file | run 5 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-domconfigurator | 2-unreferenced-missing-class | run 1 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-domconfigurator | 2-unreferenced-missing-class | run 2 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-domconfigurator | 2-unreferenced-missing-class | run 3 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-domconfigurator | 2-unreferenced-missing-class | run 4 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-domconfigurator | 2-unreferenced-missing-class | run 5 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-domconfigurator | 3-unnamed | run 1 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | log4j:WARN Continuable parsing error 10 and column 51
+xml-domconfigurator | 3-unnamed | run 2 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | log4j:WARN Continuable parsing error 10 and column 51
+xml-domconfigurator | 3-unnamed | run 3 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | log4j:WARN Continuable parsing error 10 and column 51
+xml-domconfigurator | 3-unnamed | run 4 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | log4j:WARN Continuable parsing error 10 and column 51
+xml-domconfigurator | 3-unnamed | run 5 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | log4j:WARN Continuable parsing error 10 and column 51
+xml-domconfigurator | 4-unreferenced-socket-no-layout | run 1 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-domconfigurator | 4-unreferenced-socket-no-layout | run 2 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-domconfigurator | 4-unreferenced-socket-no-layout | run 3 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-domconfigurator | 4-unreferenced-socket-no-layout | run 4 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+xml-domconfigurator | 4-unreferenced-socket-no-layout | run 5 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-property | 0-control | run 1 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-property | 0-control | run 2 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-property | 0-control | run 3 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-property | 0-control | run 4 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-property | 0-control | run 5 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-property | 1-unreferenced-file | run 1 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-property | 1-unreferenced-file | run 2 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-property | 1-unreferenced-file | run 3 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-property | 1-unreferenced-file | run 4 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-property | 1-unreferenced-file | run 5 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-property | 2-unreferenced-missing-class | run 1 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-property | 2-unreferenced-missing-class | run 2 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-property | 2-unreferenced-missing-class | run 3 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-property | 2-unreferenced-missing-class | run 4 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-property | 2-unreferenced-missing-class | run 5 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-property | 4-unreferenced-socket-no-layout | run 1 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-property | 4-unreferenced-socket-no-layout | run 2 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-property | 4-unreferenced-socket-no-layout | run 3 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-property | 4-unreferenced-socket-no-layout | run 4 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-property | 4-unreferenced-socket-no-layout | run 5 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-classpath | 0-control | run 1 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-classpath | 0-control | run 2 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-classpath | 0-control | run 3 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-classpath | 0-control | run 4 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-classpath | 0-control | run 5 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-classpath | 1-unreferenced-file | run 1 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-classpath | 1-unreferenced-file | run 2 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-classpath | 1-unreferenced-file | run 3 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-classpath | 1-unreferenced-file | run 4 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-classpath | 1-unreferenced-file | run 5 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-classpath | 2-unreferenced-missing-class | run 1 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-classpath | 2-unreferenced-missing-class | run 2 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-classpath | 2-unreferenced-missing-class | run 3 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-classpath | 2-unreferenced-missing-class | run 4 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-classpath | 2-unreferenced-missing-class | run 5 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-classpath | 4-unreferenced-socket-no-layout | run 1 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-classpath | 4-unreferenced-socket-no-layout | run 2 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-classpath | 4-unreferenced-socket-no-layout | run 3 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-classpath | 4-unreferenced-socket-no-layout | run 4 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-classpath | 4-unreferenced-socket-no-layout | run 5 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-propertyconfigurator | 0-control | run 1 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-propertyconfigurator | 0-control | run 2 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-propertyconfigurator | 0-control | run 3 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-propertyconfigurator | 0-control | run 4 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-propertyconfigurator | 0-control | run 5 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-propertyconfigurator | 1-unreferenced-file | run 1 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-propertyconfigurator | 1-unreferenced-file | run 2 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-propertyconfigurator | 1-unreferenced-file | run 3 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-propertyconfigurator | 1-unreferenced-file | run 4 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-propertyconfigurator | 1-unreferenced-file | run 5 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-propertyconfigurator | 2-unreferenced-missing-class | run 1 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-propertyconfigurator | 2-unreferenced-missing-class | run 2 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-propertyconfigurator | 2-unreferenced-missing-class | run 3 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-propertyconfigurator | 2-unreferenced-missing-class | run 4 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-propertyconfigurator | 2-unreferenced-missing-class | run 5 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-propertyconfigurator | 4-unreferenced-socket-no-layout | run 1 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-propertyconfigurator | 4-unreferenced-socket-no-layout | run 2 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-propertyconfigurator | 4-unreferenced-socket-no-layout | run 3 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-propertyconfigurator | 4-unreferenced-socket-no-layout | run 4 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error
+properties-propertyconfigurator | 4-unreferenced-socket-no-layout | run 5 | delivered 100/100 | unused.log created: no | error lines: 0 | exit 0 | no warning or error

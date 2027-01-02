@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+  <Appenders>
+    <Syslog name="PRIMARY" host="127.0.0.1" port="${sys:rx.port}" protocol="UDP" format="RFC5424" appName="issue4517" ignoreExceptions="false"/>
+    <File name="FALLBACK" fileName="${sys:out.dir}/${sys:fallback.name}" append="false"><PatternLayout pattern="%m%n"/></File>
+    <Failover name="OUT" primary="PRIMARY"><Failovers><AppenderRef ref="FALLBACK"/></Failovers></Failover>
+  </Appenders>
+  <Loggers>
+    <Root level="INFO"><AppenderRef ref="OUT"/></Root>
+  </Loggers>
+</Configuration>

@@ -1,0 +1,33 @@
+version	variant	position	filter	expected	results (calls 1-6, P passes, D dropped) x runs	verdict	messageFactory
+2.24.0	default	appender	reporter	PPDDDD	DPDDDD x5 	WRONG	ReusableMessageFactory
+2.24.0	default	appender	rawkinds	PPPPPP	DPPPPP x5 	WRONG	ReusableMessageFactory
+2.24.0	default	appender	rawdeny	DDPPPP	PDPPPP x5 	WRONG	ReusableMessageFactory
+2.24.0	default	appender	formatted	PPPPPP	PPPPPP x5 	as documented	ReusableMessageFactory
+2.24.0	default	appenderref	reporter	PPDDDD	DPDDDD x5 	WRONG	ReusableMessageFactory
+2.24.0	default	appenderref	rawkinds	PPPPPP	DPPPPP x5 	WRONG	ReusableMessageFactory
+2.24.0	default	appenderref	rawdeny	DDPPPP	PDPPPP x5 	WRONG	ReusableMessageFactory
+2.24.0	default	appenderref	formatted	PPPPPP	PPPPPP x5 	as documented	ReusableMessageFactory
+2.24.0	default	logger	reporter	PPDDDD	DPDDDD x5 	WRONG	ReusableMessageFactory
+2.24.0	default	logger	rawkinds	PPPPPP	DPPPPP x5 	WRONG	ReusableMessageFactory
+2.24.0	default	logger	rawdeny	DDPPPP	PDPPPP x5 	WRONG	ReusableMessageFactory
+2.24.0	default	logger	formatted	PPPPPP	PPPPPP x5 	as documented	ReusableMessageFactory
+2.24.0	default	context	reporter	PPDDDD	PPDDDD x5 	as documented	ReusableMessageFactory
+2.24.0	default	context	rawkinds	PPPPPP	PPPPPP x5 	as documented	ReusableMessageFactory
+2.24.0	default	context	rawdeny	DDPPPP	DDPPPP x5 	as documented	ReusableMessageFactory
+2.24.0	default	context	formatted	PPPPPP	PPDPPP x5 	WRONG	ReusableMessageFactory
+2.24.0	async	appender	reporter	PPDDDD	DPDDDD x5 	WRONG	ReusableMessageFactory
+2.24.0	async	appender	rawkinds	PPPPPP	DPPPPP x5 	WRONG	ReusableMessageFactory
+2.24.0	async	appender	rawdeny	DDPPPP	PDPPPP x5 	WRONG	ReusableMessageFactory
+2.24.0	async	appender	formatted	PPPPPP	PPPPPP x5 	as documented	ReusableMessageFactory
+2.24.0	async	appenderref	reporter	PPDDDD	DPDDDD x5 	WRONG	ReusableMessageFactory
+2.24.0	async	appenderref	rawkinds	PPPPPP	DPPPPP x5 	WRONG	ReusableMessageFactory
+2.24.0	async	appenderref	rawdeny	DDPPPP	PDPPPP x5 	WRONG	ReusableMessageFactory
+2.24.0	async	appenderref	formatted	PPPPPP	PPPPPP x5 	as documented	ReusableMessageFactory
+2.24.0	async	logger	reporter	PPDDDD	DPDDDD x5 	WRONG	ReusableMessageFactory
+2.24.0	async	logger	rawkinds	PPPPPP	DPPPPP x5 	WRONG	ReusableMessageFactory
+2.24.0	async	logger	rawdeny	DDPPPP	PDPPPP x5 	WRONG	ReusableMessageFactory
+2.24.0	async	logger	formatted	PPPPPP	PPPPPP x5 	as documented	ReusableMessageFactory
+2.24.0	async	context	reporter	PPDDDD	PPDDDD x5 	as documented	ReusableMessageFactory
+2.24.0	async	context	rawkinds	PPPPPP	PPPPPP x5 	as documented	ReusableMessageFactory
+2.24.0	async	context	rawdeny	DDPPPP	DDPPPP x5 	as documented	ReusableMessageFactory
+2.24.0	async	context	formatted	PPPPPP	PPDPPP x5 	WRONG	ReusableMessageFactory

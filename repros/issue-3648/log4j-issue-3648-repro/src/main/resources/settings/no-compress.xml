@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration>
+    <Properties>
+        <Property name="baseDir">log</Property>
+    </Properties>
+    <Appenders>
+        <RollingFile name="FILE"
+                     fileName="${baseDir}/app.log"
+                     filePattern="${baseDir}/app.%d{MM-dd-yyyy-HH-mm-ss}.%i.log"
+                     >
+            <Policies>
+                <SizeBasedTriggeringPolicy size="1 MB"/>
+                <TimeBasedTriggeringPolicy interval="1"/>
+            </Policies>
+            <DefaultRolloverStrategy/>
+        </RollingFile>
+    </Appenders>
+    <Loggers>
+        <Root level="TRACE">
+            <AppenderRef ref="FILE"/>
+        </Root>
+    </Loggers>
+</Configuration>

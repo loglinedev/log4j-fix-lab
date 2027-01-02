@@ -1,0 +1,27 @@
+2026-12-29T17:59:50.462190Z main DEBUG Setting prev file time to 2026-12-29T23:29:50.000+0530
+2026-12-29T17:59:50.463016Z main DEBUG LastRollForFile 2026-12-29T23:29:00.000+0530, LastRegularRole 2026-12-29T23:29:00.000+0530
+2026-12-29T17:59:50.463095Z main DEBUG Setting prev file time to 2026-12-29T23:29:00.000+0530
+2026-12-29T17:59:50.464266Z main DEBUG Log4j2 ConfigurationScheduler scheduled cron expression 0 * * * * ? to fire at 2026-12-29T23:30:00.000+0530
+2026-12-29T17:59:50.470318Z main DEBUG Setting prev file time to 2026-12-29T23:29:50.000+0530
+2026-12-29T17:59:50.470644Z main DEBUG LastRollForFile 2026-12-29T23:29:00.000+0530, LastRegularRole 2026-12-29T23:29:00.000+0530
+2026-12-29T17:59:50.470701Z main DEBUG Setting prev file time to 2026-12-29T23:29:00.000+0530
+2026-12-29T17:59:50.470939Z main DEBUG Log4j2 ConfigurationScheduler scheduled cron expression 0 * * * * ? to fire at 2026-12-29T23:30:00.000+0530
+2026-12-29T17:59:50.473247Z main DEBUG Setting prev file time to 2026-12-29T23:29:50.000+0530
+2026-12-29T17:59:50.473608Z main DEBUG LastRollForFile 2026-12-29T23:29:00.000+0530, LastRegularRole 2026-12-29T23:29:00.000+0530
+2026-12-29T17:59:50.473672Z main DEBUG Setting prev file time to 2026-12-29T23:29:00.000+0530
+2026-12-29T17:59:50.473883Z main DEBUG Log4j2 ConfigurationScheduler scheduled cron expression 0 * * * * ? to fire at 2026-12-29T23:30:00.000+0530
+2026-12-29T17:59:50.476037Z main DEBUG Setting prev file time to 1970-01-01T05:30:00.000+0530
+2026-12-29T17:59:50.477930Z main DEBUG LastRollForFile null, LastRegularRole 2026-12-29T23:29:00.000+0530
+2026-12-29T17:59:50.477992Z main DEBUG Setting prev file time to 2026-12-29T23:29:00.000+0530
+2026-12-29T17:59:50.478213Z main DEBUG Log4j2 ConfigurationScheduler scheduled cron expression 0 * * * * ? to fire at 2026-12-29T23:30:00.000+0530
+2026-12-29T17:59:50.481175Z main DEBUG Setting prev file time to 2026-12-29T23:29:50.000+0530
+2026-12-29T17:59:50.488702Z main DEBUG Setting prev file time to 2026-12-29T23:29:50.000+0530
+2026-12-29T18:00:00.012622Z Log4j2-TF-2-Scheduled-2 DEBUG Setting prev file time to 2026-12-29T23:29:00.000+0530
+2026-12-29T18:00:00.012695Z Log4j2-TF-2-Scheduled-1 DEBUG Setting prev file time to 2026-12-29T23:29:00.000+0530
+2026-12-29T18:00:00.014437Z Log4j2-TF-2-Scheduled-4 DEBUG Setting prev file time to 2026-12-29T23:29:00.000+0530
+2026-12-29T18:00:00.015455Z Log4j2-TF-2-Scheduled-3 DEBUG Setting prev file time to 2026-12-29T23:29:00.000+0530
+2026-12-29T18:00:00.023077Z Log4j2-TF-2-Scheduled-3 DEBUG RollingFileManager executing synchronous FileRenameAction[../output/reach-2.26.1/settings/run-3/s1-restart-same-minute/logs/cron-default/app.log to ../output/reach-2.26.1/settings/run-3/s1-restart-same-minute/logs/cron-default/app.log.2026-12-29-23-29, renameEmptyFiles=false]
+2026-12-29T18:00:00.024120Z Log4j2-TF-2-Scheduled-4 DEBUG RollingFileManager executing synchronous FileRenameAction[../output/reach-2.26.1/settings/run-3/s1-restart-same-minute/logs/cron-startup/app.log to ../output/reach-2.26.1/settings/run-3/s1-restart-same-minute/logs/cron-startup/app.log.2026-12-29-23-29, renameEmptyFiles=false]
+2026-12-29T18:00:00.025879Z Log4j2-TF-2-Scheduled-2 DEBUG RollingFileManager executing synchronous FileRenameAction[../output/reach-2.26.1/settings/run-3/s1-restart-same-minute/logs/cron-startup-index/app.log to ../output/reach-2.26.1/settings/run-3/s1-restart-same-minute/logs/cron-startup-index/app.log.2026-12-29-23-29.1, renameEmptyFiles=false]
+2026-12-29T18:00:00.049953Z main DEBUG RollingFileManager executing synchronous FileRenameAction[../output/reach-2.26.1/settings/run-3/s1-restart-same-minute/logs/time-based/app.log to ../output/reach-2.26.1/settings/run-3/s1-restart-same-minute/logs/time-based/app.log.2026-12-29-23-29, renameEmptyFiles=false]
+2026-12-29T18:00:00.053503Z main DEBUG RollingFileManager executing synchronous FileRenameAction[../output/reach-2.26.1/settings/run-3/s1-restart-same-minute/logs/startup-time-index/app.log to ../output/reach-2.26.1/settings/run-3/s1-restart-same-minute/logs/startup-time-index/app.log.2026-12-29-23-29.1, renameEmptyFiles=false]

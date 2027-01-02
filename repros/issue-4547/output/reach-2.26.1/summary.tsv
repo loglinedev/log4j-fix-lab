@@ -1,0 +1,81 @@
+version	variant	position	filter	expected	results (calls 1-6, P passes, D dropped) x runs	verdict	messageFactory
+2.26.1	default	appender	reporter	PPDDDD	DPDDDD x5 	WRONG	ReusableMessageFactory
+2.26.1	default	appender	rawkinds	PPPPPP	DPPPPP x5 	WRONG	ReusableMessageFactory
+2.26.1	default	appender	rawdeny	DDPPPP	PDPPPP x5 	WRONG	ReusableMessageFactory
+2.26.1	default	appender	formatted	PPPPPP	PPPPPP x5 	as documented	ReusableMessageFactory
+2.26.1	default	appenderref	reporter	PPDDDD	DPDDDD x5 	WRONG	ReusableMessageFactory
+2.26.1	default	appenderref	rawkinds	PPPPPP	DPPPPP x5 	WRONG	ReusableMessageFactory
+2.26.1	default	appenderref	rawdeny	DDPPPP	PDPPPP x5 	WRONG	ReusableMessageFactory
+2.26.1	default	appenderref	formatted	PPPPPP	PPPPPP x5 	as documented	ReusableMessageFactory
+2.26.1	default	logger	reporter	PPDDDD	DPDDDD x5 	WRONG	ReusableMessageFactory
+2.26.1	default	logger	rawkinds	PPPPPP	DPPPPP x5 	WRONG	ReusableMessageFactory
+2.26.1	default	logger	rawdeny	DDPPPP	PDPPPP x5 	WRONG	ReusableMessageFactory
+2.26.1	default	logger	formatted	PPPPPP	PPPPPP x5 	as documented	ReusableMessageFactory
+2.26.1	default	context	reporter	PPDDDD	PPDDDD x5 	as documented	ReusableMessageFactory
+2.26.1	default	context	rawkinds	PPPPPP	PPPPPP x5 	as documented	ReusableMessageFactory
+2.26.1	default	context	rawdeny	DDPPPP	DDPPPP x5 	as documented	ReusableMessageFactory
+2.26.1	default	context	formatted	PPPPPP	PPDPPP x5 	WRONG	ReusableMessageFactory
+2.26.1	async	appender	reporter	PPDDDD	DPDDDD x5 	WRONG	ReusableMessageFactory
+2.26.1	async	appender	rawkinds	PPPPPP	DPPPPP x5 	WRONG	ReusableMessageFactory
+2.26.1	async	appender	rawdeny	DDPPPP	PDPPPP x5 	WRONG	ReusableMessageFactory
+2.26.1	async	appender	formatted	PPPPPP	PPPPPP x5 	as documented	ReusableMessageFactory
+2.26.1	async	appenderref	reporter	PPDDDD	DPDDDD x5 	WRONG	ReusableMessageFactory
+2.26.1	async	appenderref	rawkinds	PPPPPP	DPPPPP x5 	WRONG	ReusableMessageFactory
+2.26.1	async	appenderref	rawdeny	DDPPPP	PDPPPP x5 	WRONG	ReusableMessageFactory
+2.26.1	async	appenderref	formatted	PPPPPP	PPPPPP x5 	as documented	ReusableMessageFactory
+2.26.1	async	logger	reporter	PPDDDD	DPDDDD x5 	WRONG	ReusableMessageFactory
+2.26.1	async	logger	rawkinds	PPPPPP	DPPPPP x5 	WRONG	ReusableMessageFactory
+2.26.1	async	logger	rawdeny	DDPPPP	PDPPPP x5 	WRONG	ReusableMessageFactory
+2.26.1	async	logger	formatted	PPPPPP	PPPPPP x5 	as documented	ReusableMessageFactory
+2.26.1	async	context	reporter	PPDDDD	PPDDDD x5 	as documented	ReusableMessageFactory
+2.26.1	async	context	rawkinds	PPPPPP	PPPPPP x5 	as documented	ReusableMessageFactory
+2.26.1	async	context	rawdeny	DDPPPP	DDPPPP x5 	as documented	ReusableMessageFactory
+2.26.1	async	context	formatted	PPPPPP	PPDPPP x5 	WRONG	ReusableMessageFactory
+2.26.1	threadlocals-off	appender	reporter	PPDDDD	PPDDDD x5 	as documented	ParameterizedMessageFactory
+2.26.1	threadlocals-off	appender	rawkinds	PPPPPP	PPPPPP x5 	as documented	ParameterizedMessageFactory
+2.26.1	threadlocals-off	appender	rawdeny	DDPPPP	DDPPPP x5 	as documented	ParameterizedMessageFactory
+2.26.1	threadlocals-off	appender	formatted	PPPPPP	PPPPPP x5 	as documented	ParameterizedMessageFactory
+2.26.1	threadlocals-off	appenderref	reporter	PPDDDD	PPDDDD x5 	as documented	ParameterizedMessageFactory
+2.26.1	threadlocals-off	appenderref	rawkinds	PPPPPP	PPPPPP x5 	as documented	ParameterizedMessageFactory
+2.26.1	threadlocals-off	appenderref	rawdeny	DDPPPP	DDPPPP x5 	as documented	ParameterizedMessageFactory
+2.26.1	threadlocals-off	appenderref	formatted	PPPPPP	PPPPPP x5 	as documented	ParameterizedMessageFactory
+2.26.1	threadlocals-off	logger	reporter	PPDDDD	PPDDDD x5 	as documented	ParameterizedMessageFactory
+2.26.1	threadlocals-off	logger	rawkinds	PPPPPP	PPPPPP x5 	as documented	ParameterizedMessageFactory
+2.26.1	threadlocals-off	logger	rawdeny	DDPPPP	DDPPPP x5 	as documented	ParameterizedMessageFactory
+2.26.1	threadlocals-off	logger	formatted	PPPPPP	PPPPPP x5 	as documented	ParameterizedMessageFactory
+2.26.1	threadlocals-off	context	reporter	PPDDDD	PPDDDD x5 	as documented	ParameterizedMessageFactory
+2.26.1	threadlocals-off	context	rawkinds	PPPPPP	PPPPPP x5 	as documented	ParameterizedMessageFactory
+2.26.1	threadlocals-off	context	rawdeny	DDPPPP	DDPPPP x5 	as documented	ParameterizedMessageFactory
+2.26.1	threadlocals-off	context	formatted	PPPPPP	PPDPPP x5 	WRONG	ParameterizedMessageFactory
+2.26.1	webapp	appender	reporter	PPDDDD	PPDDDD x5 	as documented	ParameterizedMessageFactory
+2.26.1	webapp	appender	rawkinds	PPPPPP	PPPPPP x5 	as documented	ParameterizedMessageFactory
+2.26.1	webapp	appender	rawdeny	DDPPPP	DDPPPP x5 	as documented	ParameterizedMessageFactory
+2.26.1	webapp	appender	formatted	PPPPPP	PPPPPP x5 	as documented	ParameterizedMessageFactory
+2.26.1	webapp	appenderref	reporter	PPDDDD	PPDDDD x5 	as documented	ParameterizedMessageFactory
+2.26.1	webapp	appenderref	rawkinds	PPPPPP	PPPPPP x5 	as documented	ParameterizedMessageFactory
+2.26.1	webapp	appenderref	rawdeny	DDPPPP	DDPPPP x5 	as documented	ParameterizedMessageFactory
+2.26.1	webapp	appenderref	formatted	PPPPPP	PPPPPP x5 	as documented	ParameterizedMessageFactory
+2.26.1	webapp	logger	reporter	PPDDDD	PPDDDD x5 	as documented	ParameterizedMessageFactory
+2.26.1	webapp	logger	rawkinds	PPPPPP	PPPPPP x5 	as documented	ParameterizedMessageFactory
+2.26.1	webapp	logger	rawdeny	DDPPPP	DDPPPP x5 	as documented	ParameterizedMessageFactory
+2.26.1	webapp	logger	formatted	PPPPPP	PPPPPP x5 	as documented	ParameterizedMessageFactory
+2.26.1	webapp	context	reporter	PPDDDD	PPDDDD x5 	as documented	ParameterizedMessageFactory
+2.26.1	webapp	context	rawkinds	PPPPPP	PPPPPP x5 	as documented	ParameterizedMessageFactory
+2.26.1	webapp	context	rawdeny	DDPPPP	DDPPPP x5 	as documented	ParameterizedMessageFactory
+2.26.1	webapp	context	formatted	PPPPPP	PPDPPP x5 	WRONG	ParameterizedMessageFactory
+2.26.1	messagefactory	appender	reporter	PPDDDD	PPDDDD x5 	as documented	ParameterizedMessageFactory
+2.26.1	messagefactory	appender	rawkinds	PPPPPP	PPPPPP x5 	as documented	ParameterizedMessageFactory
+2.26.1	messagefactory	appender	rawdeny	DDPPPP	DDPPPP x5 	as documented	ParameterizedMessageFactory
+2.26.1	messagefactory	appender	formatted	PPPPPP	PPPPPP x5 	as documented	ParameterizedMessageFactory
+2.26.1	messagefactory	appenderref	reporter	PPDDDD	PPDDDD x5 	as documented	ParameterizedMessageFactory
+2.26.1	messagefactory	appenderref	rawkinds	PPPPPP	PPPPPP x5 	as documented	ParameterizedMessageFactory
+2.26.1	messagefactory	appenderref	rawdeny	DDPPPP	DDPPPP x5 	as documented	ParameterizedMessageFactory
+2.26.1	messagefactory	appenderref	formatted	PPPPPP	PPPPPP x5 	as documented	ParameterizedMessageFactory
+2.26.1	messagefactory	logger	reporter	PPDDDD	PPDDDD x5 	as documented	ParameterizedMessageFactory
+2.26.1	messagefactory	logger	rawkinds	PPPPPP	PPPPPP x5 	as documented	ParameterizedMessageFactory
+2.26.1	messagefactory	logger	rawdeny	DDPPPP	DDPPPP x5 	as documented	ParameterizedMessageFactory
+2.26.1	messagefactory	logger	formatted	PPPPPP	PPPPPP x5 	as documented	ParameterizedMessageFactory
+2.26.1	messagefactory	context	reporter	PPDDDD	PPDDDD x5 	as documented	ParameterizedMessageFactory
+2.26.1	messagefactory	context	rawkinds	PPPPPP	PPPPPP x5 	as documented	ParameterizedMessageFactory
+2.26.1	messagefactory	context	rawdeny	DDPPPP	DDPPPP x5 	as documented	ParameterizedMessageFactory
+2.26.1	messagefactory	context	formatted	PPPPPP	PPDPPP x5 	WRONG	ParameterizedMessageFactory

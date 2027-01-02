@@ -1,0 +1,269 @@
+date: 2026-12-29 22:11:06 IST
+java: openjdk version "17.0.14" 2025-01-21
+jar: log4j-api-2.20.0.jar sha256 2f43eea679ea66f14ca0f13fec2a8600ac124f5a5231dcb4df8393eddcb97550
+jar: log4j-core-2.20.0.jar sha256 6137df848cdaed9f4d5076f75513c6c85da80b953f4e7acca38098b770763f55
+== double-stop file run 1
+Caused by: java.io.IOException: Stream Closed
+Caused by: java.io.IOException: Stream Closed
+Caused by: java.io.IOException: Stream Closed
+statusErrorLines=0
+RESULT scenario=double-stop kind=file LOST expected=10 found=0 linesInFiles=20 thrown=none
+== double-stop file run 2
+Caused by: java.io.IOException: Stream Closed
+Caused by: java.io.IOException: Stream Closed
+Caused by: java.io.IOException: Stream Closed
+statusErrorLines=0
+RESULT scenario=double-stop kind=file LOST expected=10 found=0 linesInFiles=20 thrown=none
+== double-stop file run 3
+Caused by: java.io.IOException: Stream Closed
+Caused by: java.io.IOException: Stream Closed
+Caused by: java.io.IOException: Stream Closed
+statusErrorLines=0
+RESULT scenario=double-stop kind=file LOST expected=10 found=0 linesInFiles=20 thrown=none
+== double-stop file run 4
+Caused by: java.io.IOException: Stream Closed
+Caused by: java.io.IOException: Stream Closed
+Caused by: java.io.IOException: Stream Closed
+statusErrorLines=0
+RESULT scenario=double-stop kind=file LOST expected=10 found=0 linesInFiles=20 thrown=none
+== double-stop file run 5
+Caused by: java.io.IOException: Stream Closed
+Caused by: java.io.IOException: Stream Closed
+Caused by: java.io.IOException: Stream Closed
+statusErrorLines=0
+RESULT scenario=double-stop kind=file LOST expected=10 found=0 linesInFiles=20 thrown=none
+== double-stop rolling run 1
+Caused by: java.io.IOException: Stream Closed
+Caused by: java.io.IOException: Stream Closed
+Caused by: java.io.IOException: Stream Closed
+statusErrorLines=0
+RESULT scenario=double-stop kind=rolling LOST expected=10 found=0 linesInFiles=20 thrown=none
+== double-stop rolling run 2
+Caused by: java.io.IOException: Stream Closed
+Caused by: java.io.IOException: Stream Closed
+Caused by: java.io.IOException: Stream Closed
+statusErrorLines=0
+RESULT scenario=double-stop kind=rolling LOST expected=10 found=0 linesInFiles=20 thrown=none
+== double-stop rolling run 3
+Caused by: java.io.IOException: Stream Closed
+Caused by: java.io.IOException: Stream Closed
+Caused by: java.io.IOException: Stream Closed
+statusErrorLines=0
+RESULT scenario=double-stop kind=rolling LOST expected=10 found=0 linesInFiles=20 thrown=none
+== double-stop rolling run 4
+Caused by: java.io.IOException: Stream Closed
+Caused by: java.io.IOException: Stream Closed
+Caused by: java.io.IOException: Stream Closed
+statusErrorLines=0
+RESULT scenario=double-stop kind=rolling LOST expected=10 found=0 linesInFiles=20 thrown=none
+== double-stop rolling run 5
+Caused by: java.io.IOException: Stream Closed
+Caused by: java.io.IOException: Stream Closed
+Caused by: java.io.IOException: Stream Closed
+statusErrorLines=0
+RESULT scenario=double-stop kind=rolling LOST expected=10 found=0 linesInFiles=20 thrown=none
+== single-stop file run 1
+statusErrorLines=0
+RESULT scenario=single-stop kind=file OK expected=10 found=10 linesInFiles=30 thrown=none
+== single-stop file run 2
+statusErrorLines=0
+RESULT scenario=single-stop kind=file OK expected=10 found=10 linesInFiles=30 thrown=none
+== single-stop file run 3
+statusErrorLines=0
+RESULT scenario=single-stop kind=file OK expected=10 found=10 linesInFiles=30 thrown=none
+== single-stop file run 4
+statusErrorLines=0
+RESULT scenario=single-stop kind=file OK expected=10 found=10 linesInFiles=30 thrown=none
+== single-stop file run 5
+statusErrorLines=0
+RESULT scenario=single-stop kind=file OK expected=10 found=10 linesInFiles=30 thrown=none
+== single-stop rolling run 1
+statusErrorLines=0
+RESULT scenario=single-stop kind=rolling OK expected=10 found=10 linesInFiles=30 thrown=none
+== single-stop rolling run 2
+statusErrorLines=0
+RESULT scenario=single-stop kind=rolling OK expected=10 found=10 linesInFiles=30 thrown=none
+== single-stop rolling run 3
+statusErrorLines=0
+RESULT scenario=single-stop kind=rolling OK expected=10 found=10 linesInFiles=30 thrown=none
+== single-stop rolling run 4
+statusErrorLines=0
+RESULT scenario=single-stop kind=rolling OK expected=10 found=10 linesInFiles=30 thrown=none
+== single-stop rolling run 5
+statusErrorLines=0
+RESULT scenario=single-stop kind=rolling OK expected=10 found=10 linesInFiles=30 thrown=none
+== shutdown-only file run 1
+statusErrorLines=0
+RESULT scenario=shutdown-only kind=file OK expected=20 found=20 linesInFiles=20 thrown=none
+== shutdown-only file run 2
+statusErrorLines=0
+RESULT scenario=shutdown-only kind=file OK expected=20 found=20 linesInFiles=20 thrown=none
+== shutdown-only file run 3
+statusErrorLines=0
+RESULT scenario=shutdown-only kind=file OK expected=20 found=20 linesInFiles=20 thrown=none
+== shutdown-only file run 4
+statusErrorLines=0
+RESULT scenario=shutdown-only kind=file OK expected=20 found=20 linesInFiles=20 thrown=none
+== shutdown-only file run 5
+statusErrorLines=0
+RESULT scenario=shutdown-only kind=file OK expected=20 found=20 linesInFiles=20 thrown=none
+== shutdown-only rolling run 1
+statusErrorLines=0
+RESULT scenario=shutdown-only kind=rolling OK expected=20 found=20 linesInFiles=20 thrown=none
+== shutdown-only rolling run 2
+statusErrorLines=0
+RESULT scenario=shutdown-only kind=rolling OK expected=20 found=20 linesInFiles=20 thrown=none
+== shutdown-only rolling run 3
+statusErrorLines=0
+RESULT scenario=shutdown-only kind=rolling OK expected=20 found=20 linesInFiles=20 thrown=none
+== shutdown-only rolling run 4
+statusErrorLines=0
+RESULT scenario=shutdown-only kind=rolling OK expected=20 found=20 linesInFiles=20 thrown=none
+== shutdown-only rolling run 5
+statusErrorLines=0
+RESULT scenario=shutdown-only kind=rolling OK expected=20 found=20 linesInFiles=20 thrown=none
+== reconfigure file run 1
+statusErrorLines=0
+RESULT scenario=reconfigure kind=file OK expected=20 found=20 linesInFiles=40 thrown=none
+== reconfigure file run 2
+statusErrorLines=0
+RESULT scenario=reconfigure kind=file OK expected=20 found=20 linesInFiles=40 thrown=none
+== reconfigure file run 3
+statusErrorLines=0
+RESULT scenario=reconfigure kind=file OK expected=20 found=20 linesInFiles=40 thrown=none
+== reconfigure file run 4
+statusErrorLines=0
+RESULT scenario=reconfigure kind=file OK expected=20 found=20 linesInFiles=40 thrown=none
+== reconfigure file run 5
+statusErrorLines=0
+RESULT scenario=reconfigure kind=file OK expected=20 found=20 linesInFiles=40 thrown=none
+== reconfigure rolling run 1
+statusErrorLines=0
+RESULT scenario=reconfigure kind=rolling OK expected=20 found=20 linesInFiles=40 thrown=none
+== reconfigure rolling run 2
+statusErrorLines=0
+RESULT scenario=reconfigure kind=rolling OK expected=20 found=20 linesInFiles=40 thrown=none
+== reconfigure rolling run 3
+statusErrorLines=0
+RESULT scenario=reconfigure kind=rolling OK expected=20 found=20 linesInFiles=40 thrown=none
+== reconfigure rolling run 4
+statusErrorLines=0
+RESULT scenario=reconfigure kind=rolling OK expected=20 found=20 linesInFiles=40 thrown=none
+== reconfigure rolling run 5
+statusErrorLines=0
+RESULT scenario=reconfigure kind=rolling OK expected=20 found=20 linesInFiles=40 thrown=none
+== two-contexts-shutdown-twice file run 1
+statusErrorLines=0
+RESULT scenario=two-contexts-shutdown-twice kind=file OK expected=10 found=10 linesInFiles=30 thrown=none
+== two-contexts-shutdown-twice file run 2
+statusErrorLines=0
+RESULT scenario=two-contexts-shutdown-twice kind=file OK expected=10 found=10 linesInFiles=30 thrown=none
+== two-contexts-shutdown-twice file run 3
+statusErrorLines=0
+RESULT scenario=two-contexts-shutdown-twice kind=file OK expected=10 found=10 linesInFiles=30 thrown=none
+== two-contexts-shutdown-twice file run 4
+statusErrorLines=0
+RESULT scenario=two-contexts-shutdown-twice kind=file OK expected=10 found=10 linesInFiles=30 thrown=none
+== two-contexts-shutdown-twice file run 5
+statusErrorLines=0
+RESULT scenario=two-contexts-shutdown-twice kind=file OK expected=10 found=10 linesInFiles=30 thrown=none
+== two-contexts-shutdown-twice rolling run 1
+statusErrorLines=0
+RESULT scenario=two-contexts-shutdown-twice kind=rolling OK expected=10 found=10 linesInFiles=30 thrown=none
+== two-contexts-shutdown-twice rolling run 2
+statusErrorLines=0
+RESULT scenario=two-contexts-shutdown-twice kind=rolling OK expected=10 found=10 linesInFiles=30 thrown=none
+== two-contexts-shutdown-twice rolling run 3
+statusErrorLines=0
+RESULT scenario=two-contexts-shutdown-twice kind=rolling OK expected=10 found=10 linesInFiles=30 thrown=none
+== two-contexts-shutdown-twice rolling run 4
+statusErrorLines=0
+RESULT scenario=two-contexts-shutdown-twice kind=rolling OK expected=10 found=10 linesInFiles=30 thrown=none
+== two-contexts-shutdown-twice rolling run 5
+statusErrorLines=0
+RESULT scenario=two-contexts-shutdown-twice kind=rolling OK expected=10 found=10 linesInFiles=30 thrown=none
+== routing-idle-purge file run 1
+DEBUG StatusConsoleListener Deleting route with a key 
+DEBUG StatusConsoleListener Stopping appender F-a
+statusErrorLines=0
+RESULT scenario=routing-idle-purge kind=file OK expected=27 found=27 linesInFiles=27 thrown=none
+== routing-idle-purge file run 2
+DEBUG StatusConsoleListener Deleting route with a key 
+DEBUG StatusConsoleListener Stopping appender F-a
+statusErrorLines=0
+RESULT scenario=routing-idle-purge kind=file OK expected=27 found=27 linesInFiles=27 thrown=none
+== routing-idle-purge file run 3
+DEBUG StatusConsoleListener Deleting route with a key 
+DEBUG StatusConsoleListener Stopping appender F-a
+statusErrorLines=0
+RESULT scenario=routing-idle-purge kind=file OK expected=27 found=27 linesInFiles=27 thrown=none
+== routing-idle-purge file run 4
+DEBUG StatusConsoleListener Deleting route with a key 
+DEBUG StatusConsoleListener Stopping appender F-a
+statusErrorLines=0
+RESULT scenario=routing-idle-purge kind=file OK expected=27 found=27 linesInFiles=27 thrown=none
+== routing-idle-purge file run 5
+DEBUG StatusConsoleListener Deleting route with a key 
+DEBUG StatusConsoleListener Stopping appender F-a
+statusErrorLines=0
+RESULT scenario=routing-idle-purge kind=file OK expected=27 found=27 linesInFiles=27 thrown=none
+== guarded-double-stop file run 1
+statusErrorLines=0
+RESULT scenario=guarded-double-stop kind=file OK expected=10 found=10 linesInFiles=30 thrown=none
+== guarded-double-stop file run 2
+statusErrorLines=0
+RESULT scenario=guarded-double-stop kind=file OK expected=10 found=10 linesInFiles=30 thrown=none
+== guarded-double-stop file run 3
+statusErrorLines=0
+RESULT scenario=guarded-double-stop kind=file OK expected=10 found=10 linesInFiles=30 thrown=none
+== guarded-double-stop file run 4
+statusErrorLines=0
+RESULT scenario=guarded-double-stop kind=file OK expected=10 found=10 linesInFiles=30 thrown=none
+== guarded-double-stop file run 5
+statusErrorLines=0
+RESULT scenario=guarded-double-stop kind=file OK expected=10 found=10 linesInFiles=30 thrown=none
+== guarded-double-stop rolling run 1
+statusErrorLines=0
+RESULT scenario=guarded-double-stop kind=rolling OK expected=10 found=10 linesInFiles=30 thrown=none
+== guarded-double-stop rolling run 2
+statusErrorLines=0
+RESULT scenario=guarded-double-stop kind=rolling OK expected=10 found=10 linesInFiles=30 thrown=none
+== guarded-double-stop rolling run 3
+statusErrorLines=0
+RESULT scenario=guarded-double-stop kind=rolling OK expected=10 found=10 linesInFiles=30 thrown=none
+== guarded-double-stop rolling run 4
+statusErrorLines=0
+RESULT scenario=guarded-double-stop kind=rolling OK expected=10 found=10 linesInFiles=30 thrown=none
+== guarded-double-stop rolling run 5
+statusErrorLines=0
+RESULT scenario=guarded-double-stop kind=rolling OK expected=10 found=10 linesInFiles=30 thrown=none
+== remove-appender-twice file run 1
+statusErrorLines=0
+RESULT scenario=remove-appender-twice kind=file OK expected=10 found=10 linesInFiles=30 thrown=none
+== remove-appender-twice file run 2
+statusErrorLines=0
+RESULT scenario=remove-appender-twice kind=file OK expected=10 found=10 linesInFiles=30 thrown=none
+== remove-appender-twice file run 3
+statusErrorLines=0
+RESULT scenario=remove-appender-twice kind=file OK expected=10 found=10 linesInFiles=30 thrown=none
+== remove-appender-twice file run 4
+statusErrorLines=0
+RESULT scenario=remove-appender-twice kind=file OK expected=10 found=10 linesInFiles=30 thrown=none
+== remove-appender-twice file run 5
+statusErrorLines=0
+RESULT scenario=remove-appender-twice kind=file OK expected=10 found=10 linesInFiles=30 thrown=none
+== remove-appender-twice rolling run 1
+statusErrorLines=0
+RESULT scenario=remove-appender-twice kind=rolling OK expected=10 found=10 linesInFiles=30 thrown=none
+== remove-appender-twice rolling run 2
+statusErrorLines=0
+RESULT scenario=remove-appender-twice kind=rolling OK expected=10 found=10 linesInFiles=30 thrown=none
+== remove-appender-twice rolling run 3
+statusErrorLines=0
+RESULT scenario=remove-appender-twice kind=rolling OK expected=10 found=10 linesInFiles=30 thrown=none
+== remove-appender-twice rolling run 4
+statusErrorLines=0
+RESULT scenario=remove-appender-twice kind=rolling OK expected=10 found=10 linesInFiles=30 thrown=none
+== remove-appender-twice rolling run 5
+statusErrorLines=0
+RESULT scenario=remove-appender-twice kind=rolling OK expected=10 found=10 linesInFiles=30 thrown=none

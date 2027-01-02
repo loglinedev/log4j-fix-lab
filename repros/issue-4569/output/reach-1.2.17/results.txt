@@ -1,0 +1,15 @@
+CELL reporter | main finished 5 of 5 | early logger's line written 5 of 5
+CELL compat-reset-configure | main finished 5 of 5 | early logger's line written 5 of 5 | late logger's line written 5 of 5
+CELL compat-basic-reset-configure | main finished 5 of 5 | early logger's line written 5 of 5 | late logger's line written 5 of 5
+CELL compat-reset-key-file | main finished 5 of 5 | early logger's line written 5 of 5 | late logger's line written 5 of 5
+CELL compat-reset-dom-configure | main finished 5 of 5 | early logger's line written 5 of 5 | late logger's line written 5 of 5
+CELL compat-classpath-startup-reset-configure | main finished 5 of 5 | early logger's line written 5 of 5 | late logger's line written 5 of 5
+CELL compat-classpath-startup-reset-key | main finished 5 of 5 | early logger's line written 5 of 5 | late logger's line written 5 of 5
+CELL l1config-startup-reset-only | main finished 5 of 5 | early logger's line written 0 of 5 | late logger's line written 0 of 5
+CELL l1config-startup-reset-key | main finished 5 of 5 | early logger's line written 5 of 5 | late logger's line written 5 of 5
+CELL l1config-startup-reset-configure | main finished 5 of 5 | early logger's line written 5 of 5 | late logger's line written 5 of 5
+CELL l2config-reset-only | not run: a Log4j 2 configuration file does not apply to Log4j 1.2.17
+CELL l2config-reset-configure | not run: a Log4j 2 configuration file does not apply to Log4j 1.2.17
+CELL workaround-compat-configure-no-reset | main finished 5 of 5 | early logger's line written 5 of 5 | late logger's line written 5 of 5
+CELL workaround-compat-reset-configure-refetch | main finished 5 of 5 | early logger's line written 5 of 5 | late logger's line written 5 of 5 | re-fetched logger's line written 5 of 5
+CELL control-l2config-no-reset | not run: a Log4j 2 configuration file does not apply to Log4j 1.2.17

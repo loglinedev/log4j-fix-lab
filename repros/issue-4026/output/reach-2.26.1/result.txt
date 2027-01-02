@@ -1,0 +1,61 @@
+date: 2026-12-29 22:38:35 IST
+jars: log4j-api-2.26.1.jar log4j-core-2.26.1.jar
+sha256: f1810a4704ccce019d02bba029dc02a4f2ac0c997f647b465e7d409c1927f822 log4j-api-2.26.1.jar
+sha256: 2ec8c3bf5a6d7c89be8620116a2fc973f7dda1ad0261ad393c4d4726edfd3dcb log4j-core-2.26.1.jar
+java: openjdk version "21.0.12.1" 2026-08-18 LTS
+events per run: 100, runs per setting: 5
+run 1 RESULT setting=reporter-unchanged config=reporter-minimal-config.xml appenders=[DefaultConsole-3] sent=100 received=0 connections=0 thrownToCaller=0 millis=142 statusErrors=3 sslConfigNull=2
+run 2 RESULT setting=reporter-unchanged config=reporter-minimal-config.xml appenders=[DefaultConsole-3] sent=100 received=0 connections=0 thrownToCaller=0 millis=172 statusErrors=3 sslConfigNull=2
+run 3 RESULT setting=reporter-unchanged config=reporter-minimal-config.xml appenders=[DefaultConsole-3] sent=100 received=0 connections=0 thrownToCaller=0 millis=140 statusErrors=3 sslConfigNull=2
+run 4 RESULT setting=reporter-unchanged config=reporter-minimal-config.xml appenders=[DefaultConsole-3] sent=100 received=0 connections=0 thrownToCaller=0 millis=141 statusErrors=3 sslConfigNull=2
+run 5 RESULT setting=reporter-unchanged config=reporter-minimal-config.xml appenders=[DefaultConsole-3] sent=100 received=0 connections=0 thrownToCaller=0 millis=142 statusErrors=3 sslConfigNull=2
+run 1 RESULT setting=reporter-with-root config=reporter-with-root.xml appenders=[] sent=100 received=0 connections=0 thrownToCaller=0 millis=145 statusErrors=5 sslConfigNull=2
+run 2 RESULT setting=reporter-with-root config=reporter-with-root.xml appenders=[] sent=100 received=0 connections=0 thrownToCaller=0 millis=144 statusErrors=5 sslConfigNull=2
+run 3 RESULT setting=reporter-with-root config=reporter-with-root.xml appenders=[] sent=100 received=0 connections=0 thrownToCaller=0 millis=149 statusErrors=5 sslConfigNull=2
+run 4 RESULT setting=reporter-with-root config=reporter-with-root.xml appenders=[] sent=100 received=0 connections=0 thrownToCaller=0 millis=143 statusErrors=5 sslConfigNull=2
+run 5 RESULT setting=reporter-with-root config=reporter-with-root.xml appenders=[] sent=100 received=0 connections=0 thrownToCaller=0 millis=145 statusErrors=5 sslConfigNull=2
+run 1 RESULT setting=reporter-tcp config=reporter-with-root.xml appenders=[LogToSyslog] sent=100 received=100 connections=1 thrownToCaller=0 millis=172 statusErrors=1 sslConfigNull=0
+run 2 RESULT setting=reporter-tcp config=reporter-with-root.xml appenders=[LogToSyslog] sent=100 received=100 connections=1 thrownToCaller=0 millis=177 statusErrors=1 sslConfigNull=0
+run 3 RESULT setting=reporter-tcp config=reporter-with-root.xml appenders=[LogToSyslog] sent=100 received=100 connections=1 thrownToCaller=0 millis=169 statusErrors=1 sslConfigNull=0
+run 4 RESULT setting=reporter-tcp config=reporter-with-root.xml appenders=[LogToSyslog] sent=100 received=100 connections=1 thrownToCaller=0 millis=170 statusErrors=1 sslConfigNull=0
+run 5 RESULT setting=reporter-tcp config=reporter-with-root.xml appenders=[LogToSyslog] sent=100 received=100 connections=1 thrownToCaller=0 millis=170 statusErrors=1 sslConfigNull=0
+run 1 RESULT setting=syslog-protocol-ssl-jvm-truststore config=syslog-protocol-ssl.xml appenders=[] sent=100 received=0 connections=0 thrownToCaller=0 millis=150 statusErrors=4 sslConfigNull=2
+run 2 RESULT setting=syslog-protocol-ssl-jvm-truststore config=syslog-protocol-ssl.xml appenders=[] sent=100 received=0 connections=0 thrownToCaller=0 millis=141 statusErrors=4 sslConfigNull=2
+run 3 RESULT setting=syslog-protocol-ssl-jvm-truststore config=syslog-protocol-ssl.xml appenders=[] sent=100 received=0 connections=0 thrownToCaller=0 millis=141 statusErrors=4 sslConfigNull=2
+run 4 RESULT setting=syslog-protocol-ssl-jvm-truststore config=syslog-protocol-ssl.xml appenders=[] sent=100 received=0 connections=0 thrownToCaller=0 millis=139 statusErrors=4 sslConfigNull=2
+run 5 RESULT setting=syslog-protocol-ssl-jvm-truststore config=syslog-protocol-ssl.xml appenders=[] sent=100 received=0 connections=0 thrownToCaller=0 millis=142 statusErrors=4 sslConfigNull=2
+run 1 RESULT setting=syslog-protocol-ssl-log4j-properties config=syslog-protocol-ssl.xml appenders=[] sent=100 received=0 connections=0 thrownToCaller=0 millis=141 statusErrors=4 sslConfigNull=2
+run 2 RESULT setting=syslog-protocol-ssl-log4j-properties config=syslog-protocol-ssl.xml appenders=[] sent=100 received=0 connections=0 thrownToCaller=0 millis=139 statusErrors=4 sslConfigNull=2
+run 3 RESULT setting=syslog-protocol-ssl-log4j-properties config=syslog-protocol-ssl.xml appenders=[] sent=100 received=0 connections=0 thrownToCaller=0 millis=139 statusErrors=4 sslConfigNull=2
+run 4 RESULT setting=syslog-protocol-ssl-log4j-properties config=syslog-protocol-ssl.xml appenders=[] sent=100 received=0 connections=0 thrownToCaller=0 millis=140 statusErrors=4 sslConfigNull=2
+run 5 RESULT setting=syslog-protocol-ssl-log4j-properties config=syslog-protocol-ssl.xml appenders=[] sent=100 received=0 connections=0 thrownToCaller=0 millis=139 statusErrors=4 sslConfigNull=2
+run 1 RESULT setting=syslog-ssl-truststore config=syslog-ssl-truststore.xml appenders=[LogToSyslog] sent=100 received=100 connections=1 thrownToCaller=0 millis=225 statusErrors=0 sslConfigNull=0
+run 2 RESULT setting=syslog-ssl-truststore config=syslog-ssl-truststore.xml appenders=[LogToSyslog] sent=100 received=100 connections=1 thrownToCaller=0 millis=218 statusErrors=0 sslConfigNull=0
+run 3 RESULT setting=syslog-ssl-truststore config=syslog-ssl-truststore.xml appenders=[LogToSyslog] sent=100 received=100 connections=1 thrownToCaller=0 millis=218 statusErrors=0 sslConfigNull=0
+run 4 RESULT setting=syslog-ssl-truststore config=syslog-ssl-truststore.xml appenders=[LogToSyslog] sent=100 received=100 connections=1 thrownToCaller=0 millis=222 statusErrors=0 sslConfigNull=0
+run 5 RESULT setting=syslog-ssl-truststore config=syslog-ssl-truststore.xml appenders=[LogToSyslog] sent=100 received=100 connections=1 thrownToCaller=0 millis=218 statusErrors=0 sslConfigNull=0
+run 1 RESULT setting=syslog-ssl-truststore-no-protocol config=syslog-ssl-truststore-no-protocol.xml appenders=[LogToSyslog] sent=100 received=100 connections=1 thrownToCaller=0 millis=227 statusErrors=0 sslConfigNull=0
+run 2 RESULT setting=syslog-ssl-truststore-no-protocol config=syslog-ssl-truststore-no-protocol.xml appenders=[LogToSyslog] sent=100 received=100 connections=1 thrownToCaller=0 millis=217 statusErrors=0 sslConfigNull=0
+run 3 RESULT setting=syslog-ssl-truststore-no-protocol config=syslog-ssl-truststore-no-protocol.xml appenders=[LogToSyslog] sent=100 received=100 connections=1 thrownToCaller=0 millis=225 statusErrors=0 sslConfigNull=0
+run 4 RESULT setting=syslog-ssl-truststore-no-protocol config=syslog-ssl-truststore-no-protocol.xml appenders=[LogToSyslog] sent=100 received=100 connections=1 thrownToCaller=0 millis=218 statusErrors=0 sslConfigNull=0
+run 5 RESULT setting=syslog-ssl-truststore-no-protocol config=syslog-ssl-truststore-no-protocol.xml appenders=[LogToSyslog] sent=100 received=100 connections=1 thrownToCaller=0 millis=224 statusErrors=0 sslConfigNull=0
+run 1 RESULT setting=syslog-ssl-empty-jvm-truststore config=syslog-ssl-empty.xml appenders=[LogToSyslog] sent=100 received=100 connections=1 thrownToCaller=0 millis=222 statusErrors=0 sslConfigNull=0
+run 2 RESULT setting=syslog-ssl-empty-jvm-truststore config=syslog-ssl-empty.xml appenders=[LogToSyslog] sent=100 received=100 connections=1 thrownToCaller=0 millis=219 statusErrors=0 sslConfigNull=0
+run 3 RESULT setting=syslog-ssl-empty-jvm-truststore config=syslog-ssl-empty.xml appenders=[LogToSyslog] sent=100 received=100 connections=1 thrownToCaller=0 millis=218 statusErrors=0 sslConfigNull=0
+run 4 RESULT setting=syslog-ssl-empty-jvm-truststore config=syslog-ssl-empty.xml appenders=[LogToSyslog] sent=100 received=100 connections=1 thrownToCaller=0 millis=218 statusErrors=0 sslConfigNull=0
+run 5 RESULT setting=syslog-ssl-empty-jvm-truststore config=syslog-ssl-empty.xml appenders=[LogToSyslog] sent=100 received=100 connections=1 thrownToCaller=0 millis=220 statusErrors=0 sslConfigNull=0
+run 1 RESULT setting=socket-protocol-ssl-jvm-truststore config=socket-protocol-ssl.xml appenders=[] sent=100 received=0 connections=0 thrownToCaller=0 millis=142 statusErrors=4 sslConfigNull=2
+run 2 RESULT setting=socket-protocol-ssl-jvm-truststore config=socket-protocol-ssl.xml appenders=[] sent=100 received=0 connections=0 thrownToCaller=0 millis=142 statusErrors=4 sslConfigNull=2
+run 3 RESULT setting=socket-protocol-ssl-jvm-truststore config=socket-protocol-ssl.xml appenders=[] sent=100 received=0 connections=0 thrownToCaller=0 millis=141 statusErrors=4 sslConfigNull=2
+run 4 RESULT setting=socket-protocol-ssl-jvm-truststore config=socket-protocol-ssl.xml appenders=[] sent=100 received=0 connections=0 thrownToCaller=0 millis=143 statusErrors=4 sslConfigNull=2
+run 5 RESULT setting=socket-protocol-ssl-jvm-truststore config=socket-protocol-ssl.xml appenders=[] sent=100 received=0 connections=0 thrownToCaller=0 millis=139 statusErrors=4 sslConfigNull=2
+run 1 RESULT setting=socket-protocol-ssl-log4j-properties config=socket-protocol-ssl.xml appenders=[] sent=100 received=0 connections=0 thrownToCaller=0 millis=141 statusErrors=4 sslConfigNull=2
+run 2 RESULT setting=socket-protocol-ssl-log4j-properties config=socket-protocol-ssl.xml appenders=[] sent=100 received=0 connections=0 thrownToCaller=0 millis=141 statusErrors=4 sslConfigNull=2
+run 3 RESULT setting=socket-protocol-ssl-log4j-properties config=socket-protocol-ssl.xml appenders=[] sent=100 received=0 connections=0 thrownToCaller=0 millis=140 statusErrors=4 sslConfigNull=2
+run 4 RESULT setting=socket-protocol-ssl-log4j-properties config=socket-protocol-ssl.xml appenders=[] sent=100 received=0 connections=0 thrownToCaller=0 millis=140 statusErrors=4 sslConfigNull=2
+run 5 RESULT setting=socket-protocol-ssl-log4j-properties config=socket-protocol-ssl.xml appenders=[] sent=100 received=0 connections=0 thrownToCaller=0 millis=141 statusErrors=4 sslConfigNull=2
+run 1 RESULT setting=socket-ssl-truststore config=socket-ssl-truststore.xml appenders=[LogToSyslog] sent=100 received=100 connections=1 thrownToCaller=0 millis=211 statusErrors=0 sslConfigNull=0
+run 2 RESULT setting=socket-ssl-truststore config=socket-ssl-truststore.xml appenders=[LogToSyslog] sent=100 received=100 connections=1 thrownToCaller=0 millis=206 statusErrors=0 sslConfigNull=0
+run 3 RESULT setting=socket-ssl-truststore config=socket-ssl-truststore.xml appenders=[LogToSyslog] sent=100 received=100 connections=1 thrownToCaller=0 millis=211 statusErrors=0 sslConfigNull=0
+run 4 RESULT setting=socket-ssl-truststore config=socket-ssl-truststore.xml appenders=[LogToSyslog] sent=100 received=100 connections=1 thrownToCaller=0 millis=211 statusErrors=0 sslConfigNull=0
+run 5 RESULT setting=socket-ssl-truststore config=socket-ssl-truststore.xml appenders=[LogToSyslog] sent=100 received=100 connections=1 thrownToCaller=0 millis=206 statusErrors=0 sslConfigNull=0

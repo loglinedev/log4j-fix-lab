@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+  <Appenders>
+    <Socket name="SYSLOG" host="collector.test" port="${sys:udpPort}" protocol="UDP">
+      <PatternLayout pattern="%m%n"/>
+    </Socket>
+  </Appenders>
+  <Loggers>
+    <Root level="INFO">
+      <AppenderRef ref="SYSLOG"/>
+    </Root>
+  </Loggers>
+</Configuration>

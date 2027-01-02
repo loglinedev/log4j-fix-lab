@@ -1,0 +1,12 @@
+<Configuration>
+  <Appenders>
+    <RollingFile name="zst" fileName="logs/app.log" filePattern="logs/app-%d{yyyy-MM-dd-HH-mm-ss}.log.zst">
+      <PatternLayout pattern="%m%n"/>
+      <CronTriggeringPolicy schedule="* * * * * ?"/>
+      <DefaultRolloverStrategy max="5"/>
+    </RollingFile>
+  </Appenders>
+  <Loggers>
+    <Root level="INFO"><AppenderRef ref="zst"/></Root>
+  </Loggers>
+</Configuration>

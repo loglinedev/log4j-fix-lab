@@ -76,3 +76,69 @@ Jar set `log4j-issue-4508-repro/target/jars-2x-ea152e344e-base`: the 2.26.1 `log
 | M1 | `FAIL … index 5 out of bounds for object array[4]` | same |
 
 Verdict on 2026-12-25: still reproduced on `2.x` `ea152e344e`. The same jar set with the PR's change applied (`2x-ea152e344e-plus-pr4509-20261225`) is PR evidence and moved to `../pr-4509/` on 2026-12-25, with its jars.
+
+## Real configuration, settings (2026-12-29)
+
+Issue description: #4508 · last edited 2026-11-20T12:03:02Z
+
+`log4j-issue-4508-repro/reach.sh <version> [runs] [cell ...]` compiles `src/main/java/Reach.java` and `ReachProvider.java` and starts one JVM per run with an XML configuration from `src/main/reach/` (`-Dlog4j2.configurationFile`): a `File` appender with `PatternLayout` `%m %X%n`. `Reach` uses only `LogManager.getLogger`, `Logger.error`, `ThreadContext.put` / `remove` / `clearMap` and `LogManager.shutdown`. `ReachProvider` is the reporter's provider (`trace_id`, `span_id`, `trace_flags`), found through `META-INF/services`. One thread, no sleep, no test hook, no call into an internal class. The script then counts the lines in the file.
+
+Sequence: `First` events with an empty thread context, then `ThreadContext.put` of `a`, `b`, `c`, `d`, then `Second` events. Synchronous cells: 1 `First`, 1000 `Second`. Cells with `AsyncLoggerContextSelector`: 5000 `First`, 5000 `Second`, ring buffer size left at its default. The `shrink` sequence also puts `e` and removes it before the first `Second`.
+
+```bash
+cd log4j-issue-4508-repro
+~/apache/log4j-wt/mvn1 ./reach.sh 2.26.1 1 reporter default-map
+~/apache/log4j-wt/mvn1 ./reach.sh 2.26.1 5
+```
+
+Jars, from `~/.m2/repository`, `shasum -a 256`:
+
+| Jar | SHA-256 |
+|---|---|
+| `log4j-api-2.26.1.jar` | `f1810a4704ccce019d02bba029dc02a4f2ac0c997f647b465e7d409c1927f822` |
+| `log4j-core-2.26.1.jar` | `2ec8c3bf5a6d7c89be8620116a2fc973f7dda1ad0261ad393c4d4726edfd3dcb` |
+| `disruptor-3.4.4.jar` | `1524ed31f13bcabee1b6146e67be30c6317cb94fcd0c7c2f7c7a1f3e82087c51` |
+
+macOS, Java 17.0.14, `-Xmx256m`. Output: `output/reach-2.26.1/result.txt`. Every cell gave the same counts in 5 of 5 runs. The reporter's version is 2.26.1, so there is one version column. "provider" is `ReachProvider` on the class path after `log4j-core` unless the row says otherwise.
+
+| Setting | 2.26.1, `Second` events in the file |
+|---|---|
+| reporter: `log4j2.garbagefreeThreadContextMap=true`, `log4j2.enable.threadlocals=true`, provider | **999 of 1000**, `ArrayIndexOutOfBoundsException` |
+| `log4j2.garbagefreeThreadContextMap=true` alone (`enable.threadlocals` not set), provider | **999 of 1000** |
+| `log4j2.threadContextMap=GarbageFree`, `enable.threadlocals=true`, provider | **999 of 1000** |
+| garbage-free map, `log4j2.isThreadContextMapInheritable=true`, provider | **999 of 1000** |
+| garbage-free map, `<AsyncRoot>` in the configuration, provider | **999 of 1000** |
+| garbage-free map, `AsyncLoggerContextSelector`, provider | **0 of 5000** |
+| the same with 20000 `Second` events | **0 of 20000** |
+| garbage-free map, `AsyncLoggerContextSelector`, `<Property name="app">` on the root logger, no provider | **0 of 5000** |
+| garbage-free map, `log4j2.ThreadContext.initial.capacity=4`, provider, `shrink` sequence | **999 of 1000** |
+| garbage-free map, `log4j2.ThreadContext.initial.capacity=4`, provider | 1000 of 1000 |
+| garbage-free map, provider before `log4j-core` on the class path | 1000 of 1000 |
+| garbage-free map, `AsyncLoggerContextSelector`, provider before `log4j-core` | 5000 of 5000 |
+| garbage-free map, `log4j2.enable.threadlocals=false`, provider | 1000 of 1000 |
+| garbage-free map, no provider | 1000 of 1000 |
+| garbage-free map, `<Property name="app">` on the root logger, no provider, synchronous | 1000 of 1000 |
+| default map (no thread context property), `enable.threadlocals=true`, provider | 1000 of 1000 |
+| `log4j2.threadContextMap=WebApp`, provider | 1000 of 1000 |
+| default map, `AsyncLoggerContextSelector`, provider | 5000 of 5000 |
+| default map, `AsyncLoggerContextSelector`, `<Property name="app">`, no provider | 5000 of 5000 |
+| `log4j2.threadContextMap=NoOp`, provider | 1000 of 1000, without `a`, `b`, `c`, `d` |
+| garbage-free map, `log4j2.disableThreadContextMap=true`, provider | 1000 of 1000, without `a`, `b`, `c`, `d` |
+| garbage-free map, `log4j2.disableThreadContext=true`, provider | 1000 of 1000, without `a`, `b`, `c`, `d` |
+
+All `First` events were in the file in every run.
+
+What the runs show:
+
+- The garbage-free thread context map loses events on 2.26.1 through a configuration file and a `File` appender. It needs neither `log4j2.enable.threadlocals` on the command line nor a second provider: with all loggers asynchronous a `<Property>` in the configuration is enough.
+- Synchronous and `<AsyncRoot>`: one event of the thread is lost. All loggers asynchronous: no `Second` event reached the file, also with 20000 of them.
+- Workaround run on 2.26.1: leave the garbage-free thread context map off. The default map delivered every event with the full context, synchronous and asynchronous.
+- With the garbage-free map kept: the provider ahead of `log4j-core` on the class path delivered everything (synchronous and all loggers asynchronous). `log4j2.ThreadContext.initial.capacity=4` is not in the manual and still lost one event in the `shrink` sequence.
+
+Not run:
+
+- A custom `ThreadContextMap` class in `log4j2.threadContextMap`, `log4j2.contextData`, `log4j2.contextDataInjector`: each needs a user class, and the issue names none.
+- The OpenTelemetry agent: the issue names it as an example, with no version and no setup.
+- Windows 11 and JDK 25 (the reporter's other platform and JDK), more than one logging thread, a web application.
+- The provider ahead of `log4j-core` together with `<AsyncRoot>`.
+- PR #4509 head in this script. Its earlier runs are in `../pr-4509/`.

@@ -1,0 +1,19 @@
+date: 2026-12-29 22:53:03 IST
+java: openjdk version "17.0.14" 2025-01-21
+setting: toslf4j-started-main (api bundle start=eager, provider bundles start=eager, call from=main, bundles started by=direct)
+framework jar: org.apache.felix.framework-7.0.5.jar
+bundles in install order: log4j-api-2.23.1.jar slf4j-api-1.7.36.jar slf4j-simple-1.7.36.jar log4j-to-slf4j-2.23.1.jar repro-client.jar
+FRAMEWORK Apache Software Foundation org.apache.felix.framework 7.0.5
+FRAMEWORK started, state=32, start level=1
+LOCK-OWNER after framework start none
+BUNDLE org.apache.felix.framework 7.0.5 state=ACTIVE
+BUNDLE org.apache.logging.log4j.api 2.23.1 state=ACTIVE
+BUNDLE slf4j.api 1.7.36 state=ACTIVE
+BUNDLE slf4j.simple 1.7.36 state=ACTIVE
+BUNDLE org.apache.logging.log4j.to.slf4j 2.23.1 state=ACTIVE
+BUNDLE repro.client 1.0.0 state=ACTIVE
+CLIENT calling LogManager.getLogger on thread [main]
+[main] ERROR repro.client - event from thread [main]
+CLIENT returned, logger=org.apache.logging.slf4j.SLF4JLogger, factory=org.apache.logging.slf4j.SLF4JLoggerContextFactory
+RESULT returned
+exit: 0

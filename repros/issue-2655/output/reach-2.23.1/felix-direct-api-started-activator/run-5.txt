@@ -1,0 +1,17 @@
+date: 2026-12-29 22:51:36 IST
+java: openjdk version "17.0.14" 2025-01-21
+setting: api-started-activator (api bundle start=eager, provider bundles start=none, call from=activator, bundles started by=direct)
+framework jar: org.apache.felix.framework-7.0.5.jar
+bundles in install order: log4j-api-2.23.1.jar repro-client.jar
+FRAMEWORK Apache Software Foundation org.apache.felix.framework 7.0.5
+CLIENT calling LogManager.getLogger on thread [FelixStartLevel]
+2026-12-29T17:21:37.044007Z FelixStartLevel ERROR Log4j2 could not find a logging implementation. Please add log4j-core to the classpath. Using SimpleLogger to log to the console...
+ERROR client event from thread [FelixStartLevel]
+CLIENT returned, logger=org.apache.logging.log4j.simple.SimpleLogger, factory=org.apache.logging.log4j.simple.SimpleLoggerContextFactory
+FRAMEWORK started, state=32, start level=1
+LOCK-OWNER after framework start [FelixStartLevel] state=WAITING holds=java.util.concurrent.locks.ReentrantLock$NonfairSync@520a3426
+BUNDLE org.apache.felix.framework 7.0.5 state=ACTIVE
+BUNDLE org.apache.logging.log4j.api 2.23.1 state=ACTIVE
+BUNDLE repro.client 1.0.0 state=ACTIVE
+RESULT returned
+exit: 0

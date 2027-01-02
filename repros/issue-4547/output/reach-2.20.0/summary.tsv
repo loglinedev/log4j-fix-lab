@@ -1,0 +1,33 @@
+version	variant	position	filter	expected	results (calls 1-6, P passes, D dropped) x runs	verdict	messageFactory
+2.20.0	default	appender	reporter	PPDDDD	PPDDDD x5 	as documented	ReusableMessageFactory
+2.20.0	default	appender	rawkinds	PPPPPP	PPPPPP x5 	as documented	ReusableMessageFactory
+2.20.0	default	appender	rawdeny	DDPPPP	DDPPPP x5 	as documented	ReusableMessageFactory
+2.20.0	default	appender	formatted	PPPPPP	PPPPPP x5 	as documented	ReusableMessageFactory
+2.20.0	default	appenderref	reporter	PPDDDD	PPDDDD x5 	as documented	ReusableMessageFactory
+2.20.0	default	appenderref	rawkinds	PPPPPP	PPPPPP x5 	as documented	ReusableMessageFactory
+2.20.0	default	appenderref	rawdeny	DDPPPP	DDPPPP x5 	as documented	ReusableMessageFactory
+2.20.0	default	appenderref	formatted	PPPPPP	PPPPPP x5 	as documented	ReusableMessageFactory
+2.20.0	default	logger	reporter	PPDDDD	PPDDDD x5 	as documented	ReusableMessageFactory
+2.20.0	default	logger	rawkinds	PPPPPP	PPPPPP x5 	as documented	ReusableMessageFactory
+2.20.0	default	logger	rawdeny	DDPPPP	DDPPPP x5 	as documented	ReusableMessageFactory
+2.20.0	default	logger	formatted	PPPPPP	PPPPPP x5 	as documented	ReusableMessageFactory
+2.20.0	default	context	reporter	PPDDDD	PPDDDD x5 	as documented	ReusableMessageFactory
+2.20.0	default	context	rawkinds	PPPPPP	PPPPPP x5 	as documented	ReusableMessageFactory
+2.20.0	default	context	rawdeny	DDPPPP	DDPPPP x5 	as documented	ReusableMessageFactory
+2.20.0	default	context	formatted	PPPPPP	PPDPPP x5 	WRONG	ReusableMessageFactory
+2.20.0	async	appender	reporter	PPDDDD	PPDDDD x5 	as documented	ReusableMessageFactory
+2.20.0	async	appender	rawkinds	PPPPPP	PPPPPP x5 	as documented	ReusableMessageFactory
+2.20.0	async	appender	rawdeny	DDPPPP	DDPPPP x5 	as documented	ReusableMessageFactory
+2.20.0	async	appender	formatted	PPPPPP	PPPPPP x5 	as documented	ReusableMessageFactory
+2.20.0	async	appenderref	reporter	PPDDDD	PPDDDD x5 	as documented	ReusableMessageFactory
+2.20.0	async	appenderref	rawkinds	PPPPPP	PPPPPP x5 	as documented	ReusableMessageFactory
+2.20.0	async	appenderref	rawdeny	DDPPPP	DDPPPP x5 	as documented	ReusableMessageFactory
+2.20.0	async	appenderref	formatted	PPPPPP	PPPPPP x5 	as documented	ReusableMessageFactory
+2.20.0	async	logger	reporter	PPDDDD	PPDDDD x5 	as documented	ReusableMessageFactory
+2.20.0	async	logger	rawkinds	PPPPPP	PPPPPP x5 	as documented	ReusableMessageFactory
+2.20.0	async	logger	rawdeny	DDPPPP	DDPPPP x5 	as documented	ReusableMessageFactory
+2.20.0	async	logger	formatted	PPPPPP	PPPPPP x5 	as documented	ReusableMessageFactory
+2.20.0	async	context	reporter	PPDDDD	PPDDDD x5 	as documented	ReusableMessageFactory
+2.20.0	async	context	rawkinds	PPPPPP	PPPPPP x5 	as documented	ReusableMessageFactory
+2.20.0	async	context	rawdeny	DDPPPP	DDPPPP x5 	as documented	ReusableMessageFactory
+2.20.0	async	context	formatted	PPPPPP	PPDPPP x5 	WRONG	ReusableMessageFactory

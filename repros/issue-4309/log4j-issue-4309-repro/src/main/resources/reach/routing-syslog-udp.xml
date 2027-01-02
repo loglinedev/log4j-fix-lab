@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+  <Appenders>
+    <Routing name="ROUTING">
+      <Routes pattern="collector">
+        <Route>
+          <Syslog name="SYSLOG" host="collector.test" port="${sys:udpPort}" protocol="UDP"/>
+        </Route>
+      </Routes>
+    </Routing>
+  </Appenders>
+  <Loggers>
+    <Root level="INFO">
+      <AppenderRef ref="ROUTING"/>
+    </Root>
+  </Loggers>
+</Configuration>

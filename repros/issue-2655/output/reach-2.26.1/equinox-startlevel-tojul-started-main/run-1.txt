@@ -1,0 +1,18 @@
+date: 2026-12-29 22:32:19 IST
+java: openjdk version "17.0.14" 2025-01-21
+setting: tojul-started-main (api bundle start=eager, provider bundles start=eager, call from=main, bundles started by=startlevel)
+framework jar: org.eclipse.osgi-3.24.300.jar
+bundles in install order: log4j-api-2.26.1.jar log4j-to-jul-2.26.1.jar repro-client.jar
+FRAMEWORK Eclipse org.eclipse.osgi 3.24.300.v20260721-1251
+FRAMEWORK started, state=32, start level=4
+LOCK-OWNER after framework start none
+BUNDLE org.eclipse.osgi 3.24.300.v20260721-1251 state=ACTIVE
+BUNDLE org.apache.logging.log4j.api 2.26.1 state=ACTIVE
+BUNDLE org.apache.logging.log4j.to.jul 2.26.1 state=ACTIVE
+BUNDLE repro.client 1.0.0 state=ACTIVE
+CLIENT calling LogManager.getLogger on thread [main]
+Dec 29, 2026 10:32:20 PM repro.client.ClientActivator log
+SEVERE: event from thread [main]
+CLIENT returned, logger=org.apache.logging.log4j.tojul.JULLogger, factory=org.apache.logging.log4j.tojul.JULLoggerContextFactory
+RESULT returned
+exit: 0

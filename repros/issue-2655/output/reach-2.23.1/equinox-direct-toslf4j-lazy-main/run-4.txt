@@ -1,0 +1,20 @@
+date: 2026-12-29 22:46:54 IST
+java: openjdk version "17.0.14" 2025-01-21
+setting: toslf4j-lazy-main (api bundle start=eager, provider bundles start=lazy, call from=main, bundles started by=direct)
+framework jar: org.eclipse.osgi-3.24.300.jar
+bundles in install order: log4j-api-2.23.1.jar slf4j-api-1.7.36.jar slf4j-simple-1.7.36.jar log4j-to-slf4j-2.23.1.jar repro-client.jar
+FRAMEWORK Eclipse org.eclipse.osgi 3.24.300.v20260721-1251
+FRAMEWORK started, state=32, start level=1
+LOCK-OWNER after framework start [main] state=RUNNABLE holds=java.util.concurrent.locks.ReentrantLock$NonfairSync@15ca7889
+BUNDLE org.eclipse.osgi 3.24.300.v20260721-1251 state=ACTIVE
+BUNDLE org.apache.logging.log4j.api 2.23.1 state=ACTIVE
+BUNDLE slf4j.api 1.7.36 state=ACTIVE
+BUNDLE slf4j.simple 1.7.36 state=ACTIVE
+BUNDLE org.apache.logging.log4j.to.slf4j 2.23.1 state=STARTING
+BUNDLE repro.client 1.0.0 state=ACTIVE
+CLIENT calling LogManager.getLogger on thread [main]
+2026-12-29T17:16:54.891218Z main ERROR Log4j2 could not find a logging implementation. Please add log4j-core to the classpath. Using SimpleLogger to log to the console...
+ERROR client event from thread [main]
+CLIENT returned, logger=org.apache.logging.log4j.simple.SimpleLogger, factory=org.apache.logging.log4j.simple.SimpleLoggerContextFactory
+RESULT returned
+exit: 0

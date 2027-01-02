@@ -1,0 +1,269 @@
+date: 2026-12-29 22:10:28 IST
+java: openjdk version "17.0.14" 2025-01-21
+jar: log4j-api-2.26.1.jar sha256 f1810a4704ccce019d02bba029dc02a4f2ac0c997f647b465e7d409c1927f822
+jar: log4j-core-2.26.1.jar sha256 2ec8c3bf5a6d7c89be8620116a2fc973f7dda1ad0261ad393c4d4726edfd3dcb
+== double-stop file run 1
+2026-12-29T16:40:29.041889Z main ERROR Unable to write to stream ~/loglinedev/log4j-fix-lab/repros/issue-1653/log4j-issue-1653-repro/target/work-jCUsbe/logs-14352158113952164265/app.log for appender B
+Caused by: java.io.IOException: Stream Closed
+2026-12-29T16:40:29.043736Z main ERROR An exception occurred processing Appender B
+statusErrorLines=4
+RESULT scenario=double-stop kind=file LOST expected=10 found=0 linesInFiles=20 thrown=none
+== double-stop file run 2
+2026-12-29T16:40:29.261646Z main ERROR Unable to write to stream ~/loglinedev/log4j-fix-lab/repros/issue-1653/log4j-issue-1653-repro/target/work-jCUsbe/logs-15997028881466225577/app.log for appender B
+Caused by: java.io.IOException: Stream Closed
+2026-12-29T16:40:29.263338Z main ERROR An exception occurred processing Appender B
+statusErrorLines=4
+RESULT scenario=double-stop kind=file LOST expected=10 found=0 linesInFiles=20 thrown=none
+== double-stop file run 3
+2026-12-29T16:40:29.476555Z main ERROR Unable to write to stream ~/loglinedev/log4j-fix-lab/repros/issue-1653/log4j-issue-1653-repro/target/work-jCUsbe/logs-11626595580641430611/app.log for appender B
+Caused by: java.io.IOException: Stream Closed
+2026-12-29T16:40:29.478209Z main ERROR An exception occurred processing Appender B
+statusErrorLines=4
+RESULT scenario=double-stop kind=file LOST expected=10 found=0 linesInFiles=20 thrown=none
+== double-stop file run 4
+2026-12-29T16:40:29.696569Z main ERROR Unable to write to stream ~/loglinedev/log4j-fix-lab/repros/issue-1653/log4j-issue-1653-repro/target/work-jCUsbe/logs-18234005358580149821/app.log for appender B
+Caused by: java.io.IOException: Stream Closed
+2026-12-29T16:40:29.698178Z main ERROR An exception occurred processing Appender B
+statusErrorLines=4
+RESULT scenario=double-stop kind=file LOST expected=10 found=0 linesInFiles=20 thrown=none
+== double-stop file run 5
+2026-12-29T16:40:29.933521Z main ERROR Unable to write to stream ~/loglinedev/log4j-fix-lab/repros/issue-1653/log4j-issue-1653-repro/target/work-jCUsbe/logs-5685182145676395556/app.log for appender B
+Caused by: java.io.IOException: Stream Closed
+2026-12-29T16:40:29.935059Z main ERROR An exception occurred processing Appender B
+statusErrorLines=4
+RESULT scenario=double-stop kind=file LOST expected=10 found=0 linesInFiles=20 thrown=none
+== double-stop rolling run 1
+2026-12-29T16:40:30.160569Z main ERROR Unable to write to stream ~/loglinedev/log4j-fix-lab/repros/issue-1653/log4j-issue-1653-repro/target/work-jCUsbe/logs-13345425896606589273/app.log for appender B
+Caused by: java.io.IOException: Stream Closed
+2026-12-29T16:40:30.162093Z main ERROR An exception occurred processing Appender B
+statusErrorLines=4
+RESULT scenario=double-stop kind=rolling LOST expected=10 found=0 linesInFiles=20 thrown=none
+== double-stop rolling run 2
+2026-12-29T16:40:30.385752Z main ERROR Unable to write to stream ~/loglinedev/log4j-fix-lab/repros/issue-1653/log4j-issue-1653-repro/target/work-jCUsbe/logs-15958334540941739410/app.log for appender B
+Caused by: java.io.IOException: Stream Closed
+2026-12-29T16:40:30.387285Z main ERROR An exception occurred processing Appender B
+statusErrorLines=4
+RESULT scenario=double-stop kind=rolling LOST expected=10 found=0 linesInFiles=20 thrown=none
+== double-stop rolling run 3
+2026-12-29T16:40:30.610295Z main ERROR Unable to write to stream ~/loglinedev/log4j-fix-lab/repros/issue-1653/log4j-issue-1653-repro/target/work-jCUsbe/logs-6281964209206182331/app.log for appender B
+Caused by: java.io.IOException: Stream Closed
+2026-12-29T16:40:30.611791Z main ERROR An exception occurred processing Appender B
+statusErrorLines=4
+RESULT scenario=double-stop kind=rolling LOST expected=10 found=0 linesInFiles=20 thrown=none
+== double-stop rolling run 4
+2026-12-29T16:40:30.834261Z main ERROR Unable to write to stream ~/loglinedev/log4j-fix-lab/repros/issue-1653/log4j-issue-1653-repro/target/work-jCUsbe/logs-1386965141549446657/app.log for appender B
+Caused by: java.io.IOException: Stream Closed
+2026-12-29T16:40:30.835856Z main ERROR An exception occurred processing Appender B
+statusErrorLines=4
+RESULT scenario=double-stop kind=rolling LOST expected=10 found=0 linesInFiles=20 thrown=none
+== double-stop rolling run 5
+2026-12-29T16:40:31.059905Z main ERROR Unable to write to stream ~/loglinedev/log4j-fix-lab/repros/issue-1653/log4j-issue-1653-repro/target/work-jCUsbe/logs-296138079993272151/app.log for appender B
+Caused by: java.io.IOException: Stream Closed
+2026-12-29T16:40:31.061436Z main ERROR An exception occurred processing Appender B
+statusErrorLines=4
+RESULT scenario=double-stop kind=rolling LOST expected=10 found=0 linesInFiles=20 thrown=none
+== single-stop file run 1
+statusErrorLines=0
+RESULT scenario=single-stop kind=file OK expected=10 found=10 linesInFiles=30 thrown=none
+== single-stop file run 2
+statusErrorLines=0
+RESULT scenario=single-stop kind=file OK expected=10 found=10 linesInFiles=30 thrown=none
+== single-stop file run 3
+statusErrorLines=0
+RESULT scenario=single-stop kind=file OK expected=10 found=10 linesInFiles=30 thrown=none
+== single-stop file run 4
+statusErrorLines=0
+RESULT scenario=single-stop kind=file OK expected=10 found=10 linesInFiles=30 thrown=none
+== single-stop file run 5
+statusErrorLines=0
+RESULT scenario=single-stop kind=file OK expected=10 found=10 linesInFiles=30 thrown=none
+== single-stop rolling run 1
+statusErrorLines=0
+RESULT scenario=single-stop kind=rolling OK expected=10 found=10 linesInFiles=30 thrown=none
+== single-stop rolling run 2
+statusErrorLines=0
+RESULT scenario=single-stop kind=rolling OK expected=10 found=10 linesInFiles=30 thrown=none
+== single-stop rolling run 3
+statusErrorLines=0
+RESULT scenario=single-stop kind=rolling OK expected=10 found=10 linesInFiles=30 thrown=none
+== single-stop rolling run 4
+statusErrorLines=0
+RESULT scenario=single-stop kind=rolling OK expected=10 found=10 linesInFiles=30 thrown=none
+== single-stop rolling run 5
+statusErrorLines=0
+RESULT scenario=single-stop kind=rolling OK expected=10 found=10 linesInFiles=30 thrown=none
+== shutdown-only file run 1
+statusErrorLines=0
+RESULT scenario=shutdown-only kind=file OK expected=20 found=20 linesInFiles=20 thrown=none
+== shutdown-only file run 2
+statusErrorLines=0
+RESULT scenario=shutdown-only kind=file OK expected=20 found=20 linesInFiles=20 thrown=none
+== shutdown-only file run 3
+statusErrorLines=0
+RESULT scenario=shutdown-only kind=file OK expected=20 found=20 linesInFiles=20 thrown=none
+== shutdown-only file run 4
+statusErrorLines=0
+RESULT scenario=shutdown-only kind=file OK expected=20 found=20 linesInFiles=20 thrown=none
+== shutdown-only file run 5
+statusErrorLines=0
+RESULT scenario=shutdown-only kind=file OK expected=20 found=20 linesInFiles=20 thrown=none
+== shutdown-only rolling run 1
+statusErrorLines=0
+RESULT scenario=shutdown-only kind=rolling OK expected=20 found=20 linesInFiles=20 thrown=none
+== shutdown-only rolling run 2
+statusErrorLines=0
+RESULT scenario=shutdown-only kind=rolling OK expected=20 found=20 linesInFiles=20 thrown=none
+== shutdown-only rolling run 3
+statusErrorLines=0
+RESULT scenario=shutdown-only kind=rolling OK expected=20 found=20 linesInFiles=20 thrown=none
+== shutdown-only rolling run 4
+statusErrorLines=0
+RESULT scenario=shutdown-only kind=rolling OK expected=20 found=20 linesInFiles=20 thrown=none
+== shutdown-only rolling run 5
+statusErrorLines=0
+RESULT scenario=shutdown-only kind=rolling OK expected=20 found=20 linesInFiles=20 thrown=none
+== reconfigure file run 1
+statusErrorLines=0
+RESULT scenario=reconfigure kind=file OK expected=20 found=20 linesInFiles=40 thrown=none
+== reconfigure file run 2
+statusErrorLines=0
+RESULT scenario=reconfigure kind=file OK expected=20 found=20 linesInFiles=40 thrown=none
+== reconfigure file run 3
+statusErrorLines=0
+RESULT scenario=reconfigure kind=file OK expected=20 found=20 linesInFiles=40 thrown=none
+== reconfigure file run 4
+statusErrorLines=0
+RESULT scenario=reconfigure kind=file OK expected=20 found=20 linesInFiles=40 thrown=none
+== reconfigure file run 5
+statusErrorLines=0
+RESULT scenario=reconfigure kind=file OK expected=20 found=20 linesInFiles=40 thrown=none
+== reconfigure rolling run 1
+statusErrorLines=0
+RESULT scenario=reconfigure kind=rolling OK expected=20 found=20 linesInFiles=40 thrown=none
+== reconfigure rolling run 2
+statusErrorLines=0
+RESULT scenario=reconfigure kind=rolling OK expected=20 found=20 linesInFiles=40 thrown=none
+== reconfigure rolling run 3
+statusErrorLines=0
+RESULT scenario=reconfigure kind=rolling OK expected=20 found=20 linesInFiles=40 thrown=none
+== reconfigure rolling run 4
+statusErrorLines=0
+RESULT scenario=reconfigure kind=rolling OK expected=20 found=20 linesInFiles=40 thrown=none
+== reconfigure rolling run 5
+statusErrorLines=0
+RESULT scenario=reconfigure kind=rolling OK expected=20 found=20 linesInFiles=40 thrown=none
+== two-contexts-shutdown-twice file run 1
+statusErrorLines=0
+RESULT scenario=two-contexts-shutdown-twice kind=file OK expected=10 found=10 linesInFiles=30 thrown=none
+== two-contexts-shutdown-twice file run 2
+statusErrorLines=0
+RESULT scenario=two-contexts-shutdown-twice kind=file OK expected=10 found=10 linesInFiles=30 thrown=none
+== two-contexts-shutdown-twice file run 3
+statusErrorLines=0
+RESULT scenario=two-contexts-shutdown-twice kind=file OK expected=10 found=10 linesInFiles=30 thrown=none
+== two-contexts-shutdown-twice file run 4
+statusErrorLines=0
+RESULT scenario=two-contexts-shutdown-twice kind=file OK expected=10 found=10 linesInFiles=30 thrown=none
+== two-contexts-shutdown-twice file run 5
+statusErrorLines=0
+RESULT scenario=two-contexts-shutdown-twice kind=file OK expected=10 found=10 linesInFiles=30 thrown=none
+== two-contexts-shutdown-twice rolling run 1
+statusErrorLines=0
+RESULT scenario=two-contexts-shutdown-twice kind=rolling OK expected=10 found=10 linesInFiles=30 thrown=none
+== two-contexts-shutdown-twice rolling run 2
+statusErrorLines=0
+RESULT scenario=two-contexts-shutdown-twice kind=rolling OK expected=10 found=10 linesInFiles=30 thrown=none
+== two-contexts-shutdown-twice rolling run 3
+statusErrorLines=0
+RESULT scenario=two-contexts-shutdown-twice kind=rolling OK expected=10 found=10 linesInFiles=30 thrown=none
+== two-contexts-shutdown-twice rolling run 4
+statusErrorLines=0
+RESULT scenario=two-contexts-shutdown-twice kind=rolling OK expected=10 found=10 linesInFiles=30 thrown=none
+== two-contexts-shutdown-twice rolling run 5
+statusErrorLines=0
+RESULT scenario=two-contexts-shutdown-twice kind=rolling OK expected=10 found=10 linesInFiles=30 thrown=none
+== routing-idle-purge file run 1
+2026-12-29T16:40:41.333690Z Log4j2-TF-1-Scheduled-1 DEBUG Deleting route with a key 
+2026-12-29T16:40:41.333808Z Log4j2-TF-1-Scheduled-1 DEBUG Stopping appender F-a
+statusErrorLines=0
+RESULT scenario=routing-idle-purge kind=file OK expected=27 found=27 linesInFiles=27 thrown=none
+== routing-idle-purge file run 2
+2026-12-29T16:40:45.732557Z Log4j2-TF-1-Scheduled-1 DEBUG Deleting route with a key 
+2026-12-29T16:40:45.733060Z Log4j2-TF-1-Scheduled-1 DEBUG Stopping appender F-a
+statusErrorLines=0
+RESULT scenario=routing-idle-purge kind=file OK expected=27 found=27 linesInFiles=27 thrown=none
+== routing-idle-purge file run 3
+2026-12-29T16:40:50.164673Z Log4j2-TF-1-Scheduled-1 DEBUG Deleting route with a key 
+2026-12-29T16:40:50.164787Z Log4j2-TF-1-Scheduled-1 DEBUG Stopping appender F-a
+statusErrorLines=0
+RESULT scenario=routing-idle-purge kind=file OK expected=27 found=27 linesInFiles=27 thrown=none
+== routing-idle-purge file run 4
+2026-12-29T16:40:54.516169Z Log4j2-TF-1-Scheduled-1 DEBUG Deleting route with a key 
+2026-12-29T16:40:54.516278Z Log4j2-TF-1-Scheduled-1 DEBUG Stopping appender F-a
+statusErrorLines=0
+RESULT scenario=routing-idle-purge kind=file OK expected=27 found=27 linesInFiles=27 thrown=none
+== routing-idle-purge file run 5
+2026-12-29T16:40:58.907330Z Log4j2-TF-1-Scheduled-1 DEBUG Deleting route with a key 
+2026-12-29T16:40:58.907476Z Log4j2-TF-1-Scheduled-1 DEBUG Stopping appender F-a
+statusErrorLines=0
+RESULT scenario=routing-idle-purge kind=file OK expected=27 found=27 linesInFiles=27 thrown=none
+== guarded-double-stop file run 1
+statusErrorLines=0
+RESULT scenario=guarded-double-stop kind=file OK expected=10 found=10 linesInFiles=30 thrown=none
+== guarded-double-stop file run 2
+statusErrorLines=0
+RESULT scenario=guarded-double-stop kind=file OK expected=10 found=10 linesInFiles=30 thrown=none
+== guarded-double-stop file run 3
+statusErrorLines=0
+RESULT scenario=guarded-double-stop kind=file OK expected=10 found=10 linesInFiles=30 thrown=none
+== guarded-double-stop file run 4
+statusErrorLines=0
+RESULT scenario=guarded-double-stop kind=file OK expected=10 found=10 linesInFiles=30 thrown=none
+== guarded-double-stop file run 5
+statusErrorLines=0
+RESULT scenario=guarded-double-stop kind=file OK expected=10 found=10 linesInFiles=30 thrown=none
+== guarded-double-stop rolling run 1
+statusErrorLines=0
+RESULT scenario=guarded-double-stop kind=rolling OK expected=10 found=10 linesInFiles=30 thrown=none
+== guarded-double-stop rolling run 2
+statusErrorLines=0
+RESULT scenario=guarded-double-stop kind=rolling OK expected=10 found=10 linesInFiles=30 thrown=none
+== guarded-double-stop rolling run 3
+statusErrorLines=0
+RESULT scenario=guarded-double-stop kind=rolling OK expected=10 found=10 linesInFiles=30 thrown=none
+== guarded-double-stop rolling run 4
+statusErrorLines=0
+RESULT scenario=guarded-double-stop kind=rolling OK expected=10 found=10 linesInFiles=30 thrown=none
+== guarded-double-stop rolling run 5
+statusErrorLines=0
+RESULT scenario=guarded-double-stop kind=rolling OK expected=10 found=10 linesInFiles=30 thrown=none
+== remove-appender-twice file run 1
+statusErrorLines=0
+RESULT scenario=remove-appender-twice kind=file OK expected=10 found=10 linesInFiles=30 thrown=none
+== remove-appender-twice file run 2
+statusErrorLines=0
+RESULT scenario=remove-appender-twice kind=file OK expected=10 found=10 linesInFiles=30 thrown=none
+== remove-appender-twice file run 3
+statusErrorLines=0
+RESULT scenario=remove-appender-twice kind=file OK expected=10 found=10 linesInFiles=30 thrown=none
+== remove-appender-twice file run 4
+statusErrorLines=0
+RESULT scenario=remove-appender-twice kind=file OK expected=10 found=10 linesInFiles=30 thrown=none
+== remove-appender-twice file run 5
+statusErrorLines=0
+RESULT scenario=remove-appender-twice kind=file OK expected=10 found=10 linesInFiles=30 thrown=none
+== remove-appender-twice rolling run 1
+statusErrorLines=0
+RESULT scenario=remove-appender-twice kind=rolling OK expected=10 found=10 linesInFiles=30 thrown=none
+== remove-appender-twice rolling run 2
+statusErrorLines=0
+RESULT scenario=remove-appender-twice kind=rolling OK expected=10 found=10 linesInFiles=30 thrown=none
+== remove-appender-twice rolling run 3
+statusErrorLines=0
+RESULT scenario=remove-appender-twice kind=rolling OK expected=10 found=10 linesInFiles=30 thrown=none
+== remove-appender-twice rolling run 4
+statusErrorLines=0
+RESULT scenario=remove-appender-twice kind=rolling OK expected=10 found=10 linesInFiles=30 thrown=none
+== remove-appender-twice rolling run 5
+statusErrorLines=0
+RESULT scenario=remove-appender-twice kind=rolling OK expected=10 found=10 linesInFiles=30 thrown=none

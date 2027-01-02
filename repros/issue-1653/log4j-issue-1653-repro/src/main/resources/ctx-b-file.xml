@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="ERROR" name="ctx-b">
+  <Appenders>
+    <File name="B" fileName="${sys:repro.dir}/app.log">
+      <PatternLayout pattern="B %m%n"/>
+    </File>
+  </Appenders>
+  <Loggers>
+    <Root level="INFO">
+      <AppenderRef ref="B"/>
+    </Root>
+  </Loggers>
+</Configuration>

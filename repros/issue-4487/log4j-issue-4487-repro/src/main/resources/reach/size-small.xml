@@ -1,0 +1,12 @@
+<Configuration>
+  <Appenders>
+    <RollingFile name="zst" fileName="logs/app.log" filePattern="logs/app-%i.log.zst">
+      <PatternLayout pattern="%m%n"/>
+      <SizeBasedTriggeringPolicy size="100 KB"/>
+      <DefaultRolloverStrategy max="5"/>
+    </RollingFile>
+  </Appenders>
+  <Loggers>
+    <Root level="INFO"><AppenderRef ref="zst"/></Root>
+  </Loggers>
+</Configuration>

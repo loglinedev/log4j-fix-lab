@@ -1,0 +1,199 @@
+log4j-api: log4j-api-2.26.1.jar sha256 f1810a4704ccce019d02bba029dc02a4f2ac0c997f647b465e7d409c1927f822
+log4j-core: log4j-core-2.26.1.jar sha256 2ec8c3bf5a6d7c89be8620116a2fc973f7dda1ad0261ad393c4d4726edfd3dcb
+disruptor: disruptor-3.4.4.jar sha256 1524ed31f13bcabee1b6146e67be30c6317cb94fcd0c7c2f7c7a1f3e82087c51
+java: openjdk version "17.0.14" 2025-01-21
+runs per cell: 5
+== reporter | -Dlog4j2.garbagefreeThreadContextMap=true -Dlog4j2.enable.threadlocals=true | provider after | reach-file.xml | sequence reporter
+run 1: exit 0, First 1 of 1, Second 999 of 1000, Second with a=1 999, Second with span_id=s 999, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 2
+  last line of the file: Second {a=1, b=2, c=3, d=4, span_id=s, trace_flags=f, trace_id=t}
+  output, first 3 lines: 2026-12-29T16:10:57.606673Z main WARN org.apache.logging.log4j.spi.AbstractLogger caught java.lang.ArrayIndexOutOfBoundsException logging ReusableSimpleMessage: Second
+java.lang.ArrayIndexOutOfBoundsException: arraycopy: last destination index 5 out of bounds for object array[4]
+	at java.base/java.lang.System.arraycopy(Native Method)
+run 2: exit 0, First 1 of 1, Second 999 of 1000, Second with a=1 999, Second with span_id=s 999, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 2
+run 3: exit 0, First 1 of 1, Second 999 of 1000, Second with a=1 999, Second with span_id=s 999, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 2
+run 4: exit 0, First 1 of 1, Second 999 of 1000, Second with a=1 999, Second with span_id=s 999, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 2
+run 5: exit 0, First 1 of 1, Second 999 of 1000, Second with a=1 999, Second with span_id=s 999, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 2
+== gcfree-threadlocals-unset | -Dlog4j2.garbagefreeThreadContextMap=true | provider after | reach-file.xml | sequence reporter
+run 1: exit 0, First 1 of 1, Second 999 of 1000, Second with a=1 999, Second with span_id=s 999, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 2
+  last line of the file: Second {a=1, b=2, c=3, d=4, span_id=s, trace_flags=f, trace_id=t}
+  output, first 3 lines: 2026-12-29T16:10:58.843333Z main WARN org.apache.logging.log4j.spi.AbstractLogger caught java.lang.ArrayIndexOutOfBoundsException logging ReusableSimpleMessage: Second
+java.lang.ArrayIndexOutOfBoundsException: arraycopy: last destination index 5 out of bounds for object array[4]
+	at java.base/java.lang.System.arraycopy(Native Method)
+run 2: exit 0, First 1 of 1, Second 999 of 1000, Second with a=1 999, Second with span_id=s 999, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 2
+run 3: exit 0, First 1 of 1, Second 999 of 1000, Second with a=1 999, Second with span_id=s 999, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 2
+run 4: exit 0, First 1 of 1, Second 999 of 1000, Second with a=1 999, Second with span_id=s 999, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 2
+run 5: exit 0, First 1 of 1, Second 999 of 1000, Second with a=1 999, Second with span_id=s 999, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 2
+== threadContextMap-GarbageFree | -Dlog4j2.threadContextMap=GarbageFree -Dlog4j2.enable.threadlocals=true | provider after | reach-file.xml | sequence reporter
+run 1: exit 0, First 1 of 1, Second 999 of 1000, Second with a=1 999, Second with span_id=s 999, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 2
+  last line of the file: Second {a=1, b=2, c=3, d=4, span_id=s, trace_flags=f, trace_id=t}
+  output, first 3 lines: 2026-12-29T16:11:00.097172Z main WARN org.apache.logging.log4j.spi.AbstractLogger caught java.lang.ArrayIndexOutOfBoundsException logging ReusableSimpleMessage: Second
+java.lang.ArrayIndexOutOfBoundsException: arraycopy: last destination index 5 out of bounds for object array[4]
+	at java.base/java.lang.System.arraycopy(Native Method)
+run 2: exit 0, First 1 of 1, Second 999 of 1000, Second with a=1 999, Second with span_id=s 999, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 2
+run 3: exit 0, First 1 of 1, Second 999 of 1000, Second with a=1 999, Second with span_id=s 999, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 2
+run 4: exit 0, First 1 of 1, Second 999 of 1000, Second with a=1 999, Second with span_id=s 999, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 2
+run 5: exit 0, First 1 of 1, Second 999 of 1000, Second with a=1 999, Second with span_id=s 999, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 2
+== default-map | -Dlog4j2.enable.threadlocals=true | provider after | reach-file.xml | sequence reporter
+run 1: exit 0, First 1 of 1, Second 1000 of 1000, Second with a=1 1000, Second with span_id=s 1000, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+  last line of the file: Second {a=1, b=2, c=3, d=4, span_id=s, trace_flags=f, trace_id=t}
+  output, first 3 lines: 
+run 2: exit 0, First 1 of 1, Second 1000 of 1000, Second with a=1 1000, Second with span_id=s 1000, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+run 3: exit 0, First 1 of 1, Second 1000 of 1000, Second with a=1 1000, Second with span_id=s 1000, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+run 4: exit 0, First 1 of 1, Second 1000 of 1000, Second with a=1 1000, Second with span_id=s 1000, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+run 5: exit 0, First 1 of 1, Second 1000 of 1000, Second with a=1 1000, Second with span_id=s 1000, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+== threadContextMap-WebApp | -Dlog4j2.threadContextMap=WebApp -Dlog4j2.enable.threadlocals=true | provider after | reach-file.xml | sequence reporter
+run 1: exit 0, First 1 of 1, Second 1000 of 1000, Second with a=1 1000, Second with span_id=s 1000, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+  last line of the file: Second {a=1, b=2, c=3, d=4, span_id=s, trace_flags=f, trace_id=t}
+  output, first 3 lines: 
+run 2: exit 0, First 1 of 1, Second 1000 of 1000, Second with a=1 1000, Second with span_id=s 1000, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+run 3: exit 0, First 1 of 1, Second 1000 of 1000, Second with a=1 1000, Second with span_id=s 1000, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+run 4: exit 0, First 1 of 1, Second 1000 of 1000, Second with a=1 1000, Second with span_id=s 1000, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+run 5: exit 0, First 1 of 1, Second 1000 of 1000, Second with a=1 1000, Second with span_id=s 1000, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+== threadContextMap-NoOp | -Dlog4j2.threadContextMap=NoOp -Dlog4j2.enable.threadlocals=true | provider after | reach-file.xml | sequence reporter
+run 1: exit 0, First 1 of 1, Second 1000 of 1000, Second with a=1 0, Second with span_id=s 1000, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+  last line of the file: Second {span_id=s, trace_flags=f, trace_id=t}
+  output, first 3 lines: 
+run 2: exit 0, First 1 of 1, Second 1000 of 1000, Second with a=1 0, Second with span_id=s 1000, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+run 3: exit 0, First 1 of 1, Second 1000 of 1000, Second with a=1 0, Second with span_id=s 1000, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+run 4: exit 0, First 1 of 1, Second 1000 of 1000, Second with a=1 0, Second with span_id=s 1000, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+run 5: exit 0, First 1 of 1, Second 1000 of 1000, Second with a=1 0, Second with span_id=s 1000, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+== disableThreadContextMap | -Dlog4j2.garbagefreeThreadContextMap=true -Dlog4j2.enable.threadlocals=true -Dlog4j2.disableThreadContextMap=true | provider after | reach-file.xml | sequence reporter
+run 1: exit 0, First 1 of 1, Second 1000 of 1000, Second with a=1 0, Second with span_id=s 1000, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+  last line of the file: Second {span_id=s, trace_flags=f, trace_id=t}
+  output, first 3 lines: 
+run 2: exit 0, First 1 of 1, Second 1000 of 1000, Second with a=1 0, Second with span_id=s 1000, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+run 3: exit 0, First 1 of 1, Second 1000 of 1000, Second with a=1 0, Second with span_id=s 1000, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+run 4: exit 0, First 1 of 1, Second 1000 of 1000, Second with a=1 0, Second with span_id=s 1000, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+run 5: exit 0, First 1 of 1, Second 1000 of 1000, Second with a=1 0, Second with span_id=s 1000, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+== disableThreadContext | -Dlog4j2.garbagefreeThreadContextMap=true -Dlog4j2.enable.threadlocals=true -Dlog4j2.disableThreadContext=true | provider after | reach-file.xml | sequence reporter
+run 1: exit 0, First 1 of 1, Second 1000 of 1000, Second with a=1 0, Second with span_id=s 1000, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+  last line of the file: Second {span_id=s, trace_flags=f, trace_id=t}
+  output, first 3 lines: 
+run 2: exit 0, First 1 of 1, Second 1000 of 1000, Second with a=1 0, Second with span_id=s 1000, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+run 3: exit 0, First 1 of 1, Second 1000 of 1000, Second with a=1 0, Second with span_id=s 1000, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+run 4: exit 0, First 1 of 1, Second 1000 of 1000, Second with a=1 0, Second with span_id=s 1000, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+run 5: exit 0, First 1 of 1, Second 1000 of 1000, Second with a=1 0, Second with span_id=s 1000, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+== gcfree-inheritable | -Dlog4j2.garbagefreeThreadContextMap=true -Dlog4j2.enable.threadlocals=true -Dlog4j2.isThreadContextMapInheritable=true | provider after | reach-file.xml | sequence reporter
+run 1: exit 0, First 1 of 1, Second 999 of 1000, Second with a=1 999, Second with span_id=s 999, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 2
+  last line of the file: Second {a=1, b=2, c=3, d=4, span_id=s, trace_flags=f, trace_id=t}
+  output, first 3 lines: 2026-12-29T16:11:07.316761Z main WARN org.apache.logging.log4j.spi.AbstractLogger caught java.lang.ArrayIndexOutOfBoundsException logging ReusableSimpleMessage: Second
+java.lang.ArrayIndexOutOfBoundsException: arraycopy: last destination index 5 out of bounds for object array[4]
+	at java.base/java.lang.System.arraycopy(Native Method)
+run 2: exit 0, First 1 of 1, Second 999 of 1000, Second with a=1 999, Second with span_id=s 999, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 2
+run 3: exit 0, First 1 of 1, Second 999 of 1000, Second with a=1 999, Second with span_id=s 999, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 2
+run 4: exit 0, First 1 of 1, Second 999 of 1000, Second with a=1 999, Second with span_id=s 999, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 2
+run 5: exit 0, First 1 of 1, Second 999 of 1000, Second with a=1 999, Second with span_id=s 999, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 2
+== gcfree-threadlocals-false | -Dlog4j2.garbagefreeThreadContextMap=true -Dlog4j2.enable.threadlocals=false | provider after | reach-file.xml | sequence reporter
+run 1: exit 0, First 1 of 1, Second 1000 of 1000, Second with a=1 1000, Second with span_id=s 1000, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+  last line of the file: Second {a=1, b=2, c=3, d=4, span_id=s, trace_flags=f, trace_id=t}
+  output, first 3 lines: 
+run 2: exit 0, First 1 of 1, Second 1000 of 1000, Second with a=1 1000, Second with span_id=s 1000, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+run 3: exit 0, First 1 of 1, Second 1000 of 1000, Second with a=1 1000, Second with span_id=s 1000, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+run 4: exit 0, First 1 of 1, Second 1000 of 1000, Second with a=1 1000, Second with span_id=s 1000, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+run 5: exit 0, First 1 of 1, Second 1000 of 1000, Second with a=1 1000, Second with span_id=s 1000, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+== gcfree-no-provider | -Dlog4j2.garbagefreeThreadContextMap=true -Dlog4j2.enable.threadlocals=true | provider none | reach-file.xml | sequence reporter
+run 1: exit 0, First 1 of 1, Second 1000 of 1000, Second with a=1 1000, Second with span_id=s 0, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+  last line of the file: Second {a=1, b=2, c=3, d=4}
+  output, first 3 lines: 
+run 2: exit 0, First 1 of 1, Second 1000 of 1000, Second with a=1 1000, Second with span_id=s 0, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+run 3: exit 0, First 1 of 1, Second 1000 of 1000, Second with a=1 1000, Second with span_id=s 0, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+run 4: exit 0, First 1 of 1, Second 1000 of 1000, Second with a=1 1000, Second with span_id=s 0, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+run 5: exit 0, First 1 of 1, Second 1000 of 1000, Second with a=1 1000, Second with span_id=s 0, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+== gcfree-provider-before-core | -Dlog4j2.garbagefreeThreadContextMap=true -Dlog4j2.enable.threadlocals=true | provider before | reach-file.xml | sequence reporter
+run 1: exit 0, First 1 of 1, Second 1000 of 1000, Second with a=1 1000, Second with span_id=s 1000, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+  last line of the file: Second {a=1, b=2, c=3, d=4, span_id=s, trace_flags=f, trace_id=t}
+  output, first 3 lines: 
+run 2: exit 0, First 1 of 1, Second 1000 of 1000, Second with a=1 1000, Second with span_id=s 1000, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+run 3: exit 0, First 1 of 1, Second 1000 of 1000, Second with a=1 1000, Second with span_id=s 1000, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+run 4: exit 0, First 1 of 1, Second 1000 of 1000, Second with a=1 1000, Second with span_id=s 1000, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+run 5: exit 0, First 1 of 1, Second 1000 of 1000, Second with a=1 1000, Second with span_id=s 1000, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+== gcfree-property-no-provider | -Dlog4j2.garbagefreeThreadContextMap=true -Dlog4j2.enable.threadlocals=true | provider none | reach-file-property.xml | sequence reporter
+run 1: exit 0, First 1 of 1, Second 1000 of 1000, Second with a=1 1000, Second with span_id=s 0, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+  last line of the file: Second {a=1, app=shop, b=2, c=3, d=4}
+  output, first 3 lines: 
+run 2: exit 0, First 1 of 1, Second 1000 of 1000, Second with a=1 1000, Second with span_id=s 0, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+run 3: exit 0, First 1 of 1, Second 1000 of 1000, Second with a=1 1000, Second with span_id=s 0, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+run 4: exit 0, First 1 of 1, Second 1000 of 1000, Second with a=1 1000, Second with span_id=s 0, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+run 5: exit 0, First 1 of 1, Second 1000 of 1000, Second with a=1 1000, Second with span_id=s 0, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+== gcfree-asyncroot | -Dlog4j2.garbagefreeThreadContextMap=true | provider after | reach-file-asyncroot.xml | sequence reporter
+run 1: exit 0, First 1 of 1, Second 999 of 1000, Second with a=1 999, Second with span_id=s 999, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 2
+  last line of the file: Second {a=1, b=2, c=3, d=4, span_id=s, trace_flags=f, trace_id=t}
+  output, first 3 lines: 2026-12-29T16:11:13.282324Z main WARN org.apache.logging.log4j.spi.AbstractLogger caught java.lang.ArrayIndexOutOfBoundsException logging ReusableSimpleMessage: Second
+java.lang.ArrayIndexOutOfBoundsException: arraycopy: last destination index 5 out of bounds for object array[4]
+	at java.base/java.lang.System.arraycopy(Native Method)
+run 2: exit 0, First 1 of 1, Second 999 of 1000, Second with a=1 999, Second with span_id=s 999, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 2
+run 3: exit 0, First 1 of 1, Second 999 of 1000, Second with a=1 999, Second with span_id=s 999, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 2
+run 4: exit 0, First 1 of 1, Second 999 of 1000, Second with a=1 999, Second with span_id=s 999, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 2
+run 5: exit 0, First 1 of 1, Second 999 of 1000, Second with a=1 999, Second with span_id=s 999, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 2
+== gcfree-async-provider | -Dlog4j2.garbagefreeThreadContextMap=true -Dlog4j2.contextSelector=org.apache.logging.log4j.core.async.AsyncLoggerContextSelector | provider after | reach-file.xml | sequence reporter
+run 1: exit 0, First 5000 of 5000, Second 0 of 5000, Second with a=1 0, Second with span_id=s 0, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 18
+  last line of the file: First {span_id=s, trace_flags=f, trace_id=t}
+  output, first 3 lines: 2026-12-29T16:11:14.539935Z main WARN org.apache.logging.log4j.spi.AbstractLogger caught java.lang.ArrayIndexOutOfBoundsException logging ReusableSimpleMessage: Second
+java.lang.ArrayIndexOutOfBoundsException: arraycopy: last destination index 5 out of bounds for object array[4]
+	at java.base/java.lang.System.arraycopy(Native Method)
+run 2: exit 0, First 5000 of 5000, Second 0 of 5000, Second with a=1 0, Second with span_id=s 0, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 18
+run 3: exit 0, First 5000 of 5000, Second 0 of 5000, Second with a=1 0, Second with span_id=s 0, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 18
+run 4: exit 0, First 5000 of 5000, Second 0 of 5000, Second with a=1 0, Second with span_id=s 0, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 18
+run 5: exit 0, First 5000 of 5000, Second 0 of 5000, Second with a=1 0, Second with span_id=s 0, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 18
+== gcfree-async-property-no-provider | -Dlog4j2.garbagefreeThreadContextMap=true -Dlog4j2.contextSelector=org.apache.logging.log4j.core.async.AsyncLoggerContextSelector | provider none | reach-file-property.xml | sequence reporter
+run 1: exit 0, First 5000 of 5000, Second 0 of 5000, Second with a=1 0, Second with span_id=s 0, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 14
+  last line of the file: First {app=shop}
+  output, first 3 lines: AsyncLogger error handling event seq=5000, value='org.apache.logging.log4j.core.async.RingBufferLogEvent@22bd655f': java.lang.ArrayIndexOutOfBoundsException: arraycopy: last destination index 5 out of bounds for object array[4]
+java.lang.ArrayIndexOutOfBoundsException: arraycopy: last destination index 5 out of bounds for object array[4]
+	at java.base/java.lang.System.arraycopy(Native Method)
+run 2: exit 0, First 5000 of 5000, Second 0 of 5000, Second with a=1 0, Second with span_id=s 0, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 14
+run 3: exit 0, First 5000 of 5000, Second 0 of 5000, Second with a=1 0, Second with span_id=s 0, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 14
+run 4: exit 0, First 5000 of 5000, Second 0 of 5000, Second with a=1 0, Second with span_id=s 0, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 14
+run 5: exit 0, First 5000 of 5000, Second 0 of 5000, Second with a=1 0, Second with span_id=s 0, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 14
+== gcfree-async-provider-20000 | -Dlog4j2.garbagefreeThreadContextMap=true -Dlog4j2.contextSelector=org.apache.logging.log4j.core.async.AsyncLoggerContextSelector | provider after | reach-file.xml | sequence reporter
+run 1: exit 0, First 5000 of 5000, Second 0 of 20000, Second with a=1 0, Second with span_id=s 0, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 18
+  last line of the file: First {span_id=s, trace_flags=f, trace_id=t}
+  output, first 3 lines: 2026-12-29T16:11:22.509291Z main WARN org.apache.logging.log4j.spi.AbstractLogger caught java.lang.ArrayIndexOutOfBoundsException logging ReusableSimpleMessage: Second
+java.lang.ArrayIndexOutOfBoundsException: arraycopy: last destination index 5 out of bounds for object array[4]
+	at java.base/java.lang.System.arraycopy(Native Method)
+run 2: exit 0, First 5000 of 5000, Second 0 of 20000, Second with a=1 0, Second with span_id=s 0, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 18
+run 3: exit 0, First 5000 of 5000, Second 0 of 20000, Second with a=1 0, Second with span_id=s 0, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 18
+run 4: exit 0, First 5000 of 5000, Second 0 of 20000, Second with a=1 0, Second with span_id=s 0, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 18
+run 5: exit 0, First 5000 of 5000, Second 0 of 20000, Second with a=1 0, Second with span_id=s 0, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 18
+== gcfree-async-provider-before-core | -Dlog4j2.garbagefreeThreadContextMap=true -Dlog4j2.contextSelector=org.apache.logging.log4j.core.async.AsyncLoggerContextSelector | provider before | reach-file.xml | sequence reporter
+run 1: exit 0, First 5000 of 5000, Second 5000 of 5000, Second with a=1 5000, Second with span_id=s 5000, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+  last line of the file: Second {a=1, b=2, c=3, d=4, span_id=s, trace_flags=f, trace_id=t}
+  output, first 3 lines: 
+run 2: exit 0, First 5000 of 5000, Second 5000 of 5000, Second with a=1 5000, Second with span_id=s 5000, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+run 3: exit 0, First 5000 of 5000, Second 5000 of 5000, Second with a=1 5000, Second with span_id=s 5000, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+run 4: exit 0, First 5000 of 5000, Second 5000 of 5000, Second with a=1 5000, Second with span_id=s 5000, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+run 5: exit 0, First 5000 of 5000, Second 5000 of 5000, Second with a=1 5000, Second with span_id=s 5000, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+== default-map-async-provider | -Dlog4j2.contextSelector=org.apache.logging.log4j.core.async.AsyncLoggerContextSelector | provider after | reach-file.xml | sequence reporter
+run 1: exit 0, First 5000 of 5000, Second 5000 of 5000, Second with a=1 5000, Second with span_id=s 5000, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+  last line of the file: Second {a=1, b=2, c=3, d=4, span_id=s, trace_flags=f, trace_id=t}
+  output, first 3 lines: 
+run 2: exit 0, First 5000 of 5000, Second 5000 of 5000, Second with a=1 5000, Second with span_id=s 5000, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+run 3: exit 0, First 5000 of 5000, Second 5000 of 5000, Second with a=1 5000, Second with span_id=s 5000, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+run 4: exit 0, First 5000 of 5000, Second 5000 of 5000, Second with a=1 5000, Second with span_id=s 5000, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+run 5: exit 0, First 5000 of 5000, Second 5000 of 5000, Second with a=1 5000, Second with span_id=s 5000, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+== default-map-async-property-no-provider | -Dlog4j2.contextSelector=org.apache.logging.log4j.core.async.AsyncLoggerContextSelector | provider none | reach-file-property.xml | sequence reporter
+run 1: exit 0, First 5000 of 5000, Second 5000 of 5000, Second with a=1 5000, Second with span_id=s 0, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+  last line of the file: Second {a=1, app=shop, b=2, c=3, d=4}
+  output, first 3 lines: 
+run 2: exit 0, First 5000 of 5000, Second 5000 of 5000, Second with a=1 5000, Second with span_id=s 0, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+run 3: exit 0, First 5000 of 5000, Second 5000 of 5000, Second with a=1 5000, Second with span_id=s 0, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+run 4: exit 0, First 5000 of 5000, Second 5000 of 5000, Second with a=1 5000, Second with span_id=s 0, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+run 5: exit 0, First 5000 of 5000, Second 5000 of 5000, Second with a=1 5000, Second with span_id=s 0, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+== gcfree-initial-capacity-4 | -Dlog4j2.garbagefreeThreadContextMap=true -Dlog4j2.enable.threadlocals=true -Dlog4j2.ThreadContext.initial.capacity=4 | provider after | reach-file.xml | sequence reporter
+run 1: exit 0, First 1 of 1, Second 1000 of 1000, Second with a=1 1000, Second with span_id=s 1000, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+  last line of the file: Second {a=1, b=2, c=3, d=4, span_id=s, trace_flags=f, trace_id=t}
+  output, first 3 lines: 
+run 2: exit 0, First 1 of 1, Second 1000 of 1000, Second with a=1 1000, Second with span_id=s 1000, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+run 3: exit 0, First 1 of 1, Second 1000 of 1000, Second with a=1 1000, Second with span_id=s 1000, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+run 4: exit 0, First 1 of 1, Second 1000 of 1000, Second with a=1 1000, Second with span_id=s 1000, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+run 5: exit 0, First 1 of 1, Second 1000 of 1000, Second with a=1 1000, Second with span_id=s 1000, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 0
+== gcfree-initial-capacity-4-shrink | -Dlog4j2.garbagefreeThreadContextMap=true -Dlog4j2.enable.threadlocals=true -Dlog4j2.ThreadContext.initial.capacity=4 | provider after | reach-file.xml | sequence shrink
+run 1: exit 0, First 1 of 1, Second 999 of 1000, Second with a=1 999, Second with span_id=s 999, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 2
+  last line of the file: Second {a=1, b=2, c=3, d=4, span_id=s, trace_flags=f, trace_id=t}
+  output, first 3 lines: 2026-12-29T16:11:32.873667Z main WARN org.apache.logging.log4j.spi.AbstractLogger caught java.lang.ArrayIndexOutOfBoundsException logging ReusableSimpleMessage: Second
+java.lang.ArrayIndexOutOfBoundsException: arraycopy: last destination index 5 out of bounds for object array[4]
+	at java.base/java.lang.System.arraycopy(Native Method)
+run 2: exit 0, First 1 of 1, Second 999 of 1000, Second with a=1 999, Second with span_id=s 999, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 2
+run 3: exit 0, First 1 of 1, Second 999 of 1000, Second with a=1 999, Second with span_id=s 999, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 2
+run 4: exit 0, First 1 of 1, Second 999 of 1000, Second with a=1 999, Second with span_id=s 999, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 2
+run 5: exit 0, First 1 of 1, Second 999 of 1000, Second with a=1 999, Second with span_id=s 999, ArrayIndexOutOfBoundsException lines in the first 20000 bytes of output 2

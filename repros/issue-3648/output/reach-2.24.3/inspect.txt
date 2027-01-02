@@ -1,0 +1,7 @@
+written=38527
+files per %d stamp: {'12-29-2026-22-32-08': 7, '12-29-2026-22-32-09': 7, '12-29-2026-22-32-10': 7, '12-29-2026-22-32-11': 7}
+gap: events 1 to 1280 are in no file; next file app.12-29-2026-22-32-08.1.log.gz holds 1281 to 1344
+gap: events 1666 to 15169 are in no file; next file app.12-29-2026-22-32-09.1.log.gz holds 15170 to 15233
+gap: events 15555 to 29186 are in no file; next file app.12-29-2026-22-32-10.1.log.gz holds 29187 to 29250
+gap: events 29599 to 38046 are in no file; next file app.12-29-2026-22-32-11.1.log.gz holds 38047 to 38110
+gaps: 4 files: 29 last event on disk: 38527

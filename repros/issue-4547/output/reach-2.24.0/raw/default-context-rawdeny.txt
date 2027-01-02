@@ -1,0 +1,30 @@
+--- run 1
+log4j-core 2.24.0 messageFactory ReusableMessageFactory logger Logger
+PASSED FILTER: user c did 3
+PASSED FILTER: user d did 4
+PASSED FILTER: user e did 5
+PASSED FILTER: audit [id1 ] user sd did 6
+--- run 2
+log4j-core 2.24.0 messageFactory ReusableMessageFactory logger Logger
+PASSED FILTER: user c did 3
+PASSED FILTER: user d did 4
+PASSED FILTER: user e did 5
+PASSED FILTER: audit [id1 ] user sd did 6
+--- run 3
+log4j-core 2.24.0 messageFactory ReusableMessageFactory logger Logger
+PASSED FILTER: user c did 3
+PASSED FILTER: user d did 4
+PASSED FILTER: user e did 5
+PASSED FILTER: audit [id1 ] user sd did 6
+--- run 4
+log4j-core 2.24.0 messageFactory ReusableMessageFactory logger Logger
+PASSED FILTER: user c did 3
+PASSED FILTER: user d did 4
+PASSED FILTER: user e did 5
+PASSED FILTER: audit [id1 ] user sd did 6
+--- run 5
+log4j-core 2.24.0 messageFactory ReusableMessageFactory logger Logger
+PASSED FILTER: user c did 3
+PASSED FILTER: user d did 4
+PASSED FILTER: user e did 5
+PASSED FILTER: audit [id1 ] user sd did 6

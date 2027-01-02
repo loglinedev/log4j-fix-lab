@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration name="SSL Bug" monitorInterval="5" statusLoggerLevel="INFO">
+    <Appenders>
+        <SystemPropertyArbiter propertyName="logging.syslog.enabled" propertyValue="true">
+            <Syslog name="LogToSyslog" appName="SSL BUG" format="RFC5424"
+                host="${sys:logging.syslog.host:-localhost}" newLine="true"
+                port="${sys:logging.syslog.port:-9898}"
+                protocol="${sys:logging.syslog.protocol:-TCP}" />
+        </SystemPropertyArbiter>
+    </Appenders>
+</Configuration>

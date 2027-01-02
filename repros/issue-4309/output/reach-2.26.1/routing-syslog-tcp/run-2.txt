@@ -1,0 +1,45 @@
+date: 2026-12-29 23:04:28 IST
+jars: log4j-api-2.26.1.jar f1810a4704ccce019d02bba029dc02a4f2ac0c997f647b465e7d409c1927f822 · log4j-core-2.26.1.jar 2ec8c3bf5a6d7c89be8620116a2fc973f7dda1ad0261ad393c4d4726edfd3dcb
+java: openjdk version "17.0.14" 2025-01-21
+config: reach/routing-syslog-tcp.xml · flags: 
+appenders at start: [ROUTING]
+2026-12-29T17:34:28.721002Z main ERROR The hostname is invalid
+java.net.UnknownHostException: Unable to resolve host collector.test in hosts file ~/loglinedev/log4j-fix-lab/repros/issue-4309/log4j-issue-4309-repro/target/work-0mgDHy/hosts
+
+2026-12-29T17:34:28.725463Z main ERROR Could not create plugin of type class org.apache.logging.log4j.core.appender.SyslogAppender for element Syslog
+org.apache.logging.log4j.core.config.ConfigurationException: Arguments given for element Syslog are invalid: field 'host' has invalid value 'collector.test'
+
+2026-12-29T17:34:28.725728Z main ERROR Unable to create Appender of type Syslog
+2026-12-29T17:34:28.834853Z main ERROR The hostname is invalid
+java.net.UnknownHostException: Unable to resolve host collector.test in hosts file ~/loglinedev/log4j-fix-lab/repros/issue-4309/log4j-issue-4309-repro/target/work-0mgDHy/hosts
+
+2026-12-29T17:34:28.835513Z main ERROR Could not create plugin of type class org.apache.logging.log4j.core.appender.SyslogAppender for element Syslog
+org.apache.logging.log4j.core.config.ConfigurationException: Arguments given for element Syslog are invalid: field 'host' has invalid value 'collector.test'
+
+2026-12-29T17:34:28.835801Z main ERROR Unable to create Appender of type Syslog
+2026-12-29T17:34:28.947978Z main ERROR The hostname is invalid
+java.net.UnknownHostException: Unable to resolve host collector.test in hosts file ~/loglinedev/log4j-fix-lab/repros/issue-4309/log4j-issue-4309-repro/target/work-0mgDHy/hosts
+
+2026-12-29T17:34:28.948722Z main ERROR Could not create plugin of type class org.apache.logging.log4j.core.appender.SyslogAppender for element Syslog
+org.apache.logging.log4j.core.config.ConfigurationException: Arguments given for element Syslog are invalid: field 'host' has invalid value 'collector.test'
+
+2026-12-29T17:34:28.949117Z main ERROR Unable to create Appender of type Syslog
+2026-12-29T17:34:29.052667Z main ERROR The hostname is invalid
+java.net.UnknownHostException: Unable to resolve host collector.test in hosts file ~/loglinedev/log4j-fix-lab/repros/issue-4309/log4j-issue-4309-repro/target/work-0mgDHy/hosts
+
+2026-12-29T17:34:29.054325Z main ERROR Could not create plugin of type class org.apache.logging.log4j.core.appender.SyslogAppender for element Syslog
+org.apache.logging.log4j.core.config.ConfigurationException: Arguments given for element Syslog are invalid: field 'host' has invalid value 'collector.test'
+
+2026-12-29T17:34:29.055207Z main ERROR Unable to create Appender of type Syslog
+2026-12-29T17:34:29.167567Z main ERROR The hostname is invalid
+java.net.UnknownHostException: Unable to resolve host collector.test in hosts file ~/loglinedev/log4j-fix-lab/repros/issue-4309/log4j-issue-4309-repro/target/work-0mgDHy/hosts
+
+2026-12-29T17:34:29.168530Z main ERROR Could not create plugin of type class org.apache.logging.log4j.core.appender.SyslogAppender for element Syslog
+org.apache.logging.log4j.core.config.ConfigurationException: Arguments given for element Syslog are invalid: field 'host' has invalid value 'collector.test'
+
+appenders at end: [ROUTING]
+collector received before DNS: 0 of 5
+collector received after DNS: 30 of 30
+fallback file before DNS: 0 of 5
+fallback file after DNS: 0 of 30
+RESULT ALL 30/30

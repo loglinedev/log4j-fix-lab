@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="debug">
+  <Properties>
+    <Property name="layout">%d{HH:mm:ss.SSS} %m%n</Property>
+    <Property name="minute">%d{yyyy-MM-dd-HH-mm}</Property>
+  </Properties>
+  <Appenders>
+    <RollingFile name="cron-startup" fileName="${sys:logdir}/cron-startup/logFile.log"
+                 filePattern="${sys:logdir}/cron-startup/logFile.log.${minute}">
+      <PatternLayout pattern="${layout}"/>
+      <CronTriggeringPolicy schedule="0 * * * * ?" evaluateOnStartup="true"/>
+    </RollingFile>
+    <RollingRandomAccessFile name="cron-startup-raf" fileName="${sys:logdir}/cron-startup-raf/logFile.log"
+                 filePattern="${sys:logdir}/cron-startup-raf/logFile.log.${minute}">
+      <PatternLayout pattern="${layout}"/>
+      <CronTriggeringPolicy schedule="0 * * * * ?" evaluateOnStartup="true"/>
+    </RollingRandomAccessFile>
+    <RollingFile name="cron-startup-gz" fileName="${sys:logdir}/cron-startup-gz/logFile.log"
+                 filePattern="${sys:logdir}/cron-startup-gz/logFile.log.${minute}.gz">
+      <PatternLayout pattern="${layout}"/>
+      <CronTriggeringPolicy schedule="0 * * * * ?" evaluateOnStartup="true"/>
+    </RollingFile>
+    <RollingFile name="cron-default" fileName="${sys:logdir}/cron-default/logFile.log"
+                 filePattern="${sys:logdir}/cron-default/logFile.log.${minute}">
+      <PatternLayout pattern="${layout}"/>
+      <CronTriggeringPolicy schedule="0 * * * * ?"/>
+    </RollingFile>
+    <RollingFile name="cron-startup-index" fileName="${sys:logdir}/cron-startup-index/logFile.log"
+                 filePattern="${sys:logdir}/cron-startup-index/logFile.log.${minute}.%i">
+      <PatternLayout pattern="${layout}"/>
+      <CronTriggeringPolicy schedule="0 * * * * ?" evaluateOnStartup="true"/>
+    </RollingFile>
+    <RollingFile name="cron-startup-direct"
+                 filePattern="${sys:logdir}/cron-startup-direct/logFile.log.${minute}">
+      <PatternLayout pattern="${layout}"/>
+      <CronTriggeringPolicy schedule="0 * * * * ?" evaluateOnStartup="true"/>
+    </RollingFile>
+    <RollingFile name="time-based" fileName="${sys:logdir}/time-based/logFile.log"
+                 filePattern="${sys:logdir}/time-based/logFile.log.${minute}">
+      <PatternLayout pattern="${layout}"/>
+      <TimeBasedTriggeringPolicy/>
+    </RollingFile>
+    <RollingFile name="startup-time-index" fileName="${sys:logdir}/startup-time-index/logFile.log"
+                 filePattern="${sys:logdir}/startup-time-index/logFile.log.${minute}.%i">
+      <PatternLayout pattern="${layout}"/>
+      <Policies>
+        <OnStartupTriggeringPolicy/>
+        <TimeBasedTriggeringPolicy/>
+      </Policies>
+    </RollingFile>
+  </Appenders>
+  <Loggers>
+    <Root level="info">
+      <AppenderRef ref="cron-startup"/>
+      <AppenderRef ref="cron-startup-raf"/>
+      <AppenderRef ref="cron-startup-gz"/>
+      <AppenderRef ref="cron-default"/>
+      <AppenderRef ref="cron-startup-index"/>
+      <AppenderRef ref="cron-startup-direct"/>
+      <AppenderRef ref="time-based"/>
+      <AppenderRef ref="startup-time-index"/>
+    </Root>
+  </Loggers>
+</Configuration>

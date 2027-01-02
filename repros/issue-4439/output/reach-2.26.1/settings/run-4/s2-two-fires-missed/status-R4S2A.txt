@@ -1,0 +1,18 @@
+2026-12-29T18:02:26.389513Z main DEBUG Setting prev file time to 2026-12-29T23:32:26.000+0530
+2026-12-29T18:02:26.390386Z main DEBUG LastRollForFile 2026-12-29T23:32:00.000+0530, LastRegularRole 2026-12-29T23:32:00.000+0530
+2026-12-29T18:02:26.390472Z main DEBUG Setting prev file time to 2026-12-29T23:32:00.000+0530
+2026-12-29T18:02:26.391731Z main DEBUG Log4j2 ConfigurationScheduler scheduled cron expression 0 * * * * ? to fire at 2026-12-29T23:33:00.000+0530
+2026-12-29T18:02:26.397719Z main DEBUG Setting prev file time to 2026-12-29T23:32:26.000+0530
+2026-12-29T18:02:26.398046Z main DEBUG LastRollForFile 2026-12-29T23:32:00.000+0530, LastRegularRole 2026-12-29T23:32:00.000+0530
+2026-12-29T18:02:26.398107Z main DEBUG Setting prev file time to 2026-12-29T23:32:00.000+0530
+2026-12-29T18:02:26.398367Z main DEBUG Log4j2 ConfigurationScheduler scheduled cron expression 0 * * * * ? to fire at 2026-12-29T23:33:00.000+0530
+2026-12-29T18:02:26.401146Z main DEBUG Setting prev file time to 2026-12-29T23:32:26.000+0530
+2026-12-29T18:02:26.401511Z main DEBUG LastRollForFile 2026-12-29T23:32:00.000+0530, LastRegularRole 2026-12-29T23:32:00.000+0530
+2026-12-29T18:02:26.401572Z main DEBUG Setting prev file time to 2026-12-29T23:32:00.000+0530
+2026-12-29T18:02:26.401769Z main DEBUG Log4j2 ConfigurationScheduler scheduled cron expression 0 * * * * ? to fire at 2026-12-29T23:33:00.000+0530
+2026-12-29T18:02:26.403959Z main DEBUG Setting prev file time to 1970-01-01T05:30:00.000+0530
+2026-12-29T18:02:26.405688Z main DEBUG LastRollForFile null, LastRegularRole 2026-12-29T23:32:00.000+0530
+2026-12-29T18:02:26.405758Z main DEBUG Setting prev file time to 2026-12-29T23:32:00.000+0530
+2026-12-29T18:02:26.405956Z main DEBUG Log4j2 ConfigurationScheduler scheduled cron expression 0 * * * * ? to fire at 2026-12-29T23:33:00.000+0530
+2026-12-29T18:02:26.408641Z main DEBUG Setting prev file time to 2026-12-29T23:32:26.000+0530
+2026-12-29T18:02:26.417066Z main DEBUG Setting prev file time to 2026-12-29T23:32:26.000+0530

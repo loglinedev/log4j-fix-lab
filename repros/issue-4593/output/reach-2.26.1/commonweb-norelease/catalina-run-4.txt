@@ -1,0 +1,54 @@
+29-Dec-2026 21:39:31.151 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version name:   Apache Tomcat/11.0.26
+29-Dec-2026 21:39:31.153 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server built:          Sep 9 2026 21:36:42 UTC
+29-Dec-2026 21:39:31.153 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Server version number: 11.0.26.0
+29-Dec-2026 21:39:31.153 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Name:               Mac OS X
+29-Dec-2026 21:39:31.153 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log OS Version:            27.0.1
+29-Dec-2026 21:39:31.153 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Architecture:          aarch64
+29-Dec-2026 21:39:31.153 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Java Home:             ~/Library/Java/JavaVirtualMachines/jbr-17.0.14/Contents/Home
+29-Dec-2026 21:39:31.153 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Version:           17.0.14+1-b1367.22
+29-Dec-2026 21:39:31.153 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log JVM Vendor:            JetBrains s.r.o.
+29-Dec-2026 21:39:31.154 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_BASE:         ~/loglinedev/log4j-fix-lab/repros/issue-4593/log4j-issue-4593-repro/target/reach-work/base-commonweb-norelease-4
+29-Dec-2026 21:39:31.154 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:         /opt/homebrew/Cellar/tomcat/11.0.26/libexec
+29-Dec-2026 21:39:31.160 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.config.file=~/loglinedev/log4j-fix-lab/repros/issue-4593/log4j-issue-4593-repro/target/reach-work/base-commonweb-norelease-4/conf/logging.properties
+29-Dec-2026 21:39:31.160 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.util.logging.manager=org.apache.juli.ClassLoaderLogManager
+29-Dec-2026 21:39:31.160 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djdk.tls.ephemeralDHKeySize=2048
+29-Dec-2026 21:39:31.161 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dorg.apache.catalina.security.SecurityListener.UMASK=0027
+29-Dec-2026 21:39:31.161 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.lang=ALL-UNNAMED
+29-Dec-2026 21:39:31.161 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.lang.reflect=ALL-UNNAMED
+29-Dec-2026 21:39:31.161 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.io=ALL-UNNAMED
+29-Dec-2026 21:39:31.161 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util=ALL-UNNAMED
+29-Dec-2026 21:39:31.161 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.base/java.util.concurrent=ALL-UNNAMED
+29-Dec-2026 21:39:31.161 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --add-opens=java.rmi/sun.rmi.transport=ALL-UNNAMED
+29-Dec-2026 21:39:31.161 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: --enable-native-access=ALL-UNNAMED
+29-Dec-2026 21:39:31.161 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Xmx256m
+29-Dec-2026 21:39:31.161 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.base=~/loglinedev/log4j-fix-lab/repros/issue-4593/log4j-issue-4593-repro/target/reach-work/base-commonweb-norelease-4
+29-Dec-2026 21:39:31.161 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Dcatalina.home=/opt/homebrew/Cellar/tomcat/11.0.26/libexec
+29-Dec-2026 21:39:31.161 INFO [main] org.apache.catalina.startup.VersionLoggerListener.log Command line argument: -Djava.io.tmpdir=~/loglinedev/log4j-fix-lab/repros/issue-4593/log4j-issue-4593-repro/target/reach-work/base-commonweb-norelease-4/temp
+29-Dec-2026 21:39:31.166 INFO [main] org.apache.catalina.core.AprLifecycleListener.lifecycleEvent The Apache Tomcat Native library which allows using OpenSSL was not found on the java.library.path: [~/Library/Java/Extensions:/Library/Java/Extensions:/Network/Library/Java/Extensions:/System/Library/Java/Extensions:/usr/lib/java:.]
+29-Dec-2026 21:39:31.261 INFO [main] org.apache.coyote.AbstractProtocol.init Initializing ProtocolHandler ["http-nio-18593"]
+29-Dec-2026 21:39:31.274 INFO [main] org.apache.catalina.startup.Catalina.load Server initialization in [190] milliseconds
+29-Dec-2026 21:39:31.288 INFO [main] org.apache.catalina.core.StandardService.startInternal Starting service [Catalina]
+29-Dec-2026 21:39:31.289 INFO [main] org.apache.catalina.core.StandardEngine.startInternal Starting Servlet engine: [Apache Tomcat/11.0.26]
+29-Dec-2026 21:39:31.295 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deploying web application archive [~/loglinedev/log4j-fix-lab/repros/issue-4593/log4j-issue-4593-repro/target/reach-work/base-commonweb-norelease-4/webapps/app.war]
+29-Dec-2026 21:39:31.553 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+29-Dec-2026 21:39:31.568 INFO [main] org.apache.catalina.startup.HostConfig.deployWAR Deployment of web application archive [~/loglinedev/log4j-fix-lab/repros/issue-4593/log4j-issue-4593-repro/target/reach-work/base-commonweb-norelease-4/webapps/app.war] has finished in [272] ms
+29-Dec-2026 21:39:31.568 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deploying web application directory [~/loglinedev/log4j-fix-lab/repros/issue-4593/log4j-issue-4593-repro/target/reach-work/base-commonweb-norelease-4/webapps/manager]
+29-Dec-2026 21:39:31.592 INFO [main] org.apache.jasper.servlet.TldScanner.scanJars At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+29-Dec-2026 21:39:31.595 INFO [main] org.apache.catalina.startup.HostConfig.deployDirectory Deployment of web application directory [~/loglinedev/log4j-fix-lab/repros/issue-4593/log4j-issue-4593-repro/target/reach-work/base-commonweb-norelease-4/webapps/manager] has finished in [27] ms
+29-Dec-2026 21:39:31.596 INFO [main] org.apache.coyote.AbstractProtocol.start Starting ProtocolHandler ["http-nio-18593"]
+29-Dec-2026 21:39:31.600 INFO [main] org.apache.catalina.startup.Catalina.start Server startup in [325] milliseconds
+29-Dec-2026 21:39:31.660 INFO [http-nio-18593-exec-3] org.apache.catalina.core.StandardContext.reload Reloading Context with name [/app] has started
+29-Dec-2026 21:39:31.685 INFO [http-nio-18593-exec-3] org.apache.jasper.servlet.TldScanner.scanJars At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+29-Dec-2026 21:39:31.686 INFO [http-nio-18593-exec-3] org.apache.catalina.core.StandardContext.reload Reloading Context with name [/app] is completed
+29-Dec-2026 21:39:31.711 INFO [http-nio-18593-exec-7] org.apache.catalina.core.StandardContext.reload Reloading Context with name [/app] has started
+29-Dec-2026 21:39:31.732 INFO [http-nio-18593-exec-7] org.apache.jasper.servlet.TldScanner.scanJars At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+29-Dec-2026 21:39:31.733 INFO [http-nio-18593-exec-7] org.apache.catalina.core.StandardContext.reload Reloading Context with name [/app] is completed
+29-Dec-2026 21:39:31.756 INFO [http-nio-18593-exec-1] org.apache.catalina.core.StandardContext.reload Reloading Context with name [/app] has started
+29-Dec-2026 21:39:31.776 INFO [http-nio-18593-exec-1] org.apache.jasper.servlet.TldScanner.scanJars At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+29-Dec-2026 21:39:31.777 INFO [http-nio-18593-exec-1] org.apache.catalina.core.StandardContext.reload Reloading Context with name [/app] is completed
+29-Dec-2026 21:39:31.803 INFO [http-nio-18593-exec-6] org.apache.catalina.startup.HostConfig.undeploy Undeploying context [/app]
+29-Dec-2026 21:39:32.281 INFO [main] org.apache.catalina.core.StandardServer.await A valid shutdown command was received via the shutdown port. Stopping the Server instance.
+29-Dec-2026 21:39:32.282 INFO [main] org.apache.coyote.AbstractProtocol.pause Pausing ProtocolHandler ["http-nio-18593"]
+29-Dec-2026 21:39:32.284 INFO [main] org.apache.catalina.core.StandardService.stopInternal Stopping service [Catalina]
+29-Dec-2026 21:39:32.286 INFO [main] org.apache.coyote.AbstractProtocol.stop Stopping ProtocolHandler ["http-nio-18593"]
+29-Dec-2026 21:39:32.287 INFO [main] org.apache.coyote.AbstractProtocol.destroy Destroying ProtocolHandler ["http-nio-18593"]

@@ -1,0 +1,15 @@
+CELL reporter log4j=2.26.1 cc=1.27.1 zstd=1.5.7-24 pass=5/5 statusFiles=0
+CELL level5 log4j=2.26.1 cc=1.27.1 zstd=1.5.7-24 pass=5/5 statusFiles=0
+CELL size-small log4j=2.26.1 cc=1.27.1 zstd=1.5.7-24 pass=5/5 statusFiles=0
+CELL temp-pattern log4j=2.26.1 cc=1.27.1 zstd=1.5.7-24 pass=5/5 statusFiles=0
+CELL direct-write log4j=2.26.1 cc=1.27.1 zstd=1.5.7-24 pass=5/5 statusFiles=0
+CELL time-based log4j=2.26.1 cc=1.27.1 zstd=1.5.7-24 pass=5/5 statusFiles=0
+CELL cron log4j=2.26.1 cc=1.27.1 zstd=1.5.7-24 pass=5/5 statusFiles=0
+CELL on-startup log4j=2.26.1 cc=1.27.1 zstd=1.5.7-24 pass=5/5 statusFiles=0
+CELL random-access log4j=2.26.1 cc=1.27.1 zstd=1.5.7-24 pass=5/5 statusFiles=0
+CELL reporter log4j=2.26.1 cc=1.26.2 zstd=1.5.7-24 pass=5/5 statusFiles=0
+CELL level5 log4j=2.26.1 cc=1.26.2 zstd=1.5.7-24 pass=5/5 statusFiles=0
+CELL reporter log4j=2.26.1 cc=1.28.0 zstd=1.5.7-24 pass=5/5 statusFiles=0
+CELL level5 log4j=2.26.1 cc=1.28.0 zstd=1.5.7-24 pass=5/5 statusFiles=0
+CELL reporter log4j=2.26.1 cc=1.27.1 zstd=1.5.7-4 pass=5/5 statusFiles=0
+CELL level5 log4j=2.26.1 cc=1.27.1 zstd=1.5.7-4 pass=5/5 statusFiles=0

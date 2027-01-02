@@ -74,3 +74,62 @@ IPv4 UDP payload limit, 65,507 bytes. Linux was not run.
   byte offset: it knows nothing of characters, escapes, JSON or GZIP.
 - The `WARN` is below the default status level (`ERROR`), so it is seen only with `status="WARN"`
   or lower, or a status listener.
+
+## Real configuration, settings (2026-12-29)
+
+Issue description: #4517 · last edited never
+
+```bash
+cd log4j-issue-4517-repro
+~/apache/log4j-wt/mvn1 ./reach.sh 2.26.1 5 2>&1 | head -c 20000
+```
+
+`reach.sh <released version> [runs]` compiles `src/main/java/ReachCase.java` against the three
+release jars in `~/.m2/repository` and runs one JVM per run with `-Xmx256m` and one configuration
+from `src/main/resources/cfg/reach/`. The program logs one large event (`BIG-START … BIG-END`) and
+then `small-after` through the Log4j API, and prints what a receiver on `127.0.0.1` got. It also
+registers a `StatusListener` at `WARN` to print the status messages. No sleep, no call into an
+internal class. Output: `output/reach-2.26.1/run.txt`.
+
+| Jar | `shasum -a 256` |
+|---|---|
+| `log4j-api-2.26.1.jar` | `f1810a4704ccce019d02bba029dc02a4f2ac0c997f647b465e7d409c1927f822` |
+| `log4j-core-2.26.1.jar` | `2ec8c3bf5a6d7c89be8620116a2fc973f7dda1ad0261ad393c4d4726edfd3dcb` |
+| `log4j-layout-template-json-2.26.1.jar` | `91783f86db7f17700e4c4b4c2a1ea14132485d4faee91a11ff62fb6320eb26f7` |
+
+macOS (Darwin 27.0.0, arm64) · JDK 17.0.14 · loopback only. Five runs a cell, and the five runs
+of every cell gave the same line.
+
+No release carries the drop that #4517 describes: `MAX_DATAGRAM_LENGTH` is absent from
+`rel/2.26.1`, `2.26.x`, `2.25.x` and `main`, and present only on `2.x` (read at `48da08cf3d`).
+So the table below shows what a user of the last release gets for the same input.
+
+| Setting (`cfg/reach/<name>.xml`), 80,000-character message unless noted | 2.26.1 | `2.x` with #4336 |
+|---|---|---|
+| `syslog-rfc5424`: `Syslog` `protocol="UDP"` `format="RFC5424"` (the case the issue names) | 5 of 5 lost, `small-after` arrives, 2 status `ERROR` | not run: no released jar, see below |
+| `syslog-bsd`: `format="BSD"` | 5 of 5 lost, 2 `ERROR` | not run |
+| `syslog-rfc5424-unbuffered`: `bufferedIo="false"` | 5 of 5 lost, 2 `ERROR` | not run |
+| `syslog-rfc5424-buffer128k`: `bufferSize="131072"` | 5 of 5 lost, 2 `ERROR` | not run |
+| `syslog-rfc5424-immediatefail-false`: `immediateFail="false"` | 5 of 5 lost, 2 `ERROR` | not run |
+| `syslog-rfc5424-timeouts`: `connectTimeoutMillis="1000"` `readTimeoutMillis="1000"` | 5 of 5 lost, 3 `ERROR` (one is `Syslog contains an invalid element or attribute "readTimeoutMillis"`) | not run |
+| `syslog-rfc5424-noflush`: `immediateFlush="false"` | 5 of 5 both events lost, no status message, `LoggerContext.stop()` throws `AppenderLoggingException` (`Message too long`) | not run |
+| `syslog-rfc5424-throw`: `ignoreExceptions="false"` | 5 of 5 lost, the logging call throws `AppenderLoggingException` | not run |
+| `socket-pattern`: `Socket` UDP, `PatternLayout` `%m%n` | 5 of 5 lost, 2 `ERROR` | not run |
+| `socket-gelf-off`: `GelfLayout` `compressionType="OFF"` | 5 of 5 lost, 2 `ERROR` | not run |
+| `socket-gelf-gzip`: `GelfLayout` default GZIP, 120,000 random characters | 5 of 5 lost, 2 `ERROR` | not run |
+| `socket-jtl-unbounded`: `JsonTemplateLayout` `maxStringLength="200000"` | 5 of 5 lost, 2 `ERROR` | not run |
+| `syslog-rfc5424-20k`: the first setting with a 20,000-character message | 5 of 5 whole (20,085 bytes) | not run |
+| `socket-pattern-maxlen`: `PatternLayout` `%maxLen{%m}{60000}%n` | 5 of 5 arrive, 60,004 bytes, cut by the layout | not run |
+| `socket-jtl-default`: `JsonTemplateLayout`, default `maxStringLength` | 5 of 5 arrive, 16,539 bytes, cut by the layout | not run |
+| `failover`: `Failover` over the UDP `Syslog` with `ignoreExceptions="false"`, fallback `File` | 5 of 5 the fallback file holds the whole event (80,018 characters) and `small-after`. Nothing on UDP | not run |
+| `syslog-rfc5424-tcp`: `protocol="TCP"` | 5 of 5 whole (stream of 80,163 characters with both events) | not run |
+| `protocol="SSL"` | not run: needs a key store and trust store the issue does not give | not run |
+
+`2.x` column: the jars built on 2026-12-04 from `140ff0af9c` are no longer in the folder
+(`target/` is ignored), and no released artifact carries #4336. The one-run-a-cell results of
+2026-12-04 are in the table under *Results* above (`output/2.x-base-140ff0af9c/`).
+
+What avoids the loss on 2.26.1, each run five times: the `Failover` appender (whole event in the
+fallback), `%maxLen` in a `PatternLayout`, the default `maxStringLength` of `JsonTemplateLayout`,
+and `protocol="TCP"`. None of `bufferedIo`, `bufferSize`, `immediateFlush`, `immediateFail` or
+`ignoreExceptions` on the UDP `Syslog` appender avoided it.

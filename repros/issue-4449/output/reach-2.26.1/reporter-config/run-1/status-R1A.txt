@@ -1,0 +1,4 @@
+2026-12-29T18:31:26.394292Z main DEBUG Setting prev file time to 2026-12-30T00:01:26.000+0530
+2026-12-29T18:31:26.395761Z main DEBUG LastRollForFile 2026-12-30T00:01:00.000+0530, LastRegularRole 2026-12-30T00:01:00.000+0530
+2026-12-29T18:31:26.395826Z main DEBUG Setting prev file time to 2026-12-30T00:01:00.000+0530
+2026-12-29T18:31:26.397308Z main DEBUG Log4j2 ConfigurationScheduler scheduled cron expression 0 * * * * ? to fire at 2026-12-30T00:02:00.000+0530

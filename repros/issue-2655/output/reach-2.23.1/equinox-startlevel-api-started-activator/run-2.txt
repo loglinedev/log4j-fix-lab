@@ -1,0 +1,17 @@
+date: 2026-12-29 22:43:41 IST
+java: openjdk version "17.0.14" 2025-01-21
+setting: api-started-activator (api bundle start=eager, provider bundles start=none, call from=activator, bundles started by=startlevel)
+framework jar: org.eclipse.osgi-3.24.300.jar
+bundles in install order: log4j-api-2.23.1.jar repro-client.jar
+FRAMEWORK Eclipse org.eclipse.osgi 3.24.300.v20260721-1251
+CLIENT calling LogManager.getLogger on thread [Start Level: Equinox Container: cdc4cf05-0a47-4a41-a7fe-d7c21288206f]
+2026-12-29T17:13:42.353895Z Start Level: Equinox Container: cdc4cf05-0a47-4a41-a7fe-d7c21288206f ERROR Log4j2 could not find a logging implementation. Please add log4j-core to the classpath. Using SimpleLogger to log to the console...
+ERROR client event from thread [Start Level: Equinox Container: cdc4cf05-0a47-4a41-a7fe-d7c21288206f]
+CLIENT returned, logger=org.apache.logging.log4j.simple.SimpleLogger, factory=org.apache.logging.log4j.simple.SimpleLoggerContextFactory
+FRAMEWORK started, state=32, start level=4
+LOCK-OWNER after framework start [Start Level: Equinox Container: cdc4cf05-0a47-4a41-a7fe-d7c21288206f] state=WAITING holds=java.util.concurrent.locks.ReentrantLock$NonfairSync@7c7b252e
+BUNDLE org.eclipse.osgi 3.24.300.v20260721-1251 state=ACTIVE
+BUNDLE org.apache.logging.log4j.api 2.23.1 state=ACTIVE
+BUNDLE repro.client 1.0.0 state=ACTIVE
+RESULT returned
+exit: 0

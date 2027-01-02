@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="debug">
+  <Properties>
+    <Property name="layout">%d{HH:mm:ss.SSS} %m%n</Property>
+    <Property name="minute">%d{yyyy-MM-dd-HH-mm}</Property>
+  </Properties>
+  <Appenders>
+    <RollingFile name="cron-startup" fileName="${sys:logdir}/cron-startup/app.log"
+                 filePattern="${sys:logdir}/cron-startup/app.log.${minute}">
+      <PatternLayout pattern="${layout}"/>
+      <CronTriggeringPolicy schedule="0 * * * * ?" evaluateOnStartup="true"/>
+    </RollingFile>
+    <RollingFile name="cron-default" fileName="${sys:logdir}/cron-default/app.log"
+                 filePattern="${sys:logdir}/cron-default/app.log.${minute}">
+      <PatternLayout pattern="${layout}"/>
+      <CronTriggeringPolicy schedule="0 * * * * ?"/>
+    </RollingFile>
+    <RollingFile name="cron-startup-index" fileName="${sys:logdir}/cron-startup-index/app.log"
+                 filePattern="${sys:logdir}/cron-startup-index/app.log.${minute}.%i">
+      <PatternLayout pattern="${layout}"/>
+      <CronTriggeringPolicy schedule="0 * * * * ?" evaluateOnStartup="true"/>
+    </RollingFile>
+    <RollingFile name="cron-startup-direct"
+                 filePattern="${sys:logdir}/cron-startup-direct/app.log.${minute}">
+      <PatternLayout pattern="${layout}"/>
+      <CronTriggeringPolicy schedule="0 * * * * ?" evaluateOnStartup="true"/>
+    </RollingFile>
+    <RollingFile name="time-based" fileName="${sys:logdir}/time-based/app.log"
+                 filePattern="${sys:logdir}/time-based/app.log.${minute}">
+      <PatternLayout pattern="${layout}"/>
+      <TimeBasedTriggeringPolicy/>
+    </RollingFile>
+    <RollingFile name="startup-time-index" fileName="${sys:logdir}/startup-time-index/app.log"
+                 filePattern="${sys:logdir}/startup-time-index/app.log.${minute}.%i">
+      <PatternLayout pattern="${layout}"/>
+      <Policies>
+        <OnStartupTriggeringPolicy/>
+        <TimeBasedTriggeringPolicy/>
+      </Policies>
+    </RollingFile>
+  </Appenders>
+  <Loggers>
+    <Root level="info">
+      <AppenderRef ref="cron-startup"/>
+      <AppenderRef ref="cron-default"/>
+      <AppenderRef ref="cron-startup-index"/>
+      <AppenderRef ref="cron-startup-direct"/>
+      <AppenderRef ref="time-based"/>
+      <AppenderRef ref="startup-time-index"/>
+    </Root>
+  </Loggers>
+</Configuration>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+  <Appenders>
+    <Syslog name="OUT" host="127.0.0.1" port="${sys:rx.port}" protocol="UDP" format="RFC5424" appName="issue4517" immediateFlush="false"/>
+  </Appenders>
+  <Loggers>
+    <Root level="INFO"><AppenderRef ref="OUT"/></Root>
+  </Loggers>
+</Configuration>
